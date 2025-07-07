@@ -1,0 +1,40 @@
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
+
+class AppRouter {
+  static Page _buildTransitionPage(
+    BuildContext context,
+    GoRouterState state,
+    Widget child,
+  ) {
+    return CustomTransitionPage(
+      key: state.pageKey,
+      child: child,
+      transitionsBuilder: (context, animation, secondaryAnimation, child) {
+        return FadeTransition(opacity: animation, child: child);
+      },
+    );
+  }
+
+  static GoRouter router = GoRouter(
+    routes: [
+      GoRoute(
+        name: RouteConstants.initialRoute,
+        path: AppRoutes.initialRoute,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SplashScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.onboarding,
+        path: AppRoutes.onboarding,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, OnboardingScreen()),
+      ),
+    ],
+  );
+}

@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 
 class AppColor {
+  static const Color textBlackColor = Color(0xFF212121);
+  static const Color textGreyColor = Color(0xFF646464);
+  static const Color textfieldColor = Color(0xFFD2D2D2);
+  static const Color primaryColor1 = Color(0xFFFFFDF9);
+  static const Color primaryColor2 = Color(0xFF368F41);
   static const Color primaryColor3 = Color(0xFF5AA0C1);
-  static const Color primaryColor1 = Color(
-    0xFF002538,
-  ); // H1 & Login Button Colour
-  static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
-  static const Color primaryColor4 = Color(0xFFB9E9FF); // H2 Colour
-  static const Color primaryColor5 = Color(0xF004365F); // H2 Colour
+  static const Color primaryColor4 = Color(0xFFB9E9FF);
+  static const Color primaryColor5 = Color(0xF004365F);
 }

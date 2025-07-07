@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/authentication/views/screens/login_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -34,6 +36,20 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, OnboardingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.login,
+        path: AppRoutes.login,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, LoginScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.signup,
+        path: AppRoutes.signup,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SignupScreen()),
       ),
     ],
   );

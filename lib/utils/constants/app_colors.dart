@@ -8,4 +8,11 @@ class AppColor {
   static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
   static const Color primaryColor4 = Color(0xFFB9E9FF); // H2 Colour
   static const Color primaryColor5 = Color(0xF004365F); // H2 Colour
+
+  //Prashant
+  static Color borderColor = Color(0XFFB1B1B1);
+  static const Color textColor = Color(0XFF252525);
+  static const Color bgColor = Color(0XFFFFFFFF);
+  static const Color greenText = Color(0XFF368F41);
+  static const Color bgIcon = Color(0XFFEDEDED);
 }

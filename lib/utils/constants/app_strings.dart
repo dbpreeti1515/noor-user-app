@@ -81,6 +81,16 @@ class AppStrings {
   static const String noInternetTitle = "No Internet Connection";
   static const String noInternetSubTitle =
       "You are currently offline. Please check your internet connection and try again.";
+
+  // Prashant Home Screens
+  static const String bookYour = 'Book Your';
+  static const String delivery = 'Delivery';
+  static const String explore = 'Explore';
+  static const String marketPlace = 'MarketPlace';
+  static const String join = 'Join';
+  static const String asASeller = 'As a Seller';
+  static const String startSellingToday =
+      'Join as a Seller and Start Selling Your Product Today!';
 }
 
 // class AppStrings {

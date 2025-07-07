@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/features/splash/splashScreen/controllers/splash_screen_controller.dart';
-import 'package:seer_app/utils/constants/app_colors.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
@@ -23,7 +22,7 @@ class _SplashScreenViewState extends State<SplashScreen> {
     final width = MediaQuery.sizeOf(context).width;
 
     return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
+      backgroundColor: const Color.fromRGBO(0, 37, 56, 1),
       body: Center(
         child: SizedBox(
           width: width * 0.35,

@@ -66,6 +66,7 @@ flutter:
 
   #--------------- LOCAL ASSETS ------------------#
   assets:
+    - assets/
     - assets/imgs/
     - assets/svgs/
 

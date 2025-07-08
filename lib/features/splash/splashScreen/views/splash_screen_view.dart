@@ -6,6 +6,7 @@ import 'package:seer_app/features/splash/splashScreen/controllers/splash_screen_
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 
+
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
 
@@ -34,8 +35,10 @@ class _SplashScreenViewState extends State<SplashScreen> {
     );
 
     return Scaffold(
+
       backgroundColor: AppColor.primaryColor1,
       body: Center(child: Lottie.asset("assets/lotties/seer_animation.json")),
+
     );
   }
 }

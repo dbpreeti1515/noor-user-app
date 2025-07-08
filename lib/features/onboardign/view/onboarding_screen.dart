@@ -8,6 +8,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
+
 // ignore: must_be_immutable
 class OnboardingScreen extends StatelessWidget {
   OnboardingScreen({super.key});
@@ -18,6 +19,7 @@ class OnboardingScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
@@ -68,6 +70,7 @@ class OnboardingScreen extends StatelessWidget {
                 },
               ),
             ],
+
           ),
         ),
       ),

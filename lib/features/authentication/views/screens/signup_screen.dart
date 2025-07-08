@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/features/authentication/controller/signup_controller.dart';
 import 'package:seer_app/utils/components/buttons/textButton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -8,6 +10,7 @@ import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class SignupScreen extends StatelessWidget {
@@ -19,27 +22,32 @@ class SignupScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: width * 0.05,
-          vertical: height * 0.05,
+          vertical: height * 0.01,
         ),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.05),
-              SvgPicture.asset(AppSvg.signUpLogo),
+              SizedBox(height: height * 0.08),
+              SvgPicture.asset(
+                AppSvg.signUpLogo,
+                height: height * 0.0666,
+                width: width * 0.517,
+              ),
               SizedBox(height: height * 0.02),
               MyMontserratText(
-                text: "Create an account",
-                fontSize: width * 0.065,
+                text: "Create Your Account",
+                fontSize: width * 0.055,
                 fontWeight: FontWeight.w700,
                 color: AppColor.textBlackColor,
               ),
               MyMontserratText(
                 text: "Start booking reliable deliveries in just a few taps.",
-                fontSize: width * 0.030,
+                fontSize: width * 0.032,
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),
@@ -55,9 +63,8 @@ class SignupScreen extends StatelessWidget {
               SizedBox(height: height * 0.01),
               CustomTextField(
                 textFieldHeight: height * 0.07,
-                // focusNode: emailFocusNode,
                 controller: controller.emailController,
-                hintText: "Enter your full name",
+                hintText: "Enter user full name",
                 keyboardType: TextInputType.emailAddress,
                 prefixIcon: Padding(
                   padding: EdgeInsets.symmetric(
@@ -70,10 +77,10 @@ class SignupScreen extends StatelessWidget {
                     width: width * 0.01,
                   ),
                 ),
-                fillColor: AppColor.primaryColor1,
+                fillColor: Colors.white,
                 validator: Validator.validateEmail,
               ),
-              SizedBox(height: height * 0.02),
+              SizedBox(height: height * 0.01),
               // --------- Password Input ---------
               MyMontserratText(
                 textAlign: TextAlign.center,
@@ -84,7 +91,6 @@ class SignupScreen extends StatelessWidget {
               ),
               SizedBox(height: height * 0.01),
               CustomTextField(
-                // focusNode: emailFocusNode,
                 controller: controller.phoneController,
                 hintText: "Enter contact phone number",
                 keyboardType: TextInputType.phone,
@@ -94,12 +100,12 @@ class SignupScreen extends StatelessWidget {
                     vertical: height * 0.02,
                   ),
                   child: SvgPicture.asset(
-                    AppSvg.profileLogo,
+                    AppSvg.call,
                     height: height * 0.03,
                     width: width * 0.01,
                   ),
                 ),
-                fillColor: AppColor.primaryColor1,
+                fillColor: Colors.white,
                 validator: Validator.validateEmail,
               ),
               SizedBox(height: height * 0.01),
@@ -110,6 +116,7 @@ class SignupScreen extends StatelessWidget {
                 color: AppColor.textBlackColor,
                 fontSize: width * 0.040,
               ),
+              SizedBox(height: height * 0.01),
 
               Obx(
                 () => CustomTextField(
@@ -144,17 +151,17 @@ class SignupScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                  fillColor: AppColor.primaryColor1,
+                  fillColor: Colors.white,
                   validator: Validator.validatePassword,
                 ),
               ),
 
-              SizedBox(height: height * 0.03),
+              SizedBox(height: height * 0.01),
 
               // --------- Checkbox & Description ---------
               Obx(
                 () => Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     GestureDetector(
                       onTap: controller.toggleCheckbox,
@@ -166,35 +173,78 @@ class SignupScreen extends StatelessWidget {
                         width: height * 0.03,
                       ),
                     ),
-                    SizedBox(width: width * 0.01),
+                    SizedBox(width: width * 0.02),
                     Expanded(
                       child: GestureDetector(
                         onTap: controller.toggleCheckbox,
-                        child: MyMontserratText(
-                          maxLines: 2,
-                          text: AppStrings.logindescription,
-                          height: 1.3,
-                          fontWeight: FontWeight.w700,
-                          color: AppColor.textGreyColor,
-                          fontSize: width * 0.035,
+                        child: RichText(
+                          textAlign: TextAlign.left,
+                          text: TextSpan(
+                            children: [
+                              TextSpan(
+                                text: "Agree with ",
+                                style: GoogleFonts.montserrat(
+                                  color: AppColor.textGreyColor,
+                                  fontSize: width * 0.035,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+
+                              TextSpan(
+                                text: "Terms & Condition",
+                                style: GoogleFonts.montserrat(
+                                  color: AppColor.textBlackColor,
+                                  fontSize: width * 0.035,
+                                  fontWeight: FontWeight.w500,
+                                  decoration: TextDecoration.underline,
+                                ),
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ],
                 ),
               ),
-              SizedBox(height: height * 0.1),
+              SizedBox(height: height * 0.2),
 
               // --------- Login Button ---------
               ReusableButton(
                 borderRadius: 10.0,
-                onTap: () {},
-
+                onTap: () {
+                  context.pushNamed(RouteConstants.otpVerification);
+                },
                 height: height * 0.06,
                 width: width,
                 text: "Send OTP",
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
+              ),
+              SizedBox(height: height * 0.01),
+              Center(
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    MyMontserratText(
+                      text: "I already have an account?",
+                      fontSize: width * 0.04,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.textBlackColor,
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        context.pushNamed(RouteConstants.login);
+                      },
+                      child: MyMontserratText(
+                        text: "Login",
+                        fontSize: width * 0.04,
+                        fontWeight: FontWeight.w500,
+                        color: AppColor.primaryColor2,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

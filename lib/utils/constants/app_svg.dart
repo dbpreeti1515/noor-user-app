@@ -12,4 +12,6 @@ class AppSvg {
   static const String eyeClose = 'assets/svgs/eyeClose.svg';
   static const String checkboxempty = 'assets/svgs/checkboxempty.svg';
   static const String checkboxclick = 'assets/svgs/checkboxclick.svg';
+  static const String call = 'assets/svgs/call.svg';
+  static const String backbutton = 'assets/svgs/back_button.svg';
 }

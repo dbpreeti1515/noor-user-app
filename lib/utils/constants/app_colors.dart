@@ -4,6 +4,7 @@ class AppColor {
   static const Color textBlackColor = Color(0xFF212121);
   static const Color textGreyColor = Color(0xFF646464);
   static const Color textfieldColor = Color(0xFFD2D2D2);
+  static const Color textfieldColor2 = Color(0xFFFAFAFA);
   static const Color primaryColor1 = Color(0xFFFFFDF9);
   static const Color primaryColor2 = Color(0xFF368F41);
   static const Color primaryColor3 = Color(0xFF5AA0C1);

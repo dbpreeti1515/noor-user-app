@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/authentication/views/screens/create_password_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/forget_otp_verification_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/forgot_pass_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/login_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/section_13/view/homescreen.dart';
@@ -59,6 +63,37 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, SignupScreen()),
 
+      ),
+      GoRoute(
+        name: RouteConstants.forgotPass,
+        path: AppRoutes.forgotPass,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ForgotPassScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.otpVerification,
+        path: AppRoutes.otpVerification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, OtpVerificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.createPassword,
+        path: AppRoutes.createPassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CreatePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.forgetOtpVerification,
+        path: AppRoutes.forgetOtpVerification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              ForgetOtpVerificationScreen(),
+            ),
       ),
     ],
   );

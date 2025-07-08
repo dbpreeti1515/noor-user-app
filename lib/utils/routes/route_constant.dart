@@ -3,8 +3,13 @@ class RouteConstants {
   static const String initialRoute = 'splash_screen';
   static const String onboarding = 'onboarding_screen';
 
+
   // Prashant
   static const String homescreen = 'homescreen';
+
+  static const String login = 'login_screen';
+  static const String signup = 'signup_screen';
+
 }
 
 class AppRoutes {
@@ -12,6 +17,11 @@ class AppRoutes {
   static const String initialRoute = '/';
   static const String onboarding = '/onboarding';
 
+
   // Prashant
   static const String homescreen = '/homescreen';
+
+  static const String login = '/login';
+  static const String signup = '/signup';
+
 }

@@ -5,6 +5,7 @@ class RouteConstants {
 
   // Prashant
   static const String homescreen = 'homescreen';
+  static const String deliveryDashboard = '/delivery_dashboard';
 }
 
 class AppRoutes {
@@ -14,4 +15,5 @@ class AppRoutes {
 
   // Prashant
   static const String homescreen = '/homescreen';
+  static const String deliveryDashboard = '/delivery_dashboard';
 }

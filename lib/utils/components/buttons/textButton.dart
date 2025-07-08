@@ -1,58 +1,126 @@
-// import 'package:desa/utils/components/text/app_text.dart';
-// import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
 
-// class CustomTextButton extends StatelessWidget {
-//   final VoidCallback onPressed;
-//   final String text;
-//   final IconData? icon;
-//   final Color textColor;
-//   final Color iconColor;
-//   final double? textSize;
-//   final double? iconSize;
+class ReusableButton extends StatelessWidget {
+  final VoidCallback onTap; // Function to execute when tapped
+  final double height; // Button height
+  final double width; // Button width
+  final String text; // Button text
+  final Color backgroundColor; // Background color
+  final Color textColor; // Text color
+  final double borderRadius; // Border radius
+  final TextStyle? textStyle; // Optional text style
+  final BorderSide? borderSide; // Optional border style
+  final IconData? iconData;
 
-//   const CustomTextButton({
-//     super.key,
-//     required this.onPressed,
-//     required this.text,
-//     this.icon,
-//     this.textColor = Colors.black,
-//     this.iconColor = Colors.black,
-//     this.textSize,
-//     this.iconSize,
-//   });
+  const ReusableButton({
+    super.key,
+    required this.onTap,
+    required this.height,
+    required this.width,
+    required this.text,
+    required this.backgroundColor,
+    required this.textColor,
+    this.borderRadius = 50.0,
+    this.textStyle,
+    this.borderSide,
+    this.iconData,
+  });
 
-//   @override
-//   Widget build(BuildContext context) {
-//     var width = MediaQuery.sizeOf(context).width;
-//     var height = MediaQuery.sizeOf(context).height;
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: backgroundColor,
+          border:
+              borderSide != null
+                  ? Border.fromBorderSide(borderSide!)
+                  : Border.all(color: backgroundColor, width: 1),
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            iconData != null
+                ? Row(
+                  children: [
+                    Icon(iconData, color: textColor),
+                    SizedBox(width: width * .05),
+                  ],
+                )
+                : const SizedBox.shrink(),
+            Text(
+              text,
+              style:
+                  textStyle ??
+                  GoogleFonts.montserrat(
+                    color: textColor,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16.0,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
 
-//     return TextButton(
-//       onPressed: onPressed,
-//       style: TextButton.styleFrom(
-//         padding: EdgeInsets.symmetric(
-//             horizontal: width * 0.03, vertical: height * 0.02),
-//         backgroundColor: Colors.transparent,
-//       ),
-//       child: Row(
-//         mainAxisSize: MainAxisSize.min,
-//         mainAxisAlignment: MainAxisAlignment.center,
-//         children: [
-//           MyManropeText(
-//             text: text,
-//             color: textColor,
-//             fontSize: textSize ?? width * 0.04,
-//             fontWeight: FontWeight.w600,
-//           ),
-//           SizedBox(width: width * 0.012),
-//           icon != null
-//               ? Icon(
-//                   icon,
-//                   color: iconColor,
-//                   size: iconSize ?? width * 0.047,
-//                 )
-//               : SizedBox(),
-//         ],
-//       ),
-//     );
-//   }
-// }
+class ReusableButton2 extends StatelessWidget {
+  final VoidCallback onTap; // Function to execute when tapped
+  final double height; // Button height
+  final double width; // Button width
+  final String text; // Button text
+  final Color textColor; // Text color
+  final double borderRadius; // Border radius
+  final TextStyle? textStyle; // Optional text style
+  final bool isEnable;
+  final IconData? iconData;
+
+  const ReusableButton2({
+    super.key,
+    required this.onTap,
+    required this.height,
+    required this.width,
+    required this.text,
+    required this.textColor,
+    this.borderRadius = 50.0,
+    this.textStyle,
+    required this.isEnable,
+    this.iconData,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        height: height,
+        width: width,
+        decoration: BoxDecoration(
+          color: isEnable ? AppColor.greenText : AppColor.textfieldColor,
+          borderRadius: BorderRadius.circular(borderRadius),
+        ),
+        child: Text(
+          text,
+          style:
+              textStyle ??
+              GoogleFonts.montserrat(
+                color: textColor,
+                fontWeight: FontWeight.w600,
+                fontSize: 16.0,
+              ),
+          textAlign: TextAlign.center,
+        ),
+      ),
+    );
+  }
+}

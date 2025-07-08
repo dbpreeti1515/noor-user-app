@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:seer_app/features/section_13/controllers/vehicle_controller.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 class CustomContainer extends StatelessWidget {
@@ -63,6 +66,66 @@ class CustomContainer extends StatelessWidget {
         ),
       ),
     );
+  }
+}
+
+class VehicleContainer extends StatelessWidget {
+  final int index;
+  final String title;
+  final String image;
+
+  VehicleContainer({
+    super.key,
+    required this.index,
+    required this.title,
+    required this.image,
+  });
+
+  final VehicleController controller = Get.find();
+
+  @override
+  Widget build(BuildContext context) {
+    final mq = MediaQuery.of(context).size;
+
+    return Obx(() {
+      final isSelected = controller.selectedIndex.value == index;
+
+      return GestureDetector(
+        onTap: () {
+          controller.selectedIndex.value = index;
+        },
+        child: Container(
+          padding: const EdgeInsets.all(12),
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(16),
+            border: Border.all(
+              color: isSelected ? Colors.green : Colors.transparent,
+              width: 2,
+            ),
+          ),
+          child: Column(
+            children: [
+              Container(
+                height: mq.height * .13,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+                child: Image.asset(image, height: 200),
+              ),
+              SizedBox(height: mq.height * 0.015),
+              MyMontserratText(
+                text: title,
+                fontSize: mq.width * 0.035,
+                fontWeight: FontWeight.w600,
+              ),
+            ],
+          ),
+        ),
+      );
+    });
   }
 }
 

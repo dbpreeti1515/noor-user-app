@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/container/customeContiner.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class Homescreen extends StatelessWidget {
   const Homescreen({super.key});
@@ -13,10 +15,7 @@ class Homescreen extends StatelessWidget {
     final mq = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: TransparentAppBar(
-        currentLocation:
-            'Location Not Found', // paas the controller that pass user location
-      ),
+      appBar: TransparentAppBar(currentLocation: 'Location Not Found'),
       body: Padding(
         padding: const EdgeInsets.all(13.0),
         child: Container(
@@ -30,7 +29,9 @@ class Homescreen extends StatelessWidget {
             spacing: 14,
             children: [
               CustomContainer(
-                onTap: () {},
+                onTap: () {
+                  context.go(AppRoutes.deliveryDashboard);
+                },
                 title: AppStrings.bookYour,
                 title2: AppStrings.delivery,
               ),

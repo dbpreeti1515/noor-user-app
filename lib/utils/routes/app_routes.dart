@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/section_13/view/delivery_dashboard.dart';
 import 'package:seer_app/features/section_13/view/homescreen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -42,6 +43,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, Homescreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.deliveryDashboard,
+        path: AppRoutes.deliveryDashboard,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, DeliveryDashboard()),
       ),
     ],
   );

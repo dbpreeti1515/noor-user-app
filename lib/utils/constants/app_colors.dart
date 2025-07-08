@@ -15,4 +15,8 @@ class AppColor {
   static const Color bgColor = Color(0XFFFFFFFF);
   static const Color greenText = Color(0XFF368F41);
   static const Color bgIcon = Color(0XFFEDEDED);
+  static const Color redIcon = Color(0XFFE92D1F);
+  static const Color textfieldColor = Color(0xFFD2D2D2);
+  static const Color textGreyColor = Color(0xFF646464);
+  static const Color texthighlight = Color(0xFFEBB814);
 }

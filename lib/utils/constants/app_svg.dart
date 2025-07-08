@@ -1,10 +1,12 @@
 class AppSvg {
+  //Delivery Dashboard Prashant
+  static const String dDashboardBg = 'assets/svgs/d_dash_bg.svg';
   //backGroungImages
 
   static const String leftRightGreenBackGround =
       'assets/backGroundImages/8-week weight loss program.png';
 
-// warningSvg
+  // warningSvg
   static const String warningIcon = "assets/homePageIcons/wraningIcon.svg";
 
   // Home Screen Svg

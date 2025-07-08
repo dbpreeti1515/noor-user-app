@@ -4,6 +4,10 @@ class RouteConstants {
   static const String onboarding = 'onboarding_screen';
   static const String login = 'login_screen';
   static const String signup = 'signup_screen';
+  static const String forgotPass = 'forgot_pass_screen';
+  static const String otpVerification = 'otp_verification_screen';
+  static const String createPassword = 'create_password_screen';
+  static const String forgetOtpVerification = 'forget_otp_verification_screen';
 }
 
 class AppRoutes {
@@ -12,4 +16,8 @@ class AppRoutes {
   static const String onboarding = '/onboarding';
   static const String login = '/login';
   static const String signup = '/signup';
+  static const String forgotPass = '/forgot_pass';
+  static const String otpVerification = '/otp_verification';
+  static const String createPassword = '/create_password';
+  static const String forgetOtpVerification = '/forget_otp_verification';
 }

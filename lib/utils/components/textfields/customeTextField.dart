@@ -101,7 +101,7 @@ class CustomTextField extends StatelessWidget {
             fontWeight: FontWeight.w400,
           ),
           contentPadding: EdgeInsets.symmetric(
-            vertical: height * 0.013,
+            vertical: height * 0.014,
             horizontal: width * 0.04,
           ),
           fillColor: fillColor ?? Colors.white,

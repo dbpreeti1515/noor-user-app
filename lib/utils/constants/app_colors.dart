@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class AppColor {
+  static const Color black = Color(0xFF000000);
+  static const Color white = Color(0xFFFFFFFF);
   static const Color textBlackColor = Color(0xFF212121);
   static const Color textGreyColor = Color(0xFF646464);
   static const Color textfieldColor = Color(0xFFD2D2D2);

@@ -16,6 +16,7 @@ import 'package:seer_app/utils/validators/validators.dart';
 class SignupScreen extends StatelessWidget {
   SignupScreen({super.key});
   final SignupController controller = Get.put(SignupController());
+  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
@@ -29,224 +30,230 @@ class SignupScreen extends StatelessWidget {
           vertical: height * 0.01,
         ),
         child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: height * 0.08),
-              SvgPicture.asset(
-                AppSvg.signUpLogo,
-                height: height * 0.0666,
-                width: width * 0.517,
-              ),
-              SizedBox(height: height * 0.02),
-              MyMontserratText(
-                text: "Create Your Account",
-                fontSize: width * 0.055,
-                fontWeight: FontWeight.w700,
-                color: AppColor.textBlackColor,
-              ),
-              MyMontserratText(
-                text: "Start booking reliable deliveries in just a few taps.",
-                fontSize: width * 0.032,
-                fontWeight: FontWeight.w500,
-                color: AppColor.textGreyColor,
-              ),
-              SizedBox(height: height * 0.02),
-
-              MyMontserratText(
-                textAlign: TextAlign.center,
-                text: AppStrings.fullname,
-                fontWeight: FontWeight.w600,
-                color: AppColor.textBlackColor,
-                fontSize: width * 0.040,
-              ),
-              SizedBox(height: height * 0.01),
-              CustomTextField(
-                textFieldHeight: height * 0.07,
-                controller: controller.emailController,
-                hintText: "Enter user full name",
-                keyboardType: TextInputType.emailAddress,
-                prefixIcon: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: width * 0.02,
-                    vertical: height * 0.02,
-                  ),
-                  child: SvgPicture.asset(
-                    AppSvg.profileLogo,
-                    height: height * 0.03,
-                    width: width * 0.01,
-                  ),
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: height * 0.08),
+                SvgPicture.asset(
+                  AppSvg.signUpLogo,
+                  height: height * 0.0666,
+                  width: width * 0.517,
                 ),
-                fillColor: Colors.white,
-                validator: Validator.validateEmail,
-              ),
-              SizedBox(height: height * 0.01),
-              // --------- Password Input ---------
-              MyMontserratText(
-                textAlign: TextAlign.center,
-                text: AppStrings.contactPhoneNumber,
-                fontWeight: FontWeight.w600,
-                color: AppColor.textBlackColor,
-                fontSize: width * 0.040,
-              ),
-              SizedBox(height: height * 0.01),
-              CustomTextField(
-                controller: controller.phoneController,
-                hintText: "Enter contact phone number",
-                keyboardType: TextInputType.phone,
-                prefixIcon: Padding(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: width * 0.02,
-                    vertical: height * 0.02,
-                  ),
-                  child: SvgPicture.asset(
-                    AppSvg.call,
-                    height: height * 0.03,
-                    width: width * 0.01,
-                  ),
+                SizedBox(height: height * 0.02),
+                MyMontserratText(
+                  text: AppStrings.createYourAccount,
+                  fontSize: width * 0.055,
+                  fontWeight: FontWeight.w700,
+                  color: AppColor.textBlackColor,
                 ),
-                fillColor: Colors.white,
-                validator: Validator.validateEmail,
-              ),
-              SizedBox(height: height * 0.01),
-              MyMontserratText(
-                textAlign: TextAlign.center,
-                text: AppStrings.password,
-                fontWeight: FontWeight.w600,
-                color: AppColor.textBlackColor,
-                fontSize: width * 0.040,
-              ),
-              SizedBox(height: height * 0.01),
+                MyMontserratText(
+                  text: AppStrings.createYourAccountdesc,
+                  fontSize: width * 0.032,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.textGreyColor,
+                ),
+                SizedBox(height: height * 0.02),
 
-              Obx(
-                () => CustomTextField(
-                  controller: controller.passwordController,
-                  hintText: "Enter your password",
-                  keyboardType: TextInputType.visiblePassword,
-                  isPassword: controller.isObscure.value,
+                MyMontserratText(
+                  textAlign: TextAlign.center,
+                  text: AppStrings.fullname,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.textBlackColor,
+                  fontSize: width * 0.040,
+                ),
+                SizedBox(height: height * 0.01),
+                CustomTextField(
+                  controller: controller.emailController,
+                  hintText: "Enter user full name",
+                  keyboardType: TextInputType.emailAddress,
                   prefixIcon: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: width * 0.02,
                       vertical: height * 0.02,
                     ),
                     child: SvgPicture.asset(
-                      AppSvg.lock,
+                      AppSvg.profileLogo,
                       height: height * 0.03,
                       width: width * 0.01,
                     ),
                   ),
-                  suffixIcon: GestureDetector(
-                    onTap: controller.togglePasswordVisibility,
-                    child: Padding(
+                  fillColor: Colors.white,
+                  validator: Validator.validateFullName,
+                ),
+                SizedBox(height: height * 0.01),
+                // --------- Password Input ---------
+                MyMontserratText(
+                  textAlign: TextAlign.center,
+                  text: AppStrings.contactPhoneNumber,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.textBlackColor,
+                  fontSize: width * 0.040,
+                ),
+                SizedBox(height: height * 0.01),
+                CustomTextField(
+                  controller: controller.phoneController,
+                  hintText: "Enter contact phone number",
+                  keyboardType: TextInputType.phone,
+                  prefixIcon: Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.02,
+                      vertical: height * 0.02,
+                    ),
+                    child: SvgPicture.asset(
+                      AppSvg.call,
+                      height: height * 0.03,
+                      width: width * 0.01,
+                    ),
+                  ),
+                  fillColor: Colors.white,
+                  validator: Validator.validateContactNo,
+                ),
+                SizedBox(height: height * 0.01),
+                MyMontserratText(
+                  textAlign: TextAlign.center,
+                  text: AppStrings.password,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.textBlackColor,
+                  fontSize: width * 0.040,
+                ),
+                SizedBox(height: height * 0.01),
+
+                Obx(
+                  () => CustomTextField(
+                    controller: controller.passwordController,
+                    hintText: "Enter your password",
+                    keyboardType: TextInputType.visiblePassword,
+                    isPassword: controller.isObscure.value,
+                    prefixIcon: Padding(
                       padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.04,
+                        horizontal: width * 0.02,
                         vertical: height * 0.02,
                       ),
                       child: SvgPicture.asset(
-                        controller.isObscure.value
-                            ? AppSvg.eyeClose
-                            : AppSvg.eyeOpen,
+                        AppSvg.lock,
                         height: height * 0.03,
                         width: width * 0.01,
                       ),
                     ),
-                  ),
-                  fillColor: Colors.white,
-                  validator: Validator.validatePassword,
-                ),
-              ),
-
-              SizedBox(height: height * 0.01),
-
-              // --------- Checkbox & Description ---------
-              Obx(
-                () => Row(
-                  crossAxisAlignment: CrossAxisAlignment.center,
-                  children: [
-                    GestureDetector(
-                      onTap: controller.toggleCheckbox,
-                      child: SvgPicture.asset(
-                        controller.isChecked.value
-                            ? AppSvg.checkboxclick
-                            : AppSvg.checkboxempty,
-                        height: height * 0.03,
-                        width: height * 0.03,
-                      ),
-                    ),
-                    SizedBox(width: width * 0.02),
-                    Expanded(
-                      child: GestureDetector(
-                        onTap: controller.toggleCheckbox,
-                        child: RichText(
-                          textAlign: TextAlign.left,
-                          text: TextSpan(
-                            children: [
-                              TextSpan(
-                                text: "Agree with ",
-                                style: GoogleFonts.montserrat(
-                                  color: AppColor.textGreyColor,
-                                  fontSize: width * 0.035,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ),
-
-                              TextSpan(
-                                text: "Terms & Condition",
-                                style: GoogleFonts.montserrat(
-                                  color: AppColor.textBlackColor,
-                                  fontSize: width * 0.035,
-                                  fontWeight: FontWeight.w500,
-                                  decoration: TextDecoration.underline,
-                                ),
-                              ),
-                            ],
-                          ),
+                    suffixIcon: GestureDetector(
+                      onTap: controller.togglePasswordVisibility,
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: width * 0.04,
+                          vertical: height * 0.02,
+                        ),
+                        child: SvgPicture.asset(
+                          controller.isObscure.value
+                              ? AppSvg.eyeClose
+                              : AppSvg.eyeOpen,
+                          height: height * 0.03,
+                          width: width * 0.01,
                         ),
                       ),
                     ),
-                  ],
+                    fillColor: Colors.white,
+                    validator: Validator.validatePassword,
+                  ),
                 ),
-              ),
-              SizedBox(height: height * 0.2),
 
-              // --------- Login Button ---------
-              ReusableButton(
-                borderRadius: 10.0,
-                onTap: () {
-                  context.pushNamed(RouteConstants.otpVerification);
-                },
-                height: height * 0.06,
-                width: width,
-                text: "Send OTP",
-                backgroundColor: AppColor.primaryColor2,
-                textColor: AppColor.primaryColor1,
-              ),
-              SizedBox(height: height * 0.01),
-              Center(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    MyMontserratText(
-                      text: "I already have an account?",
-                      fontSize: width * 0.04,
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.textBlackColor,
-                    ),
-                    GestureDetector(
-                      onTap: () {
-                        context.pushNamed(RouteConstants.login);
-                      },
-                      child: MyMontserratText(
-                        text: "Login",
+                SizedBox(height: height * 0.01),
+
+                // --------- Checkbox & Description ---------
+                Obx(
+                  () => Row(
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      GestureDetector(
+                        onTap: controller.toggleCheckbox,
+                        child: SvgPicture.asset(
+                          controller.isChecked.value
+                              ? AppSvg.checkboxclick
+                              : AppSvg.checkboxempty,
+                          height: height * 0.03,
+                          width: height * 0.03,
+                        ),
+                      ),
+                      SizedBox(width: width * 0.02),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: controller.toggleCheckbox,
+                          child: RichText(
+                            textAlign: TextAlign.left,
+                            text: TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: AppStrings.agreeWith,
+                                  style: GoogleFonts.montserrat(
+                                    color: AppColor.textGreyColor,
+                                    fontSize: width * 0.035,
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+
+                                TextSpan(
+                                  text: AppStrings.termsAndConditions,
+                                  style: GoogleFonts.montserrat(
+                                    color: AppColor.textBlackColor,
+                                    fontSize: width * 0.035,
+                                    fontWeight: FontWeight.w500,
+                                    decoration: TextDecoration.underline,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                SizedBox(height: height * 0.2),
+
+                // --------- Login Button ---------
+                ReusableButton(
+                  borderRadius: 10.0,
+                  onTap: () {
+                    // if (!formKey.currentState!.validate()) {
+                    //   return;
+                    // }
+
+                    context.pushNamed(RouteConstants.otpVerification);
+                  },
+                  height: height * 0.06,
+                  width: width,
+                  text: AppStrings.sendOtp,
+                  backgroundColor: AppColor.primaryColor2,
+                  textColor: AppColor.primaryColor1,
+                ),
+                SizedBox(height: height * 0.01),
+                Center(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      MyMontserratText(
+                        text: AppStrings.iAlreadyHaveAnAccount,
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
-                        color: AppColor.primaryColor2,
+                        color: AppColor.textBlackColor,
                       ),
-                    ),
-                  ],
+                      GestureDetector(
+                        onTap: () {
+                          context.pushNamed(RouteConstants.login);
+                        },
+                        child: MyMontserratText(
+                          text: AppStrings.login,
+                          fontSize: width * 0.04,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.primaryColor2,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),

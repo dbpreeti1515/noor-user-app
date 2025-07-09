@@ -1,68 +1,23 @@
 class AppStrings {
   // Home Screen Strings
-  static const String helloText = 'Hello Omaid';
-  static const String greeting = 'Have a good day!';
-  static const String motivationTitle = "Today's Motivation";
-  static const String motivationText =
-      'Stay strong, because you are stronger than you think.';
-  static const String dietSummaryTitle = "Today's Diet Summary";
-  static const String dietSummarySubtitle =
-      'Overview of Your Meals and Nutrients Today';
-  static const String viewReport = 'View Report';
-  static const String waterMonitorTitle = 'Water Monitor';
-  static const String waterMonitorSubtitle =
-      'Monitor your water intake throughout the day and reach your hydration goals.';
-  static const String exerciseRoutineTitle = 'Your Exercise Routine';
-  static const String exerciseRoutineSubtitle =
-      'Explore all your assigned exercises';
-  static const String calmCornerTitle = 'Calm Corner';
-  static const String calmCornerSubtitle =
-      'A 10-mins Sessions for today’s mood';
-  static const String calmCornerSessions = '6 Sessions';
-  static const String discoverMoreTitle = 'Discover More';
-  static const String discoverMoreSubtitle =
-      'Overview of Your Meals and Nutrients Today';
-  static const String recordWaterButtonText = 'Record water';
-  static const String startButtonText = 'Start';
+  static const String onboardingHeading1_1 = 'Reliable Booking';
+  static const String onboardingHeading1_2 = 'Real-Time Tracking';
+  static const String onboardingHeading1_3 = 'In-App Chat & Support';
 
-  // Exercises and Meditation
-  static const String exericesMeditationHeading = "Fitness & Mindfulness";
-  static const String exericesMeditationSubHeading =
-      "Manage your physical and mental wellness with these daily sessions.";
-  static const String fitzone = "FitZone";
-  static const String fitzoneHeading =
-      "Push your limits with Personalized workouts designed to build strength and endurance.";
-  static const String fitzoneTitle =
-      "Unleash your power and fuel your fitness journey.";
-  static const String calmCorner = "Calm Corner";
-  static const String calmCornerHeading =
-      "Unwind and recharge with soothing meditation sessions for a peaceful mind.";
+  static const String onboardingHeading2_1 = 'Book Your Delivery in Seconds';
+  static const String onboardingHeading2_2 = 'Track Every Move, Live';
+  static const String onboardingHeading2_3 = 'Stay Connected';
 
-  // Progress
-  static const String progressHeading = "Health Progress Tracker";
-  static const String progressSubheading =
-      "Monitor your daily progress across nutrition, hydration, and medication to stay on track.";
-  static const String myNutritionDiaryHeading = "My Nutrition Diary";
-  static const String myNutritionDiarySubheading =
-      "Easily search, log, and monitor your daily food intake to meet your health goals.";
-  static const String waterMoniter = "Water Monitor";
-  static const String waterMoniterSubHeading =
-      "Monitor your water intake throughout the day and reach your hydration goals.";
+  static const String onboardingDesc1 =
+      'Choose the vehicle, set your destination, and let us handle the rest.';
+  static const String onboardingDesc2 =
+      'Stay informed with real-time location updates from pickup to delivery';
+  static const String onboardingDesc3 =
+      'Chat with your driver or reach out to support directly from the app.';
 
-  // Nutrition Program Strings
-  static const String nutritionProgramTitle = '8-week weight loss program';
-  static const String introductionHeading = "Introduction";
-  static const String introductionSubheading =
-      "Increase your energy, and become a healthier version of yourself.";
-  static const String approvedFoodsHeading = "Approved Foods";
-  static const String approvedFoodsSubheading =
-      "Discover nutrient-dense foods that power your weight loss.";
-  static const String nonApprovedFoodsHeading = "Non-Approved Foods";
-  static const String nonApprovedFoodsSubheading =
-      "Cut out the factors that are blocking your nutrition progress.";
-  static const String dietMealPlanHeading = "Diet Meal Plan / Recipes";
-  static const String dietMealPlanSubheading =
-      "Balanced meals and easy-to-follow recipes for lasting results.";
+  static const String skip = 'Skip';
+  static const String next = 'Next';
+
 
   // Nutrition Screen Strings
   static const String nutritionHeading = 'Eat Smart, Drink Smart';
@@ -91,56 +46,14 @@ class AppStrings {
   static const String asASeller = 'As a Seller';
   static const String startSellingToday =
       'Join as a Seller and Start Selling Your Product Today!';
-}
 
-// class AppStrings {
-//
-// //Home Screen String
-//   static const String helloText = 'Hello Omaid';
-//   static const String greeting = 'Have a good day!';
-//   static const String motivationTitle = "Today's Motivation";
-//   static const String motivationText = 'Stay strong, because you are stronger than you think.';
-//   static const String dietSummaryTitle = "Today's Diet Summary";
-//   static const String dietSummarySubtitle = 'Overview of Your Meals and Nutrients Today';
-//   static const String viewReport = 'View Report';
-//   static const String waterMonitorTitle = 'Water Monitor';
-//   static const String waterMonitorSubtitle = 'Monitor your water intake throughout the day and reach your hydration goals.';
-//   static const String exerciseRoutineTitle = 'Your Exercise Routine';
-//   static const String exerciseRoutineSubtitle = 'Explore all your assigned exercises';
-//   static const String calmCornerTitle = 'Calm Corner';
-//   static const String calmCornerSubtitle = 'A 10-mins Sessions for today’s mood';
-//   static const String calmCornerSessions = '6 Sessions';
-//   static const String discoverMoreTitle = 'Discover More';
-//   static const String discoverMoreSubtitle = 'Overview of Your Meals and Nutrients Today';
-//   static const String recordWaterButtonText = 'Record water';
-//   static const String startButtonText = 'Start';
-//
-//
-//   // -- Exercies and Meditation
-//   static const String exericesMeditationHeading = "Fitness & Mindfulness";
-//   static const String exericesMeditationSubHeading =
-//       "Manage your physical and mental wellness with these daily sessions.";
-//
-//   static const String fitzone = "FitZone";
-//   static const String fitzoneHeading =
-//       "Push your limits with Personalized workouts designed to build strength and endurance.";
-//   static const String fitzoneTitle =
-//       "Unleash your power and fuel your fitness journey.";
-//
-//   static const String calmCorner = "Calm Corner";
-//   static const String calmCornerHeading =
-//       "Unwind and recharge with soothing meditation sessions for a peaceful mind.";
-//
-//
-//   // -- Progress
-//   static const String progressHeading = "Health Progress Tracker";
-//   static const String progressSubheading =
-//       "Monitor your daily progress across nutrition, hydration, and medication to stay on track.";
-//   static const String myNutritionDiaryHeading = "My Nutrition Diary";
-//   static const String myNutritionDiarySubheading =
-//       "Easily search, log, and monitor your daily food intake to meet your health goals.";
-//   static const String waterMoniter = "Water Monitor";
-//   static const String waterMoniterSubHeading =
-//       "HMonitor your water intake throughout the day and reach your hydration goals.";
-//
-// }
+  //signup
+  static const String login = 'Login';
+  static const String signup = 'Sign Up';
+  static const String fullname = 'Full Name';
+  static const String contactPhoneNumber = 'Contact Phone Number';
+  static const String forgotpass = 'Forgot Password';
+  static const String password = 'Password';
+  static const String logindescription = 'Agree with terms & conditions';
+
+}

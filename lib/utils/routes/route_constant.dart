@@ -6,6 +6,8 @@ class RouteConstants {
   // Prashant
   static const String homescreen = 'homescreen';
   static const String deliveryDashboard = '/delivery_dashboard';
+  static const String login = 'login_screen';
+  static const String signup = 'signup_screen';
 }
 
 class AppRoutes {
@@ -16,4 +18,6 @@ class AppRoutes {
   // Prashant
   static const String homescreen = '/homescreen';
   static const String deliveryDashboard = '/delivery_dashboard';
+  static const String login = '/login';
+  static const String signup = '/signup';
 }

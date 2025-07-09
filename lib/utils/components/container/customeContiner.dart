@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/features/section_13/controllers/vehicle_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -52,14 +53,17 @@ class CustomContainer extends StatelessWidget {
               ),
             ),
             Container(
+              height: mq.height * .1,
+              width: mq.width * .1,
               alignment: Alignment.center,
               decoration: const BoxDecoration(
                 color: AppColor.bgIcon,
                 shape: BoxShape.circle,
               ),
-              child: const Padding(
-                padding: EdgeInsets.all(8),
-                child: Icon(Icons.arrow_forward, color: AppColor.textColor),
+              child: Icon(
+                Icons.arrow_forward,
+                color: AppColor.textColor,
+                size: mq.width * .06,
               ),
             ),
           ],
@@ -97,7 +101,7 @@ class VehicleContainer extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: Colors.white,
+            color: AppColor.bgColor,
             borderRadius: BorderRadius.circular(16),
             border: Border.all(
               color: isSelected ? Colors.green : Colors.transparent,
@@ -109,17 +113,19 @@ class VehicleContainer extends StatelessWidget {
               Container(
                 height: mq.height * .13,
                 width: double.infinity,
+                padding: EdgeInsets.all(mq.width * .05),
                 decoration: BoxDecoration(
                   color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: Image.asset(image, height: 200),
+                child: SvgPicture.asset(image),
               ),
               SizedBox(height: mq.height * 0.015),
               MyMontserratText(
                 text: title,
                 fontSize: mq.width * 0.035,
                 fontWeight: FontWeight.w600,
+                color: AppColor.textBlackColor,
               ),
             ],
           ),

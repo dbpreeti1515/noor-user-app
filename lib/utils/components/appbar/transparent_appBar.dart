@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_images.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? currentLocation;
@@ -39,8 +40,9 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
       elevation: 0,
       automaticallyImplyLeading: false, // Prevent default back button
       flexibleSpace: Padding(
-        padding: const EdgeInsets.only(top: 40, left: 16, right: 16),
+        padding: const EdgeInsets.only(top: 50, left: 16, right: 16),
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             showLocationIcon
                 ? Icon(
@@ -67,13 +69,12 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 },
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     MyMontserratText(
                       text: title,
                       color: textColor ?? AppColor.textColor,
                       fontSize: mq.width * .04,
-                      height: mq.height * .002,
                     ),
                     MyMontserratText(
                       text: currentLocation ?? 'Location Not Found',
@@ -101,7 +102,10 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                             color: Colors.grey.shade400,
                           ),
                         ),
-                        child: Image.asset(AppImages.notification),
+                        child:
+                            profileIcon
+                                ? SvgPicture.asset(AppSvg.notification)
+                                : SvgPicture.asset(AppSvg.notification2),
                       ),
                     )
                     : SizedBox(),
@@ -118,7 +122,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                             color: Colors.grey.shade400,
                           ),
                         ),
-                        child: Image.asset(AppImages.profileCircle),
+                        child: SvgPicture.asset(AppSvg.profileCircle),
                       ),
                     )
                     : SizedBox(),
@@ -131,5 +135,5 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 30);
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }

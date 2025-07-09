@@ -20,6 +20,7 @@ class TimeInputField extends StatelessWidget {
           text: title,
           fontSize: mq.width * .04,
           fontWeight: FontWeight.normal,
+          color: AppColor.textColor,
         ),
         const SizedBox(height: 10),
 
@@ -46,12 +47,13 @@ class TimeInputField extends StatelessWidget {
                         text: "12:00 PM",
                         fontSize: mq.width * .035,
                         fontWeight: FontWeight.normal,
-                        color: Colors.grey,
+                        color: AppColor.borderColor,
                       )
                       : MyMontserratText(
                         text: controller.formattedTime,
                         fontSize: mq.width * .035,
                         fontWeight: FontWeight.normal,
+                        color: AppColor.textColor,
                       ),
                 ],
               ),

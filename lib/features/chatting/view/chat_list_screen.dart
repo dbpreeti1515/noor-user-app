@@ -1,0 +1,24 @@
+import 'package:flutter/material.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
+
+class ChatListScreen extends StatelessWidget {
+  const ChatListScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
+    return Scaffold(
+      appBar: SimpleAppbar(title: 'Chat'),
+      body: Center(
+        child: MyMontserratText(
+          text: 'No Avialable Chat',
+          color: AppColor.textColor,
+          fontWeight: FontWeight.w300,
+          fontSize: mq.width * .05,
+        ),
+      ),
+    );
+  }
+}

@@ -18,7 +18,6 @@ class AppStrings {
   static const String skip = 'Skip';
   static const String next = 'Next';
 
-
   // Nutrition Screen Strings
   static const String nutritionHeading = 'Eat Smart, Drink Smart';
   static const String nutritionSubHeading =
@@ -55,5 +54,6 @@ class AppStrings {
   static const String forgotpass = 'Forgot Password';
   static const String password = 'Password';
   static const String logindescription = 'Agree with terms & conditions';
-
+  static const String emptyBidding =
+      'Looks like no bid has been placed yet. Please create the delivery first';
 }

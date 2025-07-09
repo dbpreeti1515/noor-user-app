@@ -32,6 +32,7 @@ class DateInputField extends StatelessWidget {
           text: title,
           fontSize: mq.width * .04,
           fontWeight: FontWeight.normal,
+          color: AppColor.textBlackColor,
         ),
 
         SizedBox(height: mq.height * .01),

@@ -30,11 +30,12 @@ class Homescreen extends StatelessWidget {
             children: [
               CustomContainer(
                 onTap: () {
-                  context.go(AppRoutes.deliveryDashboard);
+                  context.go(AppRoutes.bottomBar);
                 },
                 title: AppStrings.bookYour,
                 title2: AppStrings.delivery,
               ),
+
               CustomContainer(
                 onTap: () {},
                 title: AppStrings.explore,

@@ -15,6 +15,7 @@ import 'package:seer_app/features/profile/views/notification_screen.dart';
 import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
 import 'package:seer_app/features/profile/views/profile_screen.dart';
 import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
+import 'package:seer_app/features/section_13/view/homescreen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -50,6 +51,13 @@ class AppRouter {
                 _buildTransitionPage(context, state, OnboardingScreen()),
       ),
       GoRoute(
+
+        name: RouteConstants.homescreen,
+        path: AppRoutes.homescreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, Homescreen()),
+
         name: RouteConstants.login,
         path: AppRoutes.login,
         pageBuilder:
@@ -62,6 +70,7 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, SignupScreen()),
+
       ),
       GoRoute(
         name: RouteConstants.forgotPass,

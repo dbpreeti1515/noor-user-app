@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/authentication/views/screens/change_password_controller.dart';
+import 'package:seer_app/features/profile/controller/change_password_controller.dart';
 import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
 import 'package:seer_app/utils/components/buttons/textButton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -157,7 +157,7 @@ class ChangePasswordScreen extends StatelessWidget {
                             vertical: height * 0.02,
                           ),
                           child: SvgPicture.asset(
-                            AppSvg.profileLogo,
+                            AppSvg.lock,
                             height: height * 0.03,
                             width: width * 0.01,
                           ),

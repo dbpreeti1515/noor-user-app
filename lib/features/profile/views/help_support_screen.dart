@@ -73,10 +73,10 @@ class HelpSupportScreen extends StatelessWidget {
                     hintText: "Have any query?",
                     maxLines: 5,
                     keyboardType: TextInputType.multiline,
-
+                    isNotesField: true,
                     fillColor: Colors.white,
                   ),
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: height * 0.02),
 
                   ReusableButton(
                     borderRadius: 5,

@@ -82,8 +82,7 @@ class ReusableButton2 extends StatelessWidget {
   final double borderRadius; // Border radius
   final TextStyle? textStyle; // Optional text style
   final bool isEnable;
-  final IconData? iconData;
-
+  final Widget? iconImage;
   const ReusableButton2({
     super.key,
     required this.onTap,
@@ -94,7 +93,7 @@ class ReusableButton2 extends StatelessWidget {
     this.borderRadius = 50.0,
     this.textStyle,
     required this.isEnable,
-    this.iconData,
+    this.iconImage,
   });
 
   @override
@@ -109,16 +108,22 @@ class ReusableButton2 extends StatelessWidget {
           color: isEnable ? AppColor.greenText : AppColor.textfieldColor,
           borderRadius: BorderRadius.circular(borderRadius),
         ),
-        child: Text(
-          text,
-          style:
-              textStyle ??
-              GoogleFonts.montserrat(
-                color: textColor,
-                fontWeight: FontWeight.w600,
-                fontSize: 16.0,
-              ),
-          textAlign: TextAlign.center,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            iconImage ?? SizedBox.shrink(),
+            Text(
+              text,
+              style:
+                  textStyle ??
+                  GoogleFonts.montserrat(
+                    color: textColor,
+                    fontWeight: FontWeight.w600,
+                    fontSize: 16.0,
+                  ),
+              textAlign: TextAlign.center,
+            ),
+          ],
         ),
       ),
     );

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/features/authentication/controller/signup_controller.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';

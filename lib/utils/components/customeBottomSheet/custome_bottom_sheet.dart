@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';

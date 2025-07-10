@@ -6,6 +6,7 @@ import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/section_13/view/delivery_dashboard.dart';
 import 'package:seer_app/features/section_13/view/homescreen.dart';
+import 'package:seer_app/features/section_15/view/review_booking.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -74,6 +75,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, DeliveryDashboard()),
+      ),
+      GoRoute(
+        name: RouteConstants.reviewBooking,
+        path: AppRoutes.reviewBooking,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ReviewBookingScreen()),
       ),
     ],
   );

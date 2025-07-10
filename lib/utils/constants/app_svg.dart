@@ -32,4 +32,13 @@ class AppSvg {
   static const String van = 'assets/svgs/van.svg';
   static const String profileCircle = 'assets/svgs/profile_circle.svg';
   static const String notification = 'assets/svgs/notification.svg';
+  static const String orderIcon = 'assets/svgs/order_icon.svg';
+  static const String pickUp = 'assets/svgs/pick_up.svg';
+  static const String dropOff = 'assets/svgs/drop_off.svg';
+  static const String trackIcon = 'assets/svgs/track_icon.svg';
+  static const String backIcon = 'assets/svgs/back_icon.svg';
+  static const String chatFrame = 'assets/svgs/chat_frame.svg';
+  static const String emailText = 'assets/svgs/email_text.svg';
+  static const String paymentCard = 'assets/svgs/payment_card.svg';
+  static const String cvcIcon = 'assets/svgs/cvc_icon.svg';
 }

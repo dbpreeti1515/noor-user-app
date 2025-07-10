@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:seer_app/features/section_15/view/widgets/active_order_screen.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/tabbar/custom_tab.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -14,13 +15,7 @@ class OrderScreen extends StatelessWidget {
 
     // List of Tab Views
     List<Widget> tabViews = [
-      Center(
-        child: MyMontserratText(
-          text: "Active Orders",
-          color: AppColor.textBlackColor,
-          fontWeight: FontWeight.normal,
-        ),
-      ),
+      ActiveOrderScreen(),
       Center(
         child: MyMontserratText(
           text: "Completed Orders",

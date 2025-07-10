@@ -8,7 +8,8 @@ class RouteConstants {
   static const String deliveryDashboard = 'delivery_dashboard';
   static const String login = 'login_screen';
   static const String signup = 'signup_screen';
-  static const String bottomBar = 'bottomBar';
+  static const String bottomBar = 'bottom_bar';
+  static const String reviewBooking = 'review_booking';
 }
 
 class AppRoutes {
@@ -21,5 +22,6 @@ class AppRoutes {
   static const String deliveryDashboard = '/delivery_dashboard';
   static const String login = '/login';
   static const String signup = '/signup';
-  static const String bottomBar = '/bottomBar';
+  static const String bottomBar = '/bottom_bar';
+  static const String reviewBooking = '/review_booking';
 }

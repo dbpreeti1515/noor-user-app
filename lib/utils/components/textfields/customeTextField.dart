@@ -26,6 +26,7 @@ class CustomTextField extends StatelessWidget {
   final VoidCallback? onTap;
   final String? Function(String?)? validation;
   final FontWeight? labalFontWeight;
+  final double? borderRadius;
 
   const CustomTextField({
     super.key,
@@ -51,6 +52,7 @@ class CustomTextField extends StatelessWidget {
     this.onTap,
     this.labalText,
     this.labalFontWeight,
+    this.borderRadius,
   });
 
   @override
@@ -61,12 +63,14 @@ class CustomTextField extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        MyMontserratText(
-          text: labalText ?? '',
-          fontSize: width * .035,
-          fontWeight: labalFontWeight ?? FontWeight.normal,
-          color: AppColor.textColor,
-        ),
+        labalText != null
+            ? MyMontserratText(
+              text: labalText ?? '',
+              fontSize: width * .035,
+              fontWeight: labalFontWeight ?? FontWeight.normal,
+              color: AppColor.textColor,
+            )
+            : SizedBox.shrink(),
         SizedBox(height: height * .01),
         SizedBox(
           height: isNotesField ? null : textFieldHeight ?? height * 0.08,
@@ -108,7 +112,7 @@ class CustomTextField extends StatelessWidget {
               hintText: hintText,
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
-                fontSize: width * 0.04,
+                fontSize: width * 0.03,
                 fontWeight: FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
@@ -118,39 +122,51 @@ class CustomTextField extends StatelessWidget {
               fillColor: fillColor ?? Colors.white,
               filled: true,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(width * 0.04),
+                borderRadius: BorderRadius.circular(
+                  borderRadius ?? width * 0.04,
+                ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               disabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(width * 0.04),
+                borderRadius: BorderRadius.circular(
+                  borderRadius ?? width * 0.04,
+                ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(width * 0.04),
+                borderRadius: BorderRadius.circular(
+                  borderRadius ?? width * 0.04,
+                ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(width * 0.04),
+                borderRadius: BorderRadius.circular(
+                  borderRadius ?? width * 0.04,
+                ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(width * 0.04),
+                borderRadius: BorderRadius.circular(
+                  borderRadius ?? width * 0.04,
+                ),
                 borderSide: BorderSide(color: Colors.red, width: width * 0.004),
               ),
               focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(width * 0.04),
+                borderRadius: BorderRadius.circular(
+                  borderRadius ?? width * 0.04,
+                ),
                 borderSide: BorderSide(color: Colors.red, width: width * 0.004),
               ),
             ),

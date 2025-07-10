@@ -4,17 +4,40 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 
 class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
-  const SimpleAppbar({super.key, required this.title});
+  final Widget? leadingIcon;
+  final double? leadingWidth;
+  final void Function()? onTap;
+  const SimpleAppbar({
+    super.key,
+    required this.title,
+    this.leadingIcon,
+    this.leadingWidth,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
+
     return AppBar(
-      title: MyMontserratText(
-        text: title.toString(),
-        color: AppColor.textBlackColor,
-        fontSize: mq.width * .055,
-        fontWeight: FontWeight.w600,
+      leadingWidth: leadingWidth ?? mq.width * .03,
+      automaticallyImplyLeading: false,
+      title: Row(
+        children: [
+          leadingIcon != null
+              ? InkWell(
+                onTap: onTap,
+                child: SizedBox(child: Icon(Icons.arrow_back)),
+              )
+              : SizedBox.shrink(),
+          SizedBox(width: mq.width * .02),
+          MyMontserratText(
+            text: title.toString(),
+            color: AppColor.textBlackColor,
+            fontSize: mq.width * .055,
+            fontWeight: FontWeight.w600,
+          ),
+        ],
       ),
       elevation: 1,
 

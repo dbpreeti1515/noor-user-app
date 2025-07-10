@@ -3,7 +3,6 @@ class RouteConstants {
   static const String initialRoute = 'splash_screen';
   static const String onboarding = 'onboarding_screen';
 
-
   // Prashant
   static const String homescreen = 'homescreen';
 
@@ -22,14 +21,12 @@ class RouteConstants {
   static const String notification = 'notification_screen';
   static const String helpSupport = 'help_support_screen';
   static const String feedback = 'feedback_screen';
-
 }
 
 class AppRoutes {
   //------------------------------------------ reuben----------------------------------------
   static const String initialRoute = '/';
   static const String onboarding = '/onboarding';
-
 
   // Prashant
   static const String homescreen = '/homescreen';
@@ -49,5 +46,4 @@ class AppRoutes {
   static const String notification = '/notification';
   static const String helpSupport = '/help_support';
   static const String feedback = '/feedback';
-
 }

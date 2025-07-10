@@ -51,18 +51,11 @@ class AppRouter {
                 _buildTransitionPage(context, state, OnboardingScreen()),
       ),
       GoRoute(
-
         name: RouteConstants.homescreen,
         path: AppRoutes.homescreen,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, Homescreen()),
-
-        name: RouteConstants.login,
-        path: AppRoutes.login,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, LoginScreen()),
       ),
       GoRoute(
         name: RouteConstants.signup,
@@ -70,7 +63,6 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, SignupScreen()),
-
       ),
       GoRoute(
         name: RouteConstants.forgotPass,

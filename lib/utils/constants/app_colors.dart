@@ -11,12 +11,6 @@ class AppColor {
   static const Color primaryColor2 = Color(0xFF368F41);
   static const Color primaryColor3 = Color(0xFF5AA0C1);
 
-  static const Color primaryColor1 = Color(
-    0xFF002538,
-  ); // H1 & Login Button Colour
-  static const Color primaryColor2 = Color(0xFF007FC0); // H2 Colour
-
-
   //Prashant
   static Color borderColor = Color(0XFFB1B1B1);
   static const Color textColor = Color(0XFF252525);
@@ -26,5 +20,4 @@ class AppColor {
 
   static const Color primaryColor4 = Color(0xFFB9E9FF);
   static const Color primaryColor5 = Color(0xF004365F);
-
 }

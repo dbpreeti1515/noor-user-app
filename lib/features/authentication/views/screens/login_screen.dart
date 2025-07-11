@@ -43,13 +43,13 @@ class LoginScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.08),
+                SizedBox(height: height * 0.09),
                 SvgPicture.asset(
                   AppSvg.signUpLogo,
                   height: height * 0.0666,
                   width: width * 0.517,
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: height * 0.03),
                 MyMontserratText(
                   text: AppStrings.welcomeBack,
                   fontSize: width * 0.055,
@@ -62,7 +62,7 @@ class LoginScreen extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: height * 0.03),
 
                 // --------- Password Input ---------
                 MyMontserratText(
@@ -72,7 +72,6 @@ class LoginScreen extends StatelessWidget {
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.040,
                 ),
-                SizedBox(height: height * 0.01),
                 CustomTextField(
                   controller: controller.phoneController,
                   hintText: "Enter contact phone number",
@@ -91,7 +90,6 @@ class LoginScreen extends StatelessWidget {
                   fillColor: Colors.white,
                   validator: Validator.validateContactNo,
                 ),
-                SizedBox(height: height * 0.01),
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: AppStrings.password,
@@ -99,7 +97,6 @@ class LoginScreen extends StatelessWidget {
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.040,
                 ),
-                SizedBox(height: height * 0.01),
 
                 Obx(
                   () => CustomTextField(
@@ -155,22 +152,22 @@ class LoginScreen extends StatelessWidget {
                   ],
                 ),
 
-                SizedBox(height: height * 0.3),
+                SizedBox(height: height * 0.27),
 
                 // --------- Login Button ---------
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
                     // if (_formKey.currentState!.validate()) {}
-                    context.pushNamed(RouteConstants.profile);
+                    context.pushNamed(RouteConstants.otpVerification);
                   },
-                  height: height * 0.06,
+                  height: height * 0.05,
                   width: width,
                   text: AppStrings.login,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: height * 0.025),
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

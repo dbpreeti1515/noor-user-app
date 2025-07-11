@@ -5,7 +5,6 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehical_container.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
-import 'package:seer_app/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -39,32 +38,39 @@ class DeliveryDashboard extends StatelessWidget {
       body: Stack(
         children: [
           Positioned.fill(
-            child: SvgPicture.asset(AppSvg.dDashboardBg, fit: BoxFit.cover),
+            child: SvgPicture.asset(
+              AppSvg.dDashboardBg,
+              height: mq.height * 0.46137,
+              width: mq.width * 0.8000,
+              fit: BoxFit.cover,
+            ),
           ),
+
           Positioned.fill(
-            top: mq.height * 0.16,
+            top: mq.height * 0.11,
             child: SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: EdgeInsets.symmetric(horizontal: mq.width * .04),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  SizedBox(height: mq.height * .02),
                   Row(
                     children: [
                       MyMontserratText(
                         text: 'Book Your',
-                        fontSize: mq.width * .05,
+                        fontSize: mq.width * .04,
                         color: AppColor.bgColor,
                       ),
                       SizedBox(width: mq.width * .02),
                       MyMontserratText(
                         text: 'Delivery',
-                        fontSize: mq.width * .05,
+                        fontSize: mq.width * .04,
                         color: AppColor.texthighlight,
                       ),
                     ],
                   ),
-                  SizedBox(height: mq.height * .02),
 
+                  // SizedBox(height: mq.height * .01),
                   Card(
                     elevation: 1,
                     shape: RoundedRectangleBorder(
@@ -72,42 +78,28 @@ class DeliveryDashboard extends StatelessWidget {
                     ),
                     color: AppColor.bgColor,
                     child: Padding(
-                      padding: const EdgeInsets.all(20),
+                      padding: EdgeInsets.all(mq.width * .04),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomTextField(
-                            onTap:
-                                () => CustomeBottomSheet.showPickupBottomSheet(
-                                  context,
-                                ),
-                            prefixIcon: Padding(
-                              padding: const EdgeInsets.all(10.0),
-                              child: SvgPicture.asset(AppSvg.shipping),
-                            ),
-                            hintText: 'Enter Pickup Details',
-                            labalText: 'Pickup',
+                          PickupDetailCard(
+                            label: 'Pickup',
+                            pickupDetails: null,
+                            onTap: () {},
                           ),
-                          CustomTextField(
-                            onTap:
-                                () => CustomeBottomSheet.showPickupBottomSheet(
-                                  context,
-                                ),
-                            prefixIcon: Padding(
-                              padding: const EdgeInsets.all(10.0),
-                              child: SvgPicture.asset(AppSvg.shipping),
-                            ),
-                            hintText: 'Enter Drop-Off Details',
-                            labalText: 'Drop-Off',
+                          PickupDetailCard(
+                            label: 'Drop-Off',
+                            pickupDetails: null,
+                            onTap: () {},
                           ),
-                          SizedBox(height: mq.height * .02),
+                          SizedBox(height: mq.height * .01),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               ReusableButton2(
                                 isEnable: false,
                                 onTap: () {},
-                                height: mq.height * .06,
+                                height: mq.height * .05,
                                 width: mq.width * .40,
                                 text: 'Confirm',
                                 textColor: AppColor.bgColor,
@@ -129,19 +121,19 @@ class DeliveryDashboard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: mq.height * .035),
+                  SizedBox(height: mq.height * .02),
                   MyMontserratText(
                     text: 'Available Vehicle',
                     fontSize: mq.width * .035,
                     color: AppColor.textColor,
                   ),
-                  SizedBox(height: mq.height * .015),
+                  SizedBox(height: mq.height * .01),
                   SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: List.generate(vehicleList.length, (index) {
                         return SizedBox(
-                          width: mq.width * 0.55,
+                          width: mq.width * 0.50,
                           child: VehicleContainer(
                             index: index,
                             title: vehicleList[index]['title']!,
@@ -151,7 +143,6 @@ class DeliveryDashboard extends StatelessWidget {
                       }),
                     ),
                   ),
-                  SizedBox(height: mq.height * 0.05),
                 ],
               ),
             ),

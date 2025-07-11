@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/forgot_password_controller.dart';
 import 'package:seer_app/utils/components/buttons/textButton.dart';
@@ -50,14 +49,14 @@ class ForgotPassScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: height * 0.03),
+                SizedBox(height: height * 0.02),
                 MyMontserratText(
                   text: "Forgot Your Password?",
                   fontSize: width * 0.065,
                   fontWeight: FontWeight.w700,
                   color: AppColor.primaryColor2,
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: height * 0.005),
                 MyMontserratText(
                   text:
                       "We've got you covered. Enter your registered email to reset your password. We will send an OTP code to your email for the next steps.",
@@ -74,7 +73,7 @@ class ForgotPassScreen extends StatelessWidget {
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.040,
                 ),
-                SizedBox(height: height * 0.01),
+                // SizedBox(height: height * 0.01),
                 CustomTextField(
                   validator: Validator.validateContactNo,
                   controller: controller.phoneController,
@@ -93,14 +92,14 @@ class ForgotPassScreen extends StatelessWidget {
                   ),
                   fillColor: Colors.white,
                 ),
-                SizedBox(height: height * 0.5),
+                SizedBox(height: height * 0.45),
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
                     // if (controller.formKey.currentState!.validate()) {}
                     context.pushNamed(RouteConstants.forgetOtpVerification);
                   },
-                  height: height * 0.06,
+                  height: height * 0.05,
                   width: width,
                   text: "Get OTP",
                   backgroundColor: AppColor.primaryColor2,

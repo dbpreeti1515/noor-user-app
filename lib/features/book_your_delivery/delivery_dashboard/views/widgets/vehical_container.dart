@@ -31,7 +31,7 @@ class VehicleContainer extends StatelessWidget {
           controller.selectedIndex.value = index;
         },
         child: Container(
-          padding: const EdgeInsets.all(12),
+          padding: EdgeInsets.symmetric(horizontal: mq.width * .01),
           decoration: BoxDecoration(
             color: AppColor.bgColor,
             borderRadius: BorderRadius.circular(16),
@@ -45,12 +45,16 @@ class VehicleContainer extends StatelessWidget {
               Container(
                 height: mq.height * .13,
                 width: double.infinity,
-                padding: EdgeInsets.all(mq.width * .05),
+                padding: EdgeInsets.all(mq.width * .07),
                 decoration: BoxDecoration(
                   color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
                   borderRadius: BorderRadius.circular(10),
                 ),
-                child: SvgPicture.asset(image),
+                child: SvgPicture.asset(
+                  image,
+                  height: mq.height * .1,
+                  width: mq.width * .1,
+                ),
               ),
               SizedBox(height: mq.height * 0.015),
               MyMontserratText(

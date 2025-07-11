@@ -45,7 +45,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.04),
+              SizedBox(height: height * 0.02),
               MyMontserratText(
                 text: AppStrings.forgotOtpVerification,
                 fontSize: width * 0.060,
@@ -55,8 +55,8 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               SizedBox(height: height * 0.01),
               MyMontserratText(
                 text:
-                    "Enter the 6-digit code sent to your phone number ending in *****1223",
-                fontSize: width * 0.035,
+                    "We've sent a One-Time Password (OTP) to your Phone number. Please enter the OTP to proceed with resetting your password.",
+                fontSize: width * 0.036,
                 maxLines: 5,
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
@@ -66,7 +66,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                 () => PinCodeTextField(
                   appContext: context,
                   length: 4,
-                  controller: controller.otpController,
+                  // controller: controller.otpController,
                   onChanged: (value) {
                     if (controller.hasError.value) {
                       controller.hasError.value = false;
@@ -109,7 +109,6 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: height * 0.01),
               Center(
                 child:
                     controller.canResendCode.value
@@ -119,7 +118,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                           text: "You can resend the code in 60 seconds",
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
-                          fontSize: width * 0.040,
+                          fontSize: width * 0.038,
                         ),
               ),
               Center(
@@ -130,12 +129,12 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                     text: AppStrings.resendOtp,
                     fontWeight: FontWeight.w600,
                     color: AppColor.primaryColor2,
-                    fontSize: width * 0.040,
+                    fontSize: width * 0.038,
                   ),
                 ),
               ),
 
-              SizedBox(height: height * 0.4),
+              SizedBox(height: height * 0.38),
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
@@ -144,7 +143,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   // }
                   context.pushNamed(RouteConstants.createPassword);
                 },
-                height: height * 0.06,
+                height: height * 0.05,
                 width: width,
                 text: AppStrings.verifyOtp,
                 backgroundColor: AppColor.primaryColor2,

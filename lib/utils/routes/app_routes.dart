@@ -7,6 +7,14 @@ import 'package:seer_app/features/authentication/views/screens/login_screen.dart
 import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/profile/views/change_password_screen.dart';
+import 'package:seer_app/features/profile/views/feedback_screen.dart';
+import 'package:seer_app/features/profile/views/help_support_screen.dart';
+import 'package:seer_app/features/profile/views/my_profile_screen.dart';
+import 'package:seer_app/features/profile/views/notification_screen.dart';
+import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
+import 'package:seer_app/features/profile/views/profile_screen.dart';
+import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
 import 'package:seer_app/features/section_13/view/homescreen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -43,18 +51,11 @@ class AppRouter {
                 _buildTransitionPage(context, state, OnboardingScreen()),
       ),
       GoRoute(
-
         name: RouteConstants.homescreen,
         path: AppRoutes.homescreen,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, Homescreen()),
-
-        name: RouteConstants.login,
-        path: AppRoutes.login,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, LoginScreen()),
       ),
       GoRoute(
         name: RouteConstants.signup,
@@ -62,7 +63,6 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, SignupScreen()),
-
       ),
       GoRoute(
         name: RouteConstants.forgotPass,
@@ -94,6 +94,69 @@ class AppRouter {
               state,
               ForgetOtpVerificationScreen(),
             ),
+      ),
+      GoRoute(
+        name: RouteConstants.profile,
+        path: AppRoutes.profile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.myProfile,
+        path: AppRoutes.myProfile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MyProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.changePassword,
+        path: AppRoutes.changePassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChangePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.privacyPolicy,
+        path: AppRoutes.privacyPolicy,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, PrivacyPolicyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.termsAndCondition,
+        path: AppRoutes.termsAndCondition,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, TermsAndConditionScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.notification,
+        path: AppRoutes.notification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, NotificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.helpSupport,
+        path: AppRoutes.helpSupport,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HelpSupportScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.feedback,
+        path: AppRoutes.feedback,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, FeedbackScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.login,
+        path: AppRoutes.login,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, LoginScreen()),
       ),
     ],
   );

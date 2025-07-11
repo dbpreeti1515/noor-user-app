@@ -10,6 +10,7 @@ import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/authentication/controller/forget_otp_controller.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
   ForgetOtpVerificationScreen({Key? key}) : super(key: key);
@@ -46,7 +47,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ),
               SizedBox(height: height * 0.04),
               MyMontserratText(
-                text: "Forgot Otp Verification",
+                text: AppStrings.forgotOtpVerification,
                 fontSize: width * 0.060,
                 fontWeight: FontWeight.w700,
                 color: AppColor.primaryColor2,
@@ -65,8 +66,12 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                 () => PinCodeTextField(
                   appContext: context,
                   length: 4,
-                  // controller: controller.otpController,
-                  onChanged: (value) {},
+                  controller: controller.otpController,
+                  onChanged: (value) {
+                    if (controller.hasError.value) {
+                      controller.hasError.value = false;
+                    }
+                  },
                   keyboardType: TextInputType.number,
                   textStyle: TextStyle(
                     color: AppColor.textBlackColor,
@@ -100,9 +105,10 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   cursorColor: AppColor.textBlackColor,
                   enableActiveFill: true,
                   animationType: AnimationType.fade,
-                  // validator: Validator.validateOtp,
+                  validator: Validator.validateOtp,
                 ),
               ),
+
               SizedBox(height: height * 0.01),
               Center(
                 child:
@@ -133,6 +139,9 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
+                  // if (controller.validateOtpInput()) {
+                  //   context.pushNamed(RouteConstants.createPassword);
+                  // }
                   context.pushNamed(RouteConstants.createPassword);
                 },
                 height: height * 0.06,

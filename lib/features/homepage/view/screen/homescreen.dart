@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
-import 'package:seer_app/utils/components/container/customeContiner.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';

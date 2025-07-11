@@ -24,7 +24,7 @@ class StatusContainer extends StatelessWidget {
       child: MyMontserratText(
         text: title.toString(),
         color: textColor,
-        fontSize: mq.width * .035,
+        fontSize: mq.width * .028,
         fontWeight: FontWeight.w600,
       ),
     );

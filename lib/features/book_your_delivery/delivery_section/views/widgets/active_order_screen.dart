@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/section_15/view/widgets/order_card.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/order_card.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class ActiveOrderScreen extends StatelessWidget {

@@ -19,7 +19,6 @@ import 'package:seer_app/features/profile/views/notification_screen.dart';
 import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
 import 'package:seer_app/features/profile/views/profile_screen.dart';
 import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
-import 'package:seer_app/features/section_13/view/homescreen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 

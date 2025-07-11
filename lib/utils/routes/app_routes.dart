@@ -151,6 +151,13 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, FeedbackScreen()),
       ),
+      GoRoute(
+        name: RouteConstants.login,
+        path: AppRoutes.login,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, LoginScreen()),
+      ),
     ],
   );
 }

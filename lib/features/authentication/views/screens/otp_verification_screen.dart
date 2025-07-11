@@ -9,6 +9,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
@@ -139,7 +140,8 @@ class OtpVerificationScreen extends StatelessWidget {
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
-                  // if (controller.validateOtpInput()) {}
+                  // if (controller.validateOtpInput()) {}Homescreen
+                  context.pushNamed(RouteConstants.homescreen);
                 },
                 height: height * 0.06,
                 width: width,

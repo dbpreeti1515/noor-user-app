@@ -173,6 +173,84 @@ class CustomTextField extends StatelessWidget {
           ),
         ),
       ],
+    return SizedBox(
+      height:
+          isNotesField
+              ? null
+              : textFieldHeight ?? height * 0.08, // Dynamic height for Notes
+      child: TextFormField(
+        onTap: onTap,
+        onTapOutside: (event) => FocusScope.of(context).unfocus(),
+        enabled: typingEnabled ?? true,
+        keyboardType: keyboardType,
+        maxLength: maxLength,
+        onChanged: onChange,
+        controller: controller,
+        cursorColor: Colors.green,
+        maxLines: isNotesField ? null : maxLines ?? 1, // Expands for Notes
+        minLines: isNotesField ? 3 : 1, // Notes start with 3 lines
+        obscureText: isPassword ?? false,
+        validator: validator,
+        style:
+            textStyle ??
+            GoogleFonts.montserrat(
+              color: Colors.black,
+              fontSize: width * 0.045,
+              fontWeight: FontWeight.w500,
+            ),
+        decoration: InputDecoration(
+          prefixIcon:
+              prefixIcon != null
+                  ? Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+                    child: prefixIcon,
+                  )
+                  : null,
+          suffixIcon:
+              suffixIcon != null
+                  ? Padding(
+                    padding: EdgeInsets.symmetric(horizontal: width * 0.02),
+                    child: suffixIcon,
+                  )
+                  : null,
+          hintText: hintText,
+          hintStyle: GoogleFonts.montserrat(
+            color: hintTextColor ?? AppColor.textGreyColor,
+            fontSize: width * 0.04,
+            fontWeight: FontWeight.w400,
+          ),
+          contentPadding: EdgeInsets.symmetric(
+            vertical: height * 0.014,
+            horizontal: width * 0.04,
+          ),
+          fillColor: fillColor ?? Colors.white,
+          filled: true,
+          border: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(width * 0.03),
+            borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
+          ),
+          disabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(width * 0.03),
+            borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
+          ),
+          enabledBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(width * 0.03),
+            borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
+          ),
+          focusedBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(width * 0.03),
+            borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
+          ),
+          errorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(width * 0.03),
+            borderSide: BorderSide(color: Colors.red, width: width * 0.004),
+          ),
+          focusedErrorBorder: OutlineInputBorder(
+            borderRadius: BorderRadius.circular(width * 0.03),
+            borderSide: BorderSide(color: Colors.red, width: width * 0.004),
+          ),
+        ),
+      ),
     );
   }
 }

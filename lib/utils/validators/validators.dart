@@ -20,9 +20,20 @@ class Validator {
       return 'Password must contain at least one lowercase letter';
     } else if (!RegExp(r'(?=.*[0-9])').hasMatch(value)) {
       return 'Password must contain at least one number';
-    } else if (!RegExp(r'(?=.*[~`!@#$%^&*()\-_+={}\[\]|\\:;"\<>,./?])')
-        .hasMatch(value)) {
+    } else if (!RegExp(
+      r'(?=.*[~`!@#$%^&*()\-_+={}\[\]|\\:;"\<>,./?])',
+    ).hasMatch(value)) {
       return 'Password must contain at least one special character';
+    }
+    return null;
+  }
+
+  static String? validateFullName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return "Please enter your full name";
+    }
+    if (!RegExp(r'^[a-zA-Z\s]{2,50}$').hasMatch(value.trim())) {
+      return "Full name must contain only letters and spaces (2-50 characters)";
     }
     return null;
   }
@@ -45,6 +56,18 @@ class Validator {
     }
     if (value != valController) {
       return 'Passwords do not match';
+    }
+    return null;
+  }
+
+  // VALIDATE OTP
+  static String? validateOtp(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter OTP';
+    } else if (value.length != 4) {
+      return 'OTP must be 4 digits';
+    } else if (!RegExp(r'^\d{4}$').hasMatch(value)) {
+      return 'OTP must contain only numbers';
     }
     return null;
   }

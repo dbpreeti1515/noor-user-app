@@ -6,11 +6,10 @@ class SignupController extends GetxController {
   final isChecked = false.obs;
   final isObscure = true.obs;
   final emailController = TextEditingController();
-  final passwordController = TextEditingController();
-  final confirmPasswordController = TextEditingController();
   final phoneController = TextEditingController();
+  final passwordController = TextEditingController();
 
-  //---------------helper function------
+  //--------------------helper function-------------
   toggleCheckbox() {
     isChecked.value = !isChecked.value;
   }
@@ -19,12 +18,11 @@ class SignupController extends GetxController {
     isObscure.value = !isObscure.value;
   }
 
-  //----------------dispose----------------
+  //-----------------------dispose------------------
   @override
   void dispose() {
     emailController.dispose();
     passwordController.dispose();
-    confirmPasswordController.dispose();
     super.dispose();
   }
 }

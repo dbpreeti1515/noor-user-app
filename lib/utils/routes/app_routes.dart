@@ -1,12 +1,25 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/authentication/views/screens/create_password_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/forget_otp_verification_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/forgot_pass_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/login_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/review_booking.dart';
+import 'package:seer_app/features/profile/views/change_password_screen.dart';
+import 'package:seer_app/features/profile/views/feedback_screen.dart';
+import 'package:seer_app/features/profile/views/help_support_screen.dart';
+import 'package:seer_app/features/profile/views/my_profile_screen.dart';
+import 'package:seer_app/features/profile/views/notification_screen.dart';
+import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
+import 'package:seer_app/features/profile/views/profile_screen.dart';
+import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
+import 'package:seer_app/features/section_13/view/homescreen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -82,6 +95,100 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, ReviewBookingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.forgotPass,
+        path: AppRoutes.forgotPass,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ForgotPassScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.otpVerification,
+        path: AppRoutes.otpVerification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, OtpVerificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.createPassword,
+        path: AppRoutes.createPassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CreatePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.forgetOtpVerification,
+        path: AppRoutes.forgetOtpVerification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              ForgetOtpVerificationScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.profile,
+        path: AppRoutes.profile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.myProfile,
+        path: AppRoutes.myProfile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MyProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.changePassword,
+        path: AppRoutes.changePassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChangePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.privacyPolicy,
+        path: AppRoutes.privacyPolicy,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, PrivacyPolicyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.termsAndCondition,
+        path: AppRoutes.termsAndCondition,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, TermsAndConditionScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.notification,
+        path: AppRoutes.notification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, NotificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.helpSupport,
+        path: AppRoutes.helpSupport,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HelpSupportScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.feedback,
+        path: AppRoutes.feedback,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, FeedbackScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.login,
+        path: AppRoutes.login,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, LoginScreen()),
       ),
     ],
   );

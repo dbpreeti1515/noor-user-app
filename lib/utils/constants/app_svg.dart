@@ -41,4 +41,21 @@ class AppSvg {
   static const String emailText = 'assets/svgs/email_text.svg';
   static const String paymentCard = 'assets/svgs/payment_card.svg';
   static const String cvcIcon = 'assets/svgs/cvc_icon.svg';
+  static const String call = 'assets/svgs/call.svg';
+  static const String backbutton = 'assets/svgs/back_button.svg';
+  static const String arrowRight = 'assets/svgs/arrow-right.svg';
+  static const String helpSupportIcon = 'assets/svgs/help_support_Icon.svg';
+  static const String feedbackIcon = 'assets/svgs/feedback_icon.svg';
+  static const String locationIcon = 'assets/svgs/location_Icon.svg';
+  static const String lockIcon = 'assets/svgs/lock_Icon.svg';
+  static const String logout = 'assets/svgs/logout.svg';
+  static const String notificationIcon = 'assets/svgs/notification_icon.svg';
+  static const String privacyPolicyIcon = 'assets/svgs/privacy_policy_Icon.svg';
+  static const String termsConditionIcon =
+      'assets/svgs/terms&conditon_Icon.svg';
+  static const String dummyNoProfile = 'assets/svgs/dumy_no_profile_Icon.svg';
+  static const String profilePencil = 'assets/svgs/profile_pencil_Icon.svg';
+  static const String emailIcon = 'assets/svgs/email_icon.svg';
+  static const String helpSupportImage = 'assets/svgs/help_Support_Image.svg';
+  static const String mailGreenIcon = 'assets/svgs/Mail_green_Icon.svg';
 }

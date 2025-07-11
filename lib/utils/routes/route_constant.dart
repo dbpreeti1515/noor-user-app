@@ -10,6 +10,19 @@ class RouteConstants {
   static const String signup = 'signup_screen';
   static const String bottomBar = 'bottom_bar';
   static const String reviewBooking = 'review_booking';
+
+  static const String forgotPass = 'forgot_pass_screen';
+  static const String otpVerification = 'otp_verification_screen';
+  static const String createPassword = 'create_password_screen';
+  static const String forgetOtpVerification = 'forget_otp_verification_screen';
+  static const String profile = 'profile_screen';
+  static const String myProfile = 'my_profile_screen';
+  static const String changePassword = 'change_password_screen';
+  static const String privacyPolicy = 'privacy_policy_screen';
+  static const String termsAndCondition = 'terms_and_condition_screen';
+  static const String notification = 'notification_screen';
+  static const String helpSupport = 'help_support_screen';
+  static const String feedback = 'feedback_screen';
 }
 
 class AppRoutes {
@@ -24,4 +37,17 @@ class AppRoutes {
   static const String signup = '/signup';
   static const String bottomBar = '/bottom_bar';
   static const String reviewBooking = '/review_booking';
+
+  static const String forgotPass = '/forgot_pass';
+  static const String otpVerification = '/otp_verification';
+  static const String createPassword = '/create_password';
+  static const String forgetOtpVerification = '/forget_otp_verification';
+  static const String profile = '/profile';
+  static const String myProfile = '/my_profile';
+  static const String changePassword = '/change_password';
+  static const String privacyPolicy = '/privacy_policy';
+  static const String termsAndCondition = '/terms_and_condition';
+  static const String notification = '/notification';
+  static const String helpSupport = '/help_support';
+  static const String feedback = '/feedback';
 }

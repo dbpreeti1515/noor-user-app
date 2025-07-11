@@ -10,8 +10,7 @@ import 'package:seer_app/utils/components/time_formatter/time_input_field.dart';
 import 'package:seer_app/utils/components/time_formatter/time_input_field_controller.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
-class CustomeBottomSheet {
-  // bottom Sheet
+class HomeBottomSheets {
   static void showPickupBottomSheet(BuildContext context) {
     var mq = MediaQuery.of(context).size;
     final nameCtrl = TextEditingController();

@@ -74,15 +74,17 @@ class ReusableButton extends StatelessWidget {
 }
 
 class ReusableButton2 extends StatelessWidget {
-  final VoidCallback onTap; // Function to execute when tapped
-  final double height; // Button height
-  final double width; // Button width
-  final String text; // Button text
-  final Color textColor; // Text color
-  final double borderRadius; // Border radius
-  final TextStyle? textStyle; // Optional text style
+  final VoidCallback onTap; //
+  final double height;
+  final double width;
+  final String text;
+  final Color textColor;
+  final double borderRadius;
+  final TextStyle? textStyle;
   final bool isEnable;
   final Widget? iconImage;
+  final double? fontSize;
+  final FontWeight? fontWeight;
   const ReusableButton2({
     super.key,
     required this.onTap,
@@ -94,10 +96,13 @@ class ReusableButton2 extends StatelessWidget {
     this.textStyle,
     required this.isEnable,
     this.iconImage,
+    this.fontSize,
+    this.fontWeight,
   });
 
   @override
   Widget build(BuildContext context) {
+    var mq = MediaQuery.of(context).size;
     return GestureDetector(
       onTap: onTap,
       child: Container(
@@ -118,8 +123,8 @@ class ReusableButton2 extends StatelessWidget {
                   textStyle ??
                   GoogleFonts.montserrat(
                     color: textColor,
-                    fontWeight: FontWeight.w600,
-                    fontSize: 16.0,
+                    fontWeight: fontWeight ?? FontWeight.w600,
+                    fontSize: fontSize ?? mq.width * .038,
                   ),
               textAlign: TextAlign.center,
             ),

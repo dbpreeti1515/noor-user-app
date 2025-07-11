@@ -5,7 +5,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehical_container.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
-import 'package:seer_app/utils/components/customeBottomSheet/custome_bottom_sheet.dart';
+import 'package:seer_app/features/homepage/view/widgets/home_bottomsheets.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -78,7 +78,7 @@ class DeliveryDashboard extends StatelessWidget {
                         children: [
                           CustomTextField(
                             onTap:
-                                () => CustomeBottomSheet.showPickupBottomSheet(
+                                () => HomeBottomSheets.showPickupBottomSheet(
                                   context,
                                 ),
                             prefixIcon: Padding(
@@ -90,7 +90,7 @@ class DeliveryDashboard extends StatelessWidget {
                           ),
                           CustomTextField(
                             onTap:
-                                () => CustomeBottomSheet.showPickupBottomSheet(
+                                () => HomeBottomSheets.showPickupBottomSheet(
                                   context,
                                 ),
                             prefixIcon: Padding(

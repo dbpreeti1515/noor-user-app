@@ -58,4 +58,5 @@ class AppSvg {
   static const String emailIcon = 'assets/svgs/email_icon.svg';
   static const String helpSupportImage = 'assets/svgs/help_Support_Image.svg';
   static const String mailGreenIcon = 'assets/svgs/Mail_green_Icon.svg';
+  static const String ratingStar = 'assets/svgs/star.svg';
 }

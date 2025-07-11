@@ -66,9 +66,9 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: width * .035,
+              fontSize: width * .033,
               fontWeight: labalFontWeight ?? FontWeight.normal,
-              color: AppColor.textColor,
+              color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
         SizedBox(height: height * .01),
@@ -112,7 +112,7 @@ class CustomTextField extends StatelessWidget {
               hintText: hintText,
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
-                fontSize: width * 0.03,
+                fontSize: width * 0.032,
                 fontWeight: FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(

@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
-class OrderCardController extends GetxController {
+class ReviewBookingScreenController extends GetxController {
   RxInt status = 0.obs;
 
-  OrderCardController({required int statusValue}) {
+  ReviewBookingScreenController({required int statusValue}) {
     status.value = statusValue;
   }
 

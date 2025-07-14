@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/vehicle_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehical_container.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
@@ -16,7 +17,10 @@ class DeliveryDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context).size;
-    final VehicleController _ = Get.put(VehicleController());
+    final VehicleController vehicleController = Get.put(VehicleController());
+    final DeliveryDashboardController deliveryController = Get.put(
+      DeliveryDashboardController(),
+    );
 
     final List<Map<String, String>> vehicleList = [
       {'title': 'Tanker Truck', 'image': AppSvg.truck},
@@ -42,7 +46,7 @@ class DeliveryDashboard extends StatelessWidget {
               AppSvg.dDashboardBg,
               height: mq.height * 0.46137,
               width: mq.width * 0.8000,
-              fit: BoxFit.cover,
+              fit: BoxFit.fill,
             ),
           ),
 
@@ -69,8 +73,6 @@ class DeliveryDashboard extends StatelessWidget {
                       ),
                     ],
                   ),
-
-                  // SizedBox(height: mq.height * .01),
                   Card(
                     elevation: 1,
                     shape: RoundedRectangleBorder(
@@ -82,16 +84,56 @@ class DeliveryDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          PickupDetailCard(
-                            label: 'Pickup',
-                            pickupDetails: null,
-                            onTap: () {},
-                          ),
-                          PickupDetailCard(
-                            label: 'Drop-Off',
-                            pickupDetails: null,
-                            onTap: () {},
-                          ),
+                          // PickupDetailCard(
+                          //   label: 'Pickup',
+                          //   pickupDetails: null,
+                          //   onTap: () {},
+                          // ),
+                          // PickupDetailCard(
+                          //   label: 'Drop-Off',
+                          //   pickupDetails: null,
+                          //   onTap: () {},
+                          // ),
+                          Obx(() {
+                            return Column(
+                              children: [
+                                PickupDetailCard(
+                                  label: 'Pickup',
+                                  pickupDetails: null,
+                                  onTap: () {},
+                                ),
+                                ...deliveryController.dropOffList.map((index) {
+                                  return Row(
+                                    children: [
+                                      Expanded(
+                                        child: PickupDetailCard(
+                                          label: 'Drop-Off',
+                                          pickupDetails: null,
+                                          onTap: () {},
+                                        ),
+                                      ),
+                                      if (deliveryController
+                                              .dropOffList
+                                              .length >
+                                          1)
+                                        IconButton(
+                                          icon: Icon(
+                                            Icons.close,
+                                            color: Colors.red,
+                                          ),
+                                          onPressed: () {
+                                            deliveryController.removeDropOff(
+                                              index,
+                                            );
+                                          },
+                                        ),
+                                    ],
+                                  );
+                                }).toList(),
+                              ],
+                            );
+                          }),
+
                           SizedBox(height: mq.height * .01),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -107,7 +149,9 @@ class DeliveryDashboard extends StatelessWidget {
                               ),
                               ReusableButton(
                                 iconData: Icons.add_circle_outlined,
-                                onTap: () {},
+                                onTap: () {
+                                  deliveryController.addDropOff();
+                                },
                                 height: mq.height * .05,
                                 width: mq.width * .35,
                                 text: 'Add Stop',
@@ -144,6 +188,19 @@ class DeliveryDashboard extends StatelessWidget {
                     ),
                   ),
                 ],
+              ),
+            ),
+          ),
+
+          Align(
+            alignment: Alignment.bottomCenter,
+            child: Padding(
+              padding: EdgeInsets.only(bottom: mq.height * .01),
+              child: SvgPicture.asset(
+                AppSvg.transparentBg,
+                // height: mq.height * 0.46137,
+                // width: mq.width * 0.8000,
+                fit: BoxFit.cover,
               ),
             ),
           ),

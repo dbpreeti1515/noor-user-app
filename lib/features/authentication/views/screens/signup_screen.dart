@@ -81,6 +81,7 @@ class SignupScreen extends StatelessWidget {
                   fillColor: Colors.white,
                   validator: Validator.validateFullName,
                 ),
+
                 // --------- Password Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,

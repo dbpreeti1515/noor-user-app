@@ -76,10 +76,21 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
-                        MyMontserratText(
-                          text: title,
-                          color: textColor ?? AppColor.textColor,
-                          fontSize: mq.width * .033,
+                        Row(
+                          children: [
+                            MyMontserratText(
+                              text: title,
+                              color: textColor ?? AppColor.textColor,
+                              fontSize: mq.width * .033,
+                            ),
+                            SizedBox(width: mq.width * 0.01),
+                            SvgPicture.asset(
+                              AppSvg.arrowDown,
+                              height: mq.height * 0.01,
+                              width: mq.width * 0.01,
+                              color: AppColor.white,
+                            ),
+                          ],
                         ),
                         MyMontserratText(
                           text: currentLocation ?? 'Location Not Found',

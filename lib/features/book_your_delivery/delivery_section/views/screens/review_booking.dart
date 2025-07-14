@@ -8,6 +8,8 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/components/widgets/Delivery_data_foramtter.dart';
+import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -35,12 +37,12 @@ class ReviewBookingScreen extends StatelessWidget {
       body: Column(
         children: [
           SizedBox(
-            height: mq.height * 0.618,
+            height: mq.height * 0.63,
             child: Card(
               elevation: mq.width * .0001,
               child: Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: mq.width * .08,
+                  horizontal: mq.width * .07,
                   vertical: mq.width * .05,
                 ),
                 child: Column(
@@ -49,57 +51,28 @@ class ReviewBookingScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         SizedBox(
-                          width: mq.width * 0.14,
-                          height: mq.width * 0.14,
+                          width: mq.width * 0.18,
+                          height: mq.width * 0.18,
                           child: Stack(
                             children: [
-                              Container(
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                ),
-                                clipBehavior: Clip.antiAlias,
-                                child: Image.network(
-                                  'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                                  fit: BoxFit.cover,
-                                  height: mq.width * 0.14,
-                                ),
-                              ),
                               Obx(() {
                                 return controller.shouldShowFeedbackButton()
-                                    ? const SizedBox.shrink()
-                                    : Positioned(
-                                      bottom: mq.width * .001,
-                                      right: mq.width * .001,
-                                      child: Container(
-                                        height: mq.height * .03,
-                                        width: mq.width * .15,
-                                        decoration: BoxDecoration(
-                                          color: AppColor.bgColor,
-                                          borderRadius: BorderRadius.circular(
-                                            15,
-                                          ),
-                                        ),
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            MyMontserratText(
-                                              text: '4.8',
-                                              fontSize: mq.width * .028,
-                                              color: AppColor.textGreyColor3,
-                                              fontWeight: FontWeight.w600,
-                                            ),
-                                            // Text("4.8", style: TextStyle(fontSize: 14)),
-                                            Icon(
-                                              Icons.star,
-                                              color: AppColor.texthighlight,
-                                              size: mq.width * .05,
-                                            ),
-                                          ],
-                                        ),
+                                    ? Container(
+                                      height: mq.width * 0.15,
+                                      decoration: BoxDecoration(
+                                        shape: BoxShape.circle,
                                       ),
+                                      clipBehavior: Clip.antiAlias,
+                                      child: Image.network(
+                                        'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
+                                        fit: BoxFit.cover,
+                                        height: mq.width * 0.15,
+                                      ),
+                                    )
+                                    : ProfileWithRating(
+                                      rating: '4.3',
+                                      imageUrl:
+                                          'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
                                     );
                               }),
                             ],
@@ -201,73 +174,15 @@ class ReviewBookingScreen extends StatelessWidget {
                               SizedBox(height: mq.height * .005),
                               SizedBox(
                                 width: mq.width * .62,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        MyMontserratText(
-                                          text: "Sender Name",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .033,
-                                        ),
-                                        MyMontserratText(
-                                          text: "Abdullah Noor",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                        SizedBox(height: mq.height * .015),
-                                        MyMontserratText(
-                                          text: "Pick-Up Date",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .033,
-                                        ),
-                                        MyMontserratText(
-                                          text: "22/07/2025",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                      ],
-                                    ),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        MyMontserratText(
-                                          text: "Phone Number",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .033,
-                                        ),
-                                        MyMontserratText(
-                                          text: "123 123 1235",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                        SizedBox(height: mq.height * .015),
-                                        MyMontserratText(
-                                          text: "Pick-Up Time",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .033,
-                                        ),
-                                        MyMontserratText(
-                                          text: "03:00 PM",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                child: DeliveryDataForamtter(
+                                  nameTitle: 'Sender Name',
+                                  name: 'Abdulla Noor',
+                                  dateTitle: 'Pick-Up Date',
+                                  date: '25/08/2025',
+                                  phoneTitle: 'Phone Number',
+                                  phoneNumber: '123 123 1234',
+                                  timeTitle: "Pick-Up Time",
+                                  time: '10:00pm',
                                 ),
                               ),
                             ],
@@ -323,73 +238,15 @@ class ReviewBookingScreen extends StatelessWidget {
                               SizedBox(height: mq.height * .005),
                               SizedBox(
                                 width: mq.width * .62,
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
-                                  children: [
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        MyMontserratText(
-                                          text: "Receiver Name",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .033,
-                                        ),
-                                        MyMontserratText(
-                                          text: "Archit Batham",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                        SizedBox(height: mq.height * .015),
-                                        MyMontserratText(
-                                          text: "Pick-Up Date",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .032,
-                                        ),
-                                        MyMontserratText(
-                                          text: "24/07/2025",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                      ],
-                                    ),
-                                    Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        MyMontserratText(
-                                          text: "Receiver Number",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .032,
-                                        ),
-                                        MyMontserratText(
-                                          text: "999 777 8414",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                        SizedBox(height: mq.height * .015),
-                                        MyMontserratText(
-                                          text: "Pick-Up Time",
-                                          color: AppColor.textColor,
-                                          fontWeight: FontWeight.w500,
-                                          fontSize: mq.width * .033,
-                                        ),
-                                        MyMontserratText(
-                                          text: "04:00 PM",
-                                          color: AppColor.textGrey,
-                                          fontWeight: FontWeight.normal,
-                                          fontSize: mq.width * .027,
-                                        ),
-                                      ],
-                                    ),
-                                  ],
+                                child: DeliveryDataForamtter(
+                                  nameTitle: 'Receiver Name',
+                                  name: 'Prashant Kushwaha',
+                                  dateTitle: 'Drop-Off Date',
+                                  date: '26/08/2025',
+                                  phoneTitle: 'Phone Number',
+                                  phoneNumber: '123 123 1234',
+                                  timeTitle: "Drop-Off Time",
+                                  time: '10:00pm',
                                 ),
                               ),
                             ],
@@ -459,23 +316,3 @@ class ReviewBookingScreen extends StatelessWidget {
     );
   }
 }
-
-// onPressed: () {
-//   context.pushNamed(
-//     RouteConstants.reviewBooking,
-//     extra: ReviewBookingArgs(
-//       senderName: 'Abdullah Noor',
-//       senderPhone: '123 123 1234',
-//       pickupAddress: '2972 Westheimer Rd. Santa Ana, Illinois 85486',
-//       pickupDate: '20/07/2025',
-//       pickupTime: '03:00 PM',
-//       dropOffName: 'Archit Batham',
-//       dropOffPhone: '999 399 9257',
-//       dropOffAddress: '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-//       dropOffDate: '22/07/2025',
-//       dropOffTime: '04:00 PM',
-//       statusPickup: 'Loading',
-//       statusDrop: 'Pending',
-//     ),
-//   );
-// }

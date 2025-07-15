@@ -1,23 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
-import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/vehicle_controller.dart';
-import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehical_container.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_bottmsheet.dart';
+
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class DeliveryDashboard extends StatelessWidget {
   const DeliveryDashboard({super.key});
+  void showSelectVehicleBottomSheet(BuildContext context) {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+      ),
+      builder: (_) => SelectVehicleBottomSheet(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context).size;
-    final VehicleController vehicleController = Get.put(VehicleController());
     final DeliveryDashboardController deliveryController = Get.put(
       DeliveryDashboardController(),
     );
@@ -84,16 +96,6 @@ class DeliveryDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // PickupDetailCard(
-                          //   label: 'Pickup',
-                          //   pickupDetails: null,
-                          //   onTap: () {},
-                          // ),
-                          // PickupDetailCard(
-                          //   label: 'Drop-Off',
-                          //   pickupDetails: null,
-                          //   onTap: () {},
-                          // ),
                           Obx(() {
                             return Column(
                               children: [
@@ -102,32 +104,20 @@ class DeliveryDashboard extends StatelessWidget {
                                   pickupDetails: null,
                                   onTap: () {},
                                 ),
+                                PickupDetailCard(
+                                  label: 'Drop-Off',
+                                  pickupDetails: null,
+                                  onTap: () {},
+                                ),
                                 ...deliveryController.dropOffList.map((index) {
-                                  return Row(
-                                    children: [
-                                      Expanded(
-                                        child: PickupDetailCard(
-                                          label: 'Drop-Off',
-                                          pickupDetails: null,
-                                          onTap: () {},
-                                        ),
-                                      ),
-                                      if (deliveryController
-                                              .dropOffList
-                                              .length >
-                                          1)
-                                        IconButton(
-                                          icon: Icon(
-                                            Icons.close,
-                                            color: Colors.red,
-                                          ),
-                                          onPressed: () {
-                                            deliveryController.removeDropOff(
-                                              index,
-                                            );
-                                          },
-                                        ),
-                                    ],
+                                  return PickupDetailCard(
+                                    label: 'Drop-Off',
+                                    pickupDetails: null,
+                                    onTap: () {},
+                                    showRemoveIcon: true,
+                                    onRemove: () {
+                                      deliveryController.removeDropOff(index);
+                                    },
                                   );
                                 }).toList(),
                               ],
@@ -138,26 +128,50 @@ class DeliveryDashboard extends StatelessWidget {
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
-                              ReusableButton2(
-                                isEnable: false,
-                                onTap: () {},
-                                height: mq.height * .05,
-                                width: mq.width * .40,
-                                text: 'Confirm',
-                                textColor: AppColor.bgColor,
-                                borderRadius: 10,
-                              ),
-                              ReusableButton(
-                                iconData: Icons.add_circle_outlined,
-                                onTap: () {
-                                  deliveryController.addDropOff();
-                                },
-                                height: mq.height * .05,
-                                width: mq.width * .35,
-                                text: 'Add Stop',
-                                textColor: AppColor.greenText,
-                                borderRadius: 10,
-                                backgroundColor: Colors.transparent,
+                              Obx(() {
+                                final isVehicleSelected =
+                                    deliveryController
+                                        .selectedVehicleIndex
+                                        .value !=
+                                    -1;
+                                return ReusableButton2(
+                                  isEnable: isVehicleSelected,
+                                  onTap: () {
+                                    context.pushNamed(
+                                      RouteConstants.homeReviewBooking,
+                                    );
+                                  },
+                                  height: mq.height * .05,
+                                  width: mq.width * .40,
+                                  text: 'Confirm',
+                                  textColor: AppColor.bgColor,
+                                  borderRadius: 10,
+                                );
+                              }),
+
+                              Obx(
+                                () =>
+                                    deliveryController.dropOffList.isEmpty
+                                        ? ReusableButton(
+                                          iconData: Icons.add_circle_outlined,
+                                          onTap: deliveryController.addDropOff,
+                                          height: mq.height * .05,
+                                          width: mq.width * .35,
+                                          text: 'Add Stop',
+                                          textColor: AppColor.greenText,
+                                          borderRadius: 10,
+                                          backgroundColor: Colors.transparent,
+                                        )
+                                        : ReusableButton(
+                                          iconData: Icons.add_circle_outlined,
+                                          onTap: deliveryController.addDropOff,
+                                          height: mq.height * .05,
+                                          width: mq.width * .35,
+                                          text: 'Add Stop',
+                                          textColor: AppColor.textfieldColor,
+                                          borderRadius: 10,
+                                          backgroundColor: Colors.transparent,
+                                        ),
                               ),
                             ],
                           ),
@@ -176,12 +190,18 @@ class DeliveryDashboard extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: List.generate(vehicleList.length, (index) {
-                        return SizedBox(
-                          width: mq.width * 0.50,
-                          child: VehicleContainer(
-                            index: index,
-                            title: vehicleList[index]['title']!,
-                            image: vehicleList[index]['image']!,
+                        return GestureDetector(
+                          onTap: () {
+                            deliveryController.selectVehicle(index);
+                            showSelectVehicleBottomSheet(context);
+                          },
+                          child: SizedBox(
+                            width: mq.width * 0.50,
+                            child: VehicleContainer(
+                              index: index,
+                              title: vehicleList[index]['title']!,
+                              image: vehicleList[index]['image']!,
+                            ),
                           ),
                         );
                       }),

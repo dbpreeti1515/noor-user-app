@@ -60,4 +60,7 @@ class AppSvg {
   static const String mailGreenIcon = 'assets/svgs/Mail_green_Icon.svg';
   static const String locationBlackIcon = 'assets/svgs/location_black.svg';
   static const String arrowDown = 'assets/svgs/arrow-down.svg';
+  static const String crossIcon2 = 'assets/svgs/cross_Icon2.svg';
+  static const String dropIcon = 'assets/svgs/drop_Icon.svg';
+  static const String pickupIcon = 'assets/svgs/pickup_Icon.svg';
 }

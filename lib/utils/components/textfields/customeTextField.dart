@@ -24,11 +24,12 @@ class CustomTextField extends StatelessWidget {
   final Widget? suffixIcon;
   final String? labalText;
   final String? Function(String?)? validator;
-  final bool isNotesField; // **NEW: Determines if this is the Notes Field**
+  final bool isNotesField;
   final VoidCallback? onTap;
   final String? Function(String?)? validation;
   final FontWeight? labalFontWeight;
   final double? borderRadius;
+  final double? contentPadding;
 
   const CustomTextField({
     super.key,
@@ -55,6 +56,7 @@ class CustomTextField extends StatelessWidget {
     this.labalText,
     this.labalFontWeight,
     this.borderRadius,
+    this.contentPadding,
   });
 
   @override
@@ -118,7 +120,7 @@ class CustomTextField extends StatelessWidget {
                 fontWeight: FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
-                vertical: height * 0.013,
+                vertical: contentPadding ?? height * 0.013,
                 horizontal: width * 0.04,
               ),
               fillColor: fillColor ?? Colors.white,
@@ -197,12 +199,16 @@ class PickupDetailCard extends StatelessWidget {
   final PickupDetails? pickupDetails;
   final String label;
   final VoidCallback onTap;
+  final VoidCallback? onRemove;
+  final bool showRemoveIcon;
 
   const PickupDetailCard({
     Key? key,
     required this.label,
     required this.pickupDetails,
     required this.onTap,
+    this.onRemove,
+    this.showRemoveIcon = false,
   }) : super(key: key);
 
   @override
@@ -257,7 +263,7 @@ class PickupDetailCard extends StatelessWidget {
                         ),
                       ] else ...[
                         MyMontserratText(
-                          text: 'Enter Pickup Details',
+                          text: 'Enter Details',
                           fontSize: width * 0.038,
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
@@ -266,11 +272,29 @@ class PickupDetailCard extends StatelessWidget {
                     ],
                   ),
                 ),
+                if (showRemoveIcon)
+                  Padding(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * .02,
+                      vertical: height * .01,
+                    ),
+                    child: GestureDetector(
+                      onTap: onRemove,
+                      child: SvgPicture.asset(
+                        AppSvg.crossIcon2,
+                        colorFilter: ColorFilter.mode(
+                          AppColor.textGreyColor,
+                          BlendMode.srcIn,
+                        ),
+                        width: width * 0.05,
+                        height: width * 0.05,
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),
-
-          // Floating label
+          // Label
           Positioned(
             left: width * 0.04,
             top: 0,
@@ -281,7 +305,7 @@ class PickupDetailCard extends StatelessWidget {
                 text: label,
                 fontSize: width * 0.035,
                 fontWeight: FontWeight.w500,
-                color: AppColor.textColor,
+                color: AppColor.textGreyColor,
               ),
             ),
           ),

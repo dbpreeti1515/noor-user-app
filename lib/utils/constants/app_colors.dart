@@ -12,6 +12,7 @@ class AppColor {
   static const Color primaryColor2 = Color(0xFF368F41);
   static const Color primaryColor3 = Color(0xFF5AA0C1);
   static const Color textGreyColor3 = Color(0xFF4B5563);
+  static const Color textFieldColor4 = Color(0xFFE0E0E0);
 
   //Prashant
   static Color borderColor = Color(0XFFB1B1B1);
@@ -19,6 +20,7 @@ class AppColor {
   static const Color primaryBlack = Color(0XFF2E2E2E);
   static const Color mainBlack = Color(0XFF333333);
   static const Color grey = Color(0XFF3D3D3D);
+  static const Color primaryDarkGrey = Color(0XFF4D4D4D);
   static const Color bgColor = Color(0XFFFFFFFF);
   static const Color greenText = Color(0XFF368F41);
   static const Color textGrey = Color(0XFF8B8B8B);
@@ -37,4 +39,10 @@ class AppColor {
   static const Color ratingIcon = Color(0xF0DEDEDE);
   static const Color disableGreen = Color(0xF0A7CFAC);
   static const Color dividerColor = Color(0xF0B1B1B1);
+  static const Color containerColor = Color(0xF007BFF1);
+  static const Color blackfont = Color(0xF0151E23);
+  static const Color border2 = Color(0xF0E8E9EA);
+  static const Color containerColor2 = Color(0xF0EBB814);
+  static const Color naturalBlack = Color(0xF01C2229);
+  static const Color naturalGrey = Color(0xF097999D);
 }

@@ -7,6 +7,8 @@ import 'package:seer_app/features/authentication/views/screens/login_screen.dart
 import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/home_dashboard.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/product_detail.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
@@ -181,6 +183,22 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, FeedbackScreen()),
+      ),
+
+      // Market Place screens
+      GoRoute(
+        name: RouteConstants.marketDashboard,
+        path: AppRoutes.marketDashboard,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HomeDashboard()),
+      ),
+      GoRoute(
+        name: RouteConstants.productDetail,
+        path: AppRoutes.productDetail,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ProductDetail()),
       ),
     ],
   );

@@ -74,7 +74,7 @@ class ReusableButton extends StatelessWidget {
 }
 
 class ReusableButton2 extends StatelessWidget {
-  final VoidCallback onTap; //
+  final Function()? onTap;
   final double height;
   final double width;
   final String text;

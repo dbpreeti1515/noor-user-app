@@ -7,8 +7,8 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 class BidTimerController extends GetxController {
   final BuildContext context;
   BidTimerController(this.context);
-  RxInt minutes = 0.obs;
-  RxInt seconds = 10.obs;
+  RxInt minutes = 20.obs;
+  RxInt seconds = 59.obs;
   Timer? _timer;
 
   @override

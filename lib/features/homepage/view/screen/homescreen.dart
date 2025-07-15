@@ -37,7 +37,9 @@ class Homescreen extends StatelessWidget {
               ),
 
               CustomContainer(
-                onTap: () {},
+                onTap: () {
+                  context.go(AppRoutes.marketDashboard);
+                },
                 title: AppStrings.explore,
                 title2: AppStrings.marketPlace,
               ),

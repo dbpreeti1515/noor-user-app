@@ -23,6 +23,8 @@ class RouteConstants {
   static const String notification = 'notification_screen';
   static const String helpSupport = 'help_support_screen';
   static const String feedback = 'feedback_screen';
+  static const String marketDashboard = 'market_place_dashboard';
+  static const String productDetail = 'product_detail';
 }
 
 class AppRoutes {
@@ -50,4 +52,6 @@ class AppRoutes {
   static const String notification = '/notification';
   static const String helpSupport = '/help_support';
   static const String feedback = '/feedback';
+  static const String marketDashboard = '/market_place_dashboard';
+  static const String productDetail = '/product_detail';
 }

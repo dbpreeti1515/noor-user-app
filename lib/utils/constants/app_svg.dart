@@ -60,4 +60,15 @@ class AppSvg {
   static const String mailGreenIcon = 'assets/svgs/Mail_green_Icon.svg';
   static const String ratingStar = 'assets/svgs/star.svg';
   static const String alertNotify = 'assets/svgs/alert_notify.svg';
+  static const String msgSeen = 'assets/svgs/msg_seen.svg';
+  static const String searchIcon = 'assets/svgs/search_icon.svg';
+  static const String sliderImage = 'assets/svgs/slider_image.svg';
+  static const String oilRange = 'assets/svgs/oil_range.svg';
+  static const String organic = 'assets/svgs/organic.svg';
+  static const String oil = 'assets/svgs/oil.svg';
+  static const String engine = 'assets/svgs/engine.svg';
+  static const String aqueous = 'assets/svgs/aqueous.svg';
+  static const String product = 'assets/svgs/product.svg';
+  static const String arrowBackContainer =
+      'assets/svgs/arrow_back_container.svg';
 }

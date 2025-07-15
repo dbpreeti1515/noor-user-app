@@ -27,6 +27,11 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validation;
   final FontWeight? labalFontWeight;
   final double? borderRadius;
+  final Color? textFieldColor;
+  final Color? cursorColor;
+  final double? cursorHeight;
+  final FontWeight? hintWeight;
+  final double? cursorWidth;
 
   const CustomTextField({
     super.key,
@@ -48,11 +53,16 @@ class CustomTextField extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.validator,
-    this.isNotesField = false, // Default: False, True only for Notes
+    this.isNotesField = false,
     this.onTap,
     this.labalText,
     this.labalFontWeight,
     this.borderRadius,
+    this.cursorColor,
+    this.textFieldColor,
+    this.cursorHeight,
+    this.hintWeight,
+    this.cursorWidth,
   });
 
   @override
@@ -82,7 +92,9 @@ class CustomTextField extends StatelessWidget {
             maxLength: maxLength,
             onChanged: onChange,
             controller: controller,
-            cursorColor: Colors.green,
+            cursorHeight: cursorHeight,
+            cursorWidth: cursorWidth ?? 2.0,
+            cursorColor: cursorColor ?? Colors.green,
             maxLines: isNotesField ? null : maxLines ?? 1, // Expands for Notes
             minLines: isNotesField ? 3 : 1, // Notes start with 3 lines
             obscureText: isPassword ?? false,
@@ -113,7 +125,7 @@ class CustomTextField extends StatelessWidget {
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
                 fontSize: width * 0.032,
-                fontWeight: FontWeight.w500,
+                fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
                 vertical: height * 0.013,
@@ -126,7 +138,7 @@ class CustomTextField extends StatelessWidget {
                   borderRadius ?? width * 0.04,
                 ),
                 borderSide: BorderSide(
-                  color: AppColor.textfieldColor,
+                  color: textFieldColor ?? AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),

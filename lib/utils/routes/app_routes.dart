@@ -196,7 +196,6 @@ class AppRouter {
 
       // Market Place screens
       GoRoute(
-
         name: RouteConstants.marketDashboard,
         path: AppRoutes.marketDashboard,
         pageBuilder:
@@ -209,13 +208,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, ProductDetail()),
-
+      ),
+      GoRoute(
         name: RouteConstants.chatDetails,
         path: AppRoutes.chatDetails,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, ChatDetailsScreen()),
-
       ),
     ],
   );

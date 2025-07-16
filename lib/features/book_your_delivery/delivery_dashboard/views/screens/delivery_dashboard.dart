@@ -99,7 +99,6 @@ class DeliveryDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-
                           CustomTextField(
                             onTap:
                                 () => HomeBottomSheets.showPickupBottomSheet(
@@ -112,10 +111,6 @@ class DeliveryDashboard extends StatelessWidget {
                             hintText: 'Enter Pickup Details',
                             labalText: 'Pickup',
                           ),
-                          CustomTextField(
-                            onTap:
-                                () => HomeBottomSheets.showPickupBottomSheet(
-                                  context,
 
                           Obx(() {
                             return Column(
@@ -129,7 +124,6 @@ class DeliveryDashboard extends StatelessWidget {
                                   label: 'Drop-Off',
                                   pickupDetails: null,
                                   onTap: () {},
-
                                 ),
                                 ...deliveryController.dropOffList.map((index) {
                                   return PickupDetailCard(

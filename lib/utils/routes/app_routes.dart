@@ -6,6 +6,8 @@ import 'package:seer_app/features/authentication/views/screens/forgot_pass_scree
 import 'package:seer_app/features/authentication/views/screens/login_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
+import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/home_dashboard.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/product_detail.dart';
@@ -98,6 +100,13 @@ class AppRouter {
                 _buildTransitionPage(context, state, ReviewBookingScreen()),
       ),
       GoRoute(
+        name: RouteConstants.homeReviewBooking,
+        path: AppRoutes.homeReviewBooking,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HomeReviewBookingScreen()),
+      ),
+      GoRoute(
         name: RouteConstants.forgotPass,
         path: AppRoutes.forgotPass,
         pageBuilder:
@@ -187,6 +196,7 @@ class AppRouter {
 
       // Market Place screens
       GoRoute(
+
         name: RouteConstants.marketDashboard,
         path: AppRoutes.marketDashboard,
         pageBuilder:
@@ -199,6 +209,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, ProductDetail()),
+
+        name: RouteConstants.chatDetails,
+        path: AppRoutes.chatDetails,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChatDetailsScreen()),
+
       ),
     ],
   );

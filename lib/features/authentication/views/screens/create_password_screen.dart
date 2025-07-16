@@ -78,7 +78,6 @@ class CreatePasswordScreen extends StatelessWidget {
                     color: AppColor.textBlackColor,
                     fontSize: width * 0.035,
                   ),
-                  SizedBox(height: height * 0.01),
                   Obx(
                     () => CustomTextField(
                       validator: Validator.validatePassword,
@@ -128,7 +127,6 @@ class CreatePasswordScreen extends StatelessWidget {
                     color: AppColor.textBlackColor,
                     fontSize: width * 0.035,
                   ),
-                  SizedBox(height: height * 0.01),
                   Obx(
                     () => CustomTextField(
                       validator:
@@ -171,7 +169,7 @@ class CreatePasswordScreen extends StatelessWidget {
                       fillColor: Colors.white,
                     ),
                   ),
-                  SizedBox(height: height * 0.3),
+                  SizedBox(height: height * 0.32),
 
                   ReusableButton(
                     onTap: () {
@@ -180,7 +178,7 @@ class CreatePasswordScreen extends StatelessWidget {
                       // }
                       context.pushNamed(RouteConstants.login);
                     },
-                    height: height * 0.06,
+                    height: height * 0.05,
                     borderRadius: 10.0,
                     width: width,
                     text: AppStrings.createpass,

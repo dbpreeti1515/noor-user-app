@@ -85,10 +85,8 @@ class AppStrings {
   static const String helpSupport = 'Help & Support';
   static const String feedback = 'Feedback';
   static const String howCanWeHelpYou = 'How can we help you ?';
-
-  // static const String logindescription = 'Agree with terms & conditions';
-
   static const String logindescription = 'Agree with terms & conditions';
   static const String emptyBidding =
       'Looks like no bid has been placed yet. Please create the delivery first';
+  static const String reviewBooking = 'Review Booking';
 }

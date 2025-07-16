@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 class CustomContainer extends StatelessWidget {
@@ -21,29 +22,32 @@ class CustomContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.all(10.0),
+        padding: EdgeInsets.symmetric(horizontal: mq.width * 0.05),
         height: height ?? mq.height * .075,
         decoration: BoxDecoration(
-          border: Border.all(width: 1, color: AppColor.borderColor),
-          borderRadius: BorderRadius.circular(8),
+          border: Border.all(
+            width: mq.width * 0.004,
+            color: AppColor.textfieldColor,
+          ),
+          borderRadius: BorderRadius.circular(mq.width * 0.02),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             RichText(
               text: TextSpan(
-                style: TextStyle(
-                  fontSize: mq.height * .025,
-                  fontWeight: FontWeight.bold,
+                style: GoogleFonts.montserrat(
+                  fontSize: mq.height * .021,
+                  fontWeight: FontWeight.w700,
                 ),
                 children: [
                   TextSpan(
                     text: '${title.toString()} ',
-                    style: TextStyle(color: Colors.black),
+                    style: TextStyle(color: AppColor.textColor),
                   ),
                   TextSpan(
                     text: title2.toString(),
-                    style: TextStyle(color: Colors.green),
+                    style: TextStyle(color: AppColor.greenText),
                   ),
                 ],
               ),
@@ -52,14 +56,14 @@ class CustomContainer extends StatelessWidget {
               height: mq.height * .1,
               width: mq.width * .1,
               alignment: Alignment.center,
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 color: AppColor.bgIcon,
                 shape: BoxShape.circle,
               ),
               child: Icon(
                 Icons.arrow_forward,
                 color: AppColor.textColor,
-                size: mq.width * .06,
+                size: mq.width * .05,
               ),
             ),
           ],

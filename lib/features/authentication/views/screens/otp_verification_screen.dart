@@ -47,7 +47,7 @@ class OtpVerificationScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.04),
+              SizedBox(height: height * 0.05),
               MyMontserratText(
                 text: AppStrings.otpVerification,
                 fontSize: width * 0.060,
@@ -110,7 +110,6 @@ class OtpVerificationScreen extends StatelessWidget {
                   validator: Validator.validateOtp,
                 ),
               ),
-              SizedBox(height: height * 0.01),
               Center(
                 child:
                     controller.canResendCode.value
@@ -136,14 +135,14 @@ class OtpVerificationScreen extends StatelessWidget {
                 ),
               ),
 
-              SizedBox(height: height * 0.4),
+              SizedBox(height: height * 0.38),
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
                   // if (controller.validateOtpInput()) {}Homescreen
                   context.pushNamed(RouteConstants.homescreen);
                 },
-                height: height * 0.06,
+                height: height * 0.05,
                 width: width,
                 text: AppStrings.verifyOtp,
                 backgroundColor: AppColor.primaryColor2,

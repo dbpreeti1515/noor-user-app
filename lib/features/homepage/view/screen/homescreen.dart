@@ -17,7 +17,10 @@ class Homescreen extends StatelessWidget {
       backgroundColor: AppColor.bgColor,
       appBar: TransparentAppBar(currentLocation: 'Location Not Found'),
       body: Padding(
-        padding: const EdgeInsets.all(13.0),
+        padding: EdgeInsets.symmetric(
+          horizontal: mq.width * 0.05,
+          vertical: mq.height * 0.03,
+        ),
         child: Container(
           decoration: BoxDecoration(
             image: DecorationImage(
@@ -26,7 +29,7 @@ class Homescreen extends StatelessWidget {
             ),
           ),
           child: Column(
-            spacing: 14,
+            spacing: 15,
             children: [
               CustomContainer(
                 onTap: () {
@@ -48,11 +51,11 @@ class Homescreen extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(5),
-                  color: AppColor.borderColor.withAlpha((.2 * 255).round()),
+                  borderRadius: BorderRadius.circular(mq.width * 0.04),
+                  color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
-                height: mq.height * .060,
+                height: mq.height * 0.050,
                 child: Text(
                   AppStrings.startSellingToday,
                   overflow: TextOverflow.ellipsis,

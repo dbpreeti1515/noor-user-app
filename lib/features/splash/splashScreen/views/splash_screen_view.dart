@@ -22,7 +22,7 @@ class _SplashScreenViewState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
+    // final width = MediaQuery.sizeOf(context).width;
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(

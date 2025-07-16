@@ -12,6 +12,7 @@ class MyMontserratText extends StatelessWidget {
   final TextAlign? textAlign;
   final TextDecoration? textDecoration;
   final Color? decorationColor;
+  final TextOverflow? overflow;
 
   const MyMontserratText({
     super.key,
@@ -24,6 +25,7 @@ class MyMontserratText extends StatelessWidget {
     this.textAlign,
     this.textDecoration,
     this.decorationColor,
+    this.overflow,
   });
 
   @override
@@ -43,7 +45,7 @@ class MyMontserratText extends StatelessWidget {
       ),
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 2,
-      overflow: TextOverflow.ellipsis,
+      overflow: overflow ?? TextOverflow.ellipsis,
     );
   }
 }

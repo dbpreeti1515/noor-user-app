@@ -41,7 +41,10 @@ class MyProfileScreen extends StatelessWidget {
                       child: SvgPicture.asset(
                         AppSvg.profileLogo,
                         fit: BoxFit.cover,
-                        color: AppColor.primaryColor2,
+                        colorFilter: ColorFilter.mode(
+                          AppColor.primaryColor2,
+                          BlendMode.srcIn,
+                        ),
                         height: height * 0.1,
                         width: width * 0.22,
                       ),

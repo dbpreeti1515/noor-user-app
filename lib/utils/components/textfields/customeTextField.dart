@@ -29,7 +29,15 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validation;
   final FontWeight? labalFontWeight;
   final double? borderRadius;
+
+  final Color? textFieldColor;
+  final Color? cursorColor;
+  final double? cursorHeight;
+  final FontWeight? hintWeight;
+  final double? cursorWidth;
+
   final double? contentPadding;
+
 
   const CustomTextField({
     super.key,
@@ -51,12 +59,20 @@ class CustomTextField extends StatelessWidget {
     this.prefixIcon,
     this.suffixIcon,
     this.validator,
-    this.isNotesField = false, // Default: False, True only for Notes
+    this.isNotesField = false,
     this.onTap,
     this.labalText,
     this.labalFontWeight,
     this.borderRadius,
+
+    this.cursorColor,
+    this.textFieldColor,
+    this.cursorHeight,
+    this.hintWeight,
+    this.cursorWidth,
+
     this.contentPadding,
+
   });
 
   @override
@@ -70,9 +86,9 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: width * .035,
+              fontSize: width * .033,
               fontWeight: labalFontWeight ?? FontWeight.normal,
-              color: AppColor.textColor,
+              color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
         SizedBox(height: height * .01),
@@ -86,7 +102,9 @@ class CustomTextField extends StatelessWidget {
             maxLength: maxLength,
             onChanged: onChange,
             controller: controller,
-            cursorColor: Colors.green,
+            cursorHeight: cursorHeight,
+            cursorWidth: cursorWidth ?? 2.0,
+            cursorColor: cursorColor ?? Colors.green,
             maxLines: isNotesField ? null : maxLines ?? 1, // Expands for Notes
             minLines: isNotesField ? 3 : 1, // Notes start with 3 lines
             obscureText: isPassword ?? false,
@@ -116,8 +134,10 @@ class CustomTextField extends StatelessWidget {
               hintText: hintText,
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
-                fontSize: width * 0.04,
-                fontWeight: FontWeight.w500,
+
+                fontSize: width * 0.032,
+                fontWeight: hintWeight ?? FontWeight.w500,
+
               ),
               contentPadding: EdgeInsets.symmetric(
                 vertical: contentPadding ?? height * 0.013,
@@ -130,7 +150,7 @@ class CustomTextField extends StatelessWidget {
                   borderRadius ?? width * 0.04,
                 ),
                 borderSide: BorderSide(
-                  color: AppColor.textfieldColor,
+                  color: textFieldColor ?? AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),

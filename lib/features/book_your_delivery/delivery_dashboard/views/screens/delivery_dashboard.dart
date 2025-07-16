@@ -8,6 +8,9 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/wi
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
+
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
+
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -96,6 +99,24 @@ class DeliveryDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
+
+                          CustomTextField(
+                            onTap:
+                                () => HomeBottomSheets.showPickupBottomSheet(
+                                  context,
+                                ),
+                            prefixIcon: Padding(
+                              padding: const EdgeInsets.all(10.0),
+                              child: SvgPicture.asset(AppSvg.shipping),
+                            ),
+                            hintText: 'Enter Pickup Details',
+                            labalText: 'Pickup',
+                          ),
+                          CustomTextField(
+                            onTap:
+                                () => HomeBottomSheets.showPickupBottomSheet(
+                                  context,
+
                           Obx(() {
                             return Column(
                               children: [
@@ -108,6 +129,7 @@ class DeliveryDashboard extends StatelessWidget {
                                   label: 'Drop-Off',
                                   pickupDetails: null,
                                   onTap: () {},
+
                                 ),
                                 ...deliveryController.dropOffList.map((index) {
                                   return PickupDetailCard(

@@ -23,16 +23,22 @@ class ProductDetail extends StatelessWidget {
         alignment: Alignment.center,
         height: mq.height * .08,
         decoration: BoxDecoration(
+          border: Border.all(
+            width: mq.width * .0005,
+            color: AppColor.borderColor,
+          ),
           borderRadius: BorderRadius.only(
             topLeft: Radius.circular(mq.width * .05),
             topRight: Radius.circular(mq.width * .05),
           ),
         ),
+
         child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             Column(
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 MyMontserratText(
                   text: 'Total Price',
@@ -42,13 +48,21 @@ class ProductDetail extends StatelessWidget {
                   fontWeight: FontWeight.w600,
                 ),
                 MyMontserratText(
-                  text: '\$100.00',
+                  text: '\$120.00',
                   fontSize: mq.width * .046,
                   maxLines: 1,
                   color: AppColor.textColor,
                   fontWeight: FontWeight.w600,
                 ),
               ],
+            ),
+            ReusableButton(
+              onTap: () {},
+              height: mq.width * .12,
+              width: mq.width * .56,
+              text: 'Buy Now',
+              backgroundColor: AppColor.greenText,
+              textColor: AppColor.white,
             ),
           ],
         ),
@@ -62,7 +76,6 @@ class ProductDetail extends StatelessWidget {
               SizedBox(height: mq.width * .1),
               Stack(
                 children: [
-                  // Image (background)
                   SizedBox(
                     height: mq.width * .99,
                     child: PageView.builder(

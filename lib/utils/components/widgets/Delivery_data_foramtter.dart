@@ -44,7 +44,7 @@ class DeliveryDataForamtter extends StatelessWidget {
               fontWeight: FontWeight.normal,
               fontSize: mq.width * .027,
             ),
-            SizedBox(height: mq.height * .015),
+            SizedBox(height: mq.height * .01),
             MyMontserratText(
               text: dateTitle ?? '',
               color: AppColor.textColor,
@@ -74,7 +74,7 @@ class DeliveryDataForamtter extends StatelessWidget {
               fontWeight: FontWeight.normal,
               fontSize: mq.width * .027,
             ),
-            SizedBox(height: mq.height * .015),
+            SizedBox(height: mq.height * .01),
             MyMontserratText(
               text: timeTitle ?? '',
               color: AppColor.textColor,

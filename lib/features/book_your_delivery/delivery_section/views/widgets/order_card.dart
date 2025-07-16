@@ -147,7 +147,7 @@ class OrderCard extends StatelessWidget {
                           ],
                         ),
 
-                        SizedBox(height: mq.height * .02),
+                        SizedBox(height: mq.height * .01),
 
                         // Drop-Off Section
                         Row(

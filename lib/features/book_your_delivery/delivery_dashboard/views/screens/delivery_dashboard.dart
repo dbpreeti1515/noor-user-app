@@ -49,6 +49,9 @@ class DeliveryDashboard extends StatelessWidget {
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
       appBar: TransparentAppBar(
+        onTap: () {
+          context.pushNamed(RouteConstants.profile);
+        },
         profileIcon: false,
         showLocationIcon: false,
         title: 'Abdullah Noor',
@@ -99,19 +102,18 @@ class DeliveryDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          CustomTextField(
-                            onTap:
-                                () => HomeBottomSheets.showPickupBottomSheet(
-                                  context,
-                                ),
-                            prefixIcon: Padding(
-                              padding: const EdgeInsets.all(10.0),
-                              child: SvgPicture.asset(AppSvg.shipping),
-                            ),
-                            hintText: 'Enter Pickup Details',
-                            labalText: 'Pickup',
-                          ),
-
+                          // CustomTextField(
+                          //   onTap:
+                          //       () => HomeBottomSheets.showPickupBottomSheet(
+                          //         context,
+                          //       ),
+                          //   prefixIcon: Padding(
+                          //     padding: const EdgeInsets.all(10.0),
+                          //     child: SvgPicture.asset(AppSvg.shipping),
+                          //   ),
+                          //   hintText: 'Enter Pickup Details',
+                          //   labalText: 'Pickup',
+                          // ),
                           Obx(() {
                             return Column(
                               children: [

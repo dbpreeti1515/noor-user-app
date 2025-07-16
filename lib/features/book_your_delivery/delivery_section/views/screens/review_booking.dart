@@ -21,8 +21,8 @@ class ReviewBookingScreen extends StatelessWidget {
     var mq = MediaQuery.of(context).size;
 
     var controller = ReviewBookingScreenController(
-      pickupValue: 0, // 1 for pickup and 0 for loading
-      dropOffValue: 0, // 1 for drop off and 0 for pending
+      pickupValue: 1, // 1 for pickup and 0 for loading
+      dropOffValue: 1, // 1 for drop off and 0 for pending
     );
 
     return Scaffold(
@@ -162,7 +162,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              SizedBox(height: mq.width * .015),
+                              SizedBox(height: mq.width * .01),
                               MyMontserratText(
                                 text:
                                     '2972 Westheimer Rd. Santa Ana, Illinois 85486',
@@ -171,7 +171,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                 maxLines: 1,
                                 fontSize: mq.width * .027,
                               ),
-                              SizedBox(height: mq.height * .005),
+                              SizedBox(height: mq.height * .001),
                               SizedBox(
                                 width: mq.width * .62,
                                 child: DeliveryDataForamtter(
@@ -235,7 +235,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                 maxLines: 1,
                                 fontSize: mq.width * .027,
                               ),
-                              SizedBox(height: mq.height * .005),
+                              // SizedBox(height: mq.height * .01),
                               SizedBox(
                                 width: mq.width * .62,
                                 child: DeliveryDataForamtter(
@@ -255,7 +255,7 @@ class ReviewBookingScreen extends StatelessWidget {
                       ],
                     ),
 
-                    SizedBox(height: mq.height * .020),
+                    SizedBox(height: mq.height * .01),
 
                     // Product Description
                     Align(
@@ -267,7 +267,6 @@ class ReviewBookingScreen extends StatelessWidget {
                         fontWeight: FontWeight.w600,
                       ),
                     ),
-                    SizedBox(height: mq.width * .01),
                     MyMontserratText(
                       text:
                           "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",

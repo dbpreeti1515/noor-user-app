@@ -248,19 +248,21 @@ class HomeReviewBookingScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: 16.0,
-          vertical: height * 0.03,
-        ),
-        child: ReusableButton2(
-          onTap: () {},
-          height: height * .05,
-          width: width * 1,
-          text: 'Create Bid',
-          isEnable: true,
-          textColor: AppColor.bgColor,
-          borderRadius: 10,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: 16.0,
+            // vertical: height * 0.03,
+          ),
+          child: ReusableButton2(
+            onTap: () {},
+            height: height * .05,
+            width: width * 1,
+            text: 'Create Bid',
+            isEnable: true,
+            textColor: AppColor.bgColor,
+            borderRadius: 10,
+          ),
         ),
       ),
     );

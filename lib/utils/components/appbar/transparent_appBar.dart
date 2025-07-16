@@ -16,6 +16,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   final void Function()? profileTap;
   final bool showLocationIcon;
   final Color? textColor;
+  final void Function()? onTap;
 
   const TransparentAppBar({
     super.key,
@@ -30,6 +31,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.showLocationIcon = true,
     this.title = 'Your Location',
     this.textColor,
+    this.onTap,
   });
 
   @override
@@ -69,9 +71,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 SizedBox(width: mq.width * 0.01),
                 Expanded(
                   child: InkWell(
-                    onTap: () {
-                      // Change location logic here
-                    },
+                    onTap: onTap,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.spaceAround,

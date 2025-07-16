@@ -37,7 +37,7 @@ class ProductCard extends StatelessWidget {
             Container(
               alignment: Alignment.center,
               width: mq.width * .28,
-              height: mq.width * .26,
+              height: mq.width * .20,
               padding: EdgeInsets.all(mq.width * .02),
               decoration: BoxDecoration(
                 color: AppColor.containerColor2.withAlpha((.05 * 255).round()),

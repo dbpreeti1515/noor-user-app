@@ -26,45 +26,47 @@ class ChatDetailsScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: Padding(
-        padding: EdgeInsets.only(
-          bottom: MediaQuery.of(context).viewInsets.bottom + height * 0.015,
-          left: width * 0.04,
-          right: width * 0.04,
-        ),
-        child: Row(
-          children: [
-            Expanded(
-              child: Container(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.04),
-                decoration: BoxDecoration(
-                  color: AppColor.textfieldColor.withOpacity(0.1),
-                  borderRadius: BorderRadius.circular(30),
-                ),
-                child: TextField(
-                  style: TextStyle(
-                    fontSize: width * 0.035,
-                    color: AppColor.textBlackColor,
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.only(
+            bottom: MediaQuery.of(context).viewInsets.bottom + height * 0.015,
+            left: width * 0.04,
+            right: width * 0.04,
+          ),
+          child: Row(
+            children: [
+              Expanded(
+                child: Container(
+                  padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                  decoration: BoxDecoration(
+                    color: AppColor.textfieldColor.withOpacity(0.1),
+                    borderRadius: BorderRadius.circular(30),
                   ),
-                  decoration: InputDecoration(
-                    hintText: 'Write your message here...',
-                    border: InputBorder.none,
-                    hintStyle: TextStyle(
-                      color: Colors.grey,
+                  child: TextField(
+                    style: TextStyle(
                       fontSize: width * 0.035,
+                      color: AppColor.textBlackColor,
                     ),
+                    decoration: InputDecoration(
+                      hintText: 'Write your message here...',
+                      border: InputBorder.none,
+                      hintStyle: TextStyle(
+                        color: Colors.grey,
+                        fontSize: width * 0.035,
+                      ),
+                    ),
+                    cursorColor: AppColor.greenText,
                   ),
-                  cursorColor: AppColor.greenText,
                 ),
               ),
-            ),
-            SizedBox(width: width * 0.03),
-            CircleAvatar(
-              backgroundColor: AppColor.greenText,
-              radius: width * 0.06,
-              child: Icon(Icons.send, color: Colors.white, size: 20),
-            ),
-          ],
+              SizedBox(width: width * 0.03),
+              CircleAvatar(
+                backgroundColor: AppColor.greenText,
+                radius: width * 0.06,
+                child: Icon(Icons.send, color: Colors.white, size: 20),
+              ),
+            ],
+          ),
         ),
       ),
     );

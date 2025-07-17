@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/home_dashboard_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/categories_items.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
@@ -13,14 +13,15 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class HomeDashboard extends StatelessWidget {
-  const HomeDashboard({super.key});
+class MarketDashboard extends StatelessWidget {
+  const MarketDashboard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final productController = Get.put(HomeDashboardController());
+    final productController = Get.put(MarketDashboardController());
     var mq = MediaQuery.of(context).size;
     return Scaffold(
+      backgroundColor: AppColor.white,
       appBar: TransparentAppBar(
         currentLocation: 'Location Not Found',
         iconColor: AppColor.greenText,

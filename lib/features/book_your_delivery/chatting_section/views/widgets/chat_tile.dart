@@ -25,7 +25,7 @@ class ChatTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: mq.width * .02),
+        padding: EdgeInsets.symmetric(horizontal: mq.width * .03),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
@@ -13,16 +13,17 @@ class PrivacyPolicyScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      appBar: SimpleAppbar(
+        title: AppStrings.privacyPolicy,
+        onTap: () {
+          context.pop();
+        },
+        leadingIcon: Icon(Icons.arrow_back),
+      ),
       backgroundColor: AppColor.primaryColor1,
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.privacyPolicy,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
             SizedBox(height: height * 0.03),
             Padding(
               padding: EdgeInsets.symmetric(

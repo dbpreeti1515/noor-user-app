@@ -31,7 +31,7 @@ class AppStrings {
       "Start booking reliable deliveries in just a few taps.";
   static const String agreeWith = 'Agree with';
   static const String termsAndConditions = 'Terms & Conditions';
-  static const String iAlreadyHaveAnAccount = 'I already have an account?';
+  static const String iAlreadyHaveAnAccount = 'I already have an account ';
 
   // Nutrition Screen Strings
   static const String nutritionHeading = 'Eat Smart, Drink Smart';

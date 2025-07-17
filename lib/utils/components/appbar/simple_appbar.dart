@@ -21,13 +21,14 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
 
     return AppBar(
       leadingWidth: leadingWidth ?? mq.width * .03,
+      toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: false,
       title: Row(
         children: [
           leadingIcon != null
               ? InkWell(onTap: onTap, child: leadingIcon)
               : SizedBox.shrink(),
-          SizedBox(width: mq.width * .02),
+          SizedBox(width: mq.width * .03),
           MyMontserratText(
             text: title.toString(),
             color: AppColor.textBlackColor,
@@ -49,5 +50,11 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight + 3);
+  // Size get preferredSize =>  Size.fromHeight(kToolbarHeight + 6);
+  Size get preferredSize {
+    final screenHeight =
+        WidgetsBinding.instance.window.physicalSize.height /
+        WidgetsBinding.instance.window.devicePixelRatio;
+    return Size.fromHeight(screenHeight * 0.08);
+  }
 }

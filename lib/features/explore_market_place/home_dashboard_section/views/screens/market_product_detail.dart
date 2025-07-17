@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/product_detail_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/key_points.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/seller_card.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
@@ -10,13 +10,13 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
-class ProductDetail extends StatelessWidget {
-  const ProductDetail({super.key});
+class MarketProductDetail extends StatelessWidget {
+  const MarketProductDetail({super.key});
 
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
-    final controller = Get.put(ProductDetailController());
+    final controller = Get.put(MarketProductDetailController());
 
     return Scaffold(
       bottomNavigationBar: Container(

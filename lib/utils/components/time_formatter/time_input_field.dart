@@ -6,7 +6,8 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 
 class TimeInputField extends StatelessWidget {
   final String title;
-  const TimeInputField({super.key, required this.title});
+  TimeInputField({super.key, required this.title, this.controller});
+  final TextEditingController? controller;
 
   @override
   Widget build(BuildContext context) {
@@ -18,8 +19,8 @@ class TimeInputField extends StatelessWidget {
       children: [
         MyMontserratText(
           text: title,
-          fontSize: mq.width * .04,
-          fontWeight: FontWeight.normal,
+          fontSize: mq.width * .03,
+          fontWeight: FontWeight.w600,
           color: AppColor.textColor,
         ),
         const SizedBox(height: 10),
@@ -42,11 +43,11 @@ class TimeInputField extends StatelessWidget {
                     color: AppColor.borderColor,
                   ),
                   SizedBox(width: mq.width * .01),
-                  controller.formattedTime.isEmpty
+                  controller.selectedTime.value == null
                       ? MyMontserratText(
                         text: "12:00 PM",
                         fontSize: mq.width * .035,
-                        fontWeight: FontWeight.normal,
+                        fontWeight: FontWeight.w500,
                         color: AppColor.borderColor,
                       )
                       : MyMontserratText(

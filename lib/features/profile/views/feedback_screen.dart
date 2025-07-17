@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -19,15 +19,16 @@ class FeedbackScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      appBar: SimpleAppbar(
+        title: AppStrings.feedback,
+        onTap: () {
+          context.pop();
+        },
+        leadingIcon: Icon(Icons.arrow_back),
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.feedback,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: width * 0.05,

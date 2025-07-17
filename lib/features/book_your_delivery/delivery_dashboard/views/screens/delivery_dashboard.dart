@@ -102,36 +102,36 @@ class DeliveryDashboard extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // CustomTextField(
-                          //   onTap:
-                          //       () => HomeBottomSheets.showPickupBottomSheet(
-                          //         context,
-                          //       ),
-                          //   prefixIcon: Padding(
-                          //     padding: const EdgeInsets.all(10.0),
-                          //     child: SvgPicture.asset(AppSvg.shipping),
-                          //   ),
-                          //   hintText: 'Enter Pickup Details',
-                          //   labalText: 'Pickup',
-                          // ),
                           Obx(() {
                             return Column(
                               children: [
                                 PickupDetailCard(
                                   label: 'Pickup',
                                   pickupDetails: null,
-                                  onTap: () {},
+                                  onTap:
+                                      () =>
+                                          HomeBottomSheets.showPickupBottomSheet(
+                                            context,
+                                          ),
                                 ),
                                 PickupDetailCard(
                                   label: 'Drop-Off',
                                   pickupDetails: null,
-                                  onTap: () {},
+                                  onTap:
+                                      () =>
+                                          HomeBottomSheets.showPickupBottomSheet(
+                                            context,
+                                          ),
                                 ),
                                 ...deliveryController.dropOffList.map((index) {
                                   return PickupDetailCard(
                                     label: 'Drop-Off',
                                     pickupDetails: null,
-                                    onTap: () {},
+                                    onTap:
+                                        () =>
+                                            HomeBottomSheets.showPickupBottomSheet(
+                                              context,
+                                            ),
                                     showRemoveIcon: true,
                                     onRemove: () {
                                       deliveryController.removeDropOff(index);

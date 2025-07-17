@@ -35,6 +35,7 @@ class OnboardingScreen extends StatelessWidget {
         ),
         child: Obx(
           () => Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Expanded(
                 child: PageView.builder(
@@ -118,6 +119,7 @@ class OnboardingInfo extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyMontserratText(
+                textAlign: TextAlign.start,
                 text: title,
                 fontSize: width * 0.065,
                 fontWeight: FontWeight.w500,

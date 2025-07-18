@@ -23,16 +23,21 @@ class HomeBottomSheets {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: const RoundedRectangleBorder(
+      shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
+        final width = MediaQuery.sizeOf(context).width;
+        final height = MediaQuery.sizeOf(context).height;
         return Padding(
           padding: MediaQuery.of(context).viewInsets,
           child: StatefulBuilder(
             builder: (context, setState) {
               return Padding(
-                padding: const EdgeInsets.all(8.0),
+                padding: EdgeInsets.symmetric(
+                  horizontal: mq.width * .05,
+                  vertical: mq.height * .02,
+                ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
@@ -94,6 +99,7 @@ class HomeBottomSheets {
                       labalText: "Sender's name",
                       controller: nameCtrl,
                     ),
+
                     CustomTextField(
                       hintText: "Enter Sender's Phone number",
                       labalText: "Sender's Phone number",
@@ -104,7 +110,7 @@ class HomeBottomSheets {
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [
                         SizedBox(
-                          width: mq.width * 0.45,
+                          width: mq.width * 0.42,
                           child: DateInputField(
                             hintText: 'DD/MM/YYYY',
                             title: 'Date',
@@ -112,7 +118,7 @@ class HomeBottomSheets {
                         ),
                         SizedBox(width: mq.width * 0.02),
                         SizedBox(
-                          width: mq.width * 0.45,
+                          width: mq.width * 0.42,
                           child: TimeInputField(title: 'Time'),
                         ),
                       ],

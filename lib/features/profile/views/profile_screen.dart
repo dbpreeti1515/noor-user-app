@@ -9,7 +9,7 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({Key? key}) : super(key: key);
+  const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

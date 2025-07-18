@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/textButton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
@@ -17,15 +18,16 @@ class HelpSupportScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      appBar: SimpleAppbar(
+        title: AppStrings.helpSupport,
+        onTap: () {
+          context.pop();
+        },
+        leadingIcon: Icon(Icons.arrow_back),
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.helpSupport,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
             SizedBox(height: height * 0.02),
             SvgPicture.asset(
               AppSvg.helpSupportImage,

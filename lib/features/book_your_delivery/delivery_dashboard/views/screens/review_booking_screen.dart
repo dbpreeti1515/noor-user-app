@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/review_booking_controller.dart';
-import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
@@ -22,17 +22,18 @@ class HomeReviewBookingScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
+      appBar: SimpleAppbar(
+        title: AppStrings.reviewBooking,
+        leadingWidth: width * .05,
+        leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: width * .055),
+        onTap: () {
+          context.pop();
+        },
+      ),
 
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.reviewBooking,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
-
             Padding(
               padding: EdgeInsets.symmetric(horizontal: width * 0.05),
               child: Column(

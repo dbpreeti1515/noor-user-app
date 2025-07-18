@@ -38,7 +38,6 @@ class CustomTextField extends StatelessWidget {
 
   final double? contentPadding;
 
-
   const CustomTextField({
     super.key,
     this.validation,
@@ -72,7 +71,6 @@ class CustomTextField extends StatelessWidget {
     this.cursorWidth,
 
     this.contentPadding,
-
   });
 
   @override
@@ -87,7 +85,7 @@ class CustomTextField extends StatelessWidget {
             ? MyMontserratText(
               text: labalText ?? '',
               fontSize: width * .033,
-              fontWeight: labalFontWeight ?? FontWeight.normal,
+              fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
@@ -135,9 +133,8 @@ class CustomTextField extends StatelessWidget {
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
 
-                fontSize: width * 0.032,
+                fontSize: width * 0.040,
                 fontWeight: hintWeight ?? FontWeight.w500,
-
               ),
               contentPadding: EdgeInsets.symmetric(
                 vertical: contentPadding ?? height * 0.013,

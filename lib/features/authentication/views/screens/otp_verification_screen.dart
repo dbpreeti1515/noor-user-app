@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +14,7 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class OtpVerificationScreen extends StatelessWidget {
-  OtpVerificationScreen({Key? key}) : super(key: key);
+  OtpVerificationScreen({super.key});
   final OtpVerificationController controller = Get.put(
     OtpVerificationController(),
   );
@@ -21,6 +22,14 @@ class OtpVerificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
+    //-----------this line for an appbar colour----------------
+    SystemChrome.setSystemUIOverlayStyle(
+      SystemUiOverlayStyle(
+        statusBarColor: Colors.transparent,
+        statusBarIconBrightness: Brightness.dark,
+        statusBarBrightness: Brightness.light,
+      ),
+    );
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
@@ -68,11 +77,11 @@ class OtpVerificationScreen extends StatelessWidget {
                 () => PinCodeTextField(
                   appContext: context,
                   length: 4,
-                  controller: controller.otpController,
+                  // controller: controller.otpController,
                   onChanged: (value) {
-                    if (controller.hasError.value) {
-                      controller.hasError.value = false;
-                    }
+                    // if (controller.hasError.value) {
+                    //   controller.hasError.value = false;
+                    // }
                   },
                   keyboardType: TextInputType.number,
                   textStyle: TextStyle(

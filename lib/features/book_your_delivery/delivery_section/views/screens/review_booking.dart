@@ -37,7 +37,7 @@ class ReviewBookingScreen extends StatelessWidget {
       body: Column(
         children: [
           SizedBox(
-            height: mq.height * 0.63,
+            height: mq.height * 0.64,
             child: Card(
               elevation: mq.width * .0001,
               child: Padding(
@@ -191,7 +191,7 @@ class ReviewBookingScreen extends StatelessWidget {
                       ],
                     ),
 
-                    SizedBox(height: mq.height * .02),
+                    SizedBox(height: mq.height * .01),
 
                     // Drop-Off Info
                     Row(
@@ -297,7 +297,8 @@ class ReviewBookingScreen extends StatelessWidget {
                 )
                 : SizedBox.shrink();
           }),
-          Spacer(),
+          // Spacer(),
+          SizedBox(height: mq.width * .05),
           Padding(
             padding: EdgeInsets.all(mq.width * .05),
             child: ReusableButton2(

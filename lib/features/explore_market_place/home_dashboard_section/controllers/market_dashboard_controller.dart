@@ -1,6 +1,6 @@
 import 'package:get/state_manager.dart';
 
-class HomeDashboardController extends GetxController {
+class MarketDashboardController extends GetxController {
   var productList =
       <Map<String, String>>[
         {

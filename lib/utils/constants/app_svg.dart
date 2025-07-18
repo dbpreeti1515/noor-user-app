@@ -78,5 +78,6 @@ class AppSvg {
   static const String crossIcon2 = 'assets/svgs/cross_Icon2.svg';
   static const String dropIcon = 'assets/svgs/drop_Icon.svg';
   static const String pickupIcon = 'assets/svgs/pickup_Icon.svg';
+  static const String noProfile = 'assets/svgs/No_Profile.svg';
 
 }

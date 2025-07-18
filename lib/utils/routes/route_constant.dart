@@ -23,17 +23,18 @@ class RouteConstants {
   static const String notification = 'notification_screen';
   static const String helpSupport = 'help_support_screen';
   static const String feedback = 'feedback_screen';
-
-  static const String marketDashboard = 'market_place_dashboard';
-  static const String productDetail = 'product_detail';
-
   static const String homeReviewBooking = 'review_booking_screen';
   static const String chatDetails = 'chat_details_screen';
 
+  //-----------------------------------------market side -----------------------
+  static const String marketDashboard = 'market_dashboard';
+  static const String productDetail = 'market_product_detail';
+  static const String marketCategory = 'market_category_screen';
+  static const String marketChatting = 'market_chatting_screen';
 }
 
 class AppRoutes {
-  //------------------------------------------ reuben----------------------------------------
+  //------------------------------------------ delivery side ---------------------------
   static const String initialRoute = '/';
   static const String onboarding = '/onboarding';
 
@@ -57,11 +58,12 @@ class AppRoutes {
   static const String notification = '/notification';
   static const String helpSupport = '/help_support';
   static const String feedback = '/feedback';
-
-  static const String marketDashboard = '/market_place_dashboard';
-  static const String productDetail = '/product_detail';
-
   static const String homeReviewBooking = '/review_booking_screen';
   static const String chatDetails = '/chat_details_screen';
 
+  //-------------------------market side------------------------
+  static const String marketDashboard = '/market_dashboard';
+  static const String productDetail = '/market_product_detail';
+  static const String marketCategory = '/market_category_screen';
+  static const String marketChatting = '/market_chatting_screen';
 }

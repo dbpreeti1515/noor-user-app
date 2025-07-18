@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/textButton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
@@ -21,32 +21,28 @@ class MyProfileScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      backgroundColor: AppColor.bgColor,
+      appBar: SimpleAppbar(
+        title: 'My Profile',
+        onTap: () {
+          context.pop();
+        },
+        leadingIcon: Icon(Icons.arrow_back),
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.myProfile,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
             SizedBox(height: height * 0.03),
             Center(
               child: Stack(
                 children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(50),
-                    child: GestureDetector(
-                      onTap: () {},
+                  GestureDetector(
+                    onTap: () {},
+                    child: CircleAvatar(
+                      radius: 50,
                       child: SvgPicture.asset(
-                        AppSvg.profileLogo,
+                        AppSvg.noProfile,
                         fit: BoxFit.cover,
-                        colorFilter: ColorFilter.mode(
-                          AppColor.primaryColor2,
-                          BlendMode.srcIn,
-                        ),
-                        height: height * 0.1,
-                        width: width * 0.22,
                       ),
                     ),
                   ),
@@ -87,7 +83,7 @@ class MyProfileScreen extends StatelessWidget {
                     color: AppColor.black,
                     fontSize: width * 0.040,
                   ),
-                  SizedBox(height: height * 0.01),
+
                   Obx(
                     () => CustomTextField(
                       controller: controller.nameController,
@@ -119,7 +115,6 @@ class MyProfileScreen extends StatelessWidget {
                     color: AppColor.black,
                     fontSize: width * 0.040,
                   ),
-                  SizedBox(height: height * 0.01),
                   Obx(
                     () => CustomTextField(
                       controller: controller.phoneController,
@@ -149,7 +144,6 @@ class MyProfileScreen extends StatelessWidget {
                     color: AppColor.black,
                     fontSize: width * 0.040,
                   ),
-                  SizedBox(height: height * 0.01),
                   Obx(
                     () => CustomTextField(
                       controller: controller.emailController,

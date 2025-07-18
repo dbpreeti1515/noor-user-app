@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/features/profile/controller/notifcation_screen_controller.dart';
 
 class NotificationScreen extends StatelessWidget {
-  NotificationScreen({Key? key}) : super(key: key);
+  NotificationScreen({super.key});
   final NotificationScreenController controller = Get.put(
     NotificationScreenController(),
   );
@@ -18,15 +18,16 @@ class NotificationScreen extends StatelessWidget {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      appBar: SimpleAppbar(
+        title: AppStrings.notification,
+        onTap: () {
+          context.pop();
+        },
+        leadingIcon: Icon(Icons.arrow_back),
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.notification,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
             SizedBox(height: height * 0.03),
 
             Obx(

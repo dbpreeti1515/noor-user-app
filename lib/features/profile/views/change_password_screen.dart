@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/profile/controller/change_password_controller.dart';
-import 'package:seer_app/utils/components/appbar/custom_app_bar.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/textButton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
@@ -18,20 +18,23 @@ class ChangePasswordScreen extends StatelessWidget {
   );
   final _formKey = GlobalKey<FormState>();
 
+  ChangePasswordScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
+      appBar: SimpleAppbar(
+        title: AppStrings.changePassword,
+        onTap: () {
+          context.pop();
+        },
+        leadingIcon: Icon(Icons.arrow_back),
+      ),
       body: SingleChildScrollView(
         child: Column(
           children: [
-            CustomAppBar(
-              title: AppStrings.changePassword,
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
-            ),
             SizedBox(height: height * 0.03),
             Padding(
               padding: EdgeInsets.symmetric(
@@ -50,7 +53,6 @@ class ChangePasswordScreen extends StatelessWidget {
                       color: AppColor.textBlackColor,
                       fontSize: width * 0.035,
                     ),
-                    SizedBox(height: height * 0.01),
                     Obx(
                       () => CustomTextField(
                         validator: Validator.validatePassword,
@@ -97,7 +99,6 @@ class ChangePasswordScreen extends StatelessWidget {
                       color: AppColor.textBlackColor,
                       fontSize: width * 0.035,
                     ),
-                    SizedBox(height: height * 0.01),
                     Obx(
                       () => CustomTextField(
                         validator: Validator.validatePassword,
@@ -141,10 +142,9 @@ class ChangePasswordScreen extends StatelessWidget {
                       textAlign: TextAlign.center,
                       text: AppStrings.confirmpassword,
                       fontWeight: FontWeight.w600,
-                      color: AppColor.black,
-                      fontSize: width * 0.040,
+                      color: AppColor.textBlackColor,
+                      fontSize: width * 0.035,
                     ),
-                    SizedBox(height: height * 0.01),
                     Obx(
                       () => CustomTextField(
                         controller: controller.confirmPasswordController,

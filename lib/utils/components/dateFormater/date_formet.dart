@@ -9,6 +9,7 @@ class DateInputField extends StatelessWidget {
   final String title;
   final double? width;
   final String? Function(String?)? validator;
+  final TextEditingController? controller;
 
   DateInputField({
     super.key,
@@ -16,6 +17,7 @@ class DateInputField extends StatelessWidget {
     required this.title,
     this.width,
     this.validator,
+    this.controller,
   });
 
   final DateInputController dateController = Get.put(DateInputController());
@@ -30,8 +32,8 @@ class DateInputField extends StatelessWidget {
       children: [
         MyMontserratText(
           text: title,
-          fontSize: mq.width * .04,
-          fontWeight: FontWeight.normal,
+          fontSize: mq.width * .03,
+          fontWeight: FontWeight.w600,
           color: AppColor.textBlackColor,
         ),
 
@@ -46,14 +48,18 @@ class DateInputField extends StatelessWidget {
               border: Border.all(color: AppColor.borderColor, width: 1.5),
             ),
             child: TextFormField(
-              controller: dateController.textEditingController,
+              controller: controller ?? dateController.textEditingController,
               focusNode: focusNode,
               validator: validator,
               keyboardType: TextInputType.number,
               onChanged: (value) => dateController.formatDate(value),
               decoration: InputDecoration(
                 hintText: hintText,
-                hintStyle: const TextStyle(color: Colors.grey, fontSize: 14),
+                hintStyle: const TextStyle(
+                  color: Colors.grey,
+                  fontSize: 14,
+                  fontWeight: FontWeight.w500,
+                ),
                 border: InputBorder.none,
                 contentPadding: const EdgeInsets.symmetric(
                   horizontal: 16,

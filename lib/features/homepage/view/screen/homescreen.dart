@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -13,6 +17,7 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mq = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: TransparentAppBar(currentLocation: 'Location Not Found'),
@@ -34,6 +39,8 @@ class Homescreen extends StatelessWidget {
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.bottomBar);
+                  // Get.find<BottomBarController>().changeSection(0); // Delivery
+                  // GoRouter.of(context).go(RouteConstants.bottomBar);
                 },
                 title: AppStrings.bookYour,
                 title2: AppStrings.delivery,
@@ -42,6 +49,10 @@ class Homescreen extends StatelessWidget {
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.marketDashboard);
+                  // Get.find<BottomBarController>().changeSection(
+                  //   1,
+                  // ); // Marketplace
+                  // GoRouter.of(context).go(RouteConstants.bottomBar);
                 },
                 title: AppStrings.explore,
                 title2: AppStrings.marketPlace,

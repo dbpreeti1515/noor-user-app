@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class ProductDetailController extends GetxController {
+class MarketProductDetailController extends GetxController {
   final PageController pageController = PageController();
   RxInt currentIndex = 0.obs;
 

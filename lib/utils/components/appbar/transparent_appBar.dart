@@ -46,7 +46,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(height: mq.height * 0.06),
+            SizedBox(height: mq.height * 0.05),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -68,7 +68,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                       ),
                     ),
 
-                SizedBox(width: mq.width * 0.01),
+                SizedBox(width: mq.width * 0.02),
                 Expanded(
                   child: InkWell(
                     onTap: onTap,

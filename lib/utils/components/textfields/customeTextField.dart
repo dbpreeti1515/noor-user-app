@@ -8,6 +8,7 @@ import '../../constants/app_colors.dart';
 class CustomTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String hintText;
+  final double? hintSize;
   final TextStyle? textStyle;
   final Color? hintTextColor;
   final Color? fillColor;
@@ -71,6 +72,7 @@ class CustomTextField extends StatelessWidget {
     this.cursorWidth,
 
     this.contentPadding,
+    this.hintSize,
   });
 
   @override
@@ -133,7 +135,7 @@ class CustomTextField extends StatelessWidget {
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
 
-                fontSize: width * 0.040,
+                fontSize: hintSize ?? width * 0.040,
                 fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(

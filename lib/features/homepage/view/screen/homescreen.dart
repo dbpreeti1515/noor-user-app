@@ -1,9 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -48,7 +44,7 @@ class Homescreen extends StatelessWidget {
 
               CustomContainer(
                 onTap: () {
-                  context.go(AppRoutes.marketDashboard);
+                  context.go(AppRoutes.marketBottomBar);
                   // Get.find<BottomBarController>().changeSection(
                   //   1,
                   // ); // Marketplace

@@ -25,6 +25,7 @@ class MarketDashboard extends StatelessWidget {
       appBar: TransparentAppBar(
         currentLocation: 'Location Not Found',
         iconColor: AppColor.greenText,
+        profileColor: AppColor.greenText,
         notificationIcon: false,
       ),
       body: SingleChildScrollView(

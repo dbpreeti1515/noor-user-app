@@ -292,7 +292,6 @@ class LabelValueRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,

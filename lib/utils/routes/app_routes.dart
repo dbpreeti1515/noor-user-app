@@ -9,7 +9,7 @@ import 'package:seer_app/features/authentication/views/screens/signup_screen.dar
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
+import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
@@ -202,7 +202,13 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, ChatDetailsScreen()),
       ),
-
+      GoRoute(
+        name: RouteConstants.marketBottomBar,
+        path: AppRoutes.marketBottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketBottomBar()),
+      ),
       // Market Place screens
       // GoRoute(
       //   name: RouteConstants.marketDashboard,

@@ -79,5 +79,8 @@ class AppSvg {
   static const String dropIcon = 'assets/svgs/drop_Icon.svg';
   static const String pickupIcon = 'assets/svgs/pickup_Icon.svg';
   static const String noProfile = 'assets/svgs/No_Profile.svg';
-
+  static const String greenCategory = 'assets/svgs/green_category.svg';
+  static const String blackCategory = 'assets/svgs/black_category.svg';
+  static const String wallet = 'assets/svgs/wallet.svg';
+  static const String filter = 'assets/svgs/filter.svg';
 }

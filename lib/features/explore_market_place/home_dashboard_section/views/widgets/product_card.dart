@@ -45,12 +45,7 @@ class ProductCard extends StatelessWidget {
               ),
               child:
                   imageUrl != null
-                      ? Image.network(
-                        imageUrl!,
-                        height: mq.width * .24,
-                        width: mq.width * .24,
-                        fit: BoxFit.contain,
-                      )
+                      ? Image.network(imageUrl!, fit: BoxFit.contain)
                       : Icon(Icons.gif_box_outlined),
             ),
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/market_category_controller.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/category_product_container.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/search_bottom_sheet.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
@@ -37,6 +38,10 @@ class MarketCategoryScreen extends StatelessWidget {
                 children: [
                   Expanded(
                     child: CustomTextField(
+                      onTap: () {
+                        searchBottomSheet(context);
+                      },
+                      readOnly: true,
                       textFieldColor: AppColor.textFieldColor4,
                       textFieldHeight: mq.height * .07,
                       cursorWidth: 1,

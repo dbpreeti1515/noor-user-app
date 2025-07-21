@@ -15,7 +15,7 @@ class SelectVehicleBottomSheet extends StatelessWidget {
     final mq = MediaQuery.of(context).size;
     final controller = Get.put(DeliveryDashboardController());
 
-    final vehicles = [
+    final subVehicles = [
       {
         'title': 'Light Truck',
         'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
@@ -24,7 +24,7 @@ class SelectVehicleBottomSheet extends StatelessWidget {
       {
         'title': 'Light Truck',
         'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.van,
+        'image': AppSvg.truck,
       },
       {
         'title': 'Light Truck',
@@ -45,12 +45,13 @@ class SelectVehicleBottomSheet extends StatelessWidget {
         children: [
           Container(
             width: mq.width * 0.2,
-            height: mq.height * 0.01,
+            height: mq.height * 0.005,
             decoration: BoxDecoration(
-              color: AppColor.textGreyColor,
+              color: AppColor.textGreyColor.withAlpha((.3 * 255).round()),
               borderRadius: BorderRadius.circular(10),
             ),
           ),
+          SizedBox(height: mq.width * .05),
           Align(
             alignment: Alignment.centerLeft,
             child: MyMontserratText(
@@ -61,8 +62,8 @@ class SelectVehicleBottomSheet extends StatelessWidget {
             ),
           ),
           SizedBox(height: mq.height * 0.015),
-          ...List.generate(vehicles.length, (index) {
-            final item = vehicles[index];
+          ...List.generate(subVehicles.length, (index) {
+            final item = subVehicles[index];
             return Padding(
               padding: EdgeInsets.symmetric(vertical: mq.height * .01),
               child: VehicleOptionCard(
@@ -75,7 +76,7 @@ class SelectVehicleBottomSheet extends StatelessWidget {
           }),
           SizedBox(height: mq.height * 0.025),
           Obx(() {
-            final isSelected = controller.selectedVehicleIndex.value != -1;
+            final isSelected = controller.selectedSubVehicleIndex.value != -1;
             return ElevatedButton(
               onPressed:
                   isSelected
@@ -124,10 +125,10 @@ class VehicleOptionCard extends StatelessWidget {
     final mq = MediaQuery.of(context).size;
     final controller = Get.find<DeliveryDashboardController>();
     return Obx(() {
-      final isSelected = controller.selectedVehicleIndex.value == index;
+      final isSelected = controller.selectedSubVehicleIndex.value == index;
 
       return GestureDetector(
-        onTap: () => controller.selectedVehicleIndex.value = index,
+        onTap: () => controller.selectedSubVehicleIndex.value = index,
         child: Container(
           decoration: BoxDecoration(
             color:
@@ -139,17 +140,7 @@ class VehicleOptionCard extends StatelessWidget {
               color: isSelected ? AppColor.greenText : Colors.grey.shade300,
               width: isSelected ? 2 : 1,
             ),
-            // boxShadow: [
-            //   if (isSelected)
-            //     BoxShadow(
-            //       color: AppColor.textGreyColor,
-            //       blurRadius: 2,
-            //       spreadRadius: 2,
-            //       offset: Offset(0, 2),
-            //     ),
-            // ],
           ),
-
           padding: EdgeInsets.all(mq.width * 0.035),
           child: Row(
             children: [
@@ -174,15 +165,16 @@ class VehicleOptionCard extends StatelessWidget {
                   children: [
                     MyMontserratText(
                       text: title,
-                      fontSize: mq.width * 0.04,
+                      fontSize: mq.width * 0.037,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                     ),
-                    SizedBox(height: mq.height * .01),
+                    SizedBox(height: mq.height * .005),
                     MyMontserratText(
                       text: description,
-                      fontSize: mq.width * 0.03,
+                      fontSize: mq.width * 0.027,
                       color: AppColor.textGreyColor,
+                      fontWeight: FontWeight.w400,
                       maxLines: 2,
                     ),
                   ],

@@ -11,6 +11,8 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketBottomBar extends StatelessWidget {
+  MarketBottomBar({super.key});
+
   final BottomBarController controller = Get.put(BottomBarController());
 
   final List<Widget> pages = [
@@ -19,15 +21,18 @@ class MarketBottomBar extends StatelessWidget {
     ChatListScreen(),
   ];
 
-  MarketBottomBar({super.key});
-
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
 
     return Obx(
       () => Scaffold(
-        body: pages[controller.selectedIndex.value],
+        body:
+            controller.selectedIndex.value >= 1 &&
+                    controller.selectedIndex.value <= pages.length
+                ? pages[controller.selectedIndex.value - 1]
+                : Center(child: Text("Invalid tab index")),
+
         bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
           backgroundColor: Colors.white,
@@ -37,8 +42,9 @@ class MarketBottomBar extends StatelessWidget {
           onTap: (index) {
             if (index == 0) {
               context.go(AppRoutes.homescreen);
+              controller.changeIndex(1);
             } else {
-              controller.changeIndex(index - 1);
+              controller.changeIndex(index);
             }
           },
           items: [
@@ -48,7 +54,7 @@ class MarketBottomBar extends StatelessWidget {
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
-                controller.selectedIndex.value == 0
+                controller.selectedIndex.value == 1
                     ? AppSvg.greenHome
                     : AppSvg.blackHome,
               ),
@@ -56,7 +62,7 @@ class MarketBottomBar extends StatelessWidget {
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
-                controller.selectedIndex.value == 1
+                controller.selectedIndex.value == 2
                     ? AppSvg.greenCategory
                     : AppSvg.blackCategory,
               ),
@@ -64,7 +70,7 @@ class MarketBottomBar extends StatelessWidget {
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
-                controller.selectedIndex.value == 2
+                controller.selectedIndex.value == 3
                     ? AppSvg.greenChat
                     : AppSvg.blackChat,
               ),

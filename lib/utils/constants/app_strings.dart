@@ -19,7 +19,7 @@ class AppStrings {
   static const String skip = 'Skip';
   static const String next = 'Next';
   static const String otpVerification = 'OTP Verification';
-  static const String resendOtp = 'Resend OTP';
+  static const String resendOtp = 'Resend Code';
   static const String verifyOtp = 'Verify OTP';
   static const String createpass = 'Create Password';
   static const String changepassdesc = 'Enter your new password';

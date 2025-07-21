@@ -27,6 +27,9 @@ class MarketDashboard extends StatelessWidget {
         iconColor: AppColor.greenText,
         profileColor: AppColor.greenText,
         notificationIcon: false,
+        profileTap: () {
+          context.push(AppRoutes.profile);
+        },
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -34,15 +37,16 @@ class MarketDashboard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: mq.height * .01),
               CustomTextField(
                 textFieldColor: AppColor.textFieldColor4,
+                textFieldHeight: mq.width * .13,
                 cursorWidth: 1,
                 cursorColor: AppColor.grey,
                 cursorHeight: mq.width * .05,
                 hintText: 'Find search Product',
                 hintWeight: FontWeight.w600,
                 hintTextColor: AppColor.borderColor,
+                hintSize: mq.width * .032,
                 borderRadius: mq.width * .02,
                 prefixIcon: SizedBox(
                   height: mq.height * .055,

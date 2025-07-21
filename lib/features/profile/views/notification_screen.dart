@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -31,42 +32,85 @@ class NotificationScreen extends StatelessWidget {
             SizedBox(height: height * 0.03),
 
             Obx(
-              () => SwitchListTile(
-                activeColor: AppColor.white,
-                activeTrackColor: AppColor.primaryColor2,
-                inactiveTrackColor: AppColor.textfieldColor,
-                inactiveThumbColor: AppColor.white,
-                title: MyMontserratText(
-                  text: "All Notification",
-                  fontSize: width * 0.04,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.textBlackColor,
+              () => Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.05,
+                  vertical: height * 0.01,
                 ),
-                value: controller.allNotification.value,
-                onChanged: (value) => controller.allNotification.value = value,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    MyMontserratText(
+                      text: "All Notification",
+                      fontSize: width * 0.04,
+                      fontWeight: FontWeight.w600,
+                      color: AppColor.textBlackColor,
+                    ),
+                    FlutterSwitch(
+                      padding: 1.5,
+                      width: width * .12,
+                      height: width * .07,
+                      toggleSize: width * .06,
+                      value: controller.allNotification.value,
+                      borderRadius: width * .05,
+                      activeColor: AppColor.primaryColor2,
+                      inactiveColor: AppColor.textfieldColor,
+                      toggleColor: AppColor.white,
+                      onToggle:
+                          (value) => controller.allNotification.value = value,
+                      showOnOff: false,
+                    ),
+                  ],
+                ),
               ),
             ),
 
             Obx(
-              () => SwitchListTile(
-                activeColor: AppColor.white,
-                activeTrackColor: AppColor.primaryColor2,
-                inactiveTrackColor: AppColor.textfieldColor,
-                inactiveThumbColor: AppColor.white,
-                title: MyMontserratText(
-                  text: "Chat Notifications",
-                  fontSize: width * 0.04,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.textBlackColor,
+              () => Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.05,
+                  vertical: height * 0.02,
                 ),
-                subtitle: MyMontserratText(
-                  text: "Receive notifications when a new message arrives.",
-                  fontSize: width * 0.03,
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.textGreyColor,
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          MyMontserratText(
+                            text: "Chat Notifications",
+                            fontSize: width * 0.04,
+                            fontWeight: FontWeight.w600,
+                            color: AppColor.textBlackColor,
+                          ),
+                          SizedBox(height: 4),
+                          MyMontserratText(
+                            text:
+                                "Receive notifications when a new message arrives.",
+                            fontSize: width * 0.03,
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.textGreyColor,
+                          ),
+                        ],
+                      ),
+                    ),
+                    FlutterSwitch(
+                      padding: 1.5,
+                      width: width * .12,
+                      height: width * .07,
+                      toggleSize: width * .06,
+                      value: controller.chatNotification.value,
+                      borderRadius: width * .05,
+                      activeColor: AppColor.primaryColor2,
+                      inactiveColor: AppColor.textfieldColor,
+                      toggleColor: AppColor.white,
+                      onToggle:
+                          (value) => controller.chatNotification.value = value,
+                      showOnOff: false,
+                    ),
+                  ],
                 ),
-                value: controller.chatNotification.value,
-                onChanged: (value) => controller.chatNotification.value = value,
               ),
             ),
           ],

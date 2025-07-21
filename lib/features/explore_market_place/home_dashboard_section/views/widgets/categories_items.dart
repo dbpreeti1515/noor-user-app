@@ -5,7 +5,6 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/co
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
-// category List
 class CategoryListView extends StatelessWidget {
   CategoryListView({super.key});
 
@@ -23,7 +22,7 @@ class CategoryListView extends StatelessWidget {
           scrollDirection: Axis.horizontal,
           padding: EdgeInsets.symmetric(horizontal: mq.width * .016),
           itemCount: controller.categories.length,
-          separatorBuilder: (_, __) => SizedBox(width: mq.width * .05),
+          separatorBuilder: (_, __) => SizedBox(width: mq.width * .035),
           itemBuilder: (context, index) {
             final item = controller.categories[index];
             return CategoryItem(iconPath: item['icon']!, label: item['label']!);
@@ -34,7 +33,6 @@ class CategoryListView extends StatelessWidget {
   }
 }
 
-// Category Item Container
 class CategoryItem extends StatelessWidget {
   final String iconPath;
   final String label;

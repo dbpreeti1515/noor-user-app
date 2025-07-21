@@ -9,6 +9,7 @@ class ChatTile extends StatelessWidget {
   final String message;
   final String time;
   final String imageUrl;
+  final double? padding;
   final void Function() onTap;
   const ChatTile({
     super.key,
@@ -17,6 +18,7 @@ class ChatTile extends StatelessWidget {
     required this.time,
     required this.imageUrl,
     required this.onTap,
+    this.padding,
   });
 
   @override
@@ -25,7 +27,7 @@ class ChatTile extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: mq.width * .03),
+        padding: EdgeInsets.symmetric(horizontal: padding ?? mq.width * .02),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
@@ -67,16 +69,17 @@ class ChatTile extends StatelessWidget {
               children: [
                 MyMontserratText(
                   text: time,
-                  fontSize: mq.width * .037,
+                  fontSize: mq.width * .027,
                   color: AppColor.primaryBlack,
                   fontWeight: FontWeight.w400,
                   maxLines: 1,
                 ),
-                SizedBox(width: mq.width * .015),
+                SizedBox(width: mq.width * .01),
                 SvgPicture.asset(
                   AppSvg.msgSeen,
                   height: mq.height * .012,
                   width: mq.width * .035,
+                  fit: BoxFit.scaleDown,
                   colorFilter: ColorFilter.mode(
                     AppColor.primaryBlack,
                     BlendMode.srcIn,

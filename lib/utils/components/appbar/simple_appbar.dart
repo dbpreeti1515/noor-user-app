@@ -7,12 +7,14 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final Widget? leadingIcon;
   final double? leadingWidth;
   final void Function()? onTap;
+  final bool? centerTitle;
   const SimpleAppbar({
     super.key,
     required this.title,
     this.leadingIcon,
     this.leadingWidth,
     this.onTap,
+    this.centerTitle,
   });
 
   @override
@@ -23,6 +25,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       leadingWidth: leadingWidth ?? mq.width * .03,
       toolbarHeight: mq.height * .09,
       automaticallyImplyLeading: false,
+      centerTitle: centerTitle ?? false,
       title: Row(
         children: [
           leadingIcon != null

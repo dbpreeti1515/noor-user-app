@@ -39,6 +39,7 @@ class BottomBarScreen extends StatelessWidget {
           onTap: (index) {
             if (index == 0) {
               context.go(AppRoutes.homescreen);
+              controller.changeIndex(1);
             } else {
               controller.changeIndex(index);
             }

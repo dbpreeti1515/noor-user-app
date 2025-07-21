@@ -86,7 +86,7 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: width * .033,
+              fontSize: width * .037,
               fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
@@ -224,13 +224,13 @@ class PickupDetailCard extends StatelessWidget {
   final bool showRemoveIcon;
 
   const PickupDetailCard({
-    Key? key,
+    super.key,
     required this.label,
     required this.pickupDetails,
     required this.onTap,
     this.onRemove,
     this.showRemoveIcon = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -241,7 +241,6 @@ class PickupDetailCard extends StatelessWidget {
       onTap: onTap,
       child: Stack(
         children: [
-          // Main Container with border
           Container(
             margin: EdgeInsets.only(top: height * 0.010), // Space for label
             padding: EdgeInsets.all(width * 0.020),

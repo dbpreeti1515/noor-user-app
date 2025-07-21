@@ -55,7 +55,9 @@ class DeliveryDashboard extends StatelessWidget {
         profileIcon: false,
         showLocationIcon: false,
         title: 'Abdullah Noor',
-        textColor: Colors.white,
+        textColor: AppColor.white,
+        iconColor: AppColor.white,
+        containerColor: AppColor.primaryColor1.withAlpha((.5 * 255).round()),
       ),
       body: Stack(
         children: [
@@ -137,7 +139,7 @@ class DeliveryDashboard extends StatelessWidget {
                                       deliveryController.removeDropOff(index);
                                     },
                                   );
-                                }).toList(),
+                                }),
                               ],
                             );
                           }),
@@ -149,7 +151,7 @@ class DeliveryDashboard extends StatelessWidget {
                               Obx(() {
                                 final isVehicleSelected =
                                     deliveryController
-                                        .selectedVehicleIndex
+                                        .selectedMainVehicleIndex
                                         .value !=
                                     -1;
                                 return ReusableButton2(
@@ -208,20 +210,31 @@ class DeliveryDashboard extends StatelessWidget {
                     scrollDirection: Axis.horizontal,
                     child: Row(
                       children: List.generate(vehicleList.length, (index) {
-                        return GestureDetector(
-                          onTap: () {
-                            deliveryController.selectVehicle(index);
-                            showSelectVehicleBottomSheet(context);
-                          },
-                          child: SizedBox(
-                            width: mq.width * 0.50,
-                            child: VehicleContainer(
-                              index: index,
-                              title: vehicleList[index]['title']!,
-                              image: vehicleList[index]['image']!,
+                        return Obx(() {
+                          final isSelected =
+                              deliveryController
+                                  .selectedMainVehicleIndex
+                                  .value ==
+                              index;
+
+                          return GestureDetector(
+                            onTap: () {
+                              deliveryController
+                                  .selectedMainVehicleIndex
+                                  .value = index;
+                              showSelectVehicleBottomSheet(context);
+                            },
+                            child: SizedBox(
+                              width: mq.width * 0.50,
+                              child: VehicleContainer(
+                                index: index,
+                                title: vehicleList[index]['title']!,
+                                image: vehicleList[index]['image']!,
+                                isSelected: isSelected,
+                              ),
                             ),
-                          ),
-                        );
+                          );
+                        });
                       }),
                     ),
                   ),
@@ -229,19 +242,17 @@ class DeliveryDashboard extends StatelessWidget {
               ),
             ),
           ),
-
           Align(
             alignment: Alignment.bottomCenter,
             child: Padding(
               padding: EdgeInsets.only(bottom: mq.height * .01),
               child: SvgPicture.asset(
                 AppSvg.transparentBg,
-                // height: mq.height * 0.46137,
-                // width: mq.width * 0.8000,
-                fit: BoxFit.cover,
+                fit: BoxFit.contain,
               ),
             ),
           ),
+          SizedBox(height: mq.height * .03),
         ],
       ),
     );

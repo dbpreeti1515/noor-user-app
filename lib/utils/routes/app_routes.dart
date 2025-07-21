@@ -10,9 +10,12 @@ import 'package:seer_app/features/book_your_delivery/chatting_section/views/scre
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
+import 'package:seer_app/features/bottom_bar/view/seller_bottom_bar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/search_product.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
@@ -209,14 +212,6 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, MarketBottomBar()),
       ),
-      // Market Place screens
-      // GoRoute(
-      //   name: RouteConstants.marketDashboard,
-      //   path: AppRoutes.marketDashboard,
-      //   pageBuilder:
-      //       (context, state) =>
-      //           _buildTransitionPage(context, state, MarketDashboard()),
-      // ),
       GoRoute(
         name: RouteConstants.productDetail,
         path: AppRoutes.productDetail,
@@ -238,6 +233,29 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, MarketChattingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.searchProduct,
+        path: AppRoutes.searchProduct,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SearchProduct()),
+      ),
+
+      //-------------------------seller side------------------------
+      GoRoute(
+        name: RouteConstants.sellerBottomBar,
+        path: AppRoutes.sellerBottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerBottomBar()),
+      ),
+      GoRoute(
+        name: RouteConstants.addProduct,
+        path: AppRoutes.addProduct,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, AddProductScreen()),
       ),
     ],
   );

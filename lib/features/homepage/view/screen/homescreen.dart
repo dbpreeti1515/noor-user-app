@@ -35,8 +35,6 @@ class Homescreen extends StatelessWidget {
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.bottomBar);
-                  // Get.find<BottomBarController>().changeSection(0); // Delivery
-                  // GoRouter.of(context).go(RouteConstants.bottomBar);
                 },
                 title: AppStrings.bookYour,
                 title2: AppStrings.delivery,
@@ -54,7 +52,9 @@ class Homescreen extends StatelessWidget {
                 title2: AppStrings.marketPlace,
               ),
               CustomContainer(
-                onTap: () {},
+                onTap: () {
+                  context.go(AppRoutes.sellerBottomBar);
+                },
                 title: AppStrings.join,
                 title2: AppStrings.asASeller,
               ),

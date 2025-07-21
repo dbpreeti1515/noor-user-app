@@ -1,32 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/market_category_controller.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/category_product_container.dart';
-import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/search_bottom_sheet.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketCategoryScreen extends StatelessWidget {
   const MarketCategoryScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    // final controller = Get.put(MarketCategoryController());
     var controller = MarketCategoryController();
     var mq = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: AppColor.white,
-      appBar: TransparentAppBar(
-        currentLocation: 'Location Not Found',
-        iconColor: AppColor.redIcon,
-        walletIcon: AppSvg.wallet,
-        walletTap: () {},
-        profileTap: () {},
-        notificationIcon: false,
-      ),
+      appBar: AppBar(toolbarHeight: mq.width * .03),
+      // appBar: TransparentAppBar(
+      //   currentLocation: 'Location Not Found',
+      //   iconColor: AppColor.redIcon,
+      //   walletIcon: AppSvg.wallet,
+      //   walletTap: () {},
+      //   profileIcon: true,
+      //   profileTap: () {
+      //     context.push(AppRoutes.profile);
+      //   },
+      //   notificationIcon: false,
+      // ),
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
@@ -39,7 +42,7 @@ class MarketCategoryScreen extends StatelessWidget {
                   Expanded(
                     child: CustomTextField(
                       onTap: () {
-                        searchBottomSheet(context);
+                        context.push(AppRoutes.searchProduct);
                       },
                       readOnly: true,
                       textFieldColor: AppColor.textFieldColor4,

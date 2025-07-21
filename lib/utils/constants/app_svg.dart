@@ -83,4 +83,6 @@ class AppSvg {
   static const String blackCategory = 'assets/svgs/black_category.svg';
   static const String wallet = 'assets/svgs/wallet.svg';
   static const String filter = 'assets/svgs/filter.svg';
+  static const String noProduct = 'assets/svgs/no_product.svg';
+  static const String addIcon = 'assets/svgs/add_icon.svg';
 }

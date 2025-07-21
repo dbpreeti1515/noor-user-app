@@ -9,12 +9,14 @@ class VehicleContainer extends StatelessWidget {
   final int index;
   final String title;
   final String image;
+  final bool isSelected;
 
   VehicleContainer({
     super.key,
     required this.index,
     required this.title,
     required this.image,
+    required this.isSelected,
   });
 
   final DeliveryDashboardController controller = Get.find();
@@ -24,7 +26,7 @@ class VehicleContainer extends StatelessWidget {
     final mq = MediaQuery.of(context).size;
 
     return Obx(() {
-      final isSelected = controller.selectedVehicleIndex.value == index;
+      final isSelected = controller.selectedMainVehicleIndex.value == index;
 
       return Container(
         padding: EdgeInsets.symmetric(horizontal: mq.width * .01),

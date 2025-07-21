@@ -10,6 +10,7 @@ import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerRegistration1Screen extends StatelessWidget {
   SellerRegistration1Screen({super.key});
@@ -193,7 +194,7 @@ class SellerRegistration1Screen extends StatelessWidget {
           child: ReusableButton(
             borderRadius: 6,
             onTap: () {
-              // controller.updateProfile(context);
+              context.pushNamed(RouteConstants.sellerregistration2);
             },
             height: height * 0.06,
             width: width,

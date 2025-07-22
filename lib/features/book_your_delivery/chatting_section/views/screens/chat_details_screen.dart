@@ -1,11 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
+import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/book_your_delivery/chatting_section/controller/chatting_details_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
-  const ChatDetailsScreen({super.key});
+  ChatDetailsScreen({super.key});
+  final controller = Get.put(ChattingDetailsController());
+  final textController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -23,6 +29,9 @@ class ChatDetailsScreen extends StatelessWidget {
               width: width,
               onBack: () => context.pop(),
             ),
+
+            ChatBubble(message: "Hello", isSender: false, time: "10:30 AM"),
+            ChatBubble(message: "Hello", isSender: true, time: "10:30 AM"),
           ],
         ),
       ),
@@ -60,10 +69,16 @@ class ChatDetailsScreen extends StatelessWidget {
                 ),
               ),
               SizedBox(width: width * 0.03),
-              CircleAvatar(
-                backgroundColor: AppColor.greenText,
-                radius: width * 0.06,
-                child: Icon(Icons.send, color: Colors.white, size: 20),
+              GestureDetector(
+                onTap: () {
+                  // controller.sendMessage(textController.text);
+                  textController.clear();
+                },
+                child: CircleAvatar(
+                  backgroundColor: AppColor.greenText,
+                  radius: width * 0.06,
+                  child: Icon(Icons.send, color: Colors.white, size: 20),
+                ),
               ),
             ],
           ),
@@ -127,6 +142,69 @@ class CustomAppBar1 extends StatelessWidget {
               fontSize: width * 0.045,
               fontWeight: FontWeight.w600,
               color: AppColor.black,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class ChatBubble extends StatelessWidget {
+  final String message;
+  final bool isSender;
+  final String time;
+
+  const ChatBubble({
+    required this.message,
+    required this.isSender,
+    required this.time,
+    super.key,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final width = MediaQuery.of(context).size.width;
+    final height = MediaQuery.of(context).size.height;
+    return Align(
+      alignment: isSender ? Alignment.centerRight : Alignment.centerLeft,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: width * 0.04,
+          vertical: height * 0.01,
+        ),
+        margin: EdgeInsets.symmetric(
+          horizontal: width * 0.04,
+          vertical: height * 0.01,
+        ),
+        constraints: BoxConstraints(maxWidth: width * 0.7),
+        decoration: BoxDecoration(
+          color:
+              isSender
+                  ? AppColor.greenText
+                  : AppColor.textfieldColor.withValues(alpha: 0.3),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(isSender ? 14 : 0),
+            topRight: Radius.circular(isSender ? 0 : 14),
+            bottomLeft: Radius.circular(14),
+            bottomRight: Radius.circular(14),
+          ),
+        ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MyMontserratText(
+              text: message,
+              fontSize: width * 0.04,
+              fontWeight: FontWeight.w500,
+              color: isSender ? Colors.white : Colors.black,
+            ),
+            SizedBox(height: 4),
+            MyMontserratText(
+              text: time,
+              fontSize: width * 0.03,
+              fontWeight: FontWeight.w500,
+              color: AppColor.textfieldColor,
             ),
           ],
         ),

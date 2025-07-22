@@ -8,6 +8,7 @@ import '../../constants/app_colors.dart';
 class CustomTextField extends StatelessWidget {
   final TextEditingController? controller;
   final String hintText;
+  final double? hintSize;
   final TextStyle? textStyle;
   final Color? hintTextColor;
   final Color? fillColor;
@@ -29,13 +30,13 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validation;
   final FontWeight? labalFontWeight;
   final double? borderRadius;
-
+  final bool? readOnly;
   final Color? textFieldColor;
   final Color? cursorColor;
   final double? cursorHeight;
   final FontWeight? hintWeight;
   final double? cursorWidth;
-
+  final bool? autofocus;
   final double? contentPadding;
 
   const CustomTextField({
@@ -63,14 +64,15 @@ class CustomTextField extends StatelessWidget {
     this.labalText,
     this.labalFontWeight,
     this.borderRadius,
-
+    this.readOnly,
     this.cursorColor,
     this.textFieldColor,
     this.cursorHeight,
     this.hintWeight,
     this.cursorWidth,
-
     this.contentPadding,
+    this.hintSize,
+    this.autofocus,
   });
 
   @override
@@ -84,7 +86,7 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: width * .033,
+              fontSize: width * .037,
               fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
@@ -93,18 +95,20 @@ class CustomTextField extends StatelessWidget {
         SizedBox(
           height: isNotesField ? null : textFieldHeight ?? height * 0.08,
           child: TextFormField(
+            readOnly: readOnly ?? false,
             onTap: onTap,
             onTapOutside: (event) => FocusScope.of(context).unfocus(),
             enabled: typingEnabled ?? true,
             keyboardType: keyboardType,
+            autofocus: autofocus ?? false,
             maxLength: maxLength,
             onChanged: onChange,
             controller: controller,
             cursorHeight: cursorHeight,
             cursorWidth: cursorWidth ?? 2.0,
             cursorColor: cursorColor ?? Colors.green,
-            maxLines: isNotesField ? null : maxLines ?? 1, // Expands for Notes
-            minLines: isNotesField ? 3 : 1, // Notes start with 3 lines
+            maxLines: isNotesField ? null : maxLines ?? 1,
+            minLines: isNotesField ? 3 : 1,
             obscureText: isPassword ?? false,
             validator: validator,
             style:
@@ -133,7 +137,7 @@ class CustomTextField extends StatelessWidget {
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
 
-                fontSize: width * 0.040,
+                fontSize: hintSize ?? width * 0.040,
                 fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
@@ -220,13 +224,13 @@ class PickupDetailCard extends StatelessWidget {
   final bool showRemoveIcon;
 
   const PickupDetailCard({
-    Key? key,
+    super.key,
     required this.label,
     required this.pickupDetails,
     required this.onTap,
     this.onRemove,
     this.showRemoveIcon = false,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -237,7 +241,6 @@ class PickupDetailCard extends StatelessWidget {
       onTap: onTap,
       child: Stack(
         children: [
-          // Main Container with border
           Container(
             margin: EdgeInsets.only(top: height * 0.010), // Space for label
             padding: EdgeInsets.all(width * 0.020),

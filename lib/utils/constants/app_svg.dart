@@ -80,8 +80,16 @@ class AppSvg {
   static const String pickupIcon = 'assets/svgs/pickup_Icon.svg';
   static const String noProfile = 'assets/svgs/No_Profile.svg';
 
-  //--seller
+  static const String greenCategory = 'assets/svgs/green_category.svg';
+  static const String blackCategory = 'assets/svgs/black_category.svg';
+  static const String wallet = 'assets/svgs/wallet.svg';
+  static const String filter = 'assets/svgs/filter.svg';
+  static const String noProduct = 'assets/svgs/no_product.svg';
+  static const String addIcon = 'assets/svgs/add_icon.svg';
+  static const String customerIcon = 'assets/svgs/customer_icon.svg';
   static const String simpleOrderIcon = 'assets/svgs/simple_order_icon.svg';
   static const String simpleWalletIcon = 'assets/svgs/simple_wallet_icon.svg';
-  static const String customerIcon = 'assets/svgs/customer_icon.svg';
+
+
+
 }

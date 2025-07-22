@@ -95,14 +95,14 @@ class OnboardingInfo extends StatelessWidget {
   final Function(int)? onDotClicked;
 
   const OnboardingInfo({
-    Key? key,
+    super.key,
     required this.title,
     required this.title2,
     required this.description,
     required this.pageController,
     this.pageCount = 3,
     this.onDotClicked,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -155,22 +155,26 @@ class OnboardingInfo extends StatelessWidget {
               effect: ExpandingDotsEffect(
                 dotHeight: height * 0.012,
                 dotWidth: width * 0.035,
-                dotColor: AppColor.primaryColor2.withOpacity(0.5),
+                dotColor: AppColor.primaryColor2.withAlpha((0.5 * 255).round()),
                 activeDotColor: AppColor.primaryColor2,
                 spacing: width * 0.02,
               ),
             ),
-            ReusableButton(
-              onTap: () {
-                controller.nextPage(context);
-              },
-              height: height * 0.05,
-              width: width * 0.3,
-              text: "Next",
-              backgroundColor: AppColor.primaryColor2,
-              textColor: AppColor.primaryColor1,
-              borderRadius: 50.0,
-            ),
+            Obx(() {
+              final isLastPage = controller.currentIndex.value == pageCount - 1;
+
+              return ReusableButton(
+                onTap: () {
+                  controller.nextPage(context);
+                },
+                height: width * 0.11,
+                width: width * 0.34,
+                text: isLastPage ? "Get Started" : "Next",
+                backgroundColor: AppColor.primaryColor2,
+                textColor: AppColor.primaryColor1,
+                borderRadius: 50.0,
+              );
+            }),
           ],
         ),
         SizedBox(height: height * 0.05),

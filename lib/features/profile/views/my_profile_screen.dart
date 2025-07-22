@@ -13,8 +13,10 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class MyProfileScreen extends StatelessWidget {
-  MyProfileScreen({Key? key}) : super(key: key);
-  MyProfileScreenController controller = Get.put(MyProfileScreenController());
+  MyProfileScreen({super.key});
+  final MyProfileScreenController controller = Get.put(
+    MyProfileScreenController(),
+  );
 
   @override
   Widget build(BuildContext context) {

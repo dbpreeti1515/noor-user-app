@@ -6,14 +6,18 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 
 class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? currentLocation;
+  final String? walletIcon;
   final VoidCallback? onBackTap;
   final VoidCallback? onCartTap;
   final bool notificationIcon;
+  final Color? containerColor;
   final bool profileIcon;
   final Color? iconColor;
+  final Color? profileColor;
   final String title;
   final void Function()? notificationTap;
   final void Function()? profileTap;
+  final void Function()? walletTap;
   final bool showLocationIcon;
   final Color? textColor;
   final void Function()? onTap;
@@ -32,6 +36,10 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.title = 'Your Location',
     this.textColor,
     this.onTap,
+    this.walletIcon,
+    this.walletTap,
+    this.profileColor,
+    this.containerColor,
   });
 
   @override
@@ -40,7 +48,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       backgroundColor: Colors.transparent,
       elevation: 0,
-      automaticallyImplyLeading: false, // Prevent default back button
+      automaticallyImplyLeading: false,
       flexibleSpace: Padding(
         padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
         child: Column(
@@ -55,7 +63,10 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                       AppSvg.locationBlackIcon,
                       height: mq.height * 0.04,
                       width: mq.width * 0.04,
-                      color: iconColor ?? AppColor.textColor,
+                      colorFilter: ColorFilter.mode(
+                        iconColor ?? AppColor.textColor,
+                        BlendMode.srcIn,
+                      ),
                     )
                     : Container(
                       width: mq.width * 0.12,
@@ -88,7 +99,10 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                               AppSvg.arrowDown,
                               height: mq.height * 0.01,
                               width: mq.width * 0.01,
-                              color: AppColor.white,
+                              colorFilter: ColorFilter.mode(
+                                iconColor ?? AppColor.white,
+                                BlendMode.srcIn,
+                              ),
                             ),
                           ],
                         ),
@@ -108,24 +122,62 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                     notificationIcon
                         ? InkWell(
                           onTap: notificationTap,
-                          child: SizedBox(
-                            width: mq.width * 0.1,
-                            height: mq.width * 0.1,
-                            //
-                            child:
-                                profileIcon
-                                    ? SvgPicture.asset(AppSvg.notification)
-                                    : SvgPicture.asset(AppSvg.notification2),
+                          child: Container(
+                            height: mq.width * 0.12,
+                            width: mq.width * 0.12,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                mq.width * .1,
+                              ),
+                              color:
+                                  containerColor ??
+                                  AppColor.dividerColor.withAlpha(
+                                    (.1 * 255).round(),
+                                  ),
+                            ),
+                            child: SvgPicture.asset(
+                              AppSvg.notification,
+                              fit: BoxFit.scaleDown,
+                              colorFilter: ColorFilter.mode(
+                                iconColor ?? AppColor.black,
+                                BlendMode.srcIn,
+                              ),
+                            ),
                           ),
                         )
-                        : SizedBox(),
+                        : walletIcon != null
+                        ? InkWell(
+                          onTap: walletTap,
+                          child: SvgPicture.asset(
+                            walletIcon.toString(),
+                            height: mq.width * 0.08,
+                            width: mq.width * 0.08,
+                          ),
+                        )
+                        : SizedBox.shrink(),
+                    SizedBox(width: mq.width * .01),
                     profileIcon
                         ? InkWell(
                           onTap: profileTap,
-                          child: SvgPicture.asset(
-                            AppSvg.profileCircle,
-                            height: mq.width * 0.1,
-                            width: mq.width * 0.1,
+                          child: Container(
+                            height: mq.width * 0.12,
+                            width: mq.width * 0.12,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                mq.width * .1,
+                              ),
+                              color: AppColor.dividerColor.withAlpha(
+                                (.1 * 255).round(),
+                              ),
+                            ),
+                            child: SvgPicture.asset(
+                              AppSvg.profileCircle,
+                              fit: BoxFit.scaleDown,
+                              colorFilter: ColorFilter.mode(
+                                profileColor ?? AppColor.black,
+                                BlendMode.srcIn,
+                              ),
+                            ),
                           ),
                         )
                         : SizedBox(),
@@ -142,85 +194,3 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   @override
   Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
-
-
-
-
-
-
-// Column(
-//           crossAxisAlignment: CrossAxisAlignment.start,
-//           children: [
-//             SizedBox(height: mq.height * 0.06),
-//             Row(
-//               crossAxisAlignment: CrossAxisAlignment.center,
-//               children: [
-//                 SvgPicture.asset(
-//                   AppSvg.locationBlackIcon,
-//                   height: mq.height * 0.04,
-//                   width: mq.width * 0.04,
-//                 ),
-//                 SizedBox(width: mq.width * 0.02),
-//                 Expanded(
-//                   child: InkWell(
-//                     onTap: () {
-//                       // Change location logic here
-//                     },
-//                     child: Column(
-//                       crossAxisAlignment: CrossAxisAlignment.start,
-//                       mainAxisAlignment: MainAxisAlignment.spaceAround,
-//                       children: [
-//                         MyMontserratText(
-//                           text: title,
-//                           color: textColor ?? AppColor.textColor,
-//                           fontSize: mq.width * .035,
-//                         ),
-//                         MyMontserratText(
-//                           text: currentLocation ?? 'Location Not Found',
-//                           color: textColor ?? AppColor.borderColor,
-//                           fontSize: mq.width * .032,
-//                           fontWeight: FontWeight.w500,
-//                         ),
-//                       ],
-//                     ),
-//                   ),
-//                 ),
-//                 Row(
-//                   spacing: 5,
-//                   children: [
-//                     notificationIcon
-//                         ? InkWell(
-//                           onTap: notificationTap,
-//                           child: Container(
-//                             width: mq.width * 0.08,
-//                             height: mq.width * 0.08,
-//                             child:
-//                                 profileIcon
-//                                     ? SvgPicture.asset(AppSvg.notification)
-//                                     : SvgPicture.asset(AppSvg.notification2),
-//                           ),
-//                         )
-//                         : SizedBox(),
-//                     profileIcon
-//                         ? InkWell(
-//                           onTap: profileTap,
-//                           child: Container(
-//                             width: mq.width * 0.08,
-//                             height: mq.width * 0.08,
-//                             decoration: BoxDecoration(
-//                               shape: BoxShape.circle,
-//                               border: Border.all(
-//                                 width: 1,
-//                                 color: Colors.grey.shade400,
-//                               ),
-//                             ),
-//                             child: SvgPicture.asset(AppSvg.profileCircle),
-//                           ),
-//                         )
-//                         : SizedBox(),
-//                   ],
-//                 ),
-//               ],
-//             ),
-//           ],
-//         ),

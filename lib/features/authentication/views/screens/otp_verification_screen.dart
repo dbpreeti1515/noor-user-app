@@ -84,6 +84,7 @@ class OtpVerificationScreen extends StatelessWidget {
                     // }
                   },
                   keyboardType: TextInputType.number,
+                  hintCharacter: '_',
                   textStyle: TextStyle(
                     color: AppColor.textBlackColor,
                     fontSize: width * 0.05,
@@ -125,7 +126,7 @@ class OtpVerificationScreen extends StatelessWidget {
                         ? const SizedBox()
                         : MyMontserratText(
                           textAlign: TextAlign.center,
-                          text: "You can resend the code in 60 seconds",
+                          text: "You can resend the code in 30 seconds",
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                           fontSize: width * 0.040,

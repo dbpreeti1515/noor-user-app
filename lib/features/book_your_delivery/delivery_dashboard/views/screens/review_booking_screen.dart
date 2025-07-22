@@ -2,11 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/delievery_card.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/review_booking_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/widgets/Delivery_data_foramtter.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -19,7 +21,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
     final controller = Get.put(ReviewBookingController());
-
+    var mq = MediaQuery.of(context).size;
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
@@ -40,8 +42,6 @@ class HomeReviewBookingScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: height * 0.02),
-
-                  // Vehicle Info
                   Container(
                     decoration: BoxDecoration(
                       border: Border.all(
@@ -102,129 +102,82 @@ class HomeReviewBookingScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MyMontserratText(
-                          text: "Delivery Details",
-                          color: AppColor.textBlackColor,
-                          fontSize: width * 0.04,
+                          text: 'Delivery Details',
+                          fontSize: mq.width * .032,
+                          color: AppColor.black,
                           fontWeight: FontWeight.w600,
                         ),
-                        SizedBox(height: height * 0.02),
+                        SizedBox(height: mq.height * .005),
 
-                        // Pick Up Section
-                        Obx(
-                          () => GestureDetector(
-                            onTap: () {
-                              controller.isPickupExpanded.toggle();
-                            },
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    SvgPicture.asset(
-                                      AppSvg.pickupIcon,
-                                      height: height * 0.04,
-                                      width: width * 0.04,
-                                    ),
-                                    SizedBox(width: width * 0.03),
-                                    Expanded(
-                                      child: MyMontserratText(
-                                        text:
-                                            "Pick Up\n2972 Westheimer Rd. Santa Ana, Illinois 85486",
-                                        fontSize: width * 0.032,
-                                        fontWeight: FontWeight.w500,
-                                        color: AppColor.textGreyColor,
-                                      ),
-                                    ),
-                                    Icon(
-                                      controller.isPickupExpanded.value
-                                          ? Icons.keyboard_arrow_up
-                                          : Icons.keyboard_arrow_down,
-                                    ),
-                                  ],
-                                ),
-                                if (controller.isPickupExpanded.value) ...[
-                                  SizedBox(height: height * 0.015),
-                                  LabelValueRow(
-                                    label1: "Sender Name",
-                                    value1: "Abdullah Noor",
-                                    label2: "Phone Number",
-                                    value2: "123 123 1234",
-                                    verticalpadding: height * 0.01,
-                                    horizontalPadding: width * 0.09,
-                                  ),
-                                  SizedBox(height: height * 0.015),
-                                  LabelValueRow(
-                                    label1: "Pickup Date",
-                                    value1: "20/07/2025",
-                                    label2: "Pickup Time",
-                                    value2: "03:00 PM",
-                                    verticalpadding: height * 0.01,
-                                    horizontalPadding: width * 0.09,
-                                  ),
-                                ],
-                              ],
+                        /// Pick Up Section
+                        GestureDetector(
+                          onTap: controller.togglePickup,
+                          child: Obx(
+                            () => SectionHeader(
+                              title: "Pick Up",
+                              iconPath: AppSvg.pickUp,
+                              subTitle:
+                                  '2972 Westheimer Rd. Santa Ana, Illinois 85486',
+                              isExpanded: controller.showPickupDetails.value,
                             ),
                           ),
                         ),
-                        SizedBox(height: height * 0.02),
+                        Obx(() {
+                          if (!controller.showPickupDetails.value) {
+                            return const SizedBox.shrink();
+                          }
+                          return Align(
+                            alignment: Alignment.center,
+                            child: SizedBox(
+                              width: mq.width * .62,
+                              child: DeliveryDataForamtter(
+                                nameTitle: 'Sender Name',
+                                name: 'Abdulla Noor',
+                                dateTitle: 'Pick-Up Date',
+                                date: '25/08/2025',
+                                phoneTitle: 'Phone Number',
+                                phoneNumber: '123 123 1234',
+                                timeTitle: "Pick-Up Time",
+                                time: '10:00pm',
+                              ),
+                            ),
+                          );
+                        }),
 
-                        //--drop off
-                        Obx(
-                          () => GestureDetector(
-                            onTap: () {
-                              controller.isDropOffExpanded.toggle();
-                            },
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    SvgPicture.asset(
-                                      AppSvg.dropIcon,
-                                      height: height * 0.04,
-                                      width: width * 0.04,
-                                    ),
-                                    SizedBox(width: width * 0.03),
-                                    Expanded(
-                                      child: MyMontserratText(
-                                        text:
-                                            "Pick Up\n2972 Westheimer Rd. Santa Ana, Illinois 85486",
-                                        fontSize: width * 0.032,
-                                        fontWeight: FontWeight.w500,
-                                        color: AppColor.textGreyColor,
-                                      ),
-                                    ),
-                                    Icon(
-                                      controller.isDropOffExpanded.value
-                                          ? Icons.keyboard_arrow_up
-                                          : Icons.keyboard_arrow_down,
-                                    ),
-                                  ],
-                                ),
-                                if (controller.isDropOffExpanded.value) ...[
-                                  SizedBox(height: height * 0.015),
-                                  LabelValueRow(
-                                    label1: "Sender Name",
-                                    value1: "Abdullah Noor",
-                                    label2: "Phone Number",
-                                    value2: "123 123 1234",
-                                    verticalpadding: height * 0.01,
-                                    horizontalPadding: width * 0.09,
-                                  ),
-                                  SizedBox(height: height * 0.015),
-                                  LabelValueRow(
-                                    label1: "Drop Off Date",
-                                    value1: "20/07/2025",
-                                    label2: "Drop Off Time",
-                                    value2: "03:00 PM",
-                                    verticalpadding: height * 0.01,
-                                    horizontalPadding: width * 0.09,
-                                  ),
-                                ],
-                              ],
+                        /// Drop Off Section
+                        GestureDetector(
+                          onTap: controller.toggleDropoff,
+                          child: Obx(
+                            () => SectionHeader(
+                              title: "Drop Off",
+                              iconPath: AppSvg.dropOff,
+                              subTitle:
+                                  '2972 Westheimer Rd. Santa Ana, Illinois 85486',
+                              isExpanded: controller.showDropoffDetails.value,
                             ),
                           ),
                         ),
+                        Obx(() {
+                          if (!controller.showDropoffDetails.value) {
+                            return const SizedBox.shrink();
+                          }
+                          return Align(
+                            alignment: Alignment.center,
+                            child: SizedBox(
+                              width: mq.width * .62,
+                              child: DeliveryDataForamtter(
+                                nameTitle: 'Receiver Name',
+                                name: 'Prashant Kushwaha',
+                                dateTitle: 'Drop-Off Date',
+                                date: '26/08/2025',
+                                phoneTitle: 'Phone Number',
+                                phoneNumber: '123 123 1234',
+                                timeTitle: "Drop-Off Time",
+                                time: '10:00pm',
+                              ),
+                            ),
+                          );
+                        }),
                       ],
                     ),
                   ),
@@ -232,13 +185,13 @@ class HomeReviewBookingScreen extends StatelessWidget {
                   MyMontserratText(
                     text: "Delivery Product Description",
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.03,
+                    fontSize: width * 0.032,
                     fontWeight: FontWeight.w600,
                   ),
-                  // SizedBox(height: height * 0.01),
                   CustomTextField(
-                    hintText: "Enter your product description",
+                    hintText: " Product description",
                     maxLines: 4,
+                    hintSize: width * 0.032,
                     keyboardType: TextInputType.multiline,
                     isNotesField: true,
                     fillColor: Colors.white,
@@ -252,8 +205,8 @@ class HomeReviewBookingScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: 16.0,
-            // vertical: height * 0.03,
+            horizontal: mq.width * .05,
+            vertical: mq.width * .05,
           ),
           child: ReusableButton2(
             onTap: () {},
@@ -292,7 +245,6 @@ class LabelValueRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,

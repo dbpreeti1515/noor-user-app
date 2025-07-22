@@ -27,8 +27,6 @@ class HomeBottomSheets {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
-        final width = MediaQuery.sizeOf(context).width;
-        final height = MediaQuery.sizeOf(context).height;
         return Padding(
           padding: MediaQuery.of(context).viewInsets,
           child: StatefulBuilder(

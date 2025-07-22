@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 
 class TermsAndConditionScreen extends StatelessWidget {
-  const TermsAndConditionScreen({Key? key}) : super(key: key);
+  const TermsAndConditionScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,9 +15,7 @@ class TermsAndConditionScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: AppStrings.termsAndCondition,
-        onTap: () {
-          context.pop();
-        },
+
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(

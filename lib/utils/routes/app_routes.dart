@@ -11,16 +11,13 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/sc
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/seller_bottom_bar.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/search_product.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business%20_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
+import 'package:seer_app/features/notification/views/notifications.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
@@ -33,11 +30,11 @@ import 'package:seer_app/features/profile/views/notification_screen.dart';
 import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
 import 'package:seer_app/features/profile/views/profile_screen.dart';
 import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
-import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
-import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registration2_business%20_screen.dart';
-import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
-import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
-import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -222,8 +219,7 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, MarketBottomBar()),
-
-
+      ),
       // Market Place screens
       GoRoute(
         name: RouteConstants.marketDashboard,
@@ -231,7 +227,6 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, MarketDashboard()),
-
       ),
       GoRoute(
         name: RouteConstants.productDetail,
@@ -256,7 +251,6 @@ class AppRouter {
                 _buildTransitionPage(context, state, MarketChattingScreen()),
       ),
       GoRoute(
-
         name: RouteConstants.searchProduct,
         path: AppRoutes.searchProduct,
         pageBuilder:
@@ -280,7 +274,6 @@ class AppRouter {
                 _buildTransitionPage(context, state, AddProductScreen()),
       ),
       GoRoute(
-
         name: RouteConstants.sellerScreen,
         path: AppRoutes.sellerScreen,
         pageBuilder:
@@ -326,6 +319,13 @@ class AppRouter {
               state,
               SellerRegistration4TaxScreen(),
             ),
+      ),
+      GoRoute(
+        name: RouteConstants.emptyNotifications,
+        path: AppRoutes.emptyNotifications,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, Notifications()),
       ),
     ],
   );

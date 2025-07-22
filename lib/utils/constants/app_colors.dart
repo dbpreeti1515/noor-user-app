@@ -45,4 +45,5 @@ class AppColor {
   static const Color containerColor2 = Color(0xF0EBB814);
   static const Color naturalBlack = Color(0xF01C2229);
   static const Color naturalGrey = Color(0xF097999D);
+  static const Color sheltenGrey = Color(0xF0606060);
 }

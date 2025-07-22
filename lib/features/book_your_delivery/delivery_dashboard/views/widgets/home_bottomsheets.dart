@@ -7,18 +7,13 @@ import 'package:seer_app/utils/components/dateFormater/date_input_controller.dar
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/components/time_formatter/time_input_field.dart';
-import 'package:seer_app/utils/components/time_formatter/time_input_field_controller.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 class HomeBottomSheets {
   static void showPickupBottomSheet(BuildContext context) {
     var mq = MediaQuery.of(context).size;
-    final nameCtrl = TextEditingController();
-    final phoneCtrl = TextEditingController();
     final DateInputController dateController = Get.put(DateInputController());
-    final TimeInputController timeInputController = Get.put(
-      TimeInputController(),
-    );
+    final timeController = TextEditingController();
 
     showModalBottomSheet(
       context: context,
@@ -95,13 +90,11 @@ class HomeBottomSheets {
                     CustomTextField(
                       hintText: "Enter Sender's full name",
                       labalText: "Sender's name",
-                      controller: nameCtrl,
                     ),
 
                     CustomTextField(
                       hintText: "Enter Sender's Phone number",
                       labalText: "Sender's Phone number",
-                      controller: phoneCtrl,
                     ),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -110,6 +103,7 @@ class HomeBottomSheets {
                         SizedBox(
                           width: mq.width * 0.42,
                           child: DateInputField(
+                            controller: dateController,
                             hintText: 'DD/MM/YYYY',
                             title: 'Date',
                           ),
@@ -117,7 +111,10 @@ class HomeBottomSheets {
                         SizedBox(width: mq.width * 0.02),
                         SizedBox(
                           width: mq.width * 0.42,
-                          child: TimeInputField(title: 'Time'),
+                          child: TimeInputField(
+                            title: 'Time',
+                            controller: timeController,
+                          ),
                         ),
                       ],
                     ),
@@ -125,10 +122,8 @@ class HomeBottomSheets {
                     SizedBox(height: mq.height * .02),
                     ReusableButton(
                       onTap: () {
-                        print(nameCtrl.text);
-                        print(phoneCtrl.text);
-                        print(dateController.textEditingController.text);
-                        print(timeInputController.formattedTime);
+                        dateController.textEditingController.clear();
+                        timeController.clear();
                         context.pop();
                       },
                       height: mq.height * .05,

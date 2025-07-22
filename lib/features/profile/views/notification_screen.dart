@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -21,9 +20,6 @@ class NotificationScreen extends StatelessWidget {
     return Scaffold(
       appBar: SimpleAppbar(
         title: AppStrings.notification,
-        onTap: () {
-          context.pop();
-        },
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(

@@ -9,71 +9,78 @@ class DateInputField extends StatelessWidget {
   final String title;
   final double? width;
   final String? Function(String?)? validator;
-  final TextEditingController? controller;
+  final DateInputController controller;
 
-  DateInputField({
+  const DateInputField({
     super.key,
     required this.hintText,
     required this.title,
+    required this.controller,
     this.width,
     this.validator,
-    this.controller,
   });
-
-  final DateInputController dateController = Get.put(DateInputController());
 
   @override
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
-    final focusNode = FocusNode();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyMontserratText(
           text: title,
-          fontSize: mq.width * .03,
+          fontSize: mq.width * .035,
           fontWeight: FontWeight.w600,
           color: AppColor.textBlackColor,
         ),
-
         SizedBox(height: mq.height * .01),
         Obx(() {
-          final _ = dateController.isValidDOB.value;
+          final _ = controller.isValidDOB.value;
           return Container(
             width: width ?? double.infinity,
-            height: mq.height * .055,
+            height: mq.height * .06,
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(8),
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(mq.width * .035),
               border: Border.all(color: AppColor.borderColor, width: 1.5),
             ),
-            child: TextFormField(
-              controller: controller ?? dateController.textEditingController,
-              focusNode: focusNode,
-              validator: validator,
-              keyboardType: TextInputType.number,
-              onChanged: (value) => dateController.formatDate(value),
-              decoration: InputDecoration(
-                hintText: hintText,
-                hintStyle: const TextStyle(
-                  color: Colors.grey,
-                  fontSize: 14,
-                  fontWeight: FontWeight.w500,
-                ),
-                border: InputBorder.none,
-                contentPadding: const EdgeInsets.symmetric(
-                  horizontal: 16,
-                  vertical: 10,
-                ),
-                prefixIcon: IconButton(
+            child: Row(
+              children: [
+                IconButton(
+                  onPressed: () => controller.selectDate(context),
                   icon: Icon(
                     Icons.calendar_month_outlined,
                     color: AppColor.borderColor,
                   ),
-                  onPressed: () => dateController.selectDate(context),
                 ),
-              ),
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                Expanded(
+                  child: TextFormField(
+                    controller: controller.textEditingController,
+                    cursorColor: AppColor.borderColor,
+                    validator: validator,
+                    onChanged: (value) => controller.formatDate(value),
+                    style: TextStyle(
+                      fontSize: mq.width * .035,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.textBlackColor,
+                    ),
+                    decoration: InputDecoration(
+                      hintText: hintText,
+                      hintStyle: TextStyle(
+                        color: AppColor.textGreyColor,
+                        fontSize: mq.width * .034,
+                        fontWeight: FontWeight.w400,
+                      ),
+                      border: InputBorder.none,
+                      isDense: true,
+                      contentPadding: EdgeInsets.symmetric(
+                        vertical: mq.height * .018,
+                        horizontal: 4,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
             ),
           );
         }),
@@ -81,18 +88,3 @@ class DateInputField extends StatelessWidget {
     );
   }
 }
-
-
-// import 'package:intl/intl.dart';
-
-// String formatDate(String dateStr) {
-//   try {
-//     DateTime date = DateTime.parse(dateStr);
-//     return DateFormat('MMMM dd, yyyy').format(date);
-//   } catch (e) {
-//     // Return an error message or empty string in case of invalid format
-//     return 'Invalid date';
-//   }
-// }
-
-

@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:get/get_core/src/get_main.dart';
-import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/controller/chatting_details_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -48,7 +46,9 @@ class ChatDetailsScreen extends StatelessWidget {
                 child: Container(
                   padding: EdgeInsets.symmetric(horizontal: width * 0.04),
                   decoration: BoxDecoration(
-                    color: AppColor.textfieldColor.withOpacity(0.1),
+                    color: AppColor.textfieldColor.withAlpha(
+                      (.1 * 255).round(),
+                    ),
                     borderRadius: BorderRadius.circular(30),
                   ),
                   child: TextField(

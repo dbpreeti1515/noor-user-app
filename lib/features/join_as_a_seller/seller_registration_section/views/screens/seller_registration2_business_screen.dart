@@ -1,14 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg2_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerRegistration2BusinessScreen extends StatelessWidget {
-  const SellerRegistration2BusinessScreen({super.key});
+  SellerRegistration2BusinessScreen({super.key});
+  final SellerReg2Controller controller = Get.put(SellerReg2Controller());
+  final ExpandedDropdownController dropdownController = Get.put(
+    ExpandedDropdownController(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -19,7 +26,6 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
         title: 'Seller registration',
-        onTap: () => context.pop(),
         leadingIcon: const Icon(Icons.arrow_back),
       ),
       body: SafeArea(
@@ -40,7 +46,6 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.03),
 
-                // Business Name
                 MyMontserratText(
                   text: "Business/Shop Name",
                   fontWeight: FontWeight.w600,
@@ -55,22 +60,19 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.015),
 
-                // Business Type
-                MyMontserratText(
-                  text: "Business Type",
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.black,
-                  fontSize: width * 0.040,
-                ),
-                CustomTextField(
-                  hintText: "Enter Business Type",
-                  keyboardType: TextInputType.name,
-                  fillColor: Colors.white,
+                CustomExpandedDropdown(
+                  // validator: (value) {
+                  //   return null;
+                  // },
+                  title: "Business Type",
+                  controller: dropdownController,
+                  buttonWidth: width * .9,
+                  buttonHeight: height * .06,
+                  listOfItems: controller.businessTypeOptions,
                 ),
 
                 SizedBox(height: height * 0.015),
 
-                // VAT Number
                 MyMontserratText(
                   text: "Enter your 15-digit VAT registration number",
                   fontWeight: FontWeight.w600,
@@ -85,7 +87,6 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.015),
 
-                // City and Street
                 Row(
                   children: [
                     Expanded(
@@ -110,7 +111,6 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.015),
 
-                // Post Code
                 CustomTextField(
                   labalText: "Post Code",
                   hintText: "Enter Post Code",
@@ -120,7 +120,6 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.015),
 
-                // Business Phone Number
                 CustomTextField(
                   labalText: "Business Phone Number",
                   hintText: "Enter Business Phone Number",

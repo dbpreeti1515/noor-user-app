@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
@@ -6,14 +7,12 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
   final Widget? leadingIcon;
   final double? leadingWidth;
-  final void Function()? onTap;
   final bool? centerTitle;
   const SimpleAppbar({
     super.key,
     required this.title,
     this.leadingIcon,
     this.leadingWidth,
-    this.onTap,
     this.centerTitle,
   });
 
@@ -29,7 +28,12 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       title: Row(
         children: [
           leadingIcon != null
-              ? InkWell(onTap: onTap, child: leadingIcon)
+              ? InkWell(
+                onTap: () {
+                  context.pop();
+                },
+                child: leadingIcon,
+              )
               : SizedBox.shrink(),
           SizedBox(width: mq.width * .03),
           MyMontserratText(

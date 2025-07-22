@@ -35,12 +35,10 @@ class RouteConstants {
 
   static const String searchProduct = 'search_product';
 
-
   //-----------------------------------------seller side -----------------------
   static const String sellerScreen = 'seller_screen';
   static const String sellerregistration1 = 'seller_registration1_screen';
   static const String sellerregistration2 =
-
       'seller_registration2_business_screen';
   static const String sellerregistration3 =
       'seller_registration3_verify_screen';
@@ -49,6 +47,8 @@ class RouteConstants {
   static const String sellerBottomBar = 'seller_bottom_bar';
   static const String addProduct = 'add_product';
 
+  //-----------------------------------------empty notification -----------------------
+  static const String emptyNotifications = 'notifications';
 }
 
 class AppRoutes {
@@ -88,12 +88,10 @@ class AppRoutes {
 
   static const String searchProduct = '/search_product';
 
-
   //-------------------------seller side------------------------
   static const String sellerScreen = '/seller_screen';
   static const String sellerregistration1 = '/seller_registration1_screen';
   static const String sellerregistration2 =
-
       '/seller_registration2_business_screen';
   static const String sellerregistration3 =
       '/seller_registration3_verify_screen';
@@ -101,5 +99,5 @@ class AppRoutes {
 
   static const String sellerBottomBar = '/seller_bottom_bar';
   static const String addProduct = '/add_product';
-
+  static const String emptyNotifications = '/notifications';
 }

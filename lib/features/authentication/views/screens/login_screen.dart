@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/login_controller.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -14,7 +14,7 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class LoginScreen extends StatelessWidget {
-  LoginScreen({Key? key}) : super(key: key);
+  LoginScreen({super.key});
   final LoginController controller = Get.put(LoginController());
   final _formKey = GlobalKey<FormState>();
 

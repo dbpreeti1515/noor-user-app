@@ -36,6 +36,7 @@ class CustomTextField extends StatelessWidget {
   final double? cursorHeight;
   final FontWeight? hintWeight;
   final double? cursorWidth;
+  final double? labalheight;
   final bool? autofocus;
   final double? contentPadding;
 
@@ -73,6 +74,7 @@ class CustomTextField extends StatelessWidget {
     this.contentPadding,
     this.hintSize,
     this.autofocus,
+    this.labalheight,
   });
 
   @override
@@ -91,7 +93,7 @@ class CustomTextField extends StatelessWidget {
               color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
-        SizedBox(height: height * .01),
+        SizedBox(height: labalheight ?? height * .01),
         SizedBox(
           height: isNotesField ? null : textFieldHeight ?? height * 0.08,
           child: TextFormField(

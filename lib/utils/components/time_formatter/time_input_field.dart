@@ -6,8 +6,8 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 
 class TimeInputField extends StatelessWidget {
   final String title;
-  TimeInputField({super.key, required this.title, this.controller});
   final TextEditingController? controller;
+  const TimeInputField({super.key, required this.title, this.controller});
 
   @override
   Widget build(BuildContext context) {

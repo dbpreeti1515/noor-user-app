@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
+import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
@@ -16,7 +16,15 @@ class Homescreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: TransparentAppBar(currentLocation: 'Location Not Found'),
+      appBar: TransparentAppBar(
+        currentLocation: 'Location Not Found',
+        profileTap: () {
+          context.pushNamed(RouteConstants.profile);
+        },
+        notificationTap: () {
+          context.pushNamed(RouteConstants.emptyNotifications);
+        },
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: mq.width * 0.05,
@@ -53,10 +61,8 @@ class Homescreen extends StatelessWidget {
               ),
               CustomContainer(
                 onTap: () {
-
                   // context.go(AppRoutes.sellerBottomBar);
                   context.go(AppRoutes.sellerScreen);
-
                 },
                 title: AppStrings.join,
                 title2: AppStrings.asASeller,

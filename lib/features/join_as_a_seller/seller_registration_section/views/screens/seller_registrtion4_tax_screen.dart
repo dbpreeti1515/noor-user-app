@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg4_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerRegistration4TaxScreen extends StatelessWidget {
-  const SellerRegistration4TaxScreen({super.key});
+  SellerRegistration4TaxScreen({super.key});
+  final SellerReg4Controller controller = Get.put(SellerReg4Controller());
 
   @override
   Widget build(BuildContext context) {
@@ -21,76 +25,97 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
         title: 'Seller registration',
         leadingIcon: Icon(Icons.arrow_back),
       ),
-      body: Column(
-        children: [
-          MyMontserratText(
-            textAlign: TextAlign.center,
-            text: "Tax & Compliances",
-            fontWeight: FontWeight.w600,
-            color: AppColor.black,
-            fontSize: width * 0.040,
-          ),
-          CustomTextField(
-            labalText: "Tax Identification Number",
-            // controller: controller.nameController,
-            hintText: "Enter Business/Shop Name",
-            keyboardType: TextInputType.name,
-
-            // isPassword: controller.isObscure.value,
-            fillColor: Colors.white,
-            // validator: Validator.validateFullName,
-          ),
-          Expanded(
-            child: GestureDetector(
-              onTap: () {},
-              child: RichText(
-                textAlign: TextAlign.left,
-                text: TextSpan(
-                  children: [
-                    TextSpan(
-                      text: AppStrings.agreeWith,
-                      style: GoogleFonts.montserrat(
-                        color: AppColor.textGreyColor,
-                        fontSize: width * 0.035,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-
-                    TextSpan(
-                      text: AppStrings.termsAndConditions,
-                      style: GoogleFonts.montserrat(
-                        color: AppColor.textBlackColor,
-                        fontSize: width * 0.035,
-                        fontWeight: FontWeight.w500,
-                        decoration: TextDecoration.underline,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ],
-      ),
-      bottomNavigationBar: SafeArea(
+      body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.02,
-          ),
-          child: ReusableButton(
-            borderRadius: 6,
-            onTap: () {
-              context.go(AppRoutes.sellerBottomBar);
-            },
-            height: height * 0.06,
-            width: width,
-            text: "Next",
-            backgroundColor: AppColor.primaryColor2,
-            textColor: AppColor.primaryColor1,
+          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: height * 0.02),
+              MyMontserratText(
+                textAlign: TextAlign.center,
+                text: "Tax & Compliances",
+                fontWeight: FontWeight.w600,
+                color: AppColor.black,
+                fontSize: width * 0.046,
+              ),
+              SizedBox(height: width * 0.07),
+
+              CustomTextField(
+                labalheight: width * .05,
+                labalFontWeight: FontWeight.w600,
+                labalText: "Tax Identification Number",
+                hintText: "Enter Business/Shop Name",
+                keyboardType: TextInputType.name,
+                fillColor: AppColor.white,
+              ),
+
+              Row(
+                children: [
+                  Obx(() {
+                    return GestureDetector(
+                      onTap: controller.toggleCheckbox,
+                      child: SvgPicture.asset(
+                        controller.isChecked.value
+                            ? AppSvg.checkboxclick
+                            : AppSvg.checkboxempty,
+                        height: height * 0.03,
+                        width: height * 0.03,
+                      ),
+                    );
+                  }),
+                  SizedBox(width: width * .02),
+                  MyMontserratText(
+                    text: AppStrings.agreeWith,
+                    color: AppColor.textGreyColor,
+                    fontSize: width * 0.035,
+                    fontWeight: FontWeight.w500,
+                  ),
+                  SizedBox(width: width * .01),
+                  MyMontserratText(
+                    text: AppStrings.termsAndConditions,
+                    color: AppColor.textColor,
+                    fontSize: width * 0.035,
+                    fontWeight: FontWeight.w500,
+                    textDecoration: TextDecoration.underline,
+                  ),
+                ],
+              ),
+              SizedBox(height: height * 0.05),
+              ReusableButton(
+                borderRadius: 6,
+                onTap: () {
+                  context.pushNamed(RouteConstants.sellerBottomBar);
+                },
+                height: height * 0.06,
+                width: width * .9,
+                text: "Next",
+                backgroundColor: AppColor.primaryColor2,
+                textColor: AppColor.primaryColor1,
+              ),
+            ],
           ),
         ),
       ),
+      // bottomNavigationBar: SafeArea(
+      //   child: Padding(
+      //     padding: EdgeInsets.symmetric(
+      //       horizontal: width * 0.05,
+      //       vertical: height * 0.02,
+      //     ),
+      //     child: ReusableButton(
+      //       borderRadius: 6,
+      //       onTap: () {
+      //         context.go(AppRoutes.sellerBottomBar);
+      //       },
+      //       height: height * 0.06,
+      //       width: width,
+      //       text: "Next",
+      //       backgroundColor: AppColor.primaryColor2,
+      //       textColor: AppColor.primaryColor1,
+      //     ),
+      //   ),
+      // ),
     );
   }
 }

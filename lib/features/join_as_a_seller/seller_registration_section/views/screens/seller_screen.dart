@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -85,6 +85,7 @@ class SellerScreen extends StatelessWidget {
                               height: height * .03,
                               width: width * .03,
                             ),
+                            SizedBox(height: height * .01),
                             MyMontserratText(
                               text: 'Secure payment processing',
                               fontSize: width * .035,
@@ -103,7 +104,7 @@ class SellerScreen extends StatelessWidget {
                     ),
                   ),
 
-                  SizedBox(height: height * .19),
+                  SizedBox(height: height * .2),
                   MyMontserratText(
                     text: 'Start Selling Today',
                     fontSize: width * .05,

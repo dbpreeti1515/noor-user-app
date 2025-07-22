@@ -18,33 +18,47 @@ class SellerDashboard extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         elevation: 0,
-        title: Row(
-          children: [
-            Container(
-              width: mq.width * 0.12,
-              height: mq.width * 0.12,
-              decoration: BoxDecoration(shape: BoxShape.circle),
-              clipBehavior: Clip.antiAlias,
-              child: Image.network(
-                'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                fit: BoxFit.cover,
+        automaticallyImplyLeading: false,
+        title: InkWell(
+          onTap: () {
+            context.pushNamed(RouteConstants.profile);
+          },
+          child: Row(
+            children: [
+              Container(
+                width: mq.width * 0.12,
+                height: mq.width * 0.12,
+                decoration: BoxDecoration(shape: BoxShape.circle),
+                clipBehavior: Clip.antiAlias,
+                child: Image.network(
+                  'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
+                  fit: BoxFit.cover,
+                ),
               ),
-            ),
-            SizedBox(width: mq.width * .025),
-            MyMontserratText(
-              text: 'Dashboard',
-              fontSize: mq.width * .037,
-              color: AppColor.black,
-              fontWeight: FontWeight.w700,
-            ),
-          ],
+              SizedBox(width: mq.width * .025),
+              MyMontserratText(
+                text: 'Dashboard',
+                fontSize: mq.width * .037,
+                color: AppColor.black,
+                fontWeight: FontWeight.w700,
+              ),
+            ],
+          ),
         ),
         actionsPadding: EdgeInsets.all(mq.width * .05),
         actions: [
-          SizedBox(
-            height: mq.width * .055,
-            width: mq.width * .055,
-            child: SvgPicture.asset(AppSvg.notification, fit: BoxFit.scaleDown),
+          InkWell(
+            onTap: () {
+              context.pushNamed(RouteConstants.emptyNotifications);
+            },
+            child: SizedBox(
+              height: mq.width * .055,
+              width: mq.width * .055,
+              child: SvgPicture.asset(
+                AppSvg.notification,
+                fit: BoxFit.scaleDown,
+              ),
+            ),
           ),
         ],
       ),

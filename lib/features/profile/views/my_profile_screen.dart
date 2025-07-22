@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
-import 'package:seer_app/features/profile/controller/my_profile_Screen_controller.dart';
+import 'package:seer_app/features/profile/controller/my_profile_screen_controller.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -26,9 +25,6 @@ class MyProfileScreen extends StatelessWidget {
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
         title: 'My Profile',
-        onTap: () {
-          context.pop();
-        },
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(

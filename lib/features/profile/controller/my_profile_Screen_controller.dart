@@ -10,4 +10,3 @@ class MyProfileScreenController extends GetxController {
     isObscure.value = !isObscure.value;
   }
 }
- 

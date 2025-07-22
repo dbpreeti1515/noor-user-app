@@ -79,6 +79,7 @@ class AppSvg {
   static const String dropIcon = 'assets/svgs/drop_Icon.svg';
   static const String pickupIcon = 'assets/svgs/pickup_Icon.svg';
   static const String noProfile = 'assets/svgs/No_Profile.svg';
+
   static const String greenCategory = 'assets/svgs/green_category.svg';
   static const String blackCategory = 'assets/svgs/black_category.svg';
   static const String wallet = 'assets/svgs/wallet.svg';
@@ -88,4 +89,7 @@ class AppSvg {
   static const String customerIcon = 'assets/svgs/customer_icon.svg';
   static const String simpleOrderIcon = 'assets/svgs/simple_order_icon.svg';
   static const String simpleWalletIcon = 'assets/svgs/simple_wallet_icon.svg';
+
+
+
 }

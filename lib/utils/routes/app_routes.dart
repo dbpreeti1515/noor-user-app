@@ -33,6 +33,11 @@ import 'package:seer_app/features/profile/views/notification_screen.dart';
 import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
 import 'package:seer_app/features/profile/views/profile_screen.dart';
 import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
+import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
+import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registration2_business%20_screen.dart';
+import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
+import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
+import 'package:seer_app/features/seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -210,12 +215,23 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, ChatDetailsScreen()),
       ),
+
       GoRoute(
         name: RouteConstants.marketBottomBar,
         path: AppRoutes.marketBottomBar,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, MarketBottomBar()),
+
+
+      // Market Place screens
+      GoRoute(
+        name: RouteConstants.marketDashboard,
+        path: AppRoutes.marketDashboard,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketDashboard()),
+
       ),
       GoRoute(
         name: RouteConstants.productDetail,
@@ -240,6 +256,7 @@ class AppRouter {
                 _buildTransitionPage(context, state, MarketChattingScreen()),
       ),
       GoRoute(
+
         name: RouteConstants.searchProduct,
         path: AppRoutes.searchProduct,
         pageBuilder:
@@ -263,6 +280,7 @@ class AppRouter {
                 _buildTransitionPage(context, state, AddProductScreen()),
       ),
       GoRoute(
+
         name: RouteConstants.sellerScreen,
         path: AppRoutes.sellerScreen,
         pageBuilder:

@@ -53,8 +53,10 @@ class Homescreen extends StatelessWidget {
               ),
               CustomContainer(
                 onTap: () {
+
                   // context.go(AppRoutes.sellerBottomBar);
                   context.go(AppRoutes.sellerScreen);
+
                 },
                 title: AppStrings.join,
                 title2: AppStrings.asASeller,

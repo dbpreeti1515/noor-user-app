@@ -16,6 +16,11 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/search_product.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business%20_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
@@ -256,6 +261,53 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, AddProductScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerScreen,
+        path: AppRoutes.sellerScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration1,
+        path: AppRoutes.sellerregistration1,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration1Screen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration2,
+        path: AppRoutes.sellerregistration2,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration2BusinessScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration3,
+        path: AppRoutes.sellerregistration3,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration3VerifyScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration4,
+        path: AppRoutes.sellerregistration4,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration4TaxScreen(),
+            ),
       ),
     ],
   );

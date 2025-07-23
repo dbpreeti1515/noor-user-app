@@ -87,8 +87,11 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
+                  textFieldHeight: width * .14,
+                  borderRadius: width * .03,
                   validator: Validator.validateFullName,
                 ),
+                SizedBox(height: height * 0.01),
 
                 // --------- Password Input ---------
                 MyMontserratText(
@@ -96,7 +99,7 @@ class SignupScreen extends StatelessWidget {
                   text: AppStrings.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
@@ -114,14 +117,17 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
+                  textFieldHeight: width * .14,
+                  borderRadius: width * .03,
                   validator: Validator.validateContactNo,
                 ),
+                SizedBox(height: height * 0.01),
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: AppStrings.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
 
                 Obx(
@@ -130,6 +136,8 @@ class SignupScreen extends StatelessWidget {
                     hintText: "Enter your password",
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
+                    textFieldHeight: width * .14,
+                    borderRadius: width * .03,
                     prefixIcon: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: width * 0.02,
@@ -161,6 +169,7 @@ class SignupScreen extends StatelessWidget {
                     validator: Validator.validatePassword,
                   ),
                 ),
+                SizedBox(height: height * 0.02),
 
                 // --------- Checkbox & Description ---------
                 Row(
@@ -199,10 +208,10 @@ class SignupScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    // if (!formKey.currentState!.validate()) {
-                    //   return;
-                    // }
-                    context.pushNamed(RouteConstants.otpVerification);
+                    if (formKey.currentState!.validate()) {
+                      context.pushNamed(RouteConstants.otpVerification);
+                    }
+                    // context.pushNamed(RouteConstants.otpVerification);
                   },
                   height: height * 0.05,
                   width: width,

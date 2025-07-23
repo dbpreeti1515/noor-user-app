@@ -39,6 +39,7 @@ class CustomTextField extends StatelessWidget {
   final double? labalheight;
   final bool? autofocus;
   final double? contentPadding;
+  final double? labalSize;
 
   const CustomTextField({
     super.key,
@@ -75,6 +76,7 @@ class CustomTextField extends StatelessWidget {
     this.hintSize,
     this.autofocus,
     this.labalheight,
+    this.labalSize,
   });
 
   @override
@@ -88,14 +90,14 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: width * .037,
+              fontSize: labalSize ?? width * .037,
               fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
         SizedBox(height: labalheight ?? height * .01),
         SizedBox(
-          height: isNotesField ? null : textFieldHeight ?? height * 0.08,
+          // height: isNotesField ? null : textFieldHeight ?? width * 0.135,
           child: TextFormField(
             readOnly: readOnly ?? false,
             onTap: onTap,
@@ -139,7 +141,7 @@ class CustomTextField extends StatelessWidget {
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
 
-                fontSize: hintSize ?? width * 0.040,
+                fontSize: hintSize ?? width * 0.037,
                 fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
@@ -150,7 +152,7 @@ class CustomTextField extends StatelessWidget {
               filled: true,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.04,
+                  borderRadius ?? width * 0.03,
                 ),
                 borderSide: BorderSide(
                   color: textFieldColor ?? AppColor.textfieldColor,
@@ -159,7 +161,7 @@ class CustomTextField extends StatelessWidget {
               ),
               disabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.04,
+                  borderRadius ?? width * 0.03,
                 ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
@@ -168,7 +170,7 @@ class CustomTextField extends StatelessWidget {
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.04,
+                  borderRadius ?? width * 0.03,
                 ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
@@ -177,7 +179,7 @@ class CustomTextField extends StatelessWidget {
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.04,
+                  borderRadius ?? width * 0.03,
                 ),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
@@ -186,13 +188,13 @@ class CustomTextField extends StatelessWidget {
               ),
               errorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.04,
+                  borderRadius ?? width * 0.03,
                 ),
                 borderSide: BorderSide(color: Colors.red, width: width * 0.004),
               ),
               focusedErrorBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.04,
+                  borderRadius ?? width * 0.03,
                 ),
                 borderSide: BorderSide(color: Colors.red, width: width * 0.004),
               ),

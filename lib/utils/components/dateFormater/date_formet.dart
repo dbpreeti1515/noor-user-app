@@ -41,8 +41,8 @@ class DateInputField extends StatelessWidget {
             height: mq.height * .06,
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(mq.width * .035),
-              border: Border.all(color: AppColor.borderColor, width: 1.5),
+              borderRadius: BorderRadius.circular(mq.width * .023),
+              border: Border.all(color: AppColor.textfieldColor, width: 1.5),
             ),
             child: Row(
               children: [
@@ -55,19 +55,20 @@ class DateInputField extends StatelessWidget {
                 ),
                 Expanded(
                   child: TextFormField(
+                    readOnly: true,
                     controller: controller.textEditingController,
                     cursorColor: AppColor.borderColor,
                     validator: validator,
                     onChanged: (value) => controller.formatDate(value),
                     style: TextStyle(
-                      fontSize: mq.width * .035,
+                      color: Colors.black,
+                      fontSize: mq.width * 0.034,
                       fontWeight: FontWeight.w500,
-                      color: AppColor.textBlackColor,
                     ),
                     decoration: InputDecoration(
                       hintText: hintText,
                       hintStyle: TextStyle(
-                        color: AppColor.textGreyColor,
+                        color: AppColor.textGrey,
                         fontSize: mq.width * .034,
                         fontWeight: FontWeight.w400,
                       ),

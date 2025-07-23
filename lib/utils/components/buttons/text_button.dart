@@ -104,7 +104,7 @@ class ReusableButton2 extends StatelessWidget {
   Widget build(BuildContext context) {
     var mq = MediaQuery.of(context).size;
     return GestureDetector(
-      onTap: onTap,
+      onTap: isEnable ? onTap : null,
       child: Container(
         alignment: Alignment.center,
         height: height,

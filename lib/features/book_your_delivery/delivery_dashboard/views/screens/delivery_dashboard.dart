@@ -77,7 +77,7 @@ class DeliveryDashboard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: mq.height * .02),
+                  SizedBox(height: mq.height * .03),
                   Row(
                     children: [
                       MyMontserratText(
@@ -93,8 +93,9 @@ class DeliveryDashboard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  SizedBox(height: mq.height * .01),
                   Card(
-                    elevation: 1,
+                    elevation: .3,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
@@ -116,6 +117,7 @@ class DeliveryDashboard extends StatelessWidget {
                                             context,
                                           ),
                                 ),
+                                SizedBox(height: mq.height * .008),
                                 PickupDetailCard(
                                   label: 'Drop-Off',
                                   pickupDetails: null,
@@ -144,7 +146,7 @@ class DeliveryDashboard extends StatelessWidget {
                             );
                           }),
 
-                          SizedBox(height: mq.height * .01),
+                          SizedBox(height: mq.height * .02),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

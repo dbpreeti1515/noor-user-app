@@ -19,7 +19,9 @@ class HomeBottomSheets {
       context: context,
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
+        borderRadius: BorderRadius.vertical(
+          top: Radius.circular(mq.width * .06),
+        ),
       ),
       builder: (context) {
         return Padding(
@@ -79,7 +81,7 @@ class HomeBottomSheets {
                               text: 'Select',
                               color: AppColor.greenText,
                               fontWeight: FontWeight.normal,
-                              fontSize: mq.width * .035,
+                              fontSize: mq.width * .032,
                             ),
                           ),
                         ),
@@ -90,12 +92,19 @@ class HomeBottomSheets {
                     CustomTextField(
                       hintText: "Enter Sender's full name",
                       labalText: "Sender's name",
+                      hintTextColor: AppColor.textGrey,
+                      labalSize: mq.width * .032,
                     ),
+                    SizedBox(height: mq.height * .01),
 
                     CustomTextField(
                       hintText: "Enter Sender's Phone number",
                       labalText: "Sender's Phone number",
+                      hintTextColor: AppColor.textGrey,
+                      labalSize: mq.width * .032,
                     ),
+                    SizedBox(height: mq.height * .01),
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.center,

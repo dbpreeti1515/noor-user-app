@@ -76,12 +76,14 @@ class CreatePasswordScreen extends StatelessWidget {
                     text: AppStrings.newpassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.035,
+                    fontSize: width * 0.037,
                   ),
                   Obx(
                     () => CustomTextField(
                       validator: Validator.validatePassword,
                       controller: controller.newPasswordController,
+                      textFieldHeight: width * .14,
+                      borderRadius: width * .03,
                       hintText: "Create New Password",
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscure.value,
@@ -125,7 +127,7 @@ class CreatePasswordScreen extends StatelessWidget {
                     text: AppStrings.confirmpassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.035,
+                    fontSize: width * 0.037,
                   ),
                   Obx(
                     () => CustomTextField(
@@ -135,6 +137,8 @@ class CreatePasswordScreen extends StatelessWidget {
                             valController:
                                 controller.newPasswordController.text,
                           ),
+                      textFieldHeight: width * .14,
+                      borderRadius: width * .03,
                       controller: controller.confirmPasswordController,
                       hintText: "Confirm  Password",
                       keyboardType: TextInputType.visiblePassword,
@@ -173,10 +177,10 @@ class CreatePasswordScreen extends StatelessWidget {
 
                   ReusableButton(
                     onTap: () {
-                      // if (formKey1.currentState!.validate()) {
-
-                      // }
-                      context.pushNamed(RouteConstants.login);
+                      if (formKey1.currentState!.validate()) {
+                        context.pushNamed(RouteConstants.login);
+                      }
+                      // context.pushNamed(RouteConstants.login);
                     },
                     height: height * 0.05,
                     borderRadius: 10.0,

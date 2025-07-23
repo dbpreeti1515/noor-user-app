@@ -58,33 +58,33 @@ class SellerRegistration1Screen extends StatelessWidget {
                 ),
               ),
               SizedBox(height: height * 0.03),
-              GestureDetector(
-                onTap: () {
-                  controller.pickImage();
-                },
-                child: Center(
-                  child: Stack(
-                    children: [
-                      Obx(
-                        () => CircleAvatar(
-                          radius: 50,
-                          backgroundColor: Colors.grey.shade200,
-                          backgroundImage:
-                              controller.pickedImage.value != null
-                                  ? FileImage(controller.pickedImage.value!)
-                                  : null,
-                          child:
-                              controller.pickedImage.value == null
-                                  ? SvgPicture.asset(
-                                    AppSvg.noProfile,
-                                    fit: BoxFit.cover,
-                                  )
-                                  : null,
-                        ),
+              Center(
+                child: Stack(
+                  children: [
+                    Obx(
+                      () => CircleAvatar(
+                        radius: 50,
+                        backgroundColor: Colors.grey.shade200,
+                        backgroundImage:
+                            controller.pickedImage.value != null
+                                ? FileImage(controller.pickedImage.value!)
+                                : null,
+                        child:
+                            controller.pickedImage.value == null
+                                ? SvgPicture.asset(
+                                  AppSvg.noProfile,
+                                  fit: BoxFit.cover,
+                                )
+                                : null,
                       ),
-                      Positioned(
-                        right: width * 0.02,
-                        bottom: height * 0.01,
+                    ),
+                    Positioned(
+                      right: width * 0.02,
+                      bottom: height * 0.01,
+                      child: GestureDetector(
+                        onTap: () {
+                          controller.pickImage();
+                        },
                         child: Container(
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
@@ -100,8 +100,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                           ),
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
 

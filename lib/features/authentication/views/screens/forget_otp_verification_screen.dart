@@ -64,6 +64,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
               Obx(
                 () => PinCodeTextField(
+                  hintCharacter: '_',
                   appContext: context,
                   length: 4,
                   // controller: controller.otpController,
@@ -84,7 +85,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                     shape: PinCodeFieldShape.box,
                     borderRadius: BorderRadius.circular(width * 0.02),
                     fieldHeight: height * 0.07,
-                    fieldWidth: width * 0.15,
+                    fieldWidth: width * 0.17,
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -115,7 +116,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                         ? const SizedBox()
                         : MyMontserratText(
                           textAlign: TextAlign.center,
-                          text: "You can resend the code in 60 seconds",
+                          text: "You can resend the code in 30 seconds",
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                           fontSize: width * 0.038,

@@ -19,21 +19,21 @@ class TimeInputField extends StatelessWidget {
       children: [
         MyMontserratText(
           text: title,
-          fontSize: mq.width * .03,
+          fontSize: mq.width * .035,
           fontWeight: FontWeight.w600,
           color: AppColor.textColor,
         ),
-        const SizedBox(height: 10),
 
+        const SizedBox(height: 10),
         Obx(() {
           return GestureDetector(
             onTap: () => controller.pickTime(context),
             child: Container(
-              height: mq.height * .055,
+              height: mq.height * .06,
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
               decoration: BoxDecoration(
-                border: Border.all(color: AppColor.borderColor, width: 1.5),
-                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: AppColor.textfieldColor, width: 1.5),
+                borderRadius: BorderRadius.circular(mq.width * .023),
               ),
               child: Row(
                 children: [
@@ -52,9 +52,9 @@ class TimeInputField extends StatelessWidget {
                       )
                       : MyMontserratText(
                         text: controller.formattedTime,
-                        fontSize: mq.width * .035,
-                        fontWeight: FontWeight.normal,
-                        color: AppColor.textColor,
+                        color: Colors.black,
+                        fontSize: mq.width * 0.034,
+                        fontWeight: FontWeight.w500,
                       ),
                 ],
               ),

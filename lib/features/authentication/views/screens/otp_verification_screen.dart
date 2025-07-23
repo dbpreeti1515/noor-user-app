@@ -96,7 +96,7 @@ class OtpVerificationScreen extends StatelessWidget {
                     shape: PinCodeFieldShape.box,
                     borderRadius: BorderRadius.circular(width * 0.02),
                     fieldHeight: height * 0.07,
-                    fieldWidth: width * 0.15,
+                    fieldWidth: width * 0.17,
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -149,7 +149,9 @@ class OtpVerificationScreen extends StatelessWidget {
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
-                  // if (controller.validateOtpInput()) {}Homescreen
+                  // if (controller.validateOtpInput()) {
+                  //   context.pushNamed(RouteConstants.homescreen);
+                  // }
                   context.pushNamed(RouteConstants.homescreen);
                 },
                 height: height * 0.05,

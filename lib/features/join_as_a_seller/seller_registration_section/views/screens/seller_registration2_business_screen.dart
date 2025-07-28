@@ -46,16 +46,11 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.03),
 
-                MyMontserratText(
-                  text: "Business/Shop Name",
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.black,
-                  fontSize: width * 0.040,
-                ),
                 CustomTextField(
+                  labalText: "Business/Shop Name",
                   hintText: "Enter your name",
                   keyboardType: TextInputType.name,
-                  fillColor: Colors.white,
+                  fillColor: AppColor.white,
                 ),
 
                 SizedBox(height: height * 0.015),
@@ -73,13 +68,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 SizedBox(height: height * 0.015),
 
-                MyMontserratText(
-                  text: "Enter your 15-digit VAT registration number",
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.black,
-                  fontSize: width * 0.040,
-                ),
                 CustomTextField(
+                  labalText: "Enter your 15-digit VAT registration number",
                   hintText: "VAT registration number",
                   keyboardType: TextInputType.number,
                   fillColor: Colors.white,

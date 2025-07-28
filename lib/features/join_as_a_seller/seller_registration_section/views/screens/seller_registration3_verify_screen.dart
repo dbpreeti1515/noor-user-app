@@ -58,13 +58,8 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
 
               /// National ID Field
-              MyMontserratText(
-                text: "National ID",
-                fontWeight: FontWeight.w600,
-                color: AppColor.black,
-                fontSize: width * 0.040,
-              ),
               CustomTextField(
+                labalText: 'National ID',
                 hintText: "Enter Business/Shop Name",
                 fillColor: Colors.white,
                 keyboardType: TextInputType.text,

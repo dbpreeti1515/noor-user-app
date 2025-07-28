@@ -116,15 +116,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: height * 0.03),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: AppStrings.fullname,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: width * 0.040,
-                      ),
-
                       CustomTextField(
+                        labalText: AppStrings.fullname,
                         controller: controller.nameController,
                         hintText: "Enter your name",
                         keyboardType: TextInputType.name,
@@ -134,15 +127,10 @@ class SellerRegistration1Screen extends StatelessWidget {
                         // validator: Validator.validateFullName,
                       ),
 
-                      SizedBox(height: height * 0.001),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: "Contact Phone Number",
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: width * 0.040,
-                      ),
+                      SizedBox(height: height * 0.015),
+
                       CustomTextField(
+                        labalText: 'Contact Phone Number',
                         controller: controller.phoneController,
                         hintText: "Enter Contact Phone Number",
                         keyboardType: TextInputType.phone,
@@ -152,22 +140,16 @@ class SellerRegistration1Screen extends StatelessWidget {
                         // validator: Validator.validateContactNo,
                       ),
 
-                      SizedBox(height: height * 0.001),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: AppStrings.email,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: width * 0.040,
-                      ),
+                      SizedBox(height: height * 0.015),
                       CustomTextField(
+                        labalText: AppStrings.email,
                         controller: controller.emailController,
                         hintText: "Enter your email",
                         keyboardType: TextInputType.emailAddress,
                         fillColor: Colors.white,
                         // validator: Validator.validateEmail,
                       ),
-                      // SizedBox(height: height * 0.03)
+                      SizedBox(height: height * 0.015),
                       DateInputField(
                         hintText: 'DD-MM-YYYY',
                         title: "Date of Birth",

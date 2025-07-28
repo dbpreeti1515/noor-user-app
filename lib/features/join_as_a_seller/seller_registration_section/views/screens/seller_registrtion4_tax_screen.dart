@@ -49,7 +49,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
                 keyboardType: TextInputType.name,
                 fillColor: AppColor.white,
               ),
-
+              SizedBox(height: height * 0.02),
               Row(
                 children: [
                   Obx(() {
@@ -81,7 +81,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.05),
+              SizedBox(height: width * 0.05),
               ReusableButton(
                 borderRadius: 6,
                 onTap: () {

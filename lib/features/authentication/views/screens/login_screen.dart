@@ -164,10 +164,10 @@ class LoginScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    if (_formKey.currentState!.validate()) {
-                      context.pushNamed(RouteConstants.otpVerification);
-                    }
-                    // context.pushNamed(RouteConstants.otpVerification);
+                    // if (_formKey.currentState!.validate()) {
+                    //   context.pushNamed(RouteConstants.otpVerification);
+                    // }
+                    context.pushNamed(RouteConstants.otpVerification);
                   },
                   height: height * 0.05,
                   width: width,

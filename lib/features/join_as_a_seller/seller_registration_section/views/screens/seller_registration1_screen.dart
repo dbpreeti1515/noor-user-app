@@ -167,17 +167,10 @@ class SellerRegistration1Screen extends StatelessWidget {
                         fillColor: Colors.white,
                         // validator: Validator.validateEmail,
                       ),
-
                       // SizedBox(height: height * 0.03)
-                      MyMontserratText(
-                        text: "Date of Birth",
-                        fontSize: width * 0.035,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.textBlackColor,
-                      ),
                       DateInputField(
                         hintText: 'DD-MM-YYYY',
-                        title: 'DOB',
+                        title: "Date of Birth",
                         controller: controller.dateController,
                       ),
                     ],

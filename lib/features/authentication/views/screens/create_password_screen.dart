@@ -177,10 +177,10 @@ class CreatePasswordScreen extends StatelessWidget {
 
                   ReusableButton(
                     onTap: () {
-                      if (formKey1.currentState!.validate()) {
-                        context.pushNamed(RouteConstants.login);
-                      }
-                      // context.pushNamed(RouteConstants.login);
+                      // if (formKey1.currentState!.validate()) {
+                      //   context.pushNamed(RouteConstants.login);
+                      // }
+                      context.pushNamed(RouteConstants.login);
                     },
                     height: height * 0.05,
                     borderRadius: 10.0,

@@ -46,4 +46,8 @@ class AppColor {
   static const Color naturalBlack = Color(0xF01C2229);
   static const Color naturalGrey = Color(0xF097999D);
   static const Color sheltenGrey = Color(0xF0606060);
+
+  static const Color chatSenderTimes = Color(0xF0F5F7FD);
+  static const Color chatContainer = Color(0xFFF2F2F2);
+  static const Color chatTime = Color(0xF08E8E8E);
 }

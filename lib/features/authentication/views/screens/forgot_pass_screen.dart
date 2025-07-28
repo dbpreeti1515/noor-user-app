@@ -98,9 +98,10 @@ class ForgotPassScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    if (controller.formKey.currentState!.validate()) {
-                      context.pushNamed(RouteConstants.forgetOtpVerification);
-                    }
+                    // if (controller.formKey.currentState!.validate()) {
+                    //   context.pushNamed(RouteConstants.forgetOtpVerification);
+                    // }
+                    context.pushNamed(RouteConstants.forgetOtpVerification);
                   },
                   height: height * 0.05,
                   width: width,

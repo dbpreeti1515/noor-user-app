@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/controller/chatting_details_controller.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class ChatDetailsScreen extends StatelessWidget {
   ChatDetailsScreen({super.key});
@@ -18,23 +20,75 @@ class ChatDetailsScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
+      appBar: SimpleAppbar(
+        title: 'Cameron Williamson',
+        leadingIcon: SvgPicture.asset(AppSvg.backbutton),
+        profileIcon: CircleAvatar(
+          radius: width * 0.05,
+          backgroundImage: AssetImage(AppImages.profileDummy),
+        ),
+      ),
+
       body: SingleChildScrollView(
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            CustomAppBar1(
-              title: "Cameron williom",
-              height: height,
-              width: width,
-              onBack: () => context.pop(),
+            ChatBubble(
+              message:
+                  "Hi, I’ve booked a delivery for my furniture from my home to the office. Can you confirm when you’ll be arriving?",
+              isSender: true,
+              time: "Friday 5:50pm",
             ),
-
-            ChatBubble(message: "Hello", isSender: false, time: "10:30 AM"),
-            ChatBubble(message: "Hello", isSender: true, time: "10:30 AM"),
+            ChatBubble(
+              message:
+                  "Hello! Sure! I’ve received your delivery request. I’ll be arriving at your location in about 30 minutes.",
+              isSender: false,
+              senderName: "Cameron Williamson",
+              profileImage: AppImages.profileDummy,
+              time: "Friday 5:55pm",
+            ),
+            ChatBubble(
+              message:
+                  "Great! Can you please ensure the items are packed carefully? One of them is fragile.",
+              isSender: true,
+              time: "Friday 5:50pm",
+            ),
+            ChatBubble(
+              message:
+                  "Of course, I will handle everything with care. I’ll check the fragile items and make sure they’re packed",
+              isSender: false,
+              senderName: "Cameron Williamson",
+              profileImage: AppImages.profileDummy,
+              time: "Friday 5:55pm",
+            ),
+            ChatBubble(
+              message:
+                  "Thank you! Also, the pickup address is 416 Maple St., and the drop-off is at 221 Oak St., right?",
+              isSender: true,
+              time: "Friday 5:50pm",
+            ),
           ],
         ),
       ),
       bottomNavigationBar: SafeArea(
-        child: Padding(
+        child: Container(
+          height: height * 0.1,
+
+          decoration: BoxDecoration(
+            color: AppColor.white,
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(width * 0.027),
+              topRight: Radius.circular(width * 0.027),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: AppColor.sheltenGrey,
+                blurRadius: 6,
+                offset: Offset(0, 3),
+              ),
+            ],
+          ),
+
           padding: EdgeInsets.only(
             bottom: MediaQuery.of(context).viewInsets.bottom + height * 0.015,
             left: width * 0.04,
@@ -49,18 +103,24 @@ class ChatDetailsScreen extends StatelessWidget {
                     color: AppColor.textfieldColor.withAlpha(
                       (.1 * 255).round(),
                     ),
-                    borderRadius: BorderRadius.circular(30),
+                    borderRadius: BorderRadius.circular(width * 0.03),
+                    border: Border.all(
+                      width: width * .0002,
+                      color: AppColor.textBlackColor,
+                    ),
                   ),
                   child: TextField(
                     style: TextStyle(
                       fontSize: width * 0.035,
                       color: AppColor.textBlackColor,
                     ),
+
                     decoration: InputDecoration(
                       hintText: 'Write your message here...',
                       border: InputBorder.none,
+
                       hintStyle: TextStyle(
-                        color: Colors.grey,
+                        color: AppColor.textGreyColor,
                         fontSize: width * 0.035,
                       ),
                     ),
@@ -71,7 +131,6 @@ class ChatDetailsScreen extends StatelessWidget {
               SizedBox(width: width * 0.03),
               GestureDetector(
                 onTap: () {
-                  // controller.sendMessage(textController.text);
                   textController.clear();
                 },
                 child: CircleAvatar(
@@ -88,77 +147,19 @@ class ChatDetailsScreen extends StatelessWidget {
   }
 }
 
-class CustomAppBar1 extends StatelessWidget {
-  final String title;
-  final double height;
-  final double width;
-  final VoidCallback? onBack;
-
-  const CustomAppBar1({
-    super.key,
-    required this.title,
-    required this.height,
-    required this.width,
-    this.onBack,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: width * 0.04,
-        vertical: height * 0.015,
-      ),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(width * 0.05),
-          bottomRight: Radius.circular(width * 0.05),
-        ),
-        boxShadow: [
-          BoxShadow(color: Colors.black12, blurRadius: 6, offset: Offset(0, 2)),
-        ],
-      ),
-      child: SafeArea(
-        bottom: false,
-        child: Row(
-          children: [
-            GestureDetector(
-              onTap: onBack ?? () => context.pop(),
-              child: Icon(
-                Icons.arrow_back,
-                color: AppColor.black,
-                size: width * 0.06,
-              ),
-            ),
-            SizedBox(width: width * 0.03),
-            CircleAvatar(
-              radius: width * 0.05,
-              backgroundImage: AssetImage(AppImages.profileDummy),
-            ),
-            SizedBox(width: width * 0.03),
-            MyMontserratText(
-              text: title,
-              fontSize: width * 0.045,
-              fontWeight: FontWeight.w600,
-              color: AppColor.black,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-}
-
 class ChatBubble extends StatelessWidget {
   final String message;
   final bool isSender;
   final String time;
+  final String? senderName;
+  final String? profileImage;
 
   const ChatBubble({
     required this.message,
     required this.isSender,
     required this.time,
+    this.senderName,
+    this.profileImage,
     super.key,
   });
 
@@ -166,49 +167,135 @@ class ChatBubble extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.of(context).size.width;
     final height = MediaQuery.of(context).size.height;
-    return Align(
-      alignment: isSender ? Alignment.centerRight : Alignment.centerLeft,
-      child: Container(
-        padding: EdgeInsets.symmetric(
-          horizontal: width * 0.04,
-          vertical: height * 0.01,
-        ),
-        margin: EdgeInsets.symmetric(
-          horizontal: width * 0.04,
-          vertical: height * 0.01,
-        ),
-        constraints: BoxConstraints(maxWidth: width * 0.7),
-        decoration: BoxDecoration(
-          color:
-              isSender
-                  ? AppColor.greenText
-                  : AppColor.textfieldColor.withValues(alpha: 0.3),
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(isSender ? 14 : 0),
-            topRight: Radius.circular(isSender ? 0 : 14),
-            bottomLeft: Radius.circular(14),
-            bottomRight: Radius.circular(14),
-          ),
-        ),
+
+    if (isSender) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: height * 0.01),
         child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.end,
           children: [
-            MyMontserratText(
-              text: message,
-              fontSize: width * 0.04,
-              fontWeight: FontWeight.w500,
-              color: isSender ? Colors.white : Colors.black,
+            Padding(
+              padding: EdgeInsets.only(right: width * 0.04),
+              child: MyMontserratText(
+                text: 'You',
+                fontSize: width * 0.035,
+                fontWeight: FontWeight.w500,
+                color: AppColor.textGreyColor,
+              ),
             ),
-            SizedBox(height: 4),
-            MyMontserratText(
-              text: time,
-              fontSize: width * 0.03,
-              fontWeight: FontWeight.w500,
-              color: AppColor.textfieldColor,
+            Align(
+              alignment: Alignment.centerRight,
+              child: Container(
+                // width: width * .78,
+                padding: EdgeInsets.symmetric(
+                  horizontal: width * 0.04,
+                  vertical: height * 0.01,
+                ),
+                margin: EdgeInsets.symmetric(horizontal: width * 0.04),
+                constraints: BoxConstraints(maxWidth: width * 0.78),
+                decoration: BoxDecoration(
+                  color: AppColor.greenText,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(14),
+                    bottomLeft: Radius.circular(14),
+                    bottomRight: Radius.circular(14),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.end,
+                  children: [
+                    MyMontserratText(
+                      text: message,
+                      fontSize: width * 0.037,
+                      fontWeight: FontWeight.w500,
+                      color: Colors.white,
+                      maxLines: 100,
+                    ),
+                    SizedBox(height: width * .01),
+                    MyMontserratText(
+                      text: time,
+                      fontSize: width * 0.03,
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.chatSenderTimes,
+                    ),
+                  ],
+                ),
+              ),
             ),
           ],
         ),
-      ),
-    );
+      );
+    } else {
+      return Padding(
+        padding: EdgeInsets.symmetric(
+          vertical: height * 0.01,
+          horizontal: width * 0.04,
+        ),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            CircleAvatar(
+              backgroundColor: Colors.transparent,
+              child:
+                  profileImage != null
+                      ? ClipOval(
+                        child: Image.asset(profileImage!, fit: BoxFit.cover),
+                      )
+                      : SvgPicture.asset(
+                        AppSvg.dummyNoProfile,
+                        width: width * 0.1,
+                        height: width * 0.1,
+                      ),
+            ),
+            SizedBox(width: width * 0.02),
+            Flexible(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  MyMontserratText(
+                    text: senderName ?? 'Unknown',
+                    fontSize: width * 0.035,
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textGreyColor,
+                  ),
+                  Container(
+                    padding: EdgeInsets.symmetric(
+                      horizontal: width * 0.04,
+                      vertical: height * 0.01,
+                    ),
+                    margin: EdgeInsets.only(top: height * 0.005),
+                    decoration: BoxDecoration(
+                      color: AppColor.chatContainer,
+                      borderRadius: BorderRadius.only(
+                        bottomLeft: Radius.circular(width * 0.03),
+                      ),
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children: [
+                        MyMontserratText(
+                          text: message,
+                          fontSize: width * 0.037,
+                          fontWeight: FontWeight.w500,
+                          color: Colors.black,
+                          maxLines: 100,
+                        ),
+                        SizedBox(height: width * .02),
+                        MyMontserratText(
+                          text: time,
+                          fontSize: width * 0.03,
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.chatTime,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        ),
+      );
+    }
   }
 }

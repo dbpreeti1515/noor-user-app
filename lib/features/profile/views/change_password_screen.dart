@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/profile/controller/change_password_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -27,9 +27,6 @@ class ChangePasswordScreen extends StatelessWidget {
     return Scaffold(
       appBar: SimpleAppbar(
         title: AppStrings.changePassword,
-        onTap: () {
-          context.pop();
-        },
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(
@@ -187,28 +184,31 @@ class ChangePasswordScreen extends StatelessWidget {
                             ),
                       ),
                     ),
-
-                    SizedBox(height: height * 0.3),
-
-                    ReusableButton(
-                      borderRadius: 5,
-                      onTap: () {
-                        // if (_formKey.currentState!.validate()) {
-                        //   // Submit the form
-                        // }
-                        // controller.updateProfile(context);
-                      },
-                      height: height * 0.06,
-                      width: width,
-                      text: AppStrings.submit,
-                      backgroundColor: AppColor.primaryColor2,
-                      textColor: AppColor.primaryColor1,
-                    ),
                   ],
                 ),
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(width * 0.05),
+          child: ReusableButton(
+            borderRadius: 5,
+            onTap: () {
+              // if (_formKey.currentState!.validate()) {
+              //   // Submit the form
+              // }
+              // controller.updateProfile(context);
+              context.pop();
+            },
+            height: height * 0.06,
+            width: width,
+            text: AppStrings.submit,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ),
         ),
       ),
     );

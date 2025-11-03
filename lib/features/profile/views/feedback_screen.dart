@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
@@ -9,7 +8,7 @@ import 'package:seer_app/features/profile/controller/feedback_screen_controller.
 import 'package:get/get.dart';
 
 class FeedbackScreen extends StatelessWidget {
-  FeedbackScreen({Key? key}) : super(key: key);
+  FeedbackScreen({super.key});
   final FeedbackScreenController controller = Get.put(
     FeedbackScreenController(),
   );
@@ -21,9 +20,7 @@ class FeedbackScreen extends StatelessWidget {
     return Scaffold(
       appBar: SimpleAppbar(
         title: AppStrings.feedback,
-        onTap: () {
-          context.pop();
-        },
+
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(

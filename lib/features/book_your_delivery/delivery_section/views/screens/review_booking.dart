@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/review_booking_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/feedback_bottomsheet.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -30,9 +29,6 @@ class ReviewBookingScreen extends StatelessWidget {
         title: 'Review Booking',
         leadingWidth: mq.width * .05,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: mq.width * .055),
-        onTap: () {
-          context.pop();
-        },
       ),
       body: Column(
         children: [

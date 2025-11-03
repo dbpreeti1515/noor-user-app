@@ -3,12 +3,12 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
-import 'package:seer_app/features/profile/controller/my_profile_Screen_controller.dart';
+import 'package:seer_app/features/profile/controller/my_profile_screen_controller.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -26,9 +26,6 @@ class MyProfileScreen extends StatelessWidget {
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
         title: 'My Profile',
-        onTap: () {
-          context.pop();
-        },
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(
@@ -38,30 +35,42 @@ class MyProfileScreen extends StatelessWidget {
             Center(
               child: Stack(
                 children: [
-                  GestureDetector(
-                    onTap: () {},
-                    child: CircleAvatar(
+                  Obx(
+                    () => CircleAvatar(
                       radius: 50,
-                      child: SvgPicture.asset(
-                        AppSvg.noProfile,
-                        fit: BoxFit.cover,
-                      ),
+                      backgroundColor: Colors.grey.shade200,
+                      backgroundImage:
+                          controller.pickedImage.value != null
+                              ? FileImage(controller.pickedImage.value!)
+                              : null,
+                      child:
+                          controller.pickedImage.value == null
+                              ? SvgPicture.asset(
+                                AppSvg.noProfile,
+                                fit: BoxFit.cover,
+                              )
+                              : null,
                     ),
                   ),
                   Positioned(
                     right: width * 0.02,
                     bottom: height * 0.01,
-                    child: Container(
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        color: AppColor.primaryColor2,
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.all(4.0),
-                        child: SvgPicture.asset(
-                          AppSvg.profilePencil,
-                          height: height * 0.017,
-                          width: width * 0.017,
+                    child: GestureDetector(
+                      onTap: () {
+                        controller.pickImage();
+                      },
+                      child: Container(
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: AppColor.primaryColor2,
+                        ),
+                        child: Padding(
+                          padding: const EdgeInsets.all(4.0),
+                          child: SvgPicture.asset(
+                            AppSvg.profilePencil,
+                            height: height * 0.017,
+                            width: width * 0.017,
+                          ),
                         ),
                       ),
                     ),
@@ -86,28 +95,29 @@ class MyProfileScreen extends StatelessWidget {
                     fontSize: width * 0.040,
                   ),
 
-                  Obx(
-                    () => CustomTextField(
-                      controller: controller.nameController,
-                      hintText: "Enter your name",
-                      keyboardType: TextInputType.visiblePassword,
-                      isPassword: controller.isObscure.value,
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          AppSvg.profileLogo,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                  // Obx(
+                  //   () =>
+                  // ),
+                  CustomTextField(
+                    controller: controller.nameController,
+                    hintText: "Enter your name",
+                    keyboardType: TextInputType.visiblePassword,
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: width * 0.02,
+                        vertical: height * 0.02,
                       ),
-
-                      fillColor: Colors.white,
-                      validator: Validator.validateFullName,
+                      child: SvgPicture.asset(
+                        AppSvg.profileLogo,
+                        height: height * 0.03,
+                        width: width * 0.01,
+                      ),
                     ),
+
+                    fillColor: Colors.white,
+                    validator: Validator.validateFullName,
                   ),
+                  SizedBox(height: height * 0.01),
 
                   SizedBox(height: height * 0.001),
                   MyMontserratText(
@@ -117,28 +127,28 @@ class MyProfileScreen extends StatelessWidget {
                     color: AppColor.black,
                     fontSize: width * 0.040,
                   ),
-                  Obx(
-                    () => CustomTextField(
-                      controller: controller.phoneController,
-                      hintText: "Enter your phone number",
-                      keyboardType: TextInputType.phone,
-                      isPassword: controller.isObscure.value,
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          AppSvg.lock,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                  // Obx(
+                  //   () =>
+                  // ),
+                  CustomTextField(
+                    controller: controller.phoneController,
+                    hintText: "Enter your phone number",
+                    keyboardType: TextInputType.phone,
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: width * 0.02,
+                        vertical: height * 0.02,
                       ),
-                      fillColor: Colors.white,
-                      validator: Validator.validateContactNo,
+                      child: SvgPicture.asset(
+                        AppSvg.lock,
+                        height: height * 0.03,
+                        width: width * 0.01,
+                      ),
                     ),
+                    fillColor: Colors.white,
+                    validator: Validator.validateContactNo,
                   ),
-                  SizedBox(height: height * 0.001),
+                  SizedBox(height: height * 0.01),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: AppStrings.email,
@@ -146,43 +156,49 @@ class MyProfileScreen extends StatelessWidget {
                     color: AppColor.black,
                     fontSize: width * 0.040,
                   ),
-                  Obx(
-                    () => CustomTextField(
-                      controller: controller.emailController,
-                      hintText: "Enter your email",
-                      keyboardType: TextInputType.emailAddress,
-                      isPassword: controller.isObscure.value,
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          AppSvg.emailIcon,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                  CustomTextField(
+                    controller: controller.emailController,
+                    hintText: "Enter your email",
+                    keyboardType: TextInputType.emailAddress,
+                    prefixIcon: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: width * 0.02,
+                        vertical: height * 0.02,
                       ),
-                      fillColor: Colors.white,
-                      validator: Validator.validateEmail,
+                      child: SvgPicture.asset(
+                        AppSvg.emailIcon,
+                        height: height * 0.03,
+                        width: width * 0.01,
+                      ),
                     ),
+                    fillColor: Colors.white,
+                    validator: Validator.validateEmail,
                   ),
-                  SizedBox(height: height * 0.2),
-                  ReusableButton(
-                    borderRadius: 5,
-                    onTap: () {
-                      // controller.updateProfile(context);
-                    },
-                    height: height * 0.06,
-                    width: width,
-                    text: AppStrings.submit,
-                    backgroundColor: AppColor.primaryColor2,
-                    textColor: AppColor.primaryColor1,
-                  ),
+
+                  // Obx(
+                  //   () =>
+                  // ),
                 ],
               ),
             ),
           ],
+        ),
+      ),
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.all(width * 0.05),
+          child: ReusableButton(
+            borderRadius: 5,
+            onTap: () {
+              // controller.updateProfile(context);
+              context.pop();
+            },
+            height: height * 0.06,
+            width: width,
+            text: AppStrings.submit,
+            backgroundColor: AppColor.primaryColor2,
+            textColor: AppColor.primaryColor1,
+          ),
         ),
       ),
     );

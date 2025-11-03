@@ -493,6 +493,7 @@ Widget buildMenuTile(
   return GestureDetector(
     onTap: onTap,
     child: Container(
+      width: width * 0.9,
       padding: EdgeInsets.symmetric(
         horizontal: width * 0.06,
         vertical: height * 0.02,

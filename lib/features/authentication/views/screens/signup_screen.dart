@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/features/authentication/controller/signup_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -88,8 +87,11 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
+                  textFieldHeight: width * .14,
+                  borderRadius: width * .03,
                   validator: Validator.validateFullName,
                 ),
+                SizedBox(height: height * 0.01),
 
                 // --------- Password Input ---------
                 MyMontserratText(
@@ -97,7 +99,7 @@ class SignupScreen extends StatelessWidget {
                   text: AppStrings.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
@@ -115,14 +117,17 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
+                  textFieldHeight: width * .14,
+                  borderRadius: width * .03,
                   validator: Validator.validateContactNo,
                 ),
+                SizedBox(height: height * 0.01),
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: AppStrings.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
 
                 Obx(
@@ -131,6 +136,8 @@ class SignupScreen extends StatelessWidget {
                     hintText: "Enter your password",
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
+                    textFieldHeight: width * .14,
+                    borderRadius: width * .03,
                     prefixIcon: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: width * 0.02,
@@ -162,13 +169,13 @@ class SignupScreen extends StatelessWidget {
                     validator: Validator.validatePassword,
                   ),
                 ),
+                SizedBox(height: height * 0.02),
 
                 // --------- Checkbox & Description ---------
-                Obx(
-                  () => Row(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      GestureDetector(
+                Row(
+                  children: [
+                    Obx(() {
+                      return GestureDetector(
                         onTap: controller.toggleCheckbox,
                         child: SvgPicture.asset(
                           controller.isChecked.value
@@ -177,51 +184,34 @@ class SignupScreen extends StatelessWidget {
                           height: height * 0.03,
                           width: height * 0.03,
                         ),
-                      ),
-                      SizedBox(width: width * 0.02),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: controller.toggleCheckbox,
-                          child: RichText(
-                            textAlign: TextAlign.left,
-                            text: TextSpan(
-                              children: [
-                                TextSpan(
-                                  text: AppStrings.agreeWith,
-                                  style: GoogleFonts.montserrat(
-                                    color: AppColor.textGreyColor,
-                                    fontSize: width * 0.035,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-
-                                TextSpan(
-                                  text: AppStrings.termsAndConditions,
-                                  style: GoogleFonts.montserrat(
-                                    color: AppColor.textBlackColor,
-                                    fontSize: width * 0.035,
-                                    fontWeight: FontWeight.w500,
-                                    decoration: TextDecoration.underline,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
+                      );
+                    }),
+                    SizedBox(width: width * .02),
+                    MyMontserratText(
+                      text: AppStrings.agreeWith,
+                      color: AppColor.textGreyColor,
+                      fontSize: width * 0.035,
+                      fontWeight: FontWeight.w500,
+                    ),
+                    SizedBox(width: width * .01),
+                    MyMontserratText(
+                      text: AppStrings.termsAndConditions,
+                      color: AppColor.textColor,
+                      fontSize: width * 0.035,
+                      fontWeight: FontWeight.w500,
+                      textDecoration: TextDecoration.underline,
+                    ),
+                  ],
                 ),
                 SizedBox(height: height * 0.15),
                 // --------- Login Button ---------
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    // if (!formKey.currentState!.validate()) {
-                    //   return;
-                    // }
-
-                    context.pushNamed(RouteConstants.otpVerification);
+                    if (formKey.currentState!.validate()) {
+                      context.pushNamed(RouteConstants.otpVerification);
+                    }
+                    // context.pushNamed(RouteConstants.otpVerification);
                   },
                   height: height * 0.05,
                   width: width,

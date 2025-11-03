@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
-  const PrivacyPolicyScreen({Key? key}) : super(key: key);
+  const PrivacyPolicyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -15,9 +14,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
     return Scaffold(
       appBar: SimpleAppbar(
         title: AppStrings.privacyPolicy,
-        onTap: () {
-          context.pop();
-        },
+
         leadingIcon: Icon(Icons.arrow_back),
       ),
       backgroundColor: AppColor.primaryColor1,

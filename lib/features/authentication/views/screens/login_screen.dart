@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/login_controller.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -14,7 +14,7 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class LoginScreen extends StatelessWidget {
-  LoginScreen({Key? key}) : super(key: key);
+  LoginScreen({super.key});
   final LoginController controller = Get.put(LoginController());
   final _formKey = GlobalKey<FormState>();
 
@@ -70,12 +70,14 @@ class LoginScreen extends StatelessWidget {
                   text: AppStrings.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
                   hintText: "Enter contact phone number",
                   keyboardType: TextInputType.phone,
+                  textFieldHeight: width * .14,
+                  borderRadius: width * .03,
                   prefixIcon: Padding(
                     padding: EdgeInsets.symmetric(
                       horizontal: width * 0.02,
@@ -90,12 +92,14 @@ class LoginScreen extends StatelessWidget {
                   fillColor: Colors.white,
                   validator: Validator.validateContactNo,
                 ),
+                SizedBox(height: height * 0.01),
+
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: AppStrings.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
 
                 Obx(
@@ -104,6 +108,7 @@ class LoginScreen extends StatelessWidget {
                     hintText: "Enter your password",
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
+
                     prefixIcon: Padding(
                       padding: EdgeInsets.symmetric(
                         horizontal: width * 0.02,
@@ -135,6 +140,7 @@ class LoginScreen extends StatelessWidget {
                     validator: Validator.validatePassword,
                   ),
                 ),
+                SizedBox(height: height * 0.01),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -144,7 +150,7 @@ class LoginScreen extends StatelessWidget {
                       },
                       child: MyMontserratText(
                         text: AppStrings.forgotpass,
-                        fontSize: width * 0.04,
+                        fontSize: width * 0.037,
                         fontWeight: FontWeight.w500,
                         color: AppColor.textGreyColor,
                       ),
@@ -158,7 +164,9 @@ class LoginScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    // if (_formKey.currentState!.validate()) {}
+                    // if (_formKey.currentState!.validate()) {
+                    //   context.pushNamed(RouteConstants.otpVerification);
+                    // }
                     context.pushNamed(RouteConstants.otpVerification);
                   },
                   height: height * 0.05,

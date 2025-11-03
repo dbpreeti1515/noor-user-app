@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
 import 'package:seer_app/features/authentication/controller/otp_verification_controller.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
@@ -96,7 +96,7 @@ class OtpVerificationScreen extends StatelessWidget {
                     shape: PinCodeFieldShape.box,
                     borderRadius: BorderRadius.circular(width * 0.02),
                     fieldHeight: height * 0.07,
-                    fieldWidth: width * 0.15,
+                    fieldWidth: width * 0.17,
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -149,7 +149,9 @@ class OtpVerificationScreen extends StatelessWidget {
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
-                  // if (controller.validateOtpInput()) {}Homescreen
+                  // if (controller.validateOtpInput()) {
+                  //   context.pushNamed(RouteConstants.homescreen);
+                  // }
                   context.pushNamed(RouteConstants.homescreen);
                 },
                 height: height * 0.05,

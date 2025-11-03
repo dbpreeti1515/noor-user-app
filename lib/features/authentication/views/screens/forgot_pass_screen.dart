@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/forgot_password_controller.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -12,7 +12,7 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class ForgotPassScreen extends StatelessWidget {
-  ForgotPassScreen({Key? key}) : super(key: key);
+  ForgotPassScreen({super.key});
   final ForgotPasswordController controller = Get.put(
     ForgotPasswordController(),
   );
@@ -71,11 +71,13 @@ class ForgotPassScreen extends StatelessWidget {
                   text: "Contact Phone Number",
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: width * 0.037,
                 ),
                 // SizedBox(height: height * 0.01),
                 CustomTextField(
                   validator: Validator.validateContactNo,
+                  textFieldHeight: width * .14,
+                  borderRadius: width * .03,
                   controller: controller.phoneController,
                   hintText: "Enter user full name",
                   keyboardType: TextInputType.phone,
@@ -96,7 +98,9 @@ class ForgotPassScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    // if (controller.formKey.currentState!.validate()) {}
+                    // if (controller.formKey.currentState!.validate()) {
+                    //   context.pushNamed(RouteConstants.forgetOtpVerification);
+                    // }
                     context.pushNamed(RouteConstants.forgetOtpVerification);
                   },
                   height: height * 0.05,

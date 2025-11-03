@@ -1,18 +1,22 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class AddProductScreen extends StatelessWidget {
-  const AddProductScreen({super.key});
+  AddProductScreen({super.key});
+
+  final ExpandedDropdownController dropdownController = Get.put(
+    ExpandedDropdownController(),
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -22,9 +26,6 @@ class AddProductScreen extends StatelessWidget {
       appBar: SimpleAppbar(
         title: 'Add Product',
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
-        onTap: () {
-          context.pop();
-        },
       ),
       body: SingleChildScrollView(
         child: Padding(
@@ -51,14 +52,14 @@ class AddProductScreen extends StatelessWidget {
                 borderRadius: mq.width * .025,
               ),
               SizedBox(height: mq.width * .025),
-              CustomTextField(
-                controller: controller.categoryController,
-                hintText: 'Select Category',
-                labalFontWeight: FontWeight.w500,
-                labalText: 'Category',
-                borderRadius: mq.width * .025,
-                readOnly: true,
+              CustomExpandedDropdown(
+                title: "Category",
+                controller: dropdownController,
+                buttonWidth: mq.width * .9,
+                buttonHeight: mq.height * .06,
+                listOfItems: controller.categoryOptions,
               ),
+              SizedBox(height: mq.width * .025),
               CustomTextField(
                 controller: controller.priceController,
                 hintText: 'Enter Product Price',
@@ -75,17 +76,91 @@ class AddProductScreen extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
               SizedBox(height: mq.width * .025),
-              Container(
-                width: mq.width * .23,
-                height: mq.width * .23,
-                decoration: BoxDecoration(
-                  border: Border.all(
-                    width: mq.width * .005,
-                    color: AppColor.textfieldColor,
-                  ),
-                  borderRadius: BorderRadius.circular(mq.width * .025),
-                ),
-                child: SvgPicture.asset(AppSvg.addIcon, fit: BoxFit.scaleDown),
+              Obx(
+                () =>
+                    controller.images.isEmpty
+                        ? GestureDetector(
+                          onTap: controller.pickImage,
+                          child: Container(
+                            width: mq.width * 0.23,
+                            height: mq.width * 0.23,
+                            decoration: BoxDecoration(
+                              color: AppColor.white,
+                              border: Border.all(
+                                color: AppColor.textfieldColor,
+                              ),
+                              borderRadius: BorderRadius.circular(
+                                mq.width * .04,
+                              ),
+                            ),
+                            child: SvgPicture.asset(
+                              AppSvg.addIcon,
+                              fit: BoxFit.scaleDown,
+                            ),
+                          ),
+                        )
+                        : Wrap(
+                          spacing: 10,
+                          runSpacing: 10,
+                          children: List.generate(
+                            controller.images.length,
+                            (index) => Stack(
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(
+                                    mq.width * .04,
+                                  ),
+                                  child: Image.file(
+                                    controller.images[index],
+                                    width: mq.width * 0.25,
+                                    height: mq.width * 0.25,
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                                Positioned(
+                                  top: mq.width * .001,
+                                  right: mq.width * .001,
+                                  child: GestureDetector(
+                                    onTap: () => controller.removeImage(index),
+                                    child: Container(
+                                      decoration: BoxDecoration(
+                                        color: AppColor.black.withAlpha(
+                                          (.5 * 255).round(),
+                                        ),
+                                        shape: BoxShape.circle,
+                                      ),
+                                      padding: const EdgeInsets.all(4),
+                                      child: Icon(
+                                        Icons.close,
+                                        size: mq.width * .05,
+                                        color: AppColor.white,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          )..add(
+                            GestureDetector(
+                              onTap: controller.pickImage,
+                              child: Container(
+                                width: mq.width * 0.25,
+                                height: mq.width * 0.25,
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  border: Border.all(
+                                    color: Colors.grey.shade400,
+                                  ),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: SvgPicture.asset(
+                                  AppSvg.addIcon,
+                                  fit: BoxFit.scaleDown,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
               ),
               SizedBox(height: mq.width * .08),
 
@@ -94,12 +169,11 @@ class AddProductScreen extends StatelessWidget {
                   final productData = {
                     'name': controller.productNameController.text,
                     'description': controller.descriptionController.text,
-                    'category': controller.categoryController.text,
                     'price': controller.priceController.text,
+                    'category': dropdownController.valueSelected.value,
                   };
                   controller.priceController.clear();
                   controller.descriptionController.clear();
-                  controller.categoryController.clear();
                   controller.productNameController.clear();
                   context.pop(productData);
                 },

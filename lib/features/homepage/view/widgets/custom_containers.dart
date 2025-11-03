@@ -23,13 +23,13 @@ class CustomContainer extends StatelessWidget {
       onTap: onTap,
       child: Container(
         padding: EdgeInsets.symmetric(horizontal: mq.width * 0.05),
-        height: height ?? mq.height * .075,
+        height: height ?? mq.width * .15,
         decoration: BoxDecoration(
           border: Border.all(
             width: mq.width * 0.004,
             color: AppColor.textfieldColor,
           ),
-          borderRadius: BorderRadius.circular(mq.width * 0.02),
+          borderRadius: BorderRadius.circular(mq.width * 0.023),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,7 +37,7 @@ class CustomContainer extends StatelessWidget {
             RichText(
               text: TextSpan(
                 style: GoogleFonts.montserrat(
-                  fontSize: mq.height * .021,
+                  fontSize: mq.width * .041,
                   fontWeight: FontWeight.w700,
                 ),
                 children: [

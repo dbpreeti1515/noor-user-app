@@ -90,6 +90,10 @@ class AppSvg {
   static const String simpleOrderIcon = 'assets/svgs/simple_order_icon.svg';
   static const String simpleWalletIcon = 'assets/svgs/simple_wallet_icon.svg';
 
-
-
+  static const String newOil = 'assets/svgs/new_oil.svg';
+  static const String newAntifreez = 'assets/svgs/new_antifreez.svg';
+  static const String druns = 'assets/svgs/druns.svg';
+  static const String spillKits = 'assets/svgs/spill_kits.svg';
+  static const String totes = 'assets/svgs/totes.svg';
+  static const String baseOil = 'assets/svgs/base_oil.svg';
 }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:intl/intl.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
 
 class DateInputController extends GetxController {
   final TextEditingController textEditingController = TextEditingController();
@@ -66,8 +67,8 @@ class DateInputController extends GetxController {
         return Theme(
           data: ThemeData.light().copyWith(
             primaryColor: const Color(0xFF063434),
-            cardColor: Colors.teal,
-            colorScheme: const ColorScheme.light(primary: Colors.teal),
+            cardColor: AppColor.greenText,
+            colorScheme: const ColorScheme.light(primary: AppColor.greenText),
             dialogTheme: DialogThemeData(
               backgroundColor: const Color(0xFFE0F7FA),
             ),

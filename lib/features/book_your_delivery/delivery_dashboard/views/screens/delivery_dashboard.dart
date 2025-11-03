@@ -6,7 +6,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_bottmsheet.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
+import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
@@ -77,7 +77,7 @@ class DeliveryDashboard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: mq.height * .02),
+                  SizedBox(height: mq.height * .03),
                   Row(
                     children: [
                       MyMontserratText(
@@ -93,8 +93,9 @@ class DeliveryDashboard extends StatelessWidget {
                       ),
                     ],
                   ),
+                  SizedBox(height: mq.height * .01),
                   Card(
-                    elevation: 1,
+                    elevation: .3,
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(20),
                     ),
@@ -116,6 +117,7 @@ class DeliveryDashboard extends StatelessWidget {
                                             context,
                                           ),
                                 ),
+                                SizedBox(height: mq.height * .008),
                                 PickupDetailCard(
                                   label: 'Drop-Off',
                                   pickupDetails: null,
@@ -144,7 +146,7 @@ class DeliveryDashboard extends StatelessWidget {
                             );
                           }),
 
-                          SizedBox(height: mq.height * .01),
+                          SizedBox(height: mq.height * .02),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [

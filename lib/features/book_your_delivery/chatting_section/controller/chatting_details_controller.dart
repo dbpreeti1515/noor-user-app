@@ -1,6 +1,4 @@
-import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:seer_app/features/book_your_delivery/chatting_section/model/chat_detail_model.dart';
 
 class ChattingDetailsController extends GetxController {
   // RxList<ChatMessage> messages = <ChatMessage>[].obs;

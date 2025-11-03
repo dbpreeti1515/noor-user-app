@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? currentLocation;
@@ -44,18 +47,18 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-    return AppBar(
-      backgroundColor: Colors.transparent,
-      elevation: 0,
-      automaticallyImplyLeading: false,
-      flexibleSpace: Padding(
-        padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: mq.height * 0.05),
-            Row(
+    final mq = MediaQuery.of(context).size;
+
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark, // Black icons
+      child: Container(
+        color: Colors.transparent,
+        padding: EdgeInsets.symmetric(horizontal: mq.width * 0.05),
+        child: SafeArea(
+          bottom: false,
+          child: SizedBox(
+            height: kToolbarHeight,
+            child: Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 showLocationIcon
@@ -71,21 +74,20 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                     : Container(
                       width: mq.width * 0.12,
                       height: mq.width * 0.12,
-                      decoration: BoxDecoration(shape: BoxShape.circle),
+                      decoration: const BoxDecoration(shape: BoxShape.circle),
                       clipBehavior: Clip.antiAlias,
                       child: Image.network(
                         'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
                         fit: BoxFit.cover,
                       ),
                     ),
-
                 SizedBox(width: mq.width * 0.02),
                 Expanded(
                   child: InkWell(
                     onTap: onTap,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Row(
                           children: [
@@ -117,11 +119,16 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                   ),
                 ),
                 Row(
-                  spacing: 5,
                   children: [
                     notificationIcon
                         ? InkWell(
-                          onTap: notificationTap,
+                          onTap:
+                              notificationTap ??
+                              () {
+                                context.pushNamed(
+                                  RouteConstants.emptyNotifications,
+                                );
+                              },
                           child: Container(
                             height: mq.width * 0.12,
                             width: mq.width * 0.12,
@@ -154,7 +161,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                             width: mq.width * 0.08,
                           ),
                         )
-                        : SizedBox.shrink(),
+                        : const SizedBox.shrink(),
                     SizedBox(width: mq.width * .01),
                     profileIcon
                         ? InkWell(
@@ -180,12 +187,12 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                             ),
                           ),
                         )
-                        : SizedBox(),
+                        : const SizedBox(),
                   ],
                 ),
               ],
             ),
-          ],
+          ),
         ),
       ),
     );

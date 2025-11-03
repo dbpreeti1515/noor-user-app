@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
+import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
@@ -16,7 +17,15 @@ class Homescreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: TransparentAppBar(currentLocation: 'Location Not Found'),
+      appBar: TransparentAppBar(
+        currentLocation: 'Location Not Found',
+        profileTap: () {
+          context.pushNamed(RouteConstants.profile);
+        },
+        notificationTap: () {
+          context.pushNamed(RouteConstants.emptyNotifications);
+        },
+      ),
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: mq.width * 0.05,
@@ -53,30 +62,25 @@ class Homescreen extends StatelessWidget {
               ),
               CustomContainer(
                 onTap: () {
-
                   // context.go(AppRoutes.sellerBottomBar);
                   context.go(AppRoutes.sellerScreen);
-
                 },
                 title: AppStrings.join,
                 title2: AppStrings.asASeller,
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(mq.width * 0.04),
+                  borderRadius: BorderRadius.circular(mq.width * 0.023),
                   color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
                 height: mq.height * 0.050,
-                child: Text(
-                  AppStrings.startSellingToday,
-                  overflow: TextOverflow.ellipsis,
+                child: MyMontserratText(
+                  text: AppStrings.startSellingToday,
                   maxLines: 1,
-                  style: TextStyle(
-                    fontSize: mq.height * .015,
-                    color: AppColor.borderColor,
-                    fontWeight: FontWeight.w600,
-                  ),
+                  color: AppColor.textGrey,
+                  fontSize: mq.width * .028,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ],

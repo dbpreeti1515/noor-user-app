@@ -2,9 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controllers/seller_reg1_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg1_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/customeTextField.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -16,20 +17,20 @@ class SellerRegistration1Screen extends StatelessWidget {
   SellerRegistration1Screen({super.key});
   final SellerReg1Controller controller = Get.put(SellerReg1Controller());
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController _dobController = TextEditingController();
+  // final TextEditingController _dobController = TextEditingController();
 
-  Future<void> _selectDate(BuildContext context) async {
-    DateTime? picked = await showDatePicker(
-      context: context,
-      initialDate: DateTime(2000, 1, 1),
-      firstDate: DateTime(1900),
-      lastDate: DateTime.now(),
-    );
-    if (picked != null) {
-      _dobController.text =
-          "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
-    }
-  }
+  // Future<void> _selectDate(BuildContext context) async {
+  //   DateTime? picked = await showDatePicker(
+  //     context: context,
+  //     initialDate: DateTime(2000, 1, 1),
+  //     firstDate: DateTime(1900),
+  //     lastDate: DateTime.now(),
+  //   );
+  //   if (picked != null) {
+  //     _dobController.text =
+  //         "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -39,9 +40,6 @@ class SellerRegistration1Screen extends StatelessWidget {
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
         title: 'Seller registration',
-        onTap: () {
-          context.pop();
-        },
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SafeArea(
@@ -63,30 +61,42 @@ class SellerRegistration1Screen extends StatelessWidget {
               Center(
                 child: Stack(
                   children: [
-                    GestureDetector(
-                      onTap: () {},
-                      child: CircleAvatar(
+                    Obx(
+                      () => CircleAvatar(
                         radius: 50,
-                        child: SvgPicture.asset(
-                          AppSvg.noProfile,
-                          fit: BoxFit.cover,
-                        ),
+                        backgroundColor: Colors.grey.shade200,
+                        backgroundImage:
+                            controller.pickedImage.value != null
+                                ? FileImage(controller.pickedImage.value!)
+                                : null,
+                        child:
+                            controller.pickedImage.value == null
+                                ? SvgPicture.asset(
+                                  AppSvg.noProfile,
+                                  fit: BoxFit.cover,
+                                )
+                                : null,
                       ),
                     ),
                     Positioned(
                       right: width * 0.02,
                       bottom: height * 0.01,
-                      child: Container(
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColor.primaryColor2,
-                        ),
-                        child: Padding(
-                          padding: const EdgeInsets.all(4.0),
-                          child: SvgPicture.asset(
-                            AppSvg.profilePencil,
-                            height: height * 0.017,
-                            width: width * 0.017,
+                      child: GestureDetector(
+                        onTap: () {
+                          controller.pickImage();
+                        },
+                        child: Container(
+                          decoration: BoxDecoration(
+                            shape: BoxShape.circle,
+                            color: AppColor.primaryColor2,
+                          ),
+                          child: Padding(
+                            padding: const EdgeInsets.all(4.0),
+                            child: SvgPicture.asset(
+                              AppSvg.profilePencil,
+                              height: height * 0.017,
+                              width: width * 0.017,
+                            ),
                           ),
                         ),
                       ),
@@ -94,6 +104,7 @@ class SellerRegistration1Screen extends StatelessWidget {
                   ],
                 ),
               ),
+
               Padding(
                 padding: EdgeInsets.symmetric(
                   horizontal: width * 0.05,
@@ -105,15 +116,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: height * 0.03),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: AppStrings.fullname,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: width * 0.040,
-                      ),
-
                       CustomTextField(
+                        labalText: AppStrings.fullname,
                         controller: controller.nameController,
                         hintText: "Enter your name",
                         keyboardType: TextInputType.name,
@@ -123,15 +127,10 @@ class SellerRegistration1Screen extends StatelessWidget {
                         // validator: Validator.validateFullName,
                       ),
 
-                      SizedBox(height: height * 0.001),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: "Contact Phone Number",
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: width * 0.040,
-                      ),
+                      SizedBox(height: height * 0.015),
+
                       CustomTextField(
+                        labalText: 'Contact Phone Number',
                         controller: controller.phoneController,
                         hintText: "Enter Contact Phone Number",
                         keyboardType: TextInputType.phone,
@@ -141,35 +140,20 @@ class SellerRegistration1Screen extends StatelessWidget {
                         // validator: Validator.validateContactNo,
                       ),
 
-                      SizedBox(height: height * 0.001),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: AppStrings.email,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: width * 0.040,
-                      ),
+                      SizedBox(height: height * 0.015),
                       CustomTextField(
+                        labalText: AppStrings.email,
                         controller: controller.emailController,
                         hintText: "Enter your email",
                         keyboardType: TextInputType.emailAddress,
                         fillColor: Colors.white,
                         // validator: Validator.validateEmail,
                       ),
-
-                      // SizedBox(height: height * 0.03)
-                      MyMontserratText(
-                        text: "Date of Birth",
-                        fontSize: width * 0.035,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.textBlackColor,
-                      ),
-                      CustomDateField(
-                        controller: _dobController,
-                        hintText: "DD/MM/YYYY",
-                        onTap: () => _selectDate(context),
-
-                        // Add any other properties your custom text field supports for border, color, etc.
+                      SizedBox(height: height * 0.015),
+                      DateInputField(
+                        hintText: 'DD-MM-YYYY',
+                        title: "Date of Birth",
+                        controller: controller.dateController,
                       ),
                     ],
                   ),
@@ -188,6 +172,7 @@ class SellerRegistration1Screen extends StatelessWidget {
           child: ReusableButton(
             borderRadius: 6,
             onTap: () {
+              controller.dateController.textEditingController.clear();
               context.pushNamed(RouteConstants.sellerregistration2);
             },
             height: height * 0.06,
@@ -228,7 +213,7 @@ class CustomDateField extends StatelessWidget {
       controller: controller,
       hintText: hintText,
       labalText: labelText,
-      // readOnly: true,
+      readOnly: true,
       onTap: onTap,
       borderRadius: borderRadius,
       fillColor: fillColor,

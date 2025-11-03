@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:seer_app/utils/components/buttons/textButton.dart';
+import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
@@ -13,7 +13,7 @@ import 'package:seer_app/features/authentication/controller/forget_otp_controlle
 import 'package:seer_app/utils/validators/validators.dart';
 
 class ForgetOtpVerificationScreen extends StatelessWidget {
-  ForgetOtpVerificationScreen({Key? key}) : super(key: key);
+  ForgetOtpVerificationScreen({super.key});
   final ForgetOtpController controller = Get.put(ForgetOtpController());
   @override
   Widget build(BuildContext context) {
@@ -64,6 +64,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               SizedBox(height: height * 0.03),
               Obx(
                 () => PinCodeTextField(
+                  hintCharacter: '_',
                   appContext: context,
                   length: 4,
                   // controller: controller.otpController,
@@ -84,7 +85,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                     shape: PinCodeFieldShape.box,
                     borderRadius: BorderRadius.circular(width * 0.02),
                     fieldHeight: height * 0.07,
-                    fieldWidth: width * 0.15,
+                    fieldWidth: width * 0.17,
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -115,7 +116,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                         ? const SizedBox()
                         : MyMontserratText(
                           textAlign: TextAlign.center,
-                          text: "You can resend the code in 60 seconds",
+                          text: "You can resend the code in 30 seconds",
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                           fontSize: width * 0.038,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class CustomBackgroundScreen extends StatelessWidget {
+  const CustomBackgroundScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -51,8 +53,10 @@ class BackgroundPainter extends CustomPainter {
     topPath.lineTo(size.width, 0);
     topPath.lineTo(size.width, size.height * 0.1);
     topPath.quadraticBezierTo(
-      size.width * 0.5, size.height * 0.2, // Control point for curve
-      0, size.height * 0.1,                // End point
+      size.width * 0.5,
+      size.height * 0.2, // Control point for curve
+      0,
+      size.height * 0.1, // End point
     );
     topPath.close();
     canvas.drawPath(topPath, paint);
@@ -63,12 +67,16 @@ class BackgroundPainter extends CustomPainter {
     bottomPath.lineTo(size.width, size.height);
     bottomPath.lineTo(size.width, size.height * 0.85);
     bottomPath.quadraticBezierTo(
-      size.width * 0.7, size.height * 0.80, // Control point 1
-      size.width * 0.5, size.height * 0.88, // Control point 2
+      size.width * 0.7,
+      size.height * 0.80, // Control point 1
+      size.width * 0.5,
+      size.height * 0.88, // Control point 2
     );
     bottomPath.quadraticBezierTo(
-      size.width * 0.25, size.height * 0.95, // Control point 3
-      0, size.height * 0.85,                // End point
+      size.width * 0.25,
+      size.height * 0.95, // Control point 3
+      0,
+      size.height * 0.85, // End point
     );
     bottomPath.close();
     canvas.drawPath(bottomPath, paint);

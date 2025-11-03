@@ -7,8 +7,8 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context) {
-    Timer(const Duration(seconds: 3), () {
-      context.go(AppRoutes.onboarding);
+    Timer(Duration(milliseconds: 3500), () {
+      context.pushReplacementNamed(RouteConstants.onboarding);
     });
   }
 }

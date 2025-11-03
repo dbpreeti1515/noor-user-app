@@ -1,106 +1,99 @@
 class AppSvg {
+  //Delivery Dashboard Prashant
+  static const String dDashboardBg = 'assets/svgs/d_dash_bg.svg';
   //backGroungImages
+  static const String obboard1 = 'assets/svgs/Onboarding_1.svg';
+  static const String transparentBg = 'assets/svgs/transparent_bg.svg';
 
-  static const String leftRightGreenBackGround =
-      'assets/backGroundImages/8-week weight loss program.png';
-
-// warningSvg
+  static const String obboard2 = 'assets/svgs/Onboarding_2.svg';
   static const String warningIcon = "assets/homePageIcons/wraningIcon.svg";
+  static const String obboard3 = 'assets/svgs/Onboarding_3.svg';
+  static const String signUpLogo = 'assets/svgs/signUp_Logo.svg';
+  static const String profileLogo = 'assets/svgs/profile_icon.svg';
+  static const String lock = 'assets/svgs/lock.svg';
+  static const String eyeOpen = 'assets/svgs/eyeOpen.svg';
+  static const String eyeClose = 'assets/svgs/eyeClose.svg';
+  static const String checkboxempty = 'assets/svgs/checkboxempty.svg';
+  static const String checkboxclick = 'assets/svgs/checkboxclick.svg';
 
-  // Home Screen Svg
-  static const String profileIcon = 'assets/homePageIcons/profileicon.svg';
-  static const String notificationIcon =
-      'assets/homePageIcons/notification.svg';
-  static const String homeBanner1 = 'assets/homePageIcons/bannner1.png';
-  static const String homeBanner2 = 'assets/homePageIcons/banner2.png';
-  static const String musicIcon = 'assets/homePageIcons/tuneicon.svg';
-  static const String tuneIcon = 'assets/homePageIcons/tuneicon.svg';
+  static const String greenHome = 'assets/svgs/green_home.svg';
+  static const String blackHome = 'assets/svgs/black_home.svg';
+  static const String greenBidding = 'assets/svgs/green_bidding.svg';
+  static const String blackBidding = 'assets/svgs/black_bidding.svg';
+  static const String greenChat = 'assets/svgs/green_chat.svg';
+  static const String blackChat = 'assets/svgs/black_chat.svg';
+  static const String blackDelivery = 'assets/svgs/black_delivery.svg';
+  static const String greenDelivery = 'assets/svgs/green_delivery.svg';
+  static const String bottomIcon = 'assets/svgs/bottom_icon.svg';
+  static const String emptyBidding = 'assets/svgs/empty_bidding.svg';
+  static const String shipping = 'assets/svgs/shipping.svg';
+  static const String notification2 = 'assets/svgs/notification2.svg';
+  static const String truck = 'assets/svgs/truck.svg';
+  static const String van = 'assets/svgs/van.svg';
+  static const String profileCircle = 'assets/svgs/profile_circle.svg';
+  static const String notification = 'assets/svgs/notification.svg';
+  static const String orderIcon = 'assets/svgs/order_icon.svg';
+  static const String pickUp = 'assets/svgs/pick_up.svg';
+  static const String dropOff = 'assets/svgs/drop_off.svg';
+  static const String trackIcon = 'assets/svgs/track_icon.svg';
+  static const String backIcon = 'assets/svgs/back_icon.svg';
+  static const String chatFrame = 'assets/svgs/chat_frame.svg';
+  static const String emailText = 'assets/svgs/email_text.svg';
+  static const String paymentCard = 'assets/svgs/payment_card.svg';
+  static const String cvcIcon = 'assets/svgs/cvc_icon.svg';
+  static const String call = 'assets/svgs/call.svg';
+  static const String backbutton = 'assets/svgs/back_button.svg';
+  static const String arrowRight = 'assets/svgs/arrow-right.svg';
+  static const String helpSupportIcon = 'assets/svgs/help_support_Icon.svg';
+  static const String feedbackIcon = 'assets/svgs/feedback_icon.svg';
+  static const String locationIcon = 'assets/svgs/location_Icon.svg';
+  static const String lockIcon = 'assets/svgs/lock_Icon.svg';
+  static const String logout = 'assets/svgs/logout.svg';
+  static const String notificationIcon = 'assets/svgs/notification_icon.svg';
+  static const String privacyPolicyIcon = 'assets/svgs/privacy_policy_Icon.svg';
+  static const String termsConditionIcon =
+      'assets/svgs/terms&conditon_Icon.svg';
+  static const String dummyNoProfile = 'assets/svgs/dumy_no_profile_Icon.svg';
+  static const String profilePencil = 'assets/svgs/profile_pencil_Icon.svg';
+  static const String emailIcon = 'assets/svgs/email_icon.svg';
+  static const String helpSupportImage = 'assets/svgs/help_Support_Image.svg';
+  static const String mailGreenIcon = 'assets/svgs/Mail_green_Icon.svg';
 
-  // Exercises and Meditation
-  // static const String fitzoneCategoryBg =
-  //     "assets/fitness/fitzone_category_bg.svg";
-  static const String book = 'assets/fitness/book.svg';
-  static const String play = 'assets/fitness/play.svg';
-  static const String arrow = 'assets/fitness/arrow.svg';
-  static const String introImage01 = "assets/fitness/introduction_01.svg";
-  static const String introExerciseBg =
-      'assets/fitness/intro_for_Exercise_Bg.svg';
-  static const String exercise_01 = 'assets/fitness/exercise_01.svg';
-  static const String exercise_02 = 'assets/fitness/exercise_02.svg';
-  static const String meditation_01 = 'assets/fitness/meditation_01.svg';
-  static const String meditation_02 = 'assets/fitness/meditation_02.svg';
-  static const String meditation_03 = 'assets/fitness/meditation_03.svg';
-  static const String meditationBg = 'assets/fitness/meditation_bg.svg';
-  static const String meditationIntroBg =
-      'assets/fitness/meditation_intro_bg.svg';
-  static const String meditationLibraryBg =
-      'assets/fitness/meditation_library_bg.svg';
-  static const String workoutSessionsBg =
-      'assets/fitness/workout_sessions_bg.svg';
-  static const String indexIcon = 'assets/fitness/index_icon.svg';
-  static const String clockIcon = 'assets/fitness/time-line.svg';
-  static const String volumeUpIcon = 'assets/fitness/volume-up-fill.svg';
-  static const String fitnessCategoryBg = "assets/svgs/fitzone_category_bg.svg";
+  static const String ratingStar = 'assets/svgs/star.svg';
+  static const String alertNotify = 'assets/svgs/alert_notify.svg';
+  static const String msgSeen = 'assets/svgs/msg_seen.svg';
+  static const String searchIcon = 'assets/svgs/search_icon.svg';
+  static const String sliderImage = 'assets/svgs/slider_image.svg';
+  static const String oilRange = 'assets/svgs/oil_range.svg';
+  static const String organic = 'assets/svgs/organic.svg';
+  static const String oil = 'assets/svgs/oil.svg';
+  static const String engine = 'assets/svgs/engine.svg';
+  static const String aqueous = 'assets/svgs/aqueous.svg';
+  static const String product = 'assets/svgs/product.svg';
+  static const String arrowBackContainer =
+      'assets/svgs/arrow_back_container.svg';
 
-  // Progress
-  static const String calenderIcon = 'assets/progress/svgs/calendar.svg';
-  static const String packetFood = 'assets/progress/svgs/food_packet.svg';
-  static const String glassIcon = 'assets/progress/svgs/water.svg';
-  static const String drop = 'assets/progress/svgs/drop.svg';
-  static const String glass = 'assets/progress/svgs/glass.svg';
+  static const String locationBlackIcon = 'assets/svgs/location_black.svg';
+  static const String arrowDown = 'assets/svgs/arrow-down.svg';
+  static const String crossIcon2 = 'assets/svgs/cross_Icon2.svg';
+  static const String dropIcon = 'assets/svgs/drop_Icon.svg';
+  static const String pickupIcon = 'assets/svgs/pickup_Icon.svg';
+  static const String noProfile = 'assets/svgs/No_Profile.svg';
 
-  // Nutrition Program
-  static const String introductionIcon =
-      'assets/nutritionIcons/introductionIcon.svg';
-  static const String approvedFoodIcon =
-      'assets/nutritionIcons/aproveFoodIconP.svg';
-  static const String nonApprovedFoodIcon =
-      'assets/nutritionIcons/nonAproveFoodP.svg';
-  static const String dietMealPlanIcon =
-      'assets/nutritionIcons/dietMealPlanReacipyP.svg';
+  static const String greenCategory = 'assets/svgs/green_category.svg';
+  static const String blackCategory = 'assets/svgs/black_category.svg';
+  static const String wallet = 'assets/svgs/wallet.svg';
+  static const String filter = 'assets/svgs/filter.svg';
+  static const String noProduct = 'assets/svgs/no_product.svg';
+  static const String addIcon = 'assets/svgs/add_icon.svg';
+  static const String customerIcon = 'assets/svgs/customer_icon.svg';
+  static const String simpleOrderIcon = 'assets/svgs/simple_order_icon.svg';
+  static const String simpleWalletIcon = 'assets/svgs/simple_wallet_icon.svg';
 
-  // Nutrition Screen Icons
-  static const String searchIcon = 'assets/nutritionIcons/searchIcon.svg';
-  static const String introductionScreenImage =
-      'assets/nutritionIcons/introduction_Screen_image.svg';
+  static const String newOil = 'assets/svgs/new_oil.svg';
+  static const String newAntifreez = 'assets/svgs/new_antifreez.svg';
+  static const String druns = 'assets/svgs/druns.svg';
+  static const String spillKits = 'assets/svgs/spill_kits.svg';
+  static const String totes = 'assets/svgs/totes.svg';
+  static const String baseOil = 'assets/svgs/base_oil.svg';
 }
-
-// class AppSvg {
-//
-//   //Home Screen Svg
-//   static const String profileIcon = 'assets/homePageIcons/profileicon.svg';
-//   static const String notificationIcon = 'assets/homePageIcons/notification.svg';
-//   static const String homeBanner1 = 'assets/homePageIcons/bannner1.png';
-//   static const String homeBanner2 = 'assets/homePageIcons/banner2.png';
-//   static const String musicIcon = 'assets/homePageIcons/tuneicon.svg';
-//   static const String tuneIcon = 'assets/homePageIcons/tuneicon.svg';
-//
-//   // -- Exercies And Meditation
-//   static const String t = "";
-//   static const String book = "assets/fitness/book.svg";
-//   static const String play = "assets/fitness/play.svg";
-//   static const String arrow = "assets/fitness/arrow.svg";
-//   static const String introExerciseBg =
-//       "assets/fitness/intro_for_Exercise_Bg.svg";
-//   static const String exercise_01 = "assets/fitness/exercise_01.svg";
-//   static const String exercise_02 = "assets/fitness/exercise_02.svg";
-//   static const String meditation_01 = "assets/fitness/meditation_01.svg";
-//   static const String meditation_02 = "assets/fitness/meditation_02.svg";
-//   static const String meditation_03 = "assets/fitness/meditation_03.svg";
-//   static const String meditationBg = "assets/fitness/meditation_bg.svg";
-//   static const String meditationIntroBg =
-//       "assets/fitness/meditation_intro_bg.svg";
-//   static const String meditationLibraryBg =
-//       "assets/fitness/meditation_library_bg.svg";
-//   static const String workoutSessionsBg =
-//       "assets/fitness/workout_sessions_bg.svg";
-//   static const String indexIcon = "assets/fitness/index_icon.svg";
-//   static const String clockIcon = "assets/fitness/time-line.svg";
-//   static const String volumeUpIcon = "assets/fitness/volume-up-fill.svg";
-//
-//   // -- Progress
-//   static const String calenderIcon = "assets/progress/svgs/calendar.svg";
-//   static const String packetFood = "assets/progress/svgs/food_packet.svg";
-//   static const String glassIcon = "assets/progress/svgs/water.svg";
-//   static const String drop = "assets/progress/svgs/drop.svg";
-// }

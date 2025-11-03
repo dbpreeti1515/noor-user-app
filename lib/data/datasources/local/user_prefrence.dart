@@ -1,6 +1,4 @@
-import 'package:flutter/material.dart';
 import 'storage_utility.dart';
-import '../../../utils/extensions/extensions.dart';
 class UserPreferences {
   final AppLocalStorage _storage = AppLocalStorage.instance();
 

@@ -1,51 +1,57 @@
-// import 'package:desa/utils/constants/app_colors.dart';
-// import 'package:desa/utils/constants/app_sizer.dart';
-// import 'package:flutter/material.dart';
-// import 'package:google_fonts/google_fonts.dart';
+import 'package:flutter/material.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
 
-// class MySofiaSansText extends StatelessWidget {
-//   final String text;
-//   final double? fontSize;
-//   final Color? color;
-//   final FontWeight? fontWeight;
-//   final double? height;
-//   final int? maxLines;
-//   final TextAlign? textAlign;
-//   final TextDecoration? textDecoration;
+class MyMontserratText extends StatelessWidget {
+  final String text;
+  final double? fontSize;
+  final Color? color;
+  final FontWeight? fontWeight;
+  final double? height;
+  final int? maxLines;
+  final TextAlign? textAlign;
+  final TextDecoration? textDecoration;
+  final Color? decorationColor;
+  final TextOverflow? overflow;
 
-//   const MySofiaSansText({
-//     super.key,
-//     required this.text,
-//     this.fontSize,
-//     this.color,
-//     this.fontWeight,
-//     this.height,
-//     this.maxLines,
-//     this.textAlign,
-//     this.textDecoration,
-//   });
+  const MyMontserratText({
+    super.key,
+    required this.text,
+    this.fontSize,
+    this.color,
+    this.fontWeight,
+    this.height,
+    this.maxLines,
+    this.textAlign,
+    this.textDecoration,
+    this.decorationColor,
+    this.overflow,
+  });
 
-//   @override
-//   Widget build(BuildContext context) {
-//     final heights = MediaQuery.sizeOf(context).height;
-//     final width = MediaQuery.sizeOf(context).width;
-//     return Text(
-//       text,
-//       style: GoogleFonts.sofiaSans(
-//           fontSize: fontSize ?? width * 0.065,
-//           fontWeight: fontWeight ?? FontWeight.w700,
-//           fontStyle: FontStyle.normal,
-//           color: color ?? AppColor.primaryColor1,
-//           height: height ?? (heights > 650 ? heights / 600 : heights / 600),
-//           decoration: textDecoration ?? TextDecoration.none),
-//       textAlign: textAlign ?? TextAlign.start,
-//       maxLines: maxLines ?? 2,
-//       overflow: TextOverflow.ellipsis,
-//     );
-//   }
-// }
+  @override
+  Widget build(BuildContext context) {
+    final heights = MediaQuery.sizeOf(context).height;
+    final width = MediaQuery.sizeOf(context).width;
+    return Text(
+      text,
+      style: GoogleFonts.montserrat(
+        fontSize: fontSize ?? width * 0.065,
+        fontWeight: fontWeight ?? FontWeight.w700,
+        fontStyle: FontStyle.normal,
+        color: color ?? AppColor.primaryColor1,
+        height: height ?? (heights > 650 ? heights / 600 : heights / 600),
+        decoration: textDecoration ?? TextDecoration.none,
+        decorationColor: color ?? AppColor.primaryColor1,
+      ),
+      textAlign: textAlign ?? TextAlign.start,
+      maxLines: maxLines ?? 2,
+      overflow: overflow ?? TextOverflow.ellipsis,
+    );
+  }
+}
 
-// class MyManropeText extends StatelessWidget {
+// class MyMontserratText extends StatelessWidget {
+// class MyMontserratText extends StatelessWidget {
 //   final String text;
 //   final double? fontSize;
 //   final Color? color;
@@ -56,7 +62,8 @@
 //   final TextDecoration? textDecoration;
 //   final Color? decorationColor;
 
-//   const MyManropeText(
+//   MyMontserratText(
+//   MyMontserratText(
 //       {super.key,
 //       required this.text,
 //       this.fontSize,
@@ -74,7 +81,8 @@
 //     final width = MediaQuery.sizeOf(context).width;
 //     return Text(
 //       text,
-//       style: GoogleFonts.manrope(
+//       style: GoogleFonts.montserrat(
+//       style: GoogleFonts.montserrat(
 //           fontSize: fontSize ?? AppSizer.fontSize13,
 //           fontWeight: fontWeight ?? FontWeight.w700,
 //           fontStyle: FontStyle.normal,

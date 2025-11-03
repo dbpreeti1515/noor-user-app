@@ -1,4 +1,5 @@
 class AppImages {
   // -- Profile
-  static const user = 'assets/imgs/profile/user.png';
+  static const bgImage = 'assets/imgs/bg.png';
+  static const profileDummy = 'assets/imgs/dummy_profile.png';
 }

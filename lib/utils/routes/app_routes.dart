@@ -1,6 +1,40 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/authentication/views/screens/create_password_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/forget_otp_verification_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/forgot_pass_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/login_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
+import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
+import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
+import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
+import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
+import 'package:seer_app/features/bottom_bar/view/seller_bottom_bar.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/search_product.dart';
+import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
+import 'package:seer_app/features/notification/views/notifications.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
+import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/review_booking.dart';
+import 'package:seer_app/features/profile/views/change_password_screen.dart';
+import 'package:seer_app/features/profile/views/feedback_screen.dart';
+import 'package:seer_app/features/profile/views/help_support_screen.dart';
+import 'package:seer_app/features/profile/views/my_profile_screen.dart';
+import 'package:seer_app/features/profile/views/notification_screen.dart';
+import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
+import 'package:seer_app/features/profile/views/profile_screen.dart';
+import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -29,11 +63,269 @@ class AppRouter {
                 _buildTransitionPage(context, state, SplashScreen()),
       ),
       GoRoute(
+        name: RouteConstants.login,
+        path: AppRoutes.login,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, LoginScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.bottomBar,
+        path: AppRoutes.bottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, BottomBarScreen()),
+      ),
+      GoRoute(
         name: RouteConstants.onboarding,
         path: AppRoutes.onboarding,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, OnboardingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.homescreen,
+        path: AppRoutes.homescreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, Homescreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.signup,
+        path: AppRoutes.signup,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SignupScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.deliveryDashboard,
+        path: AppRoutes.deliveryDashboard,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, DeliveryDashboard()),
+      ),
+      GoRoute(
+        name: RouteConstants.reviewBooking,
+        path: AppRoutes.reviewBooking,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ReviewBookingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.homeReviewBooking,
+        path: AppRoutes.homeReviewBooking,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HomeReviewBookingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.forgotPass,
+        path: AppRoutes.forgotPass,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ForgotPassScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.otpVerification,
+        path: AppRoutes.otpVerification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, OtpVerificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.createPassword,
+        path: AppRoutes.createPassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CreatePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.forgetOtpVerification,
+        path: AppRoutes.forgetOtpVerification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              ForgetOtpVerificationScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.profile,
+        path: AppRoutes.profile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.myProfile,
+        path: AppRoutes.myProfile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MyProfileScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.changePassword,
+        path: AppRoutes.changePassword,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChangePasswordScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.privacyPolicy,
+        path: AppRoutes.privacyPolicy,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, PrivacyPolicyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.termsAndCondition,
+        path: AppRoutes.termsAndCondition,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, TermsAndConditionScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.notification,
+        path: AppRoutes.notification,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, NotificationScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.helpSupport,
+        path: AppRoutes.helpSupport,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, HelpSupportScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.feedback,
+        path: AppRoutes.feedback,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, FeedbackScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.chatDetails,
+        path: AppRoutes.chatDetails,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChatDetailsScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.marketBottomBar,
+        path: AppRoutes.marketBottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketBottomBar()),
+      ),
+      // Market Place screens
+      GoRoute(
+        name: RouteConstants.marketDashboard,
+        path: AppRoutes.marketDashboard,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketDashboard()),
+      ),
+      GoRoute(
+        name: RouteConstants.productDetail,
+        path: AppRoutes.productDetail,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketProductDetail()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.marketCategory,
+        path: AppRoutes.marketCategory,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketCategoryScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.marketChatting,
+        path: AppRoutes.marketChatting,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketChattingScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.searchProduct,
+        path: AppRoutes.searchProduct,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SearchProduct()),
+      ),
+
+      //-------------------------seller side------------------------
+      GoRoute(
+        name: RouteConstants.sellerBottomBar,
+        path: AppRoutes.sellerBottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerBottomBar()),
+      ),
+      GoRoute(
+        name: RouteConstants.addProduct,
+        path: AppRoutes.addProduct,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, AddProductScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerScreen,
+        path: AppRoutes.sellerScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration1,
+        path: AppRoutes.sellerregistration1,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration1Screen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration2,
+        path: AppRoutes.sellerregistration2,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration2BusinessScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration3,
+        path: AppRoutes.sellerregistration3,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration3VerifyScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration4,
+        path: AppRoutes.sellerregistration4,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration4TaxScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.emptyNotifications,
+        path: AppRoutes.emptyNotifications,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, Notifications()),
       ),
     ],
   );

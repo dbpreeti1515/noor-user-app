@@ -42,21 +42,13 @@ class SearchProduct extends StatelessWidget {
                       hintWeight: FontWeight.w600,
                       hintTextColor: AppColor.borderColor,
                       borderRadius: mq.width * .02,
-                      prefixIcon: SizedBox(
-                        height: mq.height * .055,
-                        width: mq.width * .055,
-                        child: SvgPicture.asset(
-                          AppSvg.searchIcon,
-                          fit: BoxFit.scaleDown,
-                        ),
+                      prefixIcon: SvgPicture.asset(
+                        AppSvg.searchIcon,
+                        fit: BoxFit.scaleDown,
                       ),
-                      suffixIcon: SizedBox(
-                        height: mq.height * .055,
-                        width: mq.width * .055,
-                        child: SvgPicture.asset(
-                          AppSvg.filter,
-                          fit: BoxFit.scaleDown,
-                        ),
+                      suffixIcon: SvgPicture.asset(
+                        AppSvg.filter,
+                        fit: BoxFit.scaleDown,
                       ),
                     ),
                   ),

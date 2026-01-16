@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/forgot_password_controller.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -80,16 +80,9 @@ class ForgotPassScreen extends StatelessWidget {
                   controller: controller.phoneController,
                   hintText: "Enter user full name",
                   keyboardType: TextInputType.phone,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.02,
-                      vertical: height * 0.02,
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvg.call,
-                      height: height * 0.03,
-                      width: width * 0.01,
-                    ),
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.call,
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
                 ),

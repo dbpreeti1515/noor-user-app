@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/profile/views/widget/profile_menu.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -18,7 +19,7 @@ class ProfileScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       appBar: AppBar(
         title: MyMontserratText(
-          text: 'Profile',
+          text: L10n.tr.profile,
           fontSize: sizer.w(20),
           fontWeight: FontWeight.w600,
           color: AppColor.textColor,
@@ -76,7 +77,7 @@ class ProfileScreen extends StatelessWidget {
                               child: MyMontserratText(
                                 decorationColor: AppColor.primaryColor2,
                                 textDecoration: TextDecoration.underline,
-                                text: 'Edit Profile',
+                                text: L10n.tr.editProfile,
                                 fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w500,
                                 color: AppColor.primaryColor2,
@@ -118,32 +119,32 @@ class ProfileScreen extends StatelessWidget {
                     sizer: sizer,
                     items: [
                       ProfileMenuItem(
-                        title: 'Save Addresses',
+                        title: L10n.tr.saveAddresses,
                         icon: AppSvg.locationIcon,
                         onTap: () {},
                       ),
                     ],
                   ),
-                  buildSectionDivider('Support & Legal', sizer),
+                  buildSectionDivider(L10n.tr.supportLegal, sizer),
                   ProfileMenuCard(
                     sizer: sizer,
                     items: [
                       ProfileMenuItem(
-                        title: 'Change Password',
+                        title: L10n.tr.changePassword,
                         icon: AppSvg.lockIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.changePassword);
                         },
                       ),
                       ProfileMenuItem(
-                        title: 'Terms and Conditions',
+                        title: L10n.tr.termsAndConditions,
                         icon: AppSvg.termsConditionIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.termsAndCondition);
                         },
                       ),
                       ProfileMenuItem(
-                        title: 'Privacy Policy',
+                        title: L10n.tr.privacyPolicy,
                         icon: AppSvg.privacyPolicyIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.privacyPolicy);
@@ -152,20 +153,20 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
 
-                  buildSectionDivider('Help & Feedback', sizer),
+                  buildSectionDivider(L10n.tr.helpFeedback, sizer),
 
                   ProfileMenuCard(
                     sizer: sizer,
                     items: [
                       ProfileMenuItem(
-                        title: 'Help Support',
+                        title: L10n.tr.helpSupport,
                         icon: AppSvg.helpSupportIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.helpSupport);
                         },
                       ),
                       ProfileMenuItem(
-                        title: 'Feedback',
+                        title: L10n.tr.feedback,
                         icon: AppSvg.feedbackIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.feedback);
@@ -174,20 +175,27 @@ class ProfileScreen extends StatelessWidget {
                     ],
                   ),
 
-                  buildSectionDivider('Setting', sizer),
+                  buildSectionDivider(L10n.tr.setting, sizer),
 
                   ProfileMenuCard(
                     sizer: sizer,
                     items: [
                       ProfileMenuItem(
-                        title: 'Notification',
+                        title: L10n.tr.notification,
                         icon: AppSvg.notificationIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.notification);
                         },
                       ),
                       ProfileMenuItem(
-                        title: 'Log Out',
+                        title: L10n.tr.language,
+                        icon: AppSvg.languageIcon,
+                        onTap: () {
+                          context.pushNamed(RouteConstants.changeLanguage);
+                        },
+                      ),
+                      ProfileMenuItem(
+                        title: L10n.tr.logout,
                         icon: AppSvg.logout,
                         onTap: () {
                           context.pushNamed(RouteConstants.login);

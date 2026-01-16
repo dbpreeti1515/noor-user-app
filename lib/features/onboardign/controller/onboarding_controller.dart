@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class OnbaordingController extends GetxController {
@@ -10,21 +10,21 @@ class OnbaordingController extends GetxController {
   final PageController pageController = PageController();
 
   List<String> heading = [
-    AppStrings.onboardingHeading1_1,
-    AppStrings.onboardingHeading1_2,
-    AppStrings.onboardingHeading1_3,
+    L10n.tr.onboardingHeading1_1,
+    L10n.tr.onboardingHeading1_2,
+    L10n.tr.onboardingHeading1_3,
   ];
 
   List<String> heading2 = [
-    AppStrings.onboardingHeading2_1,
-    AppStrings.onboardingHeading2_2,
-    AppStrings.onboardingHeading2_3,
+    L10n.tr.onboardingHeading2_1,
+    L10n.tr.onboardingHeading2_2,
+    L10n.tr.onboardingHeading2_3,
   ];
 
   List<String> description = [
-    AppStrings.onboardingDesc1,
-    AppStrings.onboardingDesc2,
-    AppStrings.onboardingDesc3,
+    L10n.tr.onboardingDesc1,
+    L10n.tr.onboardingDesc2,
+    L10n.tr.onboardingDesc3,
   ];
 
   final List<String> svgList = [

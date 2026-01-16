@@ -7,7 +7,9 @@ import 'package:seer_app/features/book_your_delivery/chatting_section/views/scre
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/screens/seller_dashboard.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/seller_product.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerBottomBar extends StatelessWidget {
@@ -23,8 +25,7 @@ class SellerBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-
+    final AppSizer appSizer = AppSizer(context);
     return Obx(
       () => Scaffold(
         body: pages[controller.selectedIndex.value - 1],
@@ -44,7 +45,20 @@ class SellerBottomBar extends StatelessWidget {
           },
           items: [
             BottomNavigationBarItem(
-              icon: SvgPicture.asset(AppSvg.bottomIcon, height: mq.width * .11),
+              icon: Padding(
+                padding: EdgeInsets.only(
+                  top: appSizer.h(10),
+                  left: appSizer.w(10),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(20)),
+                    SizedBox(height: appSizer.h(4)),
+                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(18)),
+                  ],
+                ),
+              ),
               label: '',
             ),
             BottomNavigationBarItem(
@@ -53,7 +67,7 @@ class SellerBottomBar extends StatelessWidget {
                     ? AppSvg.greenHome
                     : AppSvg.blackHome,
               ),
-              label: 'Home',
+              label: L10n.tr.home,
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
@@ -61,7 +75,7 @@ class SellerBottomBar extends StatelessWidget {
                     ? AppSvg.greenDelivery
                     : AppSvg.blackDelivery,
               ),
-              label: 'Product',
+              label: L10n.tr.product,
             ),
 
             BottomNavigationBarItem(
@@ -70,7 +84,7 @@ class SellerBottomBar extends StatelessWidget {
                     ? AppSvg.greenChat
                     : AppSvg.blackChat,
               ),
-              label: 'Chatting',
+              label: L10n.tr.chatting,
             ),
           ],
         ),

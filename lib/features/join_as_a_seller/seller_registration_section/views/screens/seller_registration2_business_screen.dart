@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg2_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -25,7 +26,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
-        title: 'Seller registration',
+        title: L10n.tr.sellerRegistration,
         leadingIcon: const Icon(Icons.arrow_back),
       ),
       body: SafeArea(
@@ -38,7 +39,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                 SizedBox(height: height * 0.03),
 
                 MyMontserratText(
-                  text: "Business Information",
+                  text: L10n.tr.businessInformation,
                   fontSize: width * 0.05,
                   fontWeight: FontWeight.w700,
                   color: AppColor.textBlackColor,
@@ -47,8 +48,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                 SizedBox(height: height * 0.03),
 
                 CustomTextField(
-                  labalText: "Business/Shop Name",
-                  hintText: "Enter your name",
+                  labalText: L10n.tr.businessShopName,
+                  hintText: L10n.tr.enterYourName,
                   keyboardType: TextInputType.name,
                   fillColor: AppColor.white,
                 ),
@@ -59,7 +60,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   // validator: (value) {
                   //   return null;
                   // },
-                  title: "Business Type",
+                  title: L10n.tr.businessType,
                   controller: dropdownController,
                   buttonWidth: width * .9,
                   buttonHeight: height * .06,
@@ -69,8 +70,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                 SizedBox(height: height * 0.015),
 
                 CustomTextField(
-                  labalText: "Enter your 15-digit VAT registration number",
-                  hintText: "VAT registration number",
+                  labalText: L10n.tr.enterVatRegistrationNumber,
+                  hintText: L10n.tr.vatRegistrationNumber,
                   keyboardType: TextInputType.number,
                   fillColor: Colors.white,
                 ),
@@ -81,8 +82,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   children: [
                     Expanded(
                       child: CustomTextField(
-                        labalText: "City",
-                        hintText: "Enter City",
+                        labalText: L10n.tr.city,
+                        hintText: L10n.tr.enterCity,
                         keyboardType: TextInputType.name,
                         fillColor: Colors.white,
                       ),
@@ -90,8 +91,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                     SizedBox(width: width * 0.03),
                     Expanded(
                       child: CustomTextField(
-                        labalText: "Street",
-                        hintText: "Enter Street",
+                        labalText: L10n.tr.street,
+                        hintText: L10n.tr.enterStreet,
                         keyboardType: TextInputType.name,
                         fillColor: Colors.white,
                       ),
@@ -102,8 +103,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                 SizedBox(height: height * 0.015),
 
                 CustomTextField(
-                  labalText: "Post Code",
-                  hintText: "Enter Post Code",
+                  labalText: L10n.tr.postCode,
+                  hintText: L10n.tr.enterPostCode,
                   keyboardType: TextInputType.text,
                   fillColor: Colors.white,
                 ),
@@ -111,8 +112,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                 SizedBox(height: height * 0.015),
 
                 CustomTextField(
-                  labalText: "Business Phone Number",
-                  hintText: "Enter Business Phone Number",
+                  labalText: L10n.tr.businessPhoneNumber,
+                  hintText: L10n.tr.enterBusinessPhoneNumber,
                   keyboardType: TextInputType.phone,
                   fillColor: Colors.white,
                 ),
@@ -136,7 +137,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
             },
             height: height * 0.06,
             width: width,
-            text: "Next",
+            text: L10n.tr.next,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,
           ),

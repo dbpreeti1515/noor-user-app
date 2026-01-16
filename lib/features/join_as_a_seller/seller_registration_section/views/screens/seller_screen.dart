@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -32,7 +33,7 @@ class SellerScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   MyMontserratText(
-                    text: 'Join our platform and\nstart selling today!',
+                    text: L10n.tr.joinOurPlatform,
                     textAlign: TextAlign.center,
                     fontSize: width * .06,
                     fontWeight: FontWeight.w600,
@@ -46,18 +47,16 @@ class SellerScreen extends StatelessWidget {
                       Expanded(
                         child: FeatureCard(
                           icon: AppSvg.customerIcon,
-                          title: 'Access to a large customer base',
-                          subtitle:
-                              'Connect with millions of potential buyers.',
+                          title: L10n.tr.accessLargeCustomerBase,
+                          subtitle: L10n.tr.connectMillionsBuyers,
                         ),
                       ),
                       SizedBox(width: width * .03),
                       Expanded(
                         child: FeatureCard(
                           icon: AppSvg.simpleOrderIcon,
-                          title: 'Real-time order tracking',
-                          subtitle:
-                              'Keep customers informed with live updates.',
+                          title: L10n.tr.realTimeOrderTracking,
+                          subtitle: L10n.tr.keepCustomersInformed,
                         ),
                       ),
                     ],
@@ -87,13 +86,13 @@ class SellerScreen extends StatelessWidget {
                             ),
                             SizedBox(height: height * .01),
                             MyMontserratText(
-                              text: 'Secure payment processing',
+                              text: L10n.tr.securePaymentProcessing,
                               fontSize: width * .035,
                               fontWeight: FontWeight.w700,
                               color: AppColor.textBlackColor,
                             ),
                             MyMontserratText(
-                              text: 'Ensure safe and reliable transactions.',
+                              text: L10n.tr.ensureSafeTransactions,
                               fontSize: width * .03,
                               fontWeight: FontWeight.w400,
                               color: AppColor.textBlackColor,
@@ -106,7 +105,7 @@ class SellerScreen extends StatelessWidget {
 
                   SizedBox(height: height * .2),
                   MyMontserratText(
-                    text: 'Start Selling Today',
+                    text: L10n.tr.startSellingToday,
                     fontSize: width * .05,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
@@ -120,7 +119,7 @@ class SellerScreen extends StatelessWidget {
                     },
                     height: height * 0.05,
                     width: width,
-                    text: "Registration",
+                    text: L10n.tr.registration,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.primaryColor1,
                   ),
@@ -128,7 +127,7 @@ class SellerScreen extends StatelessWidget {
                   TextButton(
                     onPressed: () {},
                     child: MyMontserratText(
-                      text: 'FAQ',
+                      text: L10n.tr.faq,
                       fontSize: width * .04,
                       fontWeight: FontWeight.w500,
                       color: AppColor.textGrey,
@@ -148,7 +147,7 @@ class FeatureCard extends StatelessWidget {
   final String icon;
   final String title;
   final String subtitle;
-
+ 
   const FeatureCard({
     required this.icon,
     required this.title,

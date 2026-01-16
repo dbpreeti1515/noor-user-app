@@ -1,0 +1,514 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get welcome => 'Welcome';
+
+  @override
+  String get login => 'Login';
+
+  @override
+  String get onboardingHeading1_1 => 'Reliable Booking';
+
+  @override
+  String get onboardingHeading1_2 => 'Real-Time Tracking';
+
+  @override
+  String get onboardingHeading1_3 => 'In-App Chat & Support';
+
+  @override
+  String get onboardingHeading2_1 => 'Book Your Delivery in Seconds';
+
+  @override
+  String get onboardingHeading2_2 => 'Track Every Move, Live';
+
+  @override
+  String get onboardingHeading2_3 => 'Stay Connected';
+
+  @override
+  String get onboardingDesc1 =>
+      'Choose the vehicle, set your destination, and let us handle the rest.';
+
+  @override
+  String get onboardingDesc2 =>
+      'Stay informed with real-time location updates from pickup to delivery';
+
+  @override
+  String get onboardingDesc3 =>
+      'Chat with your driver or reach out to support directly from the app.';
+
+  @override
+  String get welcomeBack => 'Welcome Back';
+
+  @override
+  String get signInToContinue => 'Sign In to continue';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get otpVerification => 'OTP Verification';
+
+  @override
+  String get resendOtp => 'Resend Code';
+
+  @override
+  String get verifyOtp => 'Verify OTP';
+
+  @override
+  String get createpass => 'Create Password';
+
+  @override
+  String get changepassdesc => 'Enter your new password';
+
+  @override
+  String get newpassword => 'New Password';
+
+  @override
+  String get confirmpassword => 'Confirm Password';
+
+  @override
+  String get createYourAccount => 'Create Your Account';
+
+  @override
+  String get createYourAccountdesc =>
+      'Start booking reliable deliveries in just a few taps.';
+
+  @override
+  String get agreeWith => 'Agree with';
+
+  @override
+  String get termsAndConditions => 'Terms & Conditions';
+
+  @override
+  String get iAlreadyHaveAnAccount => 'I already have an account?';
+
+  @override
+  String get sendOtp => 'Send OTP';
+
+  @override
+  String get signup => 'Sign Up';
+
+  @override
+  String get fullname => 'Full Name';
+
+  @override
+  String get contactPhoneNumber => 'Contact Phone Number';
+
+  @override
+  String get forgotpass => 'Forgot Password';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get dontHaveAccount => 'Don\'t have an account?';
+
+  @override
+  String get profile => 'Profile';
+
+  @override
+  String get myProfile => 'My Profile';
+
+  @override
+  String get saveDetails => 'Save Details';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get submit => 'Submit';
+
+  @override
+  String get currentPassword => 'Current Password';
+
+  @override
+  String get changePassword => 'Change Password';
+
+  @override
+  String get privacyPolicy => 'Privacy Policy';
+
+  @override
+  String get notification => 'Notification';
+
+  @override
+  String get helpSupport => 'Help & Support';
+
+  @override
+  String get feedback => 'Feedback';
+
+  @override
+  String get howCanWeHelpYou => 'How can we help you?';
+
+  @override
+  String get reviewBooking => 'Review Booking';
+
+  @override
+  String get enterContactPhoneNumber => 'Enter contact phone number';
+
+  @override
+  String get enterYourPassword => 'Enter your password';
+
+  @override
+  String get enterUserFullName => 'Enter user full name';
+
+  @override
+  String get editProfile => 'Edit Profile';
+
+  @override
+  String get saveAddresses => 'Save Addresses';
+
+  @override
+  String get supportLegal => 'Support & Legal';
+
+  @override
+  String get helpFeedback => 'Help & Feedback';
+
+  @override
+  String get setting => 'Setting';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get logout => 'Log Out';
+
+  @override
+  String get enterYourName => 'Enter your name';
+
+  @override
+  String get enterYourPhoneNumber => 'Enter your phone number';
+
+  @override
+  String get enterYourEmail => 'Enter your email';
+
+  @override
+  String get createNewPassword => 'Create New Password';
+
+  @override
+  String get enterConfirmPassword => 'Enter your confirm password';
+
+  @override
+  String get yes => 'Yes';
+
+  @override
+  String get no => 'No';
+
+  @override
+  String get feedbackQuestion1 =>
+      'Q1: How satisfied are you with your overall experience using the App?';
+
+  @override
+  String get feedbackQuestion2 =>
+      'Q2: Did you find the chat feature helpful for communication?';
+
+  @override
+  String get feedbackQuestion3 =>
+      'Q3: What features would you like to see added in future updates?';
+
+  @override
+  String get feedbackQuestion4 => 'Q4: How easy was it to navigate the app?';
+
+  @override
+  String get feedbackQuestion5 => 'Q5: Additional comments or suggestions.';
+
+  @override
+  String get feedbackHint => 'Input should accept up to 500 characters';
+
+  @override
+  String get writeUs => 'Write Us:';
+
+  @override
+  String get haveAnyQuery => 'Have any query?';
+
+  @override
+  String get allNotification => 'All Notification';
+
+  @override
+  String get chatNotifications => 'Chat Notifications';
+
+  @override
+  String get chatNotificationDescription =>
+      'Receive notifications when a new message arrives.';
+
+  @override
+  String get loremIpsumTitle => 'Lorem ipsum dolor sit amet consectetur.';
+
+  @override
+  String get loremIpsumContent =>
+      'Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.';
+
+  @override
+  String get changeLanguage => 'Change Language';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get areYouSureChangeLanguage =>
+      'Are you sure you want to change language?';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get changepassdesc2 => 'Enter your new password';
+
+  @override
+  String get nutritionHeading => 'Eat Smart, Drink Smart';
+
+  @override
+  String get nutritionSubHeading =>
+      'Optimise your nutrition and hydration for a healthier you.';
+
+  @override
+  String get searchHintFocused => 'Search products...';
+
+  @override
+  String get searchHintDefault => 'Search for food, meals, or ingredients...';
+
+  @override
+  String get mealBreakfast => 'Breakfast';
+
+  @override
+  String get mealLunch => 'Lunch';
+
+  @override
+  String get mealDinner => 'Dinner';
+
+  @override
+  String get noInternetMessage =>
+      'You are currently offline. Please check your internet connection and try again.';
+
+  @override
+  String get noInternetTitle => 'No Internet Connection';
+
+  @override
+  String get noInternetSubTitle =>
+      'You are currently offline. Please check your internet connection and try again.';
+
+  @override
+  String get bookYour => 'Book Your';
+
+  @override
+  String get delivery => 'Delivery';
+
+  @override
+  String get explore => 'Explore';
+
+  @override
+  String get marketPlace => 'MarketPlace';
+
+  @override
+  String get joinAsA => 'Join As a';
+
+  @override
+  String get seller => 'Seller';
+
+  @override
+  String get startSellingToday =>
+      'Join as a Seller and Start Selling Your Product Today!';
+
+  @override
+  String get forgotOtpVerification => 'Forgot Otp Verification';
+
+  @override
+  String get logindescription => 'Agree with terms & conditions';
+
+  @override
+  String get emptyBidding =>
+      'Looks like no bid has been placed yet. Please create the delivery first';
+
+  @override
+  String get sellerRegistration => 'Seller Registration';
+
+  @override
+  String get basicInformation => 'Basic Information';
+
+  @override
+  String get dateOfBirth => 'Date of Birth';
+
+  @override
+  String get businessInformation => 'Business Information';
+
+  @override
+  String get businessShopName => 'Business/Shop Name';
+
+  @override
+  String get businessType => 'Business Type';
+
+  @override
+  String get enterVatRegistrationNumber =>
+      'Enter your 15-digit VAT registration number';
+
+  @override
+  String get vatRegistrationNumber => 'VAT registration number';
+
+  @override
+  String get city => 'City';
+
+  @override
+  String get enterCity => 'Enter City';
+
+  @override
+  String get street => 'Street';
+
+  @override
+  String get enterStreet => 'Enter Street';
+
+  @override
+  String get postCode => 'Post Code';
+
+  @override
+  String get enterPostCode => 'Enter Post Code';
+
+  @override
+  String get businessPhoneNumber => 'Business Phone Number';
+
+  @override
+  String get enterBusinessPhoneNumber => 'Enter Business Phone Number';
+
+  @override
+  String get identityVerification => 'Identity Verification';
+
+  @override
+  String get nationalId => 'National ID';
+
+  @override
+  String get uploadImage => 'Upload Image';
+
+  @override
+  String get taxAndCompliances => 'Tax & Compliances';
+
+  @override
+  String get taxIdentificationNumber => 'Tax Identification Number';
+
+  @override
+  String get enterTaxIdentificationNumber => 'Enter Tax Identification Number';
+
+  @override
+  String get joinOurPlatform => 'Join our platform and start selling today!';
+
+  @override
+  String get accessLargeCustomerBase => 'Access to a large customer base';
+
+  @override
+  String get connectMillionsBuyers =>
+      'Connect with millions of potential buyers.';
+
+  @override
+  String get realTimeOrderTracking => 'Real-time order tracking';
+
+  @override
+  String get keepCustomersInformed =>
+      'Keep customers informed with live updates.';
+
+  @override
+  String get securePaymentProcessing => 'Secure payment processing';
+
+  @override
+  String get ensureSafeTransactions => 'Ensure safe and reliable transactions.';
+
+  @override
+  String get registration => 'Registration';
+
+  @override
+  String get faq => 'FAQ';
+
+  @override
+  String get locationNotFound => 'Location Not Found';
+
+  @override
+  String get tankerTruck => 'Tanker Truck';
+
+  @override
+  String get truckSpecs => 'Up to 5 tons, 15m³\\n6m x 2.5m x 2m';
+
+  @override
+  String get deliveryDetails => 'Delivery Details';
+
+  @override
+  String get pickUp => 'Pick Up';
+
+  @override
+  String get senderName => 'Sender Name';
+
+  @override
+  String get pickUpDate => 'Pick-Up Date';
+
+  @override
+  String get phoneNumber => 'Phone Number';
+
+  @override
+  String get pickUpTime => 'Pick-Up Time';
+
+  @override
+  String get dropOff => 'Drop Off';
+
+  @override
+  String get receiverName => 'Receiver Name';
+
+  @override
+  String get dropOffDate => 'Drop-Off Date';
+
+  @override
+  String get dropOffTime => 'Drop-Off Time';
+
+  @override
+  String get deliveryProductDescription => 'Delivery Product Description';
+
+  @override
+  String get productDescriptionHint => 'Product description';
+
+  @override
+  String get createBid => 'Create Bid';
+
+  @override
+  String get bidding => 'Bidding';
+
+  @override
+  String get driverBids => 'Driver Bids';
+
+  @override
+  String get forgotOtpDescription =>
+      'We\'ve sent a One-Time Password (OTP) to your Phone number. Please enter the OTP to proceed with resetting your password.';
+
+  @override
+  String get resendCodeIn => 'You can resend the code in 30 seconds';
+
+  @override
+  String get otpVerificationDescription =>
+      'Enter the 6-digit code sent to your phone number ending in *****1223';
+
+  @override
+  String get createPasswordDescription =>
+      'Create a strong password to secure your account. Use at least 8 characters, including uppercase letters, numbers, and special symbols.';
+
+  @override
+  String get confirmPasswordHint => 'Confirm Password';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get chatting => 'Chatting';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get product => 'Product';
+
+  @override
+  String get invalidTabIndex => 'Invalid tab index';
+}

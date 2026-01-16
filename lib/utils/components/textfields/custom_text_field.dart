@@ -14,7 +14,6 @@ class CustomTextField extends StatelessWidget {
   final Color? hintTextColor;
   final Color? fillColor;
   final int? maxLines;
-  final int? maxLength;
   final FocusNode? focusNode;
   final Function(String)? onChange;
   final Function(String)? onSubmit;
@@ -27,7 +26,6 @@ class CustomTextField extends StatelessWidget {
   final String? Function(String?)? validator;
   final bool isNotesField;
   final VoidCallback? onTap;
-  final String? Function(String?)? validation;
   final FontWeight? labalFontWeight;
   final double? borderRadius;
   final bool? readOnly;
@@ -44,7 +42,6 @@ class CustomTextField extends StatelessWidget {
 
   const CustomTextField({
     super.key,
-    this.validation,
     this.controller,
     required this.hintText,
     this.onChange,
@@ -52,7 +49,6 @@ class CustomTextField extends StatelessWidget {
     this.focusNode,
     this.onSubmit,
     this.maxLines,
-    this.maxLength,
     this.hintTextColor,
     this.keyboardType,
     this.typingEnabled,
@@ -96,15 +92,17 @@ class CustomTextField extends StatelessWidget {
             : SizedBox.shrink(),
         SizedBox(height: labalheight ?? sizer.h(8)),
         SizedBox(
-          // height: height ?? sizer.h(48),
+          height: height,
           child: TextFormField(
             readOnly: readOnly ?? false,
             onTap: onTap,
             onTapOutside: (event) => FocusScope.of(context).unfocus(),
+            onFieldSubmitted: (_) {
+              FocusScope.of(context).unfocus();
+            },
             enabled: typingEnabled ?? true,
             keyboardType: keyboardType,
             autofocus: autofocus ?? false,
-            maxLength: maxLength,
             onChanged: onChange,
             controller: controller,
             cursorHeight: cursorHeight,
@@ -122,17 +120,26 @@ class CustomTextField extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                 ),
             decoration: InputDecoration(
+              isDense: true,
               prefixIcon:
                   prefixIcon != null
                       ? Padding(
-                        padding: EdgeInsets.symmetric(horizontal: sizer.w(8)),
+                        padding: EdgeInsets.only(
+                          top: sizer.h(16),
+                          bottom: sizer.h(16),
+                          left: sizer.w(10),
+                        ),
                         child: prefixIcon,
                       )
                       : null,
               suffixIcon:
                   suffixIcon != null
                       ? Padding(
-                        padding: EdgeInsets.symmetric(horizontal: sizer.w(8)),
+                        padding: EdgeInsets.only(
+                          top: sizer.h(16),
+                          bottom: sizer.h(16),
+                          right: sizer.w(10),
+                        ),
                         child: suffixIcon,
                       )
                       : null,
@@ -144,7 +151,7 @@ class CustomTextField extends StatelessWidget {
                 fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
-                vertical: contentPadding ?? sizer.h(16),
+                vertical: contentPadding ?? sizer.h(14),
                 horizontal: sizer.w(16),
               ),
               fillColor: fillColor ?? Colors.white,

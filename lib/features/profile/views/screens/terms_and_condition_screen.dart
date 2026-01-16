@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 
 class TermsAndConditionScreen extends StatelessWidget {
   const TermsAndConditionScreen({super.key});
@@ -14,7 +14,7 @@ class TermsAndConditionScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
-        title: AppStrings.termsAndCondition,
+        title: L10n.tr.termsAndConditions,
 
         leadingIcon: Icon(Icons.arrow_back),
       ),
@@ -32,7 +32,7 @@ class TermsAndConditionScreen extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     MyMontserratText(
-                      text: "Lorem ipsum dolor sit amet consectetur.",
+                      text: L10n.tr.loremIpsumTitle,
                       fontSize: width * 0.04,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
@@ -40,8 +40,7 @@ class TermsAndConditionScreen extends StatelessWidget {
                     SizedBox(height: height * 0.03),
                     MyMontserratText(
                       maxLines: 20,
-                      text:
-                          """Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.""",
+                      text: L10n.tr.loremIpsumContent,
                       fontSize: width * 0.03,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textGreyColor,

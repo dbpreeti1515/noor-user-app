@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/delievery_card.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/review_booking_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -9,7 +10,6 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/widgets/Delivery_data_foramtter.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class HomeReviewBookingScreen extends StatelessWidget {
@@ -24,7 +24,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
-        title: AppStrings.reviewBooking,
+        title: L10n.tr.reviewBooking,
         leadingWidth: width * .05,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: width * .055),
       ),
@@ -64,7 +64,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                             ),
                             SizedBox(height: height * 0.02),
                             MyMontserratText(
-                              text: "Tanker Truck",
+                              text: L10n.tr.tankerTruck,
                               color: AppColor.textGreyColor,
                               fontSize: width * 0.03,
                               fontWeight: FontWeight.w600,
@@ -72,7 +72,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           ],
                         ),
                         MyMontserratText(
-                          text: "Up to 5 tons, 15m³\n6m x 2.5m x 2m",
+                          text: L10n.tr.truckSpecs,
                           fontSize: width * 0.03,
                           color: AppColor.textGreyColor,
                         ),
@@ -98,7 +98,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         MyMontserratText(
-                          text: 'Delivery Details',
+                          text: L10n.tr.deliveryDetails,
                           fontSize: mq.width * .032,
                           color: AppColor.black,
                           fontWeight: FontWeight.w600,
@@ -110,7 +110,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           onTap: controller.togglePickup,
                           child: Obx(
                             () => SectionHeader(
-                              title: "Pick Up",
+                              title: L10n.tr.pickUp,
                               iconPath: AppSvg.pickUp,
                               subTitle:
                                   '2972 Westheimer Rd. Santa Ana, Illinois 85486',
@@ -127,13 +127,13 @@ class HomeReviewBookingScreen extends StatelessWidget {
                             child: SizedBox(
                               width: mq.width * .62,
                               child: DeliveryDataForamtter(
-                                nameTitle: 'Sender Name',
+                                nameTitle: L10n.tr.senderName,
                                 name: 'Abdulla Noor',
-                                dateTitle: 'Pick-Up Date',
+                                dateTitle: L10n.tr.pickUpDate,
                                 date: '25/08/2025',
                                 phoneTitle: 'Phone Number',
                                 phoneNumber: '123 123 1234',
-                                timeTitle: "Pick-Up Time",
+                                timeTitle: L10n.tr.pickUpTime,
                                 time: '10:00pm',
                               ),
                             ),
@@ -145,7 +145,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           onTap: controller.toggleDropoff,
                           child: Obx(
                             () => SectionHeader(
-                              title: "Drop Off",
+                              title: L10n.tr.dropOff,
                               iconPath: AppSvg.dropOff,
                               subTitle:
                                   '2972 Westheimer Rd. Santa Ana, Illinois 85486',
@@ -162,13 +162,13 @@ class HomeReviewBookingScreen extends StatelessWidget {
                             child: SizedBox(
                               width: mq.width * .62,
                               child: DeliveryDataForamtter(
-                                nameTitle: 'Receiver Name',
+                                nameTitle: L10n.tr.receiverName,
                                 name: 'Prashant Kushwaha',
-                                dateTitle: 'Drop-Off Date',
+                                dateTitle: L10n.tr.dropOffDate,
                                 date: '26/08/2025',
                                 phoneTitle: 'Phone Number',
                                 phoneNumber: '123 123 1234',
-                                timeTitle: "Drop-Off Time",
+                                timeTitle: L10n.tr.dropOffTime,
                                 time: '10:00pm',
                               ),
                             ),
@@ -179,13 +179,13 @@ class HomeReviewBookingScreen extends StatelessWidget {
                   ),
                   SizedBox(height: height * 0.02),
                   MyMontserratText(
-                    text: "Delivery Product Description",
+                    text: L10n.tr.deliveryProductDescription,
                     color: AppColor.textBlackColor,
                     fontSize: width * 0.032,
                     fontWeight: FontWeight.w600,
                   ),
                   CustomTextField(
-                    hintText: " Product description",
+                    hintText: L10n.tr.productDescriptionHint,
                     maxLines: 4,
                     hintSize: width * 0.032,
                     keyboardType: TextInputType.multiline,
@@ -208,7 +208,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
             onTap: () {},
             height: height * .05,
             width: width * 1,
-            text: 'Create Bid',
+            text: L10n.tr.createBid,
             isEnable: true,
             textColor: AppColor.bgColor,
             borderRadius: 10,

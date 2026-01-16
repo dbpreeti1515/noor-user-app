@@ -3,12 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/authentication/controller/signup_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
@@ -51,13 +51,13 @@ class SignupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.03),
                 MyMontserratText(
-                  text: AppStrings.createYourAccount,
+                  text: L10n.tr.createYourAccount,
                   fontSize: width * 0.055,
                   fontWeight: FontWeight.w700,
                   color: AppColor.textBlackColor,
                 ),
                 MyMontserratText(
-                  text: AppStrings.createYourAccountdesc,
+                  text: L10n.tr.createYourAccountdesc,
                   fontSize: width * 0.032,
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
@@ -66,25 +66,18 @@ class SignupScreen extends StatelessWidget {
 
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: AppStrings.fullname,
+                  text: L10n.tr.fullname,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.040,
                 ),
                 CustomTextField(
                   controller: controller.emailController,
-                  hintText: "Enter user full name",
+                  hintText: L10n.tr.enterUserFullName,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.02,
-                      vertical: height * 0.02,
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvg.profileLogo,
-                      height: height * 0.03,
-                      width: width * 0.01,
-                    ),
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.profileLogo,
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
                   borderRadius: width * .03,
@@ -95,25 +88,18 @@ class SignupScreen extends StatelessWidget {
                 // --------- Password Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: AppStrings.contactPhoneNumber,
+                  text: L10n.tr.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.037,
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
-                  hintText: "Enter contact phone number",
+                  hintText: L10n.tr.enterContactPhoneNumber,
                   keyboardType: TextInputType.phone,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.02,
-                      vertical: height * 0.02,
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvg.call,
-                      height: height * 0.03,
-                      width: width * 0.01,
-                    ),
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.call,
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
                   borderRadius: width * .03,
@@ -122,7 +108,7 @@ class SignupScreen extends StatelessWidget {
                 SizedBox(height: height * 0.01),
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: AppStrings.password,
+                  text: L10n.tr.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.037,
@@ -131,35 +117,21 @@ class SignupScreen extends StatelessWidget {
                 Obx(
                   () => CustomTextField(
                     controller: controller.passwordController,
-                    hintText: "Enter your password",
+                    hintText: L10n.tr.enterYourPassword,
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
                     borderRadius: width * .03,
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.02,
-                        vertical: height * 0.02,
-                      ),
-                      child: SvgPicture.asset(
-                        AppSvg.lock,
-                        height: height * 0.03,
-                        width: width * 0.01,
-                      ),
+                    prefixIcon: SvgPicture.asset(
+                      AppSvg.lock,
+                      fit: BoxFit.scaleDown,
                     ),
                     suffixIcon: GestureDetector(
                       onTap: controller.togglePasswordVisibility,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.04,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          controller.isObscure.value
-                              ? AppSvg.eyeClose
-                              : AppSvg.eyeOpen,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                      child: SvgPicture.asset(
+                        controller.isObscure.value
+                            ? AppSvg.eyeClose
+                            : AppSvg.eyeOpen,
+                        fit: BoxFit.scaleDown,
                       ),
                     ),
                     fillColor: Colors.white,
@@ -185,14 +157,14 @@ class SignupScreen extends StatelessWidget {
                     }),
                     SizedBox(width: width * .02),
                     MyMontserratText(
-                      text: AppStrings.agreeWith,
+                      text: L10n.tr.agreeWith,
                       color: AppColor.textGreyColor,
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w500,
                     ),
                     SizedBox(width: width * .01),
                     MyMontserratText(
-                      text: AppStrings.termsAndConditions,
+                      text: L10n.tr.termsAndConditions,
                       color: AppColor.textColor,
                       fontSize: width * 0.035,
                       fontWeight: FontWeight.w500,
@@ -208,11 +180,10 @@ class SignupScreen extends StatelessWidget {
                     if (formKey.currentState!.validate()) {
                       context.pushNamed(RouteConstants.otpVerification);
                     }
-                    // context.pushNamed(RouteConstants.otpVerification);
                   },
                   height: height * 0.05,
                   width: width,
-                  text: AppStrings.sendOtp,
+                  text: L10n.tr.sendOtp,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),
@@ -222,7 +193,7 @@ class SignupScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       MyMontserratText(
-                        text: AppStrings.iAlreadyHaveAnAccount,
+                        text: L10n.tr.iAlreadyHaveAnAccount,
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
                         color: AppColor.textBlackColor,
@@ -232,7 +203,7 @@ class SignupScreen extends StatelessWidget {
                           context.pushNamed(RouteConstants.login);
                         },
                         child: MyMontserratText(
-                          text: AppStrings.login,
+                          text: L10n.tr.login,
                           fontSize: width * 0.04,
                           fontWeight: FontWeight.w500,
                           color: AppColor.primaryColor2,

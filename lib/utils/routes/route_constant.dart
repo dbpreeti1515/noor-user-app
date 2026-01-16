@@ -49,6 +49,9 @@ class RouteConstants {
 
   //-----------------------------------------empty notification -----------------------
   static const String emptyNotifications = 'notifications';
+
+  //-----------------------------------------profile -----------------------
+  static const String changeLanguage = 'change_language';
 }
 
 class AppRoutes {
@@ -100,4 +103,7 @@ class AppRoutes {
   static const String sellerBottomBar = '/seller_bottom_bar';
   static const String addProduct = '/add_product';
   static const String emptyNotifications = '/notifications';
+
+  //-------------------------profile -----------------------
+  static const String changeLanguage = '/change_language';
 }

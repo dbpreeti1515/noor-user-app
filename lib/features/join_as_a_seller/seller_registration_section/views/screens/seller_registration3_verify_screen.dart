@@ -6,8 +6,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -39,7 +40,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
-        title: 'Seller registration',
+        title: L10n.tr.sellerRegistration,
         leadingIcon: const Icon(Icons.arrow_back),
       ),
       body: SafeArea(
@@ -50,7 +51,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
             children: [
               SizedBox(height: height * 0.02),
               MyMontserratText(
-                text: "Identity Verification",
+                text: L10n.tr.identityVerification,
                 fontWeight: FontWeight.w700,
                 color: AppColor.textBlackColor,
                 fontSize: width * 0.05,
@@ -59,8 +60,11 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
 
               /// National ID Field
               CustomTextField(
-                labalText: 'National ID',
-                hintText: "Enter Business/Shop Name",
+                labalText: L10n.tr.nationalId,
+                hintText:
+                    L10n
+                        .tr
+                        .enterYourName, // Or L10n.tr.enterNationalId if added
                 fillColor: Colors.white,
                 keyboardType: TextInputType.text,
               ),
@@ -69,7 +73,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
 
               /// Upload Image label
               MyMontserratText(
-                text: "Upload Image",
+                text: L10n.tr.uploadImage,
                 fontWeight: FontWeight.w600,
                 color: AppColor.black,
                 fontSize: width * 0.040,

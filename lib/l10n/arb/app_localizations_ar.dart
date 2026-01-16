@@ -1,0 +1,510 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Arabic (`ar`).
+class AppLocalizationsAr extends AppLocalizations {
+  AppLocalizationsAr([String locale = 'ar']) : super(locale);
+
+  @override
+  String get welcome => 'مرحباً';
+
+  @override
+  String get login => 'تسجيل الدخول';
+
+  @override
+  String get onboardingHeading1_1 => 'حجز موثوق';
+
+  @override
+  String get onboardingHeading1_2 => 'تتبع في الوقت الحقيقي';
+
+  @override
+  String get onboardingHeading1_3 => 'دردشة ودعم داخل التطبيق';
+
+  @override
+  String get onboardingHeading2_1 => 'احجز توصيلك في ثوانٍ';
+
+  @override
+  String get onboardingHeading2_2 => 'تتبع كل خطوة، مباشرة';
+
+  @override
+  String get onboardingHeading2_3 => 'ابق على اتصال';
+
+  @override
+  String get onboardingDesc1 => 'اختر السيارة، وحدد وجهتك، ودعنا نتولى الباقي.';
+
+  @override
+  String get onboardingDesc2 =>
+      'ابق على اطلاع بتحديثات الموقع في الوقت الحقيقي من الاستلام إلى التسليم';
+
+  @override
+  String get onboardingDesc3 =>
+      'تواصل مع سائقك أو اطلب الدعم مباشرة من التطبيق.';
+
+  @override
+  String get welcomeBack => 'مرحباً بعودتك';
+
+  @override
+  String get signInToContinue => 'تسجيل الدخول للمتابعة';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get otpVerification => 'التحقق من رمز OTP';
+
+  @override
+  String get resendOtp => 'إعادة إرسال الرمز';
+
+  @override
+  String get verifyOtp => 'تحقق من OTP';
+
+  @override
+  String get createpass => 'إنشاء كلمة مرور';
+
+  @override
+  String get changepassdesc => 'أدخل كلمة المرور الجديدة';
+
+  @override
+  String get newpassword => 'كلمة مرور جديدة';
+
+  @override
+  String get confirmpassword => 'تأكيد كلمة المرور';
+
+  @override
+  String get createYourAccount => 'أنشئ حسابك';
+
+  @override
+  String get createYourAccountdesc =>
+      'ابدأ بحجز توصيلات موثوقة ببضع نقرات فقط.';
+
+  @override
+  String get agreeWith => 'أوافق على';
+
+  @override
+  String get termsAndConditions => 'الشروط والأحكام';
+
+  @override
+  String get iAlreadyHaveAnAccount => 'لدي حساب بالفعل؟';
+
+  @override
+  String get sendOtp => 'إرسال OTP';
+
+  @override
+  String get signup => 'إنشاء حساب';
+
+  @override
+  String get fullname => 'الاسم الكامل';
+
+  @override
+  String get contactPhoneNumber => 'رقم هاتف للتواصل';
+
+  @override
+  String get forgotpass => 'نسيت كلمة المرور';
+
+  @override
+  String get password => 'كلمة المرور';
+
+  @override
+  String get dontHaveAccount => 'ليس لديك حساب؟';
+
+  @override
+  String get profile => 'الملف الشخصي';
+
+  @override
+  String get myProfile => 'ملفي الشخصي';
+
+  @override
+  String get saveDetails => 'حفظ التفاصيل';
+
+  @override
+  String get email => 'البريد الإلكتروني';
+
+  @override
+  String get submit => 'إرسال';
+
+  @override
+  String get currentPassword => 'كلمة المرور الحالية';
+
+  @override
+  String get changePassword => 'تغيير كلمة المرور';
+
+  @override
+  String get privacyPolicy => 'سياسة الخصوصية';
+
+  @override
+  String get notification => 'الإشعارات';
+
+  @override
+  String get helpSupport => 'المساعدة والدعم';
+
+  @override
+  String get feedback => 'التعليقات';
+
+  @override
+  String get howCanWeHelpYou => 'كيف يمكننا مساعدتك؟';
+
+  @override
+  String get reviewBooking => 'مراجعة الحجز';
+
+  @override
+  String get enterContactPhoneNumber => 'أدخل رقم هاتف للتواصل';
+
+  @override
+  String get enterYourPassword => 'أدخل كلمة المرور الخاصة بك';
+
+  @override
+  String get enterUserFullName => 'أدخل الاسم الكامل للمستخدم';
+
+  @override
+  String get editProfile => 'تعديل الملف الشخصي';
+
+  @override
+  String get saveAddresses => 'العناوين المحفوظة';
+
+  @override
+  String get supportLegal => 'الدعم والقانوني';
+
+  @override
+  String get helpFeedback => 'المساعدة والتعليقات';
+
+  @override
+  String get setting => 'الإعدادات';
+
+  @override
+  String get language => 'اللغة';
+
+  @override
+  String get logout => 'تسجيل الخروج';
+
+  @override
+  String get enterYourName => 'أدخل اسمك';
+
+  @override
+  String get enterYourPhoneNumber => 'أدخل رقم هاتفك';
+
+  @override
+  String get enterYourEmail => 'أدخل بريدك الإلكترونی';
+
+  @override
+  String get createNewPassword => 'إنشاء كلمة مرور جديدة';
+
+  @override
+  String get enterConfirmPassword => 'أدخل تأكيد كلمة المرور';
+
+  @override
+  String get yes => 'نعم';
+
+  @override
+  String get no => 'لا';
+
+  @override
+  String get feedbackQuestion1 =>
+      'س1: ما مدى رضاك عن تجربتك العامة في استخدام التطبيق؟';
+
+  @override
+  String get feedbackQuestion2 => 'س2: هل وجدت ميزة الدردشة مفيدة للتواصل؟';
+
+  @override
+  String get feedbackQuestion3 =>
+      'س3: ما هي الميزات التي ترغب في رؤيتها مضافة في التحديثات المستقبلية؟';
+
+  @override
+  String get feedbackQuestion4 => 'س4: ما مدى سهولة التنقل في التطبيق؟';
+
+  @override
+  String get feedbackQuestion5 => 'س5: تعليقات أو اقتراحات إضافية.';
+
+  @override
+  String get feedbackHint => 'يجب أن يقبل الإدخال ما يصل إلى 500 حرف';
+
+  @override
+  String get writeUs => 'اكتب لنا:';
+
+  @override
+  String get haveAnyQuery => 'هل لديك أي استفسار؟';
+
+  @override
+  String get allNotification => 'كل التنبيهات';
+
+  @override
+  String get chatNotifications => 'تنبيهات الدردشة';
+
+  @override
+  String get chatNotificationDescription =>
+      'تلقي الإخطارات عند وصول رسالة جديدة.';
+
+  @override
+  String get loremIpsumTitle =>
+      'أبجد هوز هو مجرد دمية نصية لصناعات الطباعة والتنضيد.';
+
+  @override
+  String get loremIpsumContent =>
+      'هناك حقيقة مثبتة منذ زمن طويل وهي أن المحتوى المقروء لصفحة ما سيلهي القارئ عن التركيز على الشكل الخارجي للنص أو شكل توضع الفقرات في الصفحة التي يقرأها. ولذلك يتم استخدام طريقة لوريم إيبسوم لأنها تعطي توزيعاَ طبيعياَ -إلى حد ما- للأحرف عوضاً عن استخدام \'هنا يوجد محتوى نصي، هنا يوجد محتوى نصي\' فتجعلها تبدو (أي الفقرات) وكأنها نص مقروء. العديد من برامج النشر المكتبي ومحرري صفحات الويب تستخدم لوريم إيبسوم بشكل إفتراضي كنص نموذجي، وإذا قمت بإدخال \'lorem ipsum\' في أي محرك بحث ستظهر العديد من المواقع الحديثة العهد في نتائج البحث. على مدى السنين ظهرت نسخ جديدة ومختلفة من نص لوريم إيبسوم، أحياناً عن طريق الصدفة، وأحياناً عن عمد كإدخال بعض العبارات الفكاهية إليها.';
+
+  @override
+  String get changeLanguage => 'تغيير اللغة';
+
+  @override
+  String get selectLanguage => 'اختر اللغة';
+
+  @override
+  String get areYouSureChangeLanguage => 'هل أنت متأكد أنك تريد تغيير اللغة؟';
+
+  @override
+  String get cancel => 'إلغاء';
+
+  @override
+  String get changepassdesc2 => 'أدخل كلمة المرور الجديدة';
+
+  @override
+  String get nutritionHeading => 'كل بذكاء، واشرب بذكاء';
+
+  @override
+  String get nutritionSubHeading => 'حسّن تغذيتك وترطيبك من أجل صحة أفضل.';
+
+  @override
+  String get searchHintFocused => 'ابحث عن المنتجات...';
+
+  @override
+  String get searchHintDefault => 'ابحث عن الطعام أو الوجبات أو المكونات...';
+
+  @override
+  String get mealBreakfast => 'إفطار';
+
+  @override
+  String get mealLunch => 'غداء';
+
+  @override
+  String get mealDinner => 'عشاء';
+
+  @override
+  String get noInternetMessage =>
+      'أنت حاليًا غير متصل بالإنترنت. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+
+  @override
+  String get noInternetTitle => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get noInternetSubTitle =>
+      'أنت حاليًا غير متصل بالإنترنت. يرجى التحقق من اتصالك بالإنترنت والمحاولة مرة أخرى.';
+
+  @override
+  String get bookYour => 'احجز';
+
+  @override
+  String get delivery => 'توصيل';
+
+  @override
+  String get explore => 'استكشف';
+
+  @override
+  String get marketPlace => 'السوق';
+
+  @override
+  String get joinAsA => 'انضم كـ';
+
+  @override
+  String get seller => 'بائع';
+
+  @override
+  String get startSellingToday => 'انضم كبائع وابدأ في بيع منتجك اليوم!';
+
+  @override
+  String get forgotOtpVerification => 'نسيت التحقق من رمز OTP';
+
+  @override
+  String get logindescription => 'أوافق على الشروط والأحكام';
+
+  @override
+  String get emptyBidding =>
+      'يبدو أنه لم يتم تقديم أي عرض حتى الآن. يرجى إنشاء التوصيل أولاً';
+
+  @override
+  String get sellerRegistration => 'تسجيل البائع';
+
+  @override
+  String get basicInformation => 'معلومات أساسية';
+
+  @override
+  String get dateOfBirth => 'تاريخ الميلاد';
+
+  @override
+  String get businessInformation => 'معلومات العمل';
+
+  @override
+  String get businessShopName => 'اسم العمل/المحل';
+
+  @override
+  String get businessType => 'نوع العمل';
+
+  @override
+  String get enterVatRegistrationNumber =>
+      'أدخل رقم تسجيل ضريبة القيمة المضافة المكون من 15 رقمًا';
+
+  @override
+  String get vatRegistrationNumber => 'رقم تسجيل ضريبة القيمة المضافة';
+
+  @override
+  String get city => 'مدينة';
+
+  @override
+  String get enterCity => 'أدخل المدينة';
+
+  @override
+  String get street => 'شارع';
+
+  @override
+  String get enterStreet => 'أدخل الشارع';
+
+  @override
+  String get postCode => 'الرمز البريدي';
+
+  @override
+  String get enterPostCode => 'أدخل الرمز البريدي';
+
+  @override
+  String get businessPhoneNumber => 'رقم هاتف العمل';
+
+  @override
+  String get enterBusinessPhoneNumber => 'أدخل رقم هاتف العمل';
+
+  @override
+  String get identityVerification => 'التحقق من الهوية';
+
+  @override
+  String get nationalId => 'الهوية الوطنية';
+
+  @override
+  String get uploadImage => 'تحميل الصورة';
+
+  @override
+  String get taxAndCompliances => 'الضرائب والامتثال';
+
+  @override
+  String get taxIdentificationNumber => 'رقم التعريف الضريبي';
+
+  @override
+  String get enterTaxIdentificationNumber => 'أدخل رقم التعريف الضريبي';
+
+  @override
+  String get joinOurPlatform => 'انضم إلى منصتنا وابدأ البيع اليوم!';
+
+  @override
+  String get accessLargeCustomerBase => 'الوصول إلى قاعدة عملاء كبيرة';
+
+  @override
+  String get connectMillionsBuyers =>
+      'تواصل مع الملايين من المشترين المحتملين.';
+
+  @override
+  String get realTimeOrderTracking => 'تتبع الطلبات في الوقت الحقيقي';
+
+  @override
+  String get keepCustomersInformed =>
+      'إبقاء العملاء على اطلاع بالتحديثات المباشرة.';
+
+  @override
+  String get securePaymentProcessing => 'معالجة آمنة للمدفوعات';
+
+  @override
+  String get ensureSafeTransactions => 'ضمان معاملات آمنة وموثوقة.';
+
+  @override
+  String get registration => 'تسجيل';
+
+  @override
+  String get faq => 'الأسئلة الشائعة';
+
+  @override
+  String get locationNotFound => 'الموقع غير موجود';
+
+  @override
+  String get tankerTruck => 'شاحنة صهريج';
+
+  @override
+  String get truckSpecs => 'تصل إلى 5 أطنان ، 15 متر مكعب\\n6 م × 2.5 م × 2 م';
+
+  @override
+  String get deliveryDetails => 'تفاصيل التسليم';
+
+  @override
+  String get pickUp => 'استلام';
+
+  @override
+  String get senderName => 'اسم المرسل';
+
+  @override
+  String get pickUpDate => 'تاريخ الاستلام';
+
+  @override
+  String get phoneNumber => 'رقم الهاتف';
+
+  @override
+  String get pickUpTime => 'وقت الاستلام';
+
+  @override
+  String get dropOff => 'تسليم';
+
+  @override
+  String get receiverName => 'اسم المستلم';
+
+  @override
+  String get dropOffDate => 'تاريخ التسليم';
+
+  @override
+  String get dropOffTime => 'وقت التسليم';
+
+  @override
+  String get deliveryProductDescription => 'وصف منتج التسليم';
+
+  @override
+  String get productDescriptionHint => 'وصف المنتج';
+
+  @override
+  String get createBid => 'إنشاء عرض';
+
+  @override
+  String get bidding => 'المزايدة';
+
+  @override
+  String get driverBids => 'عروض السائقين';
+
+  @override
+  String get forgotOtpDescription =>
+      'لقد أرسلنا كلمة مرور لمرة واحدة (OTP) إلى رقم هاتفك. يرجى إدخال OTP لمتابعة إعادة تعيين كلمة المرور الخاصة بك.';
+
+  @override
+  String get resendCodeIn => 'يمكنك إعادة إرسال الرمز في خلال 30 ثانية';
+
+  @override
+  String get otpVerificationDescription =>
+      'أدخل الرمز المكون من 6 أرقام المرسل إلى رقم هاتفك الذي ينتهي بـ *****1223';
+
+  @override
+  String get createPasswordDescription =>
+      'أنشئ كلمة مرور قوية لتأمين حسابك. استخدم 8 أحرف على الأقل ، بما في ذلك الأحرف الكبيرة والأرقام والرموز الخاصة.';
+
+  @override
+  String get confirmPasswordHint => 'تأكيد كلمة المرور';
+
+  @override
+  String get home => 'الرئيسية';
+
+  @override
+  String get chatting => 'الدردشة';
+
+  @override
+  String get categories => 'الفئات';
+
+  @override
+  String get product => 'المنتج';
+
+  @override
+  String get invalidTabIndex => 'فهرس علامة تبويب غير صالح';
+}

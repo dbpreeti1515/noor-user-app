@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg4_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -22,7 +22,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
     final width = MediaQuery.of(context).size.width;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: 'Seller registration',
+        title: L10n.tr.sellerRegistration,
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SafeArea(
@@ -34,7 +34,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
               SizedBox(height: height * 0.02),
               MyMontserratText(
                 textAlign: TextAlign.center,
-                text: "Tax & Compliances",
+                text: L10n.tr.taxAndCompliances,
                 fontWeight: FontWeight.w600,
                 color: AppColor.black,
                 fontSize: width * 0.046,
@@ -42,10 +42,11 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
               SizedBox(height: width * 0.07),
 
               CustomTextField(
+                
                 labalheight: width * .05,
                 labalFontWeight: FontWeight.w600,
-                labalText: "Tax Identification Number",
-                hintText: "Enter Business/Shop Name",
+                labalText: L10n.tr.taxIdentificationNumber,
+                hintText: L10n.tr.enterTaxIdentificationNumber,
                 keyboardType: TextInputType.name,
                 fillColor: AppColor.white,
               ),
@@ -66,14 +67,14 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
                   }),
                   SizedBox(width: width * .02),
                   MyMontserratText(
-                    text: AppStrings.agreeWith,
+                    text: L10n.tr.agreeWith,
                     color: AppColor.textGreyColor,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w500,
                   ),
                   SizedBox(width: width * .01),
                   MyMontserratText(
-                    text: AppStrings.termsAndConditions,
+                    text: L10n.tr.termsAndConditions,
                     color: AppColor.textColor,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w500,
@@ -89,7 +90,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
                 },
                 height: height * 0.06,
                 width: width * .9,
-                text: "Next",
+                text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
               ),

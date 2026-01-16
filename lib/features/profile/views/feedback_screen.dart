@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/features/profile/controller/feedback_screen_controller.dart';
@@ -161,7 +161,6 @@ class FeedbackScreen extends StatelessWidget {
                     controller: controller.q3FeaturesController,
                     maxLines: 6,
                     hintText: "Input should accept up to 500 characters",
-                    textFieldHeight: height * 0.1,
                     isNotesField: true,
                   ),
 

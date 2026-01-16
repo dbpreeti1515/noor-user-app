@@ -12,7 +12,7 @@ import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
 
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';

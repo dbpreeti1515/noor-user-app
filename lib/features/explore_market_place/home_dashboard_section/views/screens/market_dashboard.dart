@@ -8,7 +8,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/vi
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
 import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -39,7 +39,6 @@ class MarketDashboard extends StatelessWidget {
             children: [
               CustomTextField(
                 textFieldColor: AppColor.textFieldColor4,
-                textFieldHeight: mq.width * .13,
                 cursorWidth: 1,
                 cursorColor: AppColor.grey,
                 cursorHeight: mq.width * .05,

@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/create_password_controller.dart';
 import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -82,7 +82,6 @@ class CreatePasswordScreen extends StatelessWidget {
                     () => CustomTextField(
                       validator: Validator.validatePassword,
                       controller: controller.newPasswordController,
-                      textFieldHeight: width * .14,
                       borderRadius: width * .03,
                       hintText: "Create New Password",
                       keyboardType: TextInputType.visiblePassword,
@@ -137,7 +136,6 @@ class CreatePasswordScreen extends StatelessWidget {
                             valController:
                                 controller.newPasswordController.text,
                           ),
-                      textFieldHeight: width * .14,
                       borderRadius: width * .03,
                       controller: controller.confirmPasswordController,
                       hintText: "Confirm  Password",

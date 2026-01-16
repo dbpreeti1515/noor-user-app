@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/feedback_bottomsheet_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
@@ -86,7 +86,6 @@ void showFeedbackBottomSheet(BuildContext context) {
                     controller: controller.feedbackTextController,
                     hintText: 'Write Feedback',
                     isNotesField: true,
-                    textFieldHeight: mq.height * .24,
                     labalFontWeight: FontWeight.w500,
                     labalText: 'Feedback Driver',
                     maxLines: 4,

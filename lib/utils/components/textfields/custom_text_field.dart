@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import '../../constants/app_colors.dart';
 
@@ -14,7 +15,6 @@ class CustomTextField extends StatelessWidget {
   final Color? fillColor;
   final int? maxLines;
   final int? maxLength;
-  final double? textFieldHeight;
   final FocusNode? focusNode;
   final Function(String)? onChange;
   final Function(String)? onSubmit;
@@ -40,6 +40,7 @@ class CustomTextField extends StatelessWidget {
   final bool? autofocus;
   final double? contentPadding;
   final double? labalSize;
+  final double? height;
 
   const CustomTextField({
     super.key,
@@ -47,7 +48,6 @@ class CustomTextField extends StatelessWidget {
     this.controller,
     required this.hintText,
     this.onChange,
-    this.textFieldHeight,
     this.fillColor,
     this.focusNode,
     this.onSubmit,
@@ -76,28 +76,27 @@ class CustomTextField extends StatelessWidget {
     this.hintSize,
     this.autofocus,
     this.labalheight,
+    this.height,
     this.labalSize,
   });
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
-
+    final AppSizer sizer = AppSizer(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: labalSize ?? width * .037,
+              fontSize: labalSize ?? sizer.w(16),
               fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
-        SizedBox(height: labalheight ?? height * .01),
+        SizedBox(height: labalheight ?? sizer.h(8)),
         SizedBox(
-          // height: isNotesField ? null : textFieldHeight ?? width * 0.135,
+          // height: height ?? sizer.h(48),
           child: TextFormField(
             readOnly: readOnly ?? false,
             onTap: onTap,
@@ -119,21 +118,21 @@ class CustomTextField extends StatelessWidget {
                 textStyle ??
                 GoogleFonts.montserrat(
                   color: Colors.black,
-                  fontSize: width * 0.045,
+                  fontSize: sizer.w(16),
                   fontWeight: FontWeight.w500,
                 ),
             decoration: InputDecoration(
               prefixIcon:
                   prefixIcon != null
                       ? Padding(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(8)),
                         child: prefixIcon,
                       )
                       : null,
               suffixIcon:
                   suffixIcon != null
                       ? Padding(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.01),
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(8)),
                         child: suffixIcon,
                       )
                       : null,
@@ -141,62 +140,50 @@ class CustomTextField extends StatelessWidget {
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
 
-                fontSize: hintSize ?? width * 0.037,
+                fontSize: hintSize ?? sizer.w(16),
                 fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
-                vertical: contentPadding ?? height * 0.013,
-                horizontal: width * 0.04,
+                vertical: contentPadding ?? sizer.h(16),
+                horizontal: sizer.w(16),
               ),
               fillColor: fillColor ?? Colors.white,
               filled: true,
               border: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.03,
-                ),
+                borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
                 borderSide: BorderSide(
                   color: textFieldColor ?? AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               disabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.03,
-                ),
+                borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               enabledBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.03,
-                ),
+                borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               focusedBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.03,
-                ),
+                borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
                 borderSide: BorderSide(
                   color: AppColor.textfieldColor,
                   width: 1.4,
                 ),
               ),
               errorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.03,
-                ),
-                borderSide: BorderSide(color: Colors.red, width: width * 0.004),
+                borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
+                borderSide: BorderSide(color: Colors.red, width: sizer.w(1.4)),
               ),
               focusedErrorBorder: OutlineInputBorder(
-                borderRadius: BorderRadius.circular(
-                  borderRadius ?? width * 0.03,
-                ),
-                borderSide: BorderSide(color: Colors.red, width: width * 0.004),
+                borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
+                borderSide: BorderSide(color: Colors.red, width: sizer.w(1.4)),
               ),
             ),
           ),

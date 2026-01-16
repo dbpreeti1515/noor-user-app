@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/filter_product_card.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
@@ -34,7 +34,6 @@ class SearchProduct extends StatelessWidget {
                     child: CustomTextField(
                       autofocus: true,
                       textFieldColor: AppColor.textFieldColor4,
-                      textFieldHeight: mq.height * .07,
                       cursorWidth: 1,
                       cursorColor: AppColor.grey,
                       cursorHeight: mq.width * .05,

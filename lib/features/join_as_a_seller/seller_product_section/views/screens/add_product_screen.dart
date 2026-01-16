@@ -7,7 +7,7 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
@@ -45,7 +45,6 @@ class AddProductScreen extends StatelessWidget {
                 controller: controller.descriptionController,
                 hintText: 'Enter Description',
                 isNotesField: true,
-                textFieldHeight: mq.height * .24,
                 labalFontWeight: FontWeight.w500,
                 labalText: 'Description',
                 maxLines: 4,

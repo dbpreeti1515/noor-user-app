@@ -8,6 +8,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/sc
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/screens/bidding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/order_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -25,7 +26,7 @@ class BottomBarScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final AppSizer appSizer = AppSizer(context);
 
     return Obx(
       () => Scaffold(
@@ -46,7 +47,20 @@ class BottomBarScreen extends StatelessWidget {
           },
           items: [
             BottomNavigationBarItem(
-              icon: SvgPicture.asset(AppSvg.bottomIcon, height: mq.width * .11),
+              icon: Padding(
+                padding: EdgeInsets.only(
+                  top: appSizer.h(10),
+                  left: appSizer.w(10),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(20)),
+                    SizedBox(height: appSizer.h(4)),
+                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(18)),
+                  ],
+                ),
+              ),
               label: '',
             ),
             BottomNavigationBarItem(

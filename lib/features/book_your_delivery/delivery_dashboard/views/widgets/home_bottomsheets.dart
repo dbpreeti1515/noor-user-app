@@ -5,7 +5,7 @@ import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/time_formatter/time_input_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 

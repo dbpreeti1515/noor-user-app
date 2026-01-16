@@ -21,7 +21,7 @@ class SellerScreen extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SvgPicture.asset(
-              AppSvg.signUpLogo,
+              AppSvg.appLogo,
               height: height * 0.03,
               width: width * 0.232,
             ),

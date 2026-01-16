@@ -4,7 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/market_category_controller.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/category_product_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -46,7 +46,6 @@ class MarketCategoryScreen extends StatelessWidget {
                       },
                       readOnly: true,
                       textFieldColor: AppColor.textFieldColor4,
-                      textFieldHeight: mq.height * .07,
                       cursorWidth: 1,
                       cursorColor: AppColor.grey,
                       cursorHeight: mq.width * .05,

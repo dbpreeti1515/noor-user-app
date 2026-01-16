@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/signup_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -45,7 +45,7 @@ class SignupScreen extends StatelessWidget {
               children: [
                 SizedBox(height: height * 0.09),
                 SvgPicture.asset(
-                  AppSvg.signUpLogo,
+                  AppSvg.appLogo,
                   height: height * 0.0666,
                   width: width * 0.517,
                 ),
@@ -87,7 +87,6 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
-                  textFieldHeight: width * .14,
                   borderRadius: width * .03,
                   validator: Validator.validateFullName,
                 ),
@@ -117,7 +116,6 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ),
                   fillColor: Colors.white,
-                  textFieldHeight: width * .14,
                   borderRadius: width * .03,
                   validator: Validator.validateContactNo,
                 ),
@@ -136,7 +134,6 @@ class SignupScreen extends StatelessWidget {
                     hintText: "Enter your password",
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
-                    textFieldHeight: width * .14,
                     borderRadius: width * .03,
                     prefixIcon: Padding(
                       padding: EdgeInsets.symmetric(

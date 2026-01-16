@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/forgot_password_controller.dart';
 import 'package:seer_app/utils/components/buttons/textbutton.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -76,7 +76,6 @@ class ForgotPassScreen extends StatelessWidget {
                 // SizedBox(height: height * 0.01),
                 CustomTextField(
                   validator: Validator.validateContactNo,
-                  textFieldHeight: width * .14,
                   borderRadius: width * .03,
                   controller: controller.phoneController,
                   hintText: "Enter user full name",

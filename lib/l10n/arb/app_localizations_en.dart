@@ -587,4 +587,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vtrFieldRequired => 'Field cannot be empty';
+
+  @override
+  String get errNoInternet => 'No Internet Connection';
+
+  @override
+  String get errTimeout => 'Request timed out. Please try again later.';
+
+  @override
+  String get errUnexpected => 'An unexpected error occurred. Please try again.';
+
+  @override
+  String get errInternalServer => 'Internal server error. Please try again.';
+
+  @override
+  String get errUnauthorized => 'Unauthorized Request';
+
+  @override
+  String get errInvalidRequest => 'Invalid Request';
+
+  @override
+  String get errInvalidInput => 'Invalid Input Exception';
+
+  @override
+  String get errCommunication => 'Error During Communication';
+
+  @override
+  String get errEmailInUse =>
+      'The email address is already registered. Please use a different email.';
+
+  @override
+  String get errInvalidEmail =>
+      'The email address provided is invalid. Please enter a valid email.';
+
+  @override
+  String get errWeakPassword =>
+      'The password is too weak. Please choose a stronger password.';
+
+  @override
+  String get errUserDisabled =>
+      'This user account has been disabled. Please contact support for assistance.';
+
+  @override
+  String get errUserNotFound => 'Invalid login details. User not found.';
+
+  @override
+  String get errWrongPassword =>
+      'Incorrect password. Please check your password and try again.';
+
+  @override
+  String get errTooManyRequests => 'Too many requests. Please try again later.';
+
+  @override
+  String get errSignInFailed => 'Sign-in failed. Please try again.';
+
+  @override
+  String get errInvalidVerificationCode =>
+      'Invalid verification code. Please enter a valid code.';
+
+  @override
+  String get errQuotaExceeded => 'Quota exceeded. Please try again later.';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get addStop => 'Add Stop';
+
+  @override
+  String get availableVehicle => 'Available Vehicle';
 }

@@ -1203,6 +1203,132 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Field cannot be empty'**
   String get vtrFieldRequired;
+
+  /// No description provided for @errNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get errNoInternet;
+
+  /// No description provided for @errTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out. Please try again later.'**
+  String get errTimeout;
+
+  /// No description provided for @errUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please try again.'**
+  String get errUnexpected;
+
+  /// No description provided for @errInternalServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal server error. Please try again.'**
+  String get errInternalServer;
+
+  /// No description provided for @errUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unauthorized Request'**
+  String get errUnauthorized;
+
+  /// No description provided for @errInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Request'**
+  String get errInvalidRequest;
+
+  /// No description provided for @errInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Input Exception'**
+  String get errInvalidInput;
+
+  /// No description provided for @errCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'Error During Communication'**
+  String get errCommunication;
+
+  /// No description provided for @errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'The email address is already registered. Please use a different email.'**
+  String get errEmailInUse;
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'The email address provided is invalid. Please enter a valid email.'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is too weak. Please choose a stronger password.'**
+  String get errWeakPassword;
+
+  /// No description provided for @errUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This user account has been disabled. Please contact support for assistance.'**
+  String get errUserDisabled;
+
+  /// No description provided for @errUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid login details. User not found.'**
+  String get errUserNotFound;
+
+  /// No description provided for @errWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Please check your password and try again.'**
+  String get errWrongPassword;
+
+  /// No description provided for @errTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please try again later.'**
+  String get errTooManyRequests;
+
+  /// No description provided for @errSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed. Please try again.'**
+  String get errSignInFailed;
+
+  /// No description provided for @errInvalidVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid verification code. Please enter a valid code.'**
+  String get errInvalidVerificationCode;
+
+  /// No description provided for @errQuotaExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota exceeded. Please try again later.'**
+  String get errQuotaExceeded;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @addStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stop'**
+  String get addStop;
+
+  /// No description provided for @availableVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Vehicle'**
+  String get availableVehicle;
 }
 
 class _AppLocalizationsDelegate

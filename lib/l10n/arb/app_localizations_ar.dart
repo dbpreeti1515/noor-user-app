@@ -583,4 +583,77 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vtrFieldRequired => 'لا يمكن أن يكون الحقل فارغًا';
+
+  @override
+  String get errNoInternet => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get errTimeout => 'انتهت مهلة الطلب. يرجى المحاولة مرة أخرى لاحقًا.';
+
+  @override
+  String get errUnexpected => 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errInternalServer =>
+      'خطأ داخلي في الخادم. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errUnauthorized => 'طلب غير مصرح به';
+
+  @override
+  String get errInvalidRequest => 'طلب غير صالح';
+
+  @override
+  String get errInvalidInput => 'خطأ في الإدخال غير صالح';
+
+  @override
+  String get errCommunication => 'خطأ أثناء الاتصال';
+
+  @override
+  String get errEmailInUse =>
+      'عنوان البريد الإلكتروني مسجل بالفعل. يرجى استخدام بريد إلكتروني مختلف.';
+
+  @override
+  String get errInvalidEmail =>
+      'عنوان البريد الإلكتروني المقدم غير صالح. يرجى إدخال بريد إلكتروني صالح.';
+
+  @override
+  String get errWeakPassword =>
+      'كلمة المرور ضعيفة جدًا. يرجى اختيار كلمة مرور أقوى.';
+
+  @override
+  String get errUserDisabled =>
+      'تم تعطيل حساب المستخدم هذا. يرجى الاتصال بالدعم للحصول على المساعدة.';
+
+  @override
+  String get errUserNotFound =>
+      'تفاصيل تسجيل الدخول غير صالحة. المستخدم غير موجود.';
+
+  @override
+  String get errWrongPassword =>
+      'كلمة مرور غير صحيحة. يرجى التحقق من كلمة المرور الخاصة بك والمحاولة مرة أخرى.';
+
+  @override
+  String get errTooManyRequests =>
+      'طلبات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا.';
+
+  @override
+  String get errSignInFailed => 'فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errInvalidVerificationCode =>
+      'رمز التحقق غير صالح. يرجى إدخال رمز صالح.';
+
+  @override
+  String get errQuotaExceeded =>
+      'تم تجاوز الحصة. يرجى المحاولة مرة أخرى لاحقًا.';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get addStop => 'إضافة توقف';
+
+  @override
+  String get availableVehicle => 'السيارات المتاحة';
 }

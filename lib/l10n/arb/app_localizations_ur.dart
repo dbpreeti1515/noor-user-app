@@ -588,4 +588,79 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vtrFieldRequired => 'فیلڈ خالی نہیں ہو سکتا';
+
+  @override
+  String get errNoInternet => 'انٹرنیٹ کنکشن نہیں ہے';
+
+  @override
+  String get errTimeout =>
+      'درخواست کا وقت ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errUnexpected =>
+      'ایک غیر متوقع غلطی ہوئی ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInternalServer =>
+      'اندرونی سرور کی غلطی۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errUnauthorized => 'غیر مجاز درخواست';
+
+  @override
+  String get errInvalidRequest => 'غلط درخواست';
+
+  @override
+  String get errInvalidInput => 'غلط ان پٹ استثنا';
+
+  @override
+  String get errCommunication => 'مواصلت کے دوران غلطی';
+
+  @override
+  String get errEmailInUse =>
+      'ای میل ایڈریس پہلے سے رجسٹرڈ ہے۔ براہ کرم ایک مختلف ای میل استعمال کریں۔';
+
+  @override
+  String get errInvalidEmail =>
+      'فراہم کردہ ای میل ایڈریس غلط ہے۔ براہ کرم ایک درست ای میل درج کریں۔';
+
+  @override
+  String get errWeakPassword =>
+      'پاس ورڈ بہت کمزور ہے۔ براہ کرم ایک مضبوط پاس ورڈ منتخب کریں۔';
+
+  @override
+  String get errUserDisabled =>
+      'یہ صارف اکاؤنٹ غیر فعال کر دیا گیا ہے۔ براہ کرم مدد کے لیے سپورٹ سے رابطہ کریں۔';
+
+  @override
+  String get errUserNotFound => 'لاگ ان کی تفصیلات غلط ہیں۔ صارف نہیں ملا۔';
+
+  @override
+  String get errWrongPassword =>
+      'غلط پاس ورڈ۔ براہ کرم اپنا پاس ورڈ چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get errTooManyRequests =>
+      'بہت زیادہ درخواستیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errSignInFailed =>
+      'سائن ان ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInvalidVerificationCode =>
+      'تصدیقی کوڈ غلط ہے۔ براہ کرم ایک درست کوڈ درج کریں۔';
+
+  @override
+  String get errQuotaExceeded =>
+      'کوٹہ ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get confirm => 'تصدیق کریں';
+
+  @override
+  String get addStop => 'اسٹاپ شامل کریں';
+
+  @override
+  String get availableVehicle => 'دستیاب گاڑیاں';
 }

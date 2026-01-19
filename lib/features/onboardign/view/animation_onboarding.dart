@@ -43,8 +43,8 @@ class AnimationOnboarding extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  Colors.black.withAlpha(51), // 0.2 * 255
-                  Colors.black.withAlpha(153), // 0.6 * 255
+                  Colors.black.withAlpha(51),
+                  Colors.black.withAlpha(153),
                 ],
               ),
             ),
@@ -55,7 +55,7 @@ class AnimationOnboarding extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: sizer.w(24),
-                vertical: sizer.h(20),
+                vertical: sizer.h(50),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,

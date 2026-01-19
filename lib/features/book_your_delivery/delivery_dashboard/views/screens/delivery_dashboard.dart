@@ -172,28 +172,19 @@ class DeliveryDashboard extends StatelessWidget {
                               }),
 
                               Obx(
-                                () =>
-                                    deliveryController.dropOffList.isEmpty
-                                        ? ReusableButton(
-                                          iconData: Icons.add_circle_outlined,
-                                          onTap: deliveryController.addDropOff,
-                                          height: mq.height * .05,
-                                          width: mq.width * .35,
-                                          text: 'Add Stop',
-                                          textColor: AppColor.greenText,
-                                          borderRadius: 10,
-                                          backgroundColor: Colors.transparent,
-                                        )
-                                        : ReusableButton(
-                                          iconData: Icons.add_circle_outlined,
-                                          onTap: deliveryController.addDropOff,
-                                          height: mq.height * .05,
-                                          width: mq.width * .35,
-                                          text: 'Add Stop',
-                                          textColor: AppColor.textfieldColor,
-                                          borderRadius: 10,
-                                          backgroundColor: Colors.transparent,
-                                        ),
+                                () => ReusableButton(
+                                  iconData: Icons.add_circle_outlined,
+                                  onTap: deliveryController.addDropOff,
+                                  height: mq.height * .05,
+                                  width: mq.width * .35,
+                                  text: 'Add Stop',
+                                  textColor:
+                                      deliveryController.dropOffList.isEmpty
+                                          ? AppColor.greenText
+                                          : AppColor.textfieldColor,
+                                  borderRadius: 10,
+                                  backgroundColor: Colors.transparent,
+                                ),
                               ),
                             ],
                           ),
@@ -240,21 +231,21 @@ class DeliveryDashboard extends StatelessWidget {
                       }),
                     ),
                   ),
+                  SizedBox(height: mq.height * .02),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: mq.height * .01),
+                      child: SvgPicture.asset(
+                        AppSvg.transparentBg,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: mq.height * .01),
-              child: SvgPicture.asset(
-                AppSvg.transparentBg,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-          SizedBox(height: mq.height * .03),
         ],
       ),
     );

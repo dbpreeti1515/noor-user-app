@@ -110,25 +110,35 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ),
 
               Center(
-                child:
-                    controller.canResendCode.value
-                        ? const SizedBox()
-                        : MyMontserratText(
-                          textAlign: TextAlign.center,
-                          text: L10n.tr.resendCodeIn,
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.textGreyColor,
-                          fontSize: width * 0.038,
-                        ),
+                child: Obx(() {
+                  return MyMontserratText(
+                    textAlign: TextAlign.center,
+                    text:
+                        controller.countdown.value > 0
+                            ? "${L10n.tr.resendCodeIn}${controller.countdown.value} ${L10n.tr.seconds}"
+                            : '',
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textGreyColor,
+                    fontSize: width * 0.038,
+                  );
+                }),
               ),
               Center(
                 child: GestureDetector(
-                  onTap: () {},
+                  onTap:
+                      controller.countdown.value > 0
+                          ? null
+                          : () {
+                            controller.startTimer();
+                          },
                   child: MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.resendOtp,
                     fontWeight: FontWeight.w600,
-                    color: AppColor.primaryColor2,
+                    color:
+                        controller.countdown.value > 0
+                            ? AppColor.textGreyColor
+                            : AppColor.primaryColor2,
                     fontSize: width * 0.038,
                   ),
                 ),

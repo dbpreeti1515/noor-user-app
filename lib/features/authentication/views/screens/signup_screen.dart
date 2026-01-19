@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -9,6 +10,7 @@ import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
@@ -22,6 +24,7 @@ class SignupScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -150,8 +153,7 @@ class SignupScreen extends StatelessWidget {
                           controller.isChecked.value
                               ? AppSvg.checkboxclick
                               : AppSvg.checkboxempty,
-                          height: height * 0.03,
-                          width: height * 0.03,
+                          height: sizer.w(24),
                         ),
                       );
                     }),
@@ -178,7 +180,11 @@ class SignupScreen extends StatelessWidget {
                   borderRadius: 10.0,
                   onTap: () {
                     if (formKey.currentState!.validate()) {
-                      context.pushNamed(RouteConstants.otpVerification);
+                      if (controller.isChecked.value == true) {
+                        context.pushNamed(RouteConstants.otpVerification);
+                      } else {
+                        Fluttertoast.showToast(msg: L10n.tr.acceptTerms);
+                      }
                     }
                   },
                   height: height * 0.05,

@@ -18,6 +18,7 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
+import 'package:seer_app/features/onboardign/view/animation_onboarding.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
@@ -66,6 +67,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, SplashScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.animationOnboarding,
+        path: AppRoutes.animationOnboarding,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, AnimationOnboarding()),
       ),
       GoRoute(
         name: RouteConstants.login,

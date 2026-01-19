@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/onboardign/controller/onboarding_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -169,7 +170,7 @@ class OnboardingInfo extends StatelessWidget {
                 },
                 height: width * 0.11,
                 width: width * 0.34,
-                text: isLastPage ? "Get Started" : "Next",
+                text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
                 borderRadius: 50.0,

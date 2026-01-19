@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';

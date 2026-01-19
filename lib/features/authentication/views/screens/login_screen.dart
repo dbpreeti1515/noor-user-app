@@ -3,12 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/authentication/controller/login_controller.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
@@ -51,13 +51,13 @@ class LoginScreen extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.03),
                 MyMontserratText(
-                  text: AppStrings.welcomeBack,
+                  text: L10n.tr.welcomeBack,
                   fontSize: width * 0.055,
                   fontWeight: FontWeight.w700,
                   color: AppColor.textBlackColor,
                 ),
                 MyMontserratText(
-                  text: AppStrings.signInToContinue,
+                  text: L10n.tr.signInToContinue,
                   fontSize: width * 0.038,
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
@@ -67,26 +67,19 @@ class LoginScreen extends StatelessWidget {
                 // --------- Password Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: AppStrings.contactPhoneNumber,
+                  text: L10n.tr.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.037,
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
-                  hintText: "Enter contact phone number",
+                  hintText: L10n.tr.enterContactPhoneNumber,
                   keyboardType: TextInputType.phone,
                   borderRadius: width * .03,
-                  prefixIcon: Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.02,
-                      vertical: height * 0.02,
-                    ),
-                    child: SvgPicture.asset(
-                      AppSvg.call,
-                      height: height * 0.03,
-                      width: width * 0.01,
-                    ),
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.call,
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
                   validator: Validator.validateContactNo,
@@ -95,7 +88,7 @@ class LoginScreen extends StatelessWidget {
 
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: AppStrings.password,
+                  text: L10n.tr.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.037,
@@ -104,34 +97,20 @@ class LoginScreen extends StatelessWidget {
                 Obx(
                   () => CustomTextField(
                     controller: controller.passwordController,
-                    hintText: "Enter your password",
+                    hintText: L10n.tr.enterYourPassword,
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
-                    prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(
-                        horizontal: width * 0.02,
-                        vertical: height * 0.02,
-                      ),
-                      child: SvgPicture.asset(
-                        AppSvg.lock,
-                        height: height * 0.03,
-                        width: width * 0.01,
-                      ),
+                    prefixIcon: SvgPicture.asset(
+                      AppSvg.lock,
+                      fit: BoxFit.scaleDown,
                     ),
                     suffixIcon: GestureDetector(
                       onTap: controller.togglePasswordVisibility,
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.04,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          controller.isObscure.value
-                              ? AppSvg.eyeClose
-                              : AppSvg.eyeOpen,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                      child: SvgPicture.asset(
+                        controller.isObscure.value
+                            ? AppSvg.eyeClose
+                            : AppSvg.eyeOpen,
+                        fit: BoxFit.scaleDown,
                       ),
                     ),
                     fillColor: Colors.white,
@@ -147,7 +126,7 @@ class LoginScreen extends StatelessWidget {
                         context.pushNamed(RouteConstants.forgotPass);
                       },
                       child: MyMontserratText(
-                        text: AppStrings.forgotpass,
+                        text: L10n.tr.forgotpass,
                         fontSize: width * 0.037,
                         fontWeight: FontWeight.w500,
                         color: AppColor.textGreyColor,
@@ -169,7 +148,7 @@ class LoginScreen extends StatelessWidget {
                   },
                   height: height * 0.05,
                   width: width,
-                  text: AppStrings.login,
+                  text: L10n.tr.login,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),
@@ -179,7 +158,7 @@ class LoginScreen extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       MyMontserratText(
-                        text: AppStrings.dontHaveAccount,
+                        text: L10n.tr.dontHaveAccount,
                         fontSize: width * 0.04,
                         fontWeight: FontWeight.w500,
                         color: AppColor.textBlackColor,
@@ -190,7 +169,7 @@ class LoginScreen extends StatelessWidget {
                           print("------------------Login page------------");
                         },
                         child: MyMontserratText(
-                          text: AppStrings.signup,
+                          text: L10n.tr.signup,
                           fontSize: width * 0.04,
                           fontWeight: FontWeight.w500,
                           color: AppColor.primaryColor2,

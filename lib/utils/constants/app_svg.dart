@@ -96,4 +96,6 @@ class AppSvg {
   static const String spillKits = 'assets/svgs/spill_kits.svg';
   static const String totes = 'assets/svgs/totes.svg';
   static const String baseOil = 'assets/svgs/base_oil.svg';
+
+  static const String languageIcon = 'assets/svgs/language.svg';
 }

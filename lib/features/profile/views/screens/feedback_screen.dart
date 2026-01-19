@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/features/profile/controller/feedback_screen_controller.dart';
-import 'package:get/get.dart';
 
 class FeedbackScreen extends StatelessWidget {
   FeedbackScreen({super.key});
@@ -19,7 +19,7 @@ class FeedbackScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: AppStrings.feedback,
+        title: L10n.tr.feedback,
 
         leadingIcon: Icon(Icons.arrow_back),
       ),
@@ -35,8 +35,7 @@ class FeedbackScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyMontserratText(
-                    text:
-                        "Q1: How satisfied are you with your overall experience using the App?",
+                    text: L10n.tr.feedbackQuestion1,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
@@ -80,8 +79,7 @@ class FeedbackScreen extends StatelessWidget {
                   SizedBox(height: height * 0.02),
 
                   MyMontserratText(
-                    text:
-                        "Q2: Did you find the chat feature helpful for communication?",
+                    text: L10n.tr.feedbackQuestion2,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
@@ -107,7 +105,7 @@ class FeedbackScreen extends StatelessWidget {
                                     : Colors.white,
                           ),
                           child: MyMontserratText(
-                            text: "Yes",
+                            text: L10n.tr.yes,
                             fontSize: width * 0.04,
                             fontWeight: FontWeight.w500,
                             color:
@@ -134,7 +132,7 @@ class FeedbackScreen extends StatelessWidget {
                                     : Colors.white,
                           ),
                           child: MyMontserratText(
-                            text: "No",
+                            text: L10n.tr.no,
                             fontSize: width * 0.04,
                             fontWeight: FontWeight.w500,
                             color:
@@ -150,8 +148,7 @@ class FeedbackScreen extends StatelessWidget {
 
                   /// Q3
                   MyMontserratText(
-                    text:
-                        "Q3: What features would you like to see added in future updates?",
+                    text: L10n.tr.feedbackQuestion3,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
@@ -168,7 +165,7 @@ class FeedbackScreen extends StatelessWidget {
 
                   /// Q4
                   MyMontserratText(
-                    text: "Q4: How easy was it to navigate the app?",
+                    text: L10n.tr.feedbackQuestion4,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
@@ -213,7 +210,7 @@ class FeedbackScreen extends StatelessWidget {
 
                   /// Q5
                   MyMontserratText(
-                    text: "Q5: Additional comments or suggestions.",
+                    text: L10n.tr.feedbackQuestion5,
                     fontSize: width * 0.035,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,

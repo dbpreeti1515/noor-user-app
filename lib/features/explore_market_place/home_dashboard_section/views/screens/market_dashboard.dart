@@ -47,13 +47,9 @@ class MarketDashboard extends StatelessWidget {
                 hintTextColor: AppColor.borderColor,
                 hintSize: mq.width * .032,
                 borderRadius: mq.width * .02,
-                prefixIcon: SizedBox(
-                  height: mq.height * .055,
-                  width: mq.width * .055,
-                  child: SvgPicture.asset(
-                    AppSvg.searchIcon,
-                    fit: BoxFit.scaleDown,
-                  ),
+                prefixIcon: SvgPicture.asset(
+                  AppSvg.searchIcon,
+                  fit: BoxFit.scaleDown,
                 ),
               ),
               SizedBox(height: mq.height * .01),

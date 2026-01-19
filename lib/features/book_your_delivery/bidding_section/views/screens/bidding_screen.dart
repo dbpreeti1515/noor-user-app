@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/delievery_card.dart';
@@ -9,7 +10,6 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class BiddingScreen extends StatelessWidget {
@@ -21,7 +21,7 @@ class BiddingScreen extends StatelessWidget {
     var mq = MediaQuery.of(context).size;
 
     return Scaffold(
-      appBar: SimpleAppbar(title: 'Bidding'),
+      appBar: SimpleAppbar(title: L10n.tr.bidding),
 
       // floatingActionButton: ElevatedButton(
       //   onPressed: () {
@@ -59,7 +59,7 @@ class BiddingScreen extends StatelessWidget {
                             children: [
                               SizedBox(height: mq.height * .01),
                               MyMontserratText(
-                                text: 'Driver Bids',
+                                text: L10n.tr.driverBids,
                                 color: AppColor.black,
                                 fontSize: mq.width * .032,
                                 fontWeight: FontWeight.w600,
@@ -99,7 +99,7 @@ class BiddingScreen extends StatelessWidget {
                 SvgPicture.asset(AppSvg.emptyBidding),
                 SizedBox(height: mq.height * .02),
                 MyMontserratText(
-                  text: AppStrings.emptyBidding,
+                  text: L10n.tr.emptyBidding,
                   maxLines: 2,
                   color: AppColor.textBlackColor,
                   fontSize: mq.width * .04,

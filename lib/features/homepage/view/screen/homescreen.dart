@@ -5,7 +5,7 @@ import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class Homescreen extends StatelessWidget {
@@ -18,7 +18,7 @@ class Homescreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: TransparentAppBar(
-        currentLocation: 'Location Not Found',
+        currentLocation: L10n.tr.locationNotFound,
         profileTap: () {
           context.pushNamed(RouteConstants.profile);
         },
@@ -45,38 +45,34 @@ class Homescreen extends StatelessWidget {
                 onTap: () {
                   context.go(AppRoutes.bottomBar);
                 },
-                title: AppStrings.bookYour,
-                title2: AppStrings.delivery,
+                title: L10n.tr.bookYour,
+                title2: L10n.tr.delivery,
               ),
 
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.marketBottomBar);
-                  // Get.find<BottomBarController>().changeSection(
-                  //   1,
-                  // ); // Marketplace
-                  // GoRouter.of(context).go(RouteConstants.bottomBar);
+  
                 },
-                title: AppStrings.explore,
-                title2: AppStrings.marketPlace,
+                title: L10n.tr.explore,
+                title2: L10n.tr.marketPlace,
               ),
               CustomContainer(
                 onTap: () {
-                  // context.go(AppRoutes.sellerBottomBar);
                   context.go(AppRoutes.sellerScreen);
                 },
-                title: AppStrings.join,
-                title2: AppStrings.asASeller,
+                title: L10n.tr.joinAsA,
+                title2: L10n.tr.seller,
               ),
               Container(
-                decoration: BoxDecoration(
+                decoration: BoxDecoration( 
                   borderRadius: BorderRadius.circular(mq.width * 0.023),
                   color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
                 height: mq.height * 0.050,
                 child: MyMontserratText(
-                  text: AppStrings.startSellingToday,
+                  text: L10n.tr.startSellingToday,
                   maxLines: 1,
                   color: AppColor.textGrey,
                   fontSize: mq.width * .028,

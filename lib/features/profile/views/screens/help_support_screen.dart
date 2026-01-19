@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:flutter_svg/svg.dart';
 
 class HelpSupportScreen extends StatelessWidget {
   const HelpSupportScreen({super.key});
@@ -17,7 +17,7 @@ class HelpSupportScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: AppStrings.helpSupport,
+        title: L10n.tr.helpSupport,
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(
@@ -31,7 +31,7 @@ class HelpSupportScreen extends StatelessWidget {
             ),
             SizedBox(height: height * 0.02),
             MyMontserratText(
-              text: AppStrings.howCanWeHelpYou,
+              text: L10n.tr.howCanWeHelpYou,
               fontSize: width * 0.05,
               fontWeight: FontWeight.w700,
               color: AppColor.textBlackColor,
@@ -60,14 +60,15 @@ class HelpSupportScreen extends StatelessWidget {
                   ),
                   SizedBox(height: height * 0.02),
                   MyMontserratText(
-                    text: "Write Us:",
+                    text: L10n.tr.writeUs,
                     fontSize: width * 0.05,
                     fontWeight: FontWeight.w700,
                     color: AppColor.textBlackColor,
                   ),
                   SizedBox(height: height * 0.02),
                   CustomTextField(
-                    hintText: "Have any query?",
+                    controller: TextEditingController(),
+                    hintText: L10n.tr.haveAnyQuery,
                     maxLines: 4,
                     keyboardType: TextInputType.multiline,
                     isNotesField: true,
@@ -80,7 +81,7 @@ class HelpSupportScreen extends StatelessWidget {
                     onTap: () {},
                     height: height * 0.06,
                     width: width,
-                    text: AppStrings.submit,
+                    text: L10n.tr.submit,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.primaryColor1,
                   ),

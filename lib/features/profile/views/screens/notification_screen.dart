@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
 import 'package:seer_app/features/profile/controller/notifcation_screen_controller.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -19,7 +19,7 @@ class NotificationScreen extends StatelessWidget {
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: AppStrings.notification,
+        title: L10n.tr.notification,
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: SingleChildScrollView(
@@ -37,7 +37,7 @@ class NotificationScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     MyMontserratText(
-                      text: "All Notification",
+                      text: L10n.tr.allNotification,
                       fontSize: width * 0.04,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
@@ -75,15 +75,14 @@ class NotificationScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           MyMontserratText(
-                            text: "Chat Notifications",
+                            text: L10n.tr.chatNotifications,
                             fontSize: width * 0.04,
                             fontWeight: FontWeight.w600,
                             color: AppColor.textBlackColor,
                           ),
                           SizedBox(height: 4),
                           MyMontserratText(
-                            text:
-                                "Receive notifications when a new message arrives.",
+                            text: L10n.tr.chatNotificationDescription,
                             fontSize: width * 0.03,
                             fontWeight: FontWeight.w500,
                             color: AppColor.textGreyColor,

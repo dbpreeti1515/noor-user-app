@@ -3,10 +3,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pin_code_fields/pin_code_fields.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/authentication/controller/forget_otp_controller.dart';
@@ -47,15 +47,14 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
               ),
               SizedBox(height: height * 0.02),
               MyMontserratText(
-                text: AppStrings.forgotOtpVerification,
+                text: L10n.tr.forgotOtpVerification,
                 fontSize: width * 0.060,
                 fontWeight: FontWeight.w700,
                 color: AppColor.primaryColor2,
               ),
               SizedBox(height: height * 0.01),
               MyMontserratText(
-                text:
-                    "We've sent a One-Time Password (OTP) to your Phone number. Please enter the OTP to proceed with resetting your password.",
+                text: L10n.tr.forgotOtpDescription,
                 fontSize: width * 0.036,
                 maxLines: 5,
                 fontWeight: FontWeight.w500,
@@ -116,7 +115,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                         ? const SizedBox()
                         : MyMontserratText(
                           textAlign: TextAlign.center,
-                          text: "You can resend the code in 30 seconds",
+                          text: L10n.tr.resendCodeIn,
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                           fontSize: width * 0.038,
@@ -127,7 +126,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   onTap: () {},
                   child: MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: AppStrings.resendOtp,
+                    text: L10n.tr.resendOtp,
                     fontWeight: FontWeight.w600,
                     color: AppColor.primaryColor2,
                     fontSize: width * 0.038,
@@ -146,7 +145,7 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                 },
                 height: height * 0.05,
                 width: width,
-                text: AppStrings.verifyOtp,
+                text: L10n.tr.verifyOtp,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
               ),

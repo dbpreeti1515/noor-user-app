@@ -10,6 +10,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/views/scre
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class BottomBarScreen extends StatelessWidget {
@@ -69,7 +70,7 @@ class BottomBarScreen extends StatelessWidget {
                     ? AppSvg.greenHome
                     : AppSvg.blackHome,
               ),
-              label: 'Home',
+              label: L10n.tr.home,
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
@@ -77,7 +78,7 @@ class BottomBarScreen extends StatelessWidget {
                     ? AppSvg.greenDelivery
                     : AppSvg.blackDelivery,
               ),
-              label: 'Delivery',
+              label: L10n.tr.delivery,
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
@@ -85,7 +86,7 @@ class BottomBarScreen extends StatelessWidget {
                     ? AppSvg.greenBidding
                     : AppSvg.blackBidding,
               ),
-              label: 'Bidding',
+              label: L10n.tr.bidding,
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
@@ -93,7 +94,7 @@ class BottomBarScreen extends StatelessWidget {
                     ? AppSvg.greenChat
                     : AppSvg.blackChat,
               ),
-              label: 'Chatting',
+              label: L10n.tr.chatting,
             ),
           ],
         ),

@@ -22,14 +22,15 @@ import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/review_booking.dart';
-import 'package:seer_app/features/profile/views/change_password_screen.dart';
-import 'package:seer_app/features/profile/views/feedback_screen.dart';
-import 'package:seer_app/features/profile/views/help_support_screen.dart';
-import 'package:seer_app/features/profile/views/my_profile_screen.dart';
-import 'package:seer_app/features/profile/views/notification_screen.dart';
-import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
-import 'package:seer_app/features/profile/views/profile_screen.dart';
-import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
+import 'package:seer_app/features/profile/views/screens/change_language_screen.dart';
+import 'package:seer_app/features/profile/views/screens/change_password_screen.dart';
+import 'package:seer_app/features/profile/views/screens/feedback_screen.dart';
+import 'package:seer_app/features/profile/views/screens/help_support_screen.dart';
+import 'package:seer_app/features/profile/views/screens/my_profile_screen.dart';
+import 'package:seer_app/features/profile/views/screens/notification_screen.dart';
+import 'package:seer_app/features/profile/views/screens/privacy_policy_screen.dart';
+import 'package:seer_app/features/profile/views/screens/profile_screen.dart';
+import 'package:seer_app/features/profile/views/screens/terms_and_condition_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
@@ -39,6 +40,9 @@ import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.d
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class AppRouter {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+
   static Page _buildTransitionPage(
     BuildContext context,
     GoRouterState state,
@@ -54,6 +58,7 @@ class AppRouter {
   }
 
   static GoRouter router = GoRouter(
+    navigatorKey: navigatorKey,
     routes: [
       GoRoute(
         name: RouteConstants.initialRoute,
@@ -326,6 +331,14 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, Notifications()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.changeLanguage,
+        path: AppRoutes.changeLanguage,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChangeLanguageScreen()),
       ),
     ],
   );

@@ -7,7 +7,9 @@ import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.da
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketBottomBar extends StatelessWidget {
@@ -23,15 +25,14 @@ class MarketBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-
+    final AppSizer appSizer = AppSizer(context);
     return Obx(
       () => Scaffold(
         body:
             controller.selectedIndex.value >= 1 &&
                     controller.selectedIndex.value <= pages.length
                 ? pages[controller.selectedIndex.value - 1]
-                : Center(child: Text("Invalid tab index")),
+                : Center(child: Text(L10n.tr.invalidTabIndex)),
 
         bottomNavigationBar: BottomNavigationBar(
           type: BottomNavigationBarType.fixed,
@@ -49,7 +50,20 @@ class MarketBottomBar extends StatelessWidget {
           },
           items: [
             BottomNavigationBarItem(
-              icon: SvgPicture.asset(AppSvg.bottomIcon, height: mq.width * .11),
+              icon: Padding(
+                padding: EdgeInsets.only(
+                  top: appSizer.h(10),
+                  left: appSizer.w(10),
+                ),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(20)),
+                    SizedBox(height: appSizer.h(4)),
+                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(18)),
+                  ],
+                ),
+              ),
               label: '',
             ),
             BottomNavigationBarItem(
@@ -58,7 +72,7 @@ class MarketBottomBar extends StatelessWidget {
                     ? AppSvg.greenHome
                     : AppSvg.blackHome,
               ),
-              label: 'Home',
+              label: L10n.tr.home,
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
@@ -66,7 +80,7 @@ class MarketBottomBar extends StatelessWidget {
                     ? AppSvg.greenCategory
                     : AppSvg.blackCategory,
               ),
-              label: 'Categories',
+              label: L10n.tr.categories,
             ),
             BottomNavigationBarItem(
               icon: SvgPicture.asset(
@@ -74,7 +88,7 @@ class MarketBottomBar extends StatelessWidget {
                     ? AppSvg.greenChat
                     : AppSvg.blackChat,
               ),
-              label: 'Chatting',
+              label: L10n.tr.chatting,
             ),
           ],
         ),

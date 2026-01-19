@@ -1,18 +1,21 @@
-class AppException implements Exception {
-  final String? prefix;
-  final String? message;
+// ignore_for_file: prefer_typing_uninitialized_variables
 
-  AppException(this.message, this.prefix);
+class AppException implements Exception {
+  final _message;
+  final _prefix;
+
+  AppException(this._message, this._prefix);
 
   @override
   String toString() {
-    return "$prefix$message";
+    return "$_prefix$_message";
   }
 }
 
 class FetchDataException extends AppException {
   FetchDataException([String? message])
-      : super(message, "Error During Communication \n");
+    //: super(message, "");
+    : super(message, "Error During Communication \n");
 }
 
 class BadRequestException extends AppException {
@@ -21,18 +24,20 @@ class BadRequestException extends AppException {
 
 class UnauthorizedException extends AppException {
   UnauthorizedException([String? message])
-      : super(message, "Unauthorized Request");
+    : super(message, "Unauthorized Request");
 }
 
 class InvalidInputException extends AppException {
   InvalidInputException([String? message])
-      : super(message, "Invalid Input Exception \n");
+    : super(message, "Invalid Input Exception \n");
 }
 
 class InternalSeverException extends AppException {
   InternalSeverException([String? message])
-      : super(message, "Internal Sever Error");
+    : super(message, "Internal Sever Error");
 }
+
+class ErrorException {}
 
 class ApiException extends AppException {
   ApiException([String? message]) : super(message, "");

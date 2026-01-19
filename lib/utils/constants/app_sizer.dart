@@ -20,7 +20,7 @@ class AppSizer {
     width = MediaQuery.sizeOf(context).width;
     height = MediaQuery.sizeOf(context).height;
   }
-  double w(double inputWidth) => width * (inputWidth / 402);
+  double w(double inputWidth) => width * (inputWidth / 430);
 
-  double h(double inputHeight) => height * (inputHeight / 874);
+  double h(double inputHeight) => height * (inputHeight / 932);
 }

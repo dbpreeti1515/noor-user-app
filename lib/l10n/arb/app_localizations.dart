@@ -1,0 +1,1104 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_ar.dart';
+import 'app_localizations_en.dart';
+import 'app_localizations_ur.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'arb/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations? of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('en'),
+    Locale('ur'),
+  ];
+
+  /// No description provided for @welcome.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome'**
+  String get welcome;
+
+  /// No description provided for @login.
+  ///
+  /// In en, this message translates to:
+  /// **'Login'**
+  String get login;
+
+  /// No description provided for @onboardingHeading1_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reliable Booking'**
+  String get onboardingHeading1_1;
+
+  /// No description provided for @onboardingHeading1_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-Time Tracking'**
+  String get onboardingHeading1_2;
+
+  /// No description provided for @onboardingHeading1_3.
+  ///
+  /// In en, this message translates to:
+  /// **'In-App Chat & Support'**
+  String get onboardingHeading1_3;
+
+  /// No description provided for @onboardingHeading2_1.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Your Delivery in Seconds'**
+  String get onboardingHeading2_1;
+
+  /// No description provided for @onboardingHeading2_2.
+  ///
+  /// In en, this message translates to:
+  /// **'Track Every Move, Live'**
+  String get onboardingHeading2_2;
+
+  /// No description provided for @onboardingHeading2_3.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay Connected'**
+  String get onboardingHeading2_3;
+
+  /// No description provided for @onboardingDesc1.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the vehicle, set your destination, and let us handle the rest.'**
+  String get onboardingDesc1;
+
+  /// No description provided for @onboardingDesc2.
+  ///
+  /// In en, this message translates to:
+  /// **'Stay informed with real-time location updates from pickup to delivery'**
+  String get onboardingDesc2;
+
+  /// No description provided for @onboardingDesc3.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat with your driver or reach out to support directly from the app.'**
+  String get onboardingDesc3;
+
+  /// No description provided for @welcomeBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome Back'**
+  String get welcomeBack;
+
+  /// No description provided for @signInToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign In to continue'**
+  String get signInToContinue;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @otpVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP Verification'**
+  String get otpVerification;
+
+  /// No description provided for @resendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Resend Code'**
+  String get resendOtp;
+
+  /// No description provided for @verifyOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify OTP'**
+  String get verifyOtp;
+
+  /// No description provided for @createpass.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Password'**
+  String get createpass;
+
+  /// No description provided for @changepassdesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new password'**
+  String get changepassdesc;
+
+  /// No description provided for @newpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'New Password'**
+  String get newpassword;
+
+  /// No description provided for @confirmpassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmpassword;
+
+  /// No description provided for @createYourAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your Account'**
+  String get createYourAccount;
+
+  /// No description provided for @createYourAccountdesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Start booking reliable deliveries in just a few taps.'**
+  String get createYourAccountdesc;
+
+  /// No description provided for @agreeWith.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree with'**
+  String get agreeWith;
+
+  /// No description provided for @termsAndConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms & Conditions'**
+  String get termsAndConditions;
+
+  /// No description provided for @iAlreadyHaveAnAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'I already have an account?'**
+  String get iAlreadyHaveAnAccount;
+
+  /// No description provided for @sendOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send OTP'**
+  String get sendOtp;
+
+  /// No description provided for @signup.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign Up'**
+  String get signup;
+
+  /// No description provided for @fullname.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Name'**
+  String get fullname;
+
+  /// No description provided for @contactPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Phone Number'**
+  String get contactPhoneNumber;
+
+  /// No description provided for @forgotpass.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Password'**
+  String get forgotpass;
+
+  /// No description provided for @password.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get password;
+
+  /// No description provided for @dontHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Don\'t have an account?'**
+  String get dontHaveAccount;
+
+  /// No description provided for @profile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profile;
+
+  /// No description provided for @myProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'My Profile'**
+  String get myProfile;
+
+  /// No description provided for @saveDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Details'**
+  String get saveDetails;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @submit.
+  ///
+  /// In en, this message translates to:
+  /// **'Submit'**
+  String get submit;
+
+  /// No description provided for @currentPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Current Password'**
+  String get currentPassword;
+
+  /// No description provided for @changePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Password'**
+  String get changePassword;
+
+  /// No description provided for @privacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyPolicy;
+
+  /// No description provided for @notification.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification'**
+  String get notification;
+
+  /// No description provided for @helpSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Support'**
+  String get helpSupport;
+
+  /// No description provided for @feedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback'**
+  String get feedback;
+
+  /// No description provided for @howCanWeHelpYou.
+  ///
+  /// In en, this message translates to:
+  /// **'How can we help you?'**
+  String get howCanWeHelpYou;
+
+  /// No description provided for @reviewBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Review Booking'**
+  String get reviewBooking;
+
+  /// No description provided for @enterContactPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter contact phone number'**
+  String get enterContactPhoneNumber;
+
+  /// No description provided for @enterYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password'**
+  String get enterYourPassword;
+
+  /// No description provided for @enterUserFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter user full name'**
+  String get enterUserFullName;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Profile'**
+  String get editProfile;
+
+  /// No description provided for @saveAddresses.
+  ///
+  /// In en, this message translates to:
+  /// **'Save Addresses'**
+  String get saveAddresses;
+
+  /// No description provided for @supportLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Support & Legal'**
+  String get supportLegal;
+
+  /// No description provided for @helpFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & Feedback'**
+  String get helpFeedback;
+
+  /// No description provided for @setting.
+  ///
+  /// In en, this message translates to:
+  /// **'Setting'**
+  String get setting;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @logout.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Out'**
+  String get logout;
+
+  /// No description provided for @enterYourName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your name'**
+  String get enterYourName;
+
+  /// No description provided for @enterYourPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your phone number'**
+  String get enterYourPhoneNumber;
+
+  /// No description provided for @enterYourEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your email'**
+  String get enterYourEmail;
+
+  /// No description provided for @createNewPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Password'**
+  String get createNewPassword;
+
+  /// No description provided for @enterConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your confirm password'**
+  String get enterConfirmPassword;
+
+  /// No description provided for @yes.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes'**
+  String get yes;
+
+  /// No description provided for @no.
+  ///
+  /// In en, this message translates to:
+  /// **'No'**
+  String get no;
+
+  /// No description provided for @feedbackQuestion1.
+  ///
+  /// In en, this message translates to:
+  /// **'Q1: How satisfied are you with your overall experience using the App?'**
+  String get feedbackQuestion1;
+
+  /// No description provided for @feedbackQuestion2.
+  ///
+  /// In en, this message translates to:
+  /// **'Q2: Did you find the chat feature helpful for communication?'**
+  String get feedbackQuestion2;
+
+  /// No description provided for @feedbackQuestion3.
+  ///
+  /// In en, this message translates to:
+  /// **'Q3: What features would you like to see added in future updates?'**
+  String get feedbackQuestion3;
+
+  /// No description provided for @feedbackQuestion4.
+  ///
+  /// In en, this message translates to:
+  /// **'Q4: How easy was it to navigate the app?'**
+  String get feedbackQuestion4;
+
+  /// No description provided for @feedbackQuestion5.
+  ///
+  /// In en, this message translates to:
+  /// **'Q5: Additional comments or suggestions.'**
+  String get feedbackQuestion5;
+
+  /// No description provided for @feedbackHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Input should accept up to 500 characters'**
+  String get feedbackHint;
+
+  /// No description provided for @writeUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Write Us:'**
+  String get writeUs;
+
+  /// No description provided for @haveAnyQuery.
+  ///
+  /// In en, this message translates to:
+  /// **'Have any query?'**
+  String get haveAnyQuery;
+
+  /// No description provided for @allNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'All Notification'**
+  String get allNotification;
+
+  /// No description provided for @chatNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat Notifications'**
+  String get chatNotifications;
+
+  /// No description provided for @chatNotificationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Receive notifications when a new message arrives.'**
+  String get chatNotificationDescription;
+
+  /// No description provided for @loremIpsumTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorem ipsum dolor sit amet consectetur.'**
+  String get loremIpsumTitle;
+
+  /// No description provided for @loremIpsumContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorem ipsum dolor sit amet consectetur.Tell us egestas vulputate enim risus auctor. At pellentesque integer eget aliquam molestie at tincidunt et tellus. Amet nibh massa nunc felis massa urna feugiat tincidunt pellentesque. Faucibus sapien ac tristique aliquet est. Proin imperdiet sed id nullam turpis et pretium. Magnis lacinia commodo malesuada nulla pulvinar. Et condimentum aliquam vitae commodo turpis vulputate molestie. Lacus ullamcorper elementum adipiscing amet. Mi leo pharetra et nullam amet dui sed vel urna. Id ultricies leo ac mauris sagittis nec libero erat vitae. Ornare sem arcu et posuere netus.Consequat elit amet ullamcorper cras nunc elit eleifend tristique lectus. Mollis quis habitant netus et mi. Feugiat lacinia venenatis hac id eget nunc consequat. Sed non pulvinar tincidunt semper odio felis. Pellentesque adipiscing est felis consectetur sollicitudin. Enim non faucibus odio aenean. Pellentesque dictum vel gravida feugiat nec proin. Tellus felis dolor euismod quisque amet quis est consectetur. Nunc hac viverra ultrices in pharetra. Facilisis elementum et fermentum viverra fermentum dignissim nascetur risus egestas. Enim porta pretium mi ipsum morbi. Diam erat in vulputate purus amet in. Vitae mi quis amet sodales amet orci sit.Dolor dignissim tincidunt ut fermentum nisi at id vulputate aliquam. Adipiscing integer mi aenean cursus ut vitae at ultrices urna. Pretium amet amet eget non velit neque. Lacus aenean fringilla in massa. Lectus massa scelerisque porta volutpat eu vivamus. Aenean est donec sodales dictum a. Elit ipsum quam augue eget duis ut. Vel nunc consequat faucibus fermentum a feugiat hac dis ac. Orci arcu est magnis ut. Sit quis erat sed tempor.'**
+  String get loremIpsumContent;
+
+  /// No description provided for @changeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Change Language'**
+  String get changeLanguage;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectLanguage;
+
+  /// No description provided for @areYouSureChangeLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to change language?'**
+  String get areYouSureChangeLanguage;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @changepassdesc2.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your new password'**
+  String get changepassdesc2;
+
+  /// No description provided for @nutritionHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Eat Smart, Drink Smart'**
+  String get nutritionHeading;
+
+  /// No description provided for @nutritionSubHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Optimise your nutrition and hydration for a healthier you.'**
+  String get nutritionSubHeading;
+
+  /// No description provided for @searchHintFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'Search products...'**
+  String get searchHintFocused;
+
+  /// No description provided for @searchHintDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for food, meals, or ingredients...'**
+  String get searchHintDefault;
+
+  /// No description provided for @mealBreakfast.
+  ///
+  /// In en, this message translates to:
+  /// **'Breakfast'**
+  String get mealBreakfast;
+
+  /// No description provided for @mealLunch.
+  ///
+  /// In en, this message translates to:
+  /// **'Lunch'**
+  String get mealLunch;
+
+  /// No description provided for @mealDinner.
+  ///
+  /// In en, this message translates to:
+  /// **'Dinner'**
+  String get mealDinner;
+
+  /// No description provided for @noInternetMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently offline. Please check your internet connection and try again.'**
+  String get noInternetMessage;
+
+  /// No description provided for @noInternetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get noInternetTitle;
+
+  /// No description provided for @noInternetSubTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are currently offline. Please check your internet connection and try again.'**
+  String get noInternetSubTitle;
+
+  /// No description provided for @bookYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Book Your'**
+  String get bookYour;
+
+  /// No description provided for @delivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery'**
+  String get delivery;
+
+  /// No description provided for @explore.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore'**
+  String get explore;
+
+  /// No description provided for @marketPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'MarketPlace'**
+  String get marketPlace;
+
+  /// No description provided for @joinAsA.
+  ///
+  /// In en, this message translates to:
+  /// **'Join As a'**
+  String get joinAsA;
+
+  /// No description provided for @seller.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get seller;
+
+  /// No description provided for @startSellingToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as a Seller and Start Selling Your Product Today!'**
+  String get startSellingToday;
+
+  /// No description provided for @forgotOtpVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Otp Verification'**
+  String get forgotOtpVerification;
+
+  /// No description provided for @logindescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree with terms & conditions'**
+  String get logindescription;
+
+  /// No description provided for @emptyBidding.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like no bid has been placed yet. Please create the delivery first'**
+  String get emptyBidding;
+
+  /// No description provided for @sellerRegistration.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller Registration'**
+  String get sellerRegistration;
+
+  /// No description provided for @basicInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Basic Information'**
+  String get basicInformation;
+
+  /// No description provided for @dateOfBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of Birth'**
+  String get dateOfBirth;
+
+  /// No description provided for @businessInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Information'**
+  String get businessInformation;
+
+  /// No description provided for @businessShopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Business/Shop Name'**
+  String get businessShopName;
+
+  /// No description provided for @businessType.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Type'**
+  String get businessType;
+
+  /// No description provided for @enterVatRegistrationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your 15-digit VAT registration number'**
+  String get enterVatRegistrationNumber;
+
+  /// No description provided for @vatRegistrationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT registration number'**
+  String get vatRegistrationNumber;
+
+  /// No description provided for @city.
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get city;
+
+  /// No description provided for @enterCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter City'**
+  String get enterCity;
+
+  /// No description provided for @street.
+  ///
+  /// In en, this message translates to:
+  /// **'Street'**
+  String get street;
+
+  /// No description provided for @enterStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Street'**
+  String get enterStreet;
+
+  /// No description provided for @postCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Post Code'**
+  String get postCode;
+
+  /// No description provided for @enterPostCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Post Code'**
+  String get enterPostCode;
+
+  /// No description provided for @businessPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Phone Number'**
+  String get businessPhoneNumber;
+
+  /// No description provided for @enterBusinessPhoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Business Phone Number'**
+  String get enterBusinessPhoneNumber;
+
+  /// No description provided for @identityVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity Verification'**
+  String get identityVerification;
+
+  /// No description provided for @nationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'National ID'**
+  String get nationalId;
+
+  /// No description provided for @uploadImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload Image'**
+  String get uploadImage;
+
+  /// No description provided for @taxAndCompliances.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax & Compliances'**
+  String get taxAndCompliances;
+
+  /// No description provided for @taxIdentificationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax Identification Number'**
+  String get taxIdentificationNumber;
+
+  /// No description provided for @enterTaxIdentificationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Tax Identification Number'**
+  String get enterTaxIdentificationNumber;
+
+  /// No description provided for @joinOurPlatform.
+  ///
+  /// In en, this message translates to:
+  /// **'Join our platform and start selling today!'**
+  String get joinOurPlatform;
+
+  /// No description provided for @accessLargeCustomerBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Access to a large customer base'**
+  String get accessLargeCustomerBase;
+
+  /// No description provided for @connectMillionsBuyers.
+  ///
+  /// In en, this message translates to:
+  /// **'Connect with millions of potential buyers.'**
+  String get connectMillionsBuyers;
+
+  /// No description provided for @realTimeOrderTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Real-time order tracking'**
+  String get realTimeOrderTracking;
+
+  /// No description provided for @keepCustomersInformed.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep customers informed with live updates.'**
+  String get keepCustomersInformed;
+
+  /// No description provided for @securePaymentProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Secure payment processing'**
+  String get securePaymentProcessing;
+
+  /// No description provided for @ensureSafeTransactions.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensure safe and reliable transactions.'**
+  String get ensureSafeTransactions;
+
+  /// No description provided for @registration.
+  ///
+  /// In en, this message translates to:
+  /// **'Registration'**
+  String get registration;
+
+  /// No description provided for @faq.
+  ///
+  /// In en, this message translates to:
+  /// **'FAQ'**
+  String get faq;
+
+  /// No description provided for @locationNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Location Not Found'**
+  String get locationNotFound;
+
+  /// No description provided for @tankerTruck.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanker Truck'**
+  String get tankerTruck;
+
+  /// No description provided for @truckSpecs.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to 5 tons, 15m³\\n6m x 2.5m x 2m'**
+  String get truckSpecs;
+
+  /// No description provided for @deliveryDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Details'**
+  String get deliveryDetails;
+
+  /// No description provided for @pickUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Up'**
+  String get pickUp;
+
+  /// No description provided for @senderName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender Name'**
+  String get senderName;
+
+  /// No description provided for @pickUpDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-Up Date'**
+  String get pickUpDate;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone Number'**
+  String get phoneNumber;
+
+  /// No description provided for @pickUpTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick-Up Time'**
+  String get pickUpTime;
+
+  /// No description provided for @dropOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop Off'**
+  String get dropOff;
+
+  /// No description provided for @receiverName.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver Name'**
+  String get receiverName;
+
+  /// No description provided for @dropOffDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-Off Date'**
+  String get dropOffDate;
+
+  /// No description provided for @dropOffTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Drop-Off Time'**
+  String get dropOffTime;
+
+  /// No description provided for @deliveryProductDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery Product Description'**
+  String get deliveryProductDescription;
+
+  /// No description provided for @productDescriptionHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Product description'**
+  String get productDescriptionHint;
+
+  /// No description provided for @createBid.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Bid'**
+  String get createBid;
+
+  /// No description provided for @bidding.
+  ///
+  /// In en, this message translates to:
+  /// **'Bidding'**
+  String get bidding;
+
+  /// No description provided for @driverBids.
+  ///
+  /// In en, this message translates to:
+  /// **'Driver Bids'**
+  String get driverBids;
+
+  /// No description provided for @forgotOtpDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve sent a One-Time Password (OTP) to your Phone number. Please enter the OTP to proceed with resetting your password.'**
+  String get forgotOtpDescription;
+
+  /// No description provided for @resendCodeIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You can resend the code in 30 seconds'**
+  String get resendCodeIn;
+
+  /// No description provided for @otpVerificationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the 6-digit code sent to your phone number ending in *****1223'**
+  String get otpVerificationDescription;
+
+  /// No description provided for @createPasswordDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a strong password to secure your account. Use at least 8 characters, including uppercase letters, numbers, and special symbols.'**
+  String get createPasswordDescription;
+
+  /// No description provided for @confirmPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm Password'**
+  String get confirmPasswordHint;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @chatting.
+  ///
+  /// In en, this message translates to:
+  /// **'Chatting'**
+  String get chatting;
+
+  /// No description provided for @categories.
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get categories;
+
+  /// No description provided for @product.
+  ///
+  /// In en, this message translates to:
+  /// **'Product'**
+  String get product;
+
+  /// No description provided for @invalidTabIndex.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid tab index'**
+  String get invalidTabIndex;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['ar', 'en', 'ur'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'ur':
+      return AppLocalizationsUr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

@@ -1,71 +1,58 @@
+import 'package:seer_app/core/l10n/l10n_service.dart';
+
 /// Exception class for handling various errors.
 class AppExceptions implements Exception {
   /// The associated error message.
   final String message;
 
   /// Default constructor with a generic error message.
-  const AppExceptions(
-      [this.message = 'An unexpected error occurred. Please try again.']);
+  AppExceptions([String? message]) : message = message ?? L10n.tr.errUnexpected;
 
   /// Create an authentication exception from a Firebase authentication exception code.
   factory AppExceptions.fromCode(String code) {
     switch (code) {
       case 'email-already-in-use':
-        return const AppExceptions(
-            'The email address is already registered. Please use a different email.');
+        return AppExceptions(L10n.tr.errEmailInUse);
       case 'invalid-email':
-        return const AppExceptions(
-            'The email address provided is invalid. Please enter a valid email.');
+        return AppExceptions(L10n.tr.errInvalidEmail);
       case 'weak-password':
-        return const AppExceptions(
-            'The password is too weak. Please choose a stronger password.');
+        return AppExceptions(L10n.tr.errWeakPassword);
       case 'user-disabled':
-        return const AppExceptions(
-            'This user account has been disabled. Please contact support for assistance.');
+        return AppExceptions(L10n.tr.errUserDisabled);
       case 'user-not-found':
-        return const AppExceptions('Invalid login details. User not found.');
+        return AppExceptions(L10n.tr.errUserNotFound);
       case 'wrong-password':
-        return const AppExceptions(
-            'Incorrect password. Please check your password and try again.');
+        return AppExceptions(L10n.tr.errWrongPassword);
       case 'INVALID_LOGIN_CREDENTIALS':
-        return const AppExceptions(
-            'Invalid login credentials. Please double-check your information.');
+        return AppExceptions(L10n.tr.errUserNotFound);
       case 'too-many-requests':
-        return const AppExceptions(
-            'Too many requests. Please try again later.');
+        return AppExceptions(L10n.tr.errTooManyRequests);
       case 'invalid-argument':
-        return const AppExceptions(
-            'Invalid argument provided to the authentication method.');
+        return AppExceptions(L10n.tr.errInvalidRequest);
       case 'invalid-password':
-        return const AppExceptions('Incorrect password. Please try again.');
+        return AppExceptions(L10n.tr.errWrongPassword);
       case 'invalid-phone-number':
-        return const AppExceptions('The provided phone number is invalid.');
+        return AppExceptions(L10n.tr.vtrInvalidContact);
       case 'operation-not-allowed':
-        return const AppExceptions(
-            'The sign-in provider is disabled for your Firebase project.');
+        return AppExceptions(L10n.tr.errUnauthorized);
       case 'session-cookie-expired':
-        return const AppExceptions(
-            'The Firebase session cookie has expired. Please sign in again.');
+        return AppExceptions(L10n.tr.errTimeout);
       case 'uid-already-exists':
-        return const AppExceptions(
-            'The provided user ID is already in use by another user.');
+        return AppExceptions(L10n.tr.errUnexpected);
       case 'sign_in_failed':
-        return const AppExceptions('Sign-in failed. Please try again.');
+        return AppExceptions(L10n.tr.errSignInFailed);
       case 'network-request-failed':
-        return const AppExceptions(
-            'Network request failed. Please check your internet connection.');
+        return AppExceptions(L10n.tr.errNoInternet);
       case 'internal-error':
-        return const AppExceptions('Internal error. Please try again later.');
+        return AppExceptions(L10n.tr.errInternalServer);
       case 'invalid-verification-code':
-        return const AppExceptions(
-            'Invalid verification code. Please enter a valid code.');
+        return AppExceptions(L10n.tr.errInvalidVerificationCode);
       case 'invalid-verification-id':
-        return const AppExceptions(
-            'Invalid verification ID. Please request a new verification code.');
+        return AppExceptions(L10n.tr.errInvalidVerificationCode);
       case 'quota-exceeded':
-        return const AppExceptions('Quota exceeded. Please try again later.');
+        return AppExceptions(L10n.tr.errQuotaExceeded);
       default:
-        return const AppExceptions();
+        return AppExceptions();
     }
   }
 }

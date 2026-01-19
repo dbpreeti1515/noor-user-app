@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_bottmsheet.dart';
 
@@ -81,13 +82,13 @@ class DeliveryDashboard extends StatelessWidget {
                   Row(
                     children: [
                       MyMontserratText(
-                        text: 'Book Your',
+                        text: L10n.tr.bookYour,
                         fontSize: mq.width * .04,
                         color: AppColor.bgColor,
                       ),
                       SizedBox(width: mq.width * .02),
                       MyMontserratText(
-                        text: 'Delivery',
+                        text: L10n.tr.delivery,
                         fontSize: mq.width * .04,
                         color: AppColor.texthighlight,
                       ),
@@ -109,7 +110,7 @@ class DeliveryDashboard extends StatelessWidget {
                             return Column(
                               children: [
                                 PickupDetailCard(
-                                  label: 'Pickup',
+                                  label: L10n.tr.pickUp,
                                   pickupDetails: null,
                                   onTap:
                                       () =>
@@ -119,7 +120,7 @@ class DeliveryDashboard extends StatelessWidget {
                                 ),
                                 SizedBox(height: mq.height * .008),
                                 PickupDetailCard(
-                                  label: 'Drop-Off',
+                                  label: L10n.tr.dropOff,
                                   pickupDetails: null,
                                   onTap:
                                       () =>
@@ -129,7 +130,7 @@ class DeliveryDashboard extends StatelessWidget {
                                 ),
                                 ...deliveryController.dropOffList.map((index) {
                                   return PickupDetailCard(
-                                    label: 'Drop-Off',
+                                    label: L10n.tr.dropOff,
                                     pickupDetails: null,
                                     onTap:
                                         () =>
@@ -165,35 +166,26 @@ class DeliveryDashboard extends StatelessWidget {
                                   },
                                   height: mq.height * .05,
                                   width: mq.width * .40,
-                                  text: 'Confirm',
+                                  text: L10n.tr.confirm,
                                   textColor: AppColor.bgColor,
                                   borderRadius: 10,
                                 );
                               }),
 
                               Obx(
-                                () =>
-                                    deliveryController.dropOffList.isEmpty
-                                        ? ReusableButton(
-                                          iconData: Icons.add_circle_outlined,
-                                          onTap: deliveryController.addDropOff,
-                                          height: mq.height * .05,
-                                          width: mq.width * .35,
-                                          text: 'Add Stop',
-                                          textColor: AppColor.greenText,
-                                          borderRadius: 10,
-                                          backgroundColor: Colors.transparent,
-                                        )
-                                        : ReusableButton(
-                                          iconData: Icons.add_circle_outlined,
-                                          onTap: deliveryController.addDropOff,
-                                          height: mq.height * .05,
-                                          width: mq.width * .35,
-                                          text: 'Add Stop',
-                                          textColor: AppColor.textfieldColor,
-                                          borderRadius: 10,
-                                          backgroundColor: Colors.transparent,
-                                        ),
+                                () => ReusableButton(
+                                  iconData: Icons.add_circle_outlined,
+                                  onTap: deliveryController.addDropOff,
+                                  height: mq.height * .05,
+                                  width: mq.width * .35,
+                                  text: L10n.tr.addStop,
+                                  textColor:
+                                      deliveryController.dropOffList.isEmpty
+                                          ? AppColor.greenText
+                                          : AppColor.textfieldColor,
+                                  borderRadius: 10,
+                                  backgroundColor: Colors.transparent,
+                                ),
                               ),
                             ],
                           ),
@@ -203,7 +195,7 @@ class DeliveryDashboard extends StatelessWidget {
                   ),
                   SizedBox(height: mq.height * .02),
                   MyMontserratText(
-                    text: 'Available Vehicle',
+                    text: L10n.tr.availableVehicle,
                     fontSize: mq.width * .035,
                     color: AppColor.textColor,
                   ),
@@ -240,21 +232,21 @@ class DeliveryDashboard extends StatelessWidget {
                       }),
                     ),
                   ),
+                  SizedBox(height: mq.height * .02),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: mq.height * .01),
+                      child: SvgPicture.asset(
+                        AppSvg.transparentBg,
+                        fit: BoxFit.contain,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: mq.height * .01),
-              child: SvgPicture.asset(
-                AppSvg.transparentBg,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-          SizedBox(height: mq.height * .03),
         ],
       ),
     );

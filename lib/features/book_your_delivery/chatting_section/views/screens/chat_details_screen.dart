@@ -77,26 +77,26 @@ class ChatDetailsScreen extends StatelessWidget {
           ),
           Align(
             alignment: Alignment.bottomCenter,
-            child: SafeArea(
-              child: Container(
-                decoration: BoxDecoration(
-                  color: AppColor.white,
-                  borderRadius: BorderRadius.only(
-                    topLeft: Radius.circular(width * 0.03),
-                    topRight: Radius.circular(width * 0.03),
+            child: Container(
+              decoration: BoxDecoration(
+                color: AppColor.white,
+                borderRadius: BorderRadius.only(
+                  topLeft: Radius.circular(width * 0.03),
+                  topRight: Radius.circular(width * 0.03),
+                ),
+                boxShadow: [
+                  BoxShadow(
+                    color: AppColor.sheltenGrey,
+                    blurRadius: 6,
+                    offset: Offset(0, 3),
                   ),
-                  boxShadow: [
-                    BoxShadow(
-                      color: AppColor.sheltenGrey,
-                      blurRadius: 6,
-                      offset: Offset(0, 3),
-                    ),
-                  ],
-                ),
-                padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.04,
-                  vertical: height * 0.01,
-                ),
+                ],
+              ),
+              padding: EdgeInsets.symmetric(
+                horizontal: width * 0.04,
+                vertical: height * 0.01,
+              ),
+              child: SafeArea(
                 child: Row(
                   children: [
                     Expanded(

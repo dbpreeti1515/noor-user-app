@@ -33,6 +33,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingHeading2_3 => 'Stay Connected';
 
   @override
+  String get logisticPartnerTitle =>
+      'Your logistics partner for seamless delivery';
+
+  @override
+  String get logisticPartnerSubtitle =>
+      'Our logistics service provides end-to-end solutions for all your shipping needs';
+
+  @override
   String get onboardingDesc1 =>
       'Choose the vehicle, set your destination, and let us handle the rest.';
 
@@ -55,6 +63,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get next => 'Next';
+
+  @override
+  String get getStarted => 'Get Started';
 
   @override
   String get otpVerification => 'OTP Verification';
@@ -88,6 +99,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agreeWith => 'Agree with';
 
   @override
+  String get acceptTerms => 'Please accept the terms and conditions';
+
+  @override
   String get termsAndConditions => 'Terms & Conditions';
 
   @override
@@ -106,7 +120,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get contactPhoneNumber => 'Contact Phone Number';
 
   @override
-  String get forgotpass => 'Forgot Password';
+  String get forgotpass => 'Forgot Password ?';
 
   @override
   String get password => 'Password';
@@ -316,8 +330,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seller => 'Seller';
 
   @override
-  String get startSellingToday =>
-      'Join as a Seller and Start Selling Your Product Today!';
+  String get startSellingToday => 'Start Selling Today!';
+
+  @override
+  String get joinSellerTitle =>
+      'Join as a Seller and Start Selling Your Products Today!';
 
   @override
   String get forgotOtpVerification => 'Forgot Otp Verification';
@@ -484,7 +501,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'We\'ve sent a One-Time Password (OTP) to your Phone number. Please enter the OTP to proceed with resetting your password.';
 
   @override
-  String get resendCodeIn => 'You can resend the code in 30 seconds';
+  String get resendCodeIn => 'You can resend the code in ';
+
+  @override
+  String get seconds => 'seconds';
 
   @override
   String get otpVerificationDescription =>
@@ -511,4 +531,129 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get invalidTabIndex => 'Invalid tab index';
+
+  @override
+  String get vtrEnterEmail => 'Please enter your email address';
+
+  @override
+  String get vtrInvalidEmail => 'Enter a valid email address';
+
+  @override
+  String get vtrPasswordRequired => 'Password is required';
+
+  @override
+  String get vtrPasswordTooShort =>
+      'Password must be at least 8 characters long';
+
+  @override
+  String get vtrPasswordUppercase =>
+      'Password must contain at least one uppercase letter';
+
+  @override
+  String get vtrPasswordLowercase =>
+      'Password must contain at least one lowercase letter';
+
+  @override
+  String get vtrPasswordNumber => 'Password must contain at least one number';
+
+  @override
+  String get vtrPasswordSpecial =>
+      'Password must contain at least one special character';
+
+  @override
+  String get vtrEnterFullName => 'Please enter your full name';
+
+  @override
+  String get vtrInvalidFullName =>
+      'Full name must contain only letters and spaces (2-50 characters)';
+
+  @override
+  String get vtrInvalidContact => 'Please enter valid contact no';
+
+  @override
+  String get vtrConfirmPasswordRequired => 'Please confirm your password';
+
+  @override
+  String get vtrPasswordsDoNotMatch => 'Passwords do not match';
+
+  @override
+  String get vtrEnterOtp => 'Please enter OTP';
+
+  @override
+  String get vtrOtpLength => 'OTP must be 4 digits';
+
+  @override
+  String get vtrOtpInvalid => 'OTP must contain only numbers';
+
+  @override
+  String get vtrFieldRequired => 'Field cannot be empty';
+
+  @override
+  String get errNoInternet => 'No Internet Connection';
+
+  @override
+  String get errTimeout => 'Request timed out. Please try again later.';
+
+  @override
+  String get errUnexpected => 'An unexpected error occurred. Please try again.';
+
+  @override
+  String get errInternalServer => 'Internal server error. Please try again.';
+
+  @override
+  String get errUnauthorized => 'Unauthorized Request';
+
+  @override
+  String get errInvalidRequest => 'Invalid Request';
+
+  @override
+  String get errInvalidInput => 'Invalid Input Exception';
+
+  @override
+  String get errCommunication => 'Error During Communication';
+
+  @override
+  String get errEmailInUse =>
+      'The email address is already registered. Please use a different email.';
+
+  @override
+  String get errInvalidEmail =>
+      'The email address provided is invalid. Please enter a valid email.';
+
+  @override
+  String get errWeakPassword =>
+      'The password is too weak. Please choose a stronger password.';
+
+  @override
+  String get errUserDisabled =>
+      'This user account has been disabled. Please contact support for assistance.';
+
+  @override
+  String get errUserNotFound => 'Invalid login details. User not found.';
+
+  @override
+  String get errWrongPassword =>
+      'Incorrect password. Please check your password and try again.';
+
+  @override
+  String get errTooManyRequests => 'Too many requests. Please try again later.';
+
+  @override
+  String get errSignInFailed => 'Sign-in failed. Please try again.';
+
+  @override
+  String get errInvalidVerificationCode =>
+      'Invalid verification code. Please enter a valid code.';
+
+  @override
+  String get errQuotaExceeded => 'Quota exceeded. Please try again later.';
+
+  @override
+  String get confirm => 'Confirm';
+
+  @override
+  String get addStop => 'Add Stop';
+
+  @override
+  String get availableVehicle => 'Available Vehicle';
 }

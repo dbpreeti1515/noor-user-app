@@ -33,6 +33,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingHeading2_3 => 'ابق على اتصال';
 
   @override
+  String get logisticPartnerTitle => 'شريكك اللوجستي للتوصيل السلس';
+
+  @override
+  String get logisticPartnerSubtitle =>
+      'تقدم خدماتنا اللوجستية حلولاً متكاملة من البداية إلى النهاية لجميع احتياجات الشحن الخاصة بك';
+
+  @override
   String get onboardingDesc1 => 'اختر السيارة، وحدد وجهتك، ودعنا نتولى الباقي.';
 
   @override
@@ -54,6 +61,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get next => 'التالي';
+
+  @override
+  String get getStarted => 'ابدأ';
 
   @override
   String get otpVerification => 'التحقق من رمز OTP';
@@ -87,6 +97,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get agreeWith => 'أوافق على';
 
   @override
+  String get acceptTerms => 'يرجى قبول الشروط والأحكام';
+
+  @override
   String get termsAndConditions => 'الشروط والأحكام';
 
   @override
@@ -105,7 +118,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get contactPhoneNumber => 'رقم هاتف للتواصل';
 
   @override
-  String get forgotpass => 'نسيت كلمة المرور';
+  String get forgotpass => 'نسيت كلمة المرور؟';
 
   @override
   String get password => 'كلمة المرور';
@@ -313,7 +326,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get seller => 'بائع';
 
   @override
-  String get startSellingToday => 'انضم كبائع وابدأ في بيع منتجك اليوم!';
+  String get startSellingToday => 'ابدأ البيع اليوم!';
+
+  @override
+  String get joinSellerTitle => 'انضم كبائع وابدأ ببيع منتجاتك اليوم!';
 
   @override
   String get forgotOtpVerification => 'نسيت التحقق من رمز OTP';
@@ -480,7 +496,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'لقد أرسلنا كلمة مرور لمرة واحدة (OTP) إلى رقم هاتفك. يرجى إدخال OTP لمتابعة إعادة تعيين كلمة المرور الخاصة بك.';
 
   @override
-  String get resendCodeIn => 'يمكنك إعادة إرسال الرمز في خلال 30 ثانية';
+  String get resendCodeIn => 'يمكنك إعادة إرسال الرمز خلال ';
+
+  @override
+  String get seconds => ' ثانية';
 
   @override
   String get otpVerificationDescription =>
@@ -507,4 +526,134 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get invalidTabIndex => 'فهرس علامة تبويب غير صالح';
+
+  @override
+  String get vtrEnterEmail => 'يرجى إدخال عنوان بريدك الإلكتروني';
+
+  @override
+  String get vtrInvalidEmail => 'أدخل عنوان بريد إلكتروني صالح';
+
+  @override
+  String get vtrPasswordRequired => 'كلمة المرور مطلوبة';
+
+  @override
+  String get vtrPasswordTooShort =>
+      'يجب أن تتكون كلمة المرور من 8 أحرف على الأقل';
+
+  @override
+  String get vtrPasswordUppercase =>
+      'يجب أن تحتوي كلمة المرور على حرف كبير واحد على الأقل';
+
+  @override
+  String get vtrPasswordLowercase =>
+      'يجب أن تحتوي كلمة المرور على حرف صغير واحد على الأقل';
+
+  @override
+  String get vtrPasswordNumber =>
+      'يجب أن تحتوي كلمة المرور على رقم واحد على الأقل';
+
+  @override
+  String get vtrPasswordSpecial =>
+      'يجب أن تحتوي كلمة المرور على رمز خاص واحد على الأقل';
+
+  @override
+  String get vtrEnterFullName => 'يرجى إدخال اسمك الكامل';
+
+  @override
+  String get vtrInvalidFullName =>
+      'يجب أن يحتوي الاسم الكامل على أحرف ومسافات فقط (2-50 حرفًا)';
+
+  @override
+  String get vtrInvalidContact => 'يرجى إدخال رقم اتصال صالح';
+
+  @override
+  String get vtrConfirmPasswordRequired => 'يرجى تأكيد كلمة المرور الخاصة بك';
+
+  @override
+  String get vtrPasswordsDoNotMatch => 'كلمات المرور غير متطابقة';
+
+  @override
+  String get vtrEnterOtp => 'يرجى إدخال رمز التحقق (OTP)';
+
+  @override
+  String get vtrOtpLength => 'يجب أن يتكون رمز التحقق من 4 أرقام';
+
+  @override
+  String get vtrOtpInvalid => 'يجب أن يحتوي رمز التحقق على أرقام فقط';
+
+  @override
+  String get vtrFieldRequired => 'لا يمكن أن يكون الحقل فارغًا';
+
+  @override
+  String get errNoInternet => 'لا يوجد اتصال بالإنترنت';
+
+  @override
+  String get errTimeout => 'انتهت مهلة الطلب. يرجى المحاولة مرة أخرى لاحقًا.';
+
+  @override
+  String get errUnexpected => 'حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errInternalServer =>
+      'خطأ داخلي في الخادم. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errUnauthorized => 'طلب غير مصرح به';
+
+  @override
+  String get errInvalidRequest => 'طلب غير صالح';
+
+  @override
+  String get errInvalidInput => 'خطأ في الإدخال غير صالح';
+
+  @override
+  String get errCommunication => 'خطأ أثناء الاتصال';
+
+  @override
+  String get errEmailInUse =>
+      'عنوان البريد الإلكتروني مسجل بالفعل. يرجى استخدام بريد إلكتروني مختلف.';
+
+  @override
+  String get errInvalidEmail =>
+      'عنوان البريد الإلكتروني المقدم غير صالح. يرجى إدخال بريد إلكتروني صالح.';
+
+  @override
+  String get errWeakPassword =>
+      'كلمة المرور ضعيفة جدًا. يرجى اختيار كلمة مرور أقوى.';
+
+  @override
+  String get errUserDisabled =>
+      'تم تعطيل حساب المستخدم هذا. يرجى الاتصال بالدعم للحصول على المساعدة.';
+
+  @override
+  String get errUserNotFound =>
+      'تفاصيل تسجيل الدخول غير صالحة. المستخدم غير موجود.';
+
+  @override
+  String get errWrongPassword =>
+      'كلمة مرور غير صحيحة. يرجى التحقق من كلمة المرور الخاصة بك والمحاولة مرة أخرى.';
+
+  @override
+  String get errTooManyRequests =>
+      'طلبات كثيرة جدًا. يرجى المحاولة مرة أخرى لاحقًا.';
+
+  @override
+  String get errSignInFailed => 'فشل تسجيل الدخول. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errInvalidVerificationCode =>
+      'رمز التحقق غير صالح. يرجى إدخال رمز صالح.';
+
+  @override
+  String get errQuotaExceeded =>
+      'تم تجاوز الحصة. يرجى المحاولة مرة أخرى لاحقًا.';
+
+  @override
+  String get confirm => 'تأكيد';
+
+  @override
+  String get addStop => 'إضافة توقف';
+
+  @override
+  String get availableVehicle => 'السيارات المتاحة';
 }

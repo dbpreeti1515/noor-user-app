@@ -148,6 +148,18 @@ abstract class AppLocalizations {
   /// **'Stay Connected'**
   String get onboardingHeading2_3;
 
+  /// No description provided for @logisticPartnerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your logistics partner for seamless delivery'**
+  String get logisticPartnerTitle;
+
+  /// No description provided for @logisticPartnerSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Our logistics service provides end-to-end solutions for all your shipping needs'**
+  String get logisticPartnerSubtitle;
+
   /// No description provided for @onboardingDesc1.
   ///
   /// In en, this message translates to:
@@ -189,6 +201,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Next'**
   String get next;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
 
   /// No description provided for @otpVerification.
   ///
@@ -250,6 +268,12 @@ abstract class AppLocalizations {
   /// **'Agree with'**
   String get agreeWith;
 
+  /// No description provided for @acceptTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Please accept the terms and conditions'**
+  String get acceptTerms;
+
   /// No description provided for @termsAndConditions.
   ///
   /// In en, this message translates to:
@@ -289,7 +313,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotpass.
   ///
   /// In en, this message translates to:
-  /// **'Forgot Password'**
+  /// **'Forgot Password ?'**
   String get forgotpass;
 
   /// No description provided for @password.
@@ -691,8 +715,14 @@ abstract class AppLocalizations {
   /// No description provided for @startSellingToday.
   ///
   /// In en, this message translates to:
-  /// **'Join as a Seller and Start Selling Your Product Today!'**
+  /// **'Start Selling Today!'**
   String get startSellingToday;
+
+  /// No description provided for @joinSellerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as a Seller and Start Selling Your Products Today!'**
+  String get joinSellerTitle;
 
   /// No description provided for @forgotOtpVerification.
   ///
@@ -1015,8 +1045,14 @@ abstract class AppLocalizations {
   /// No description provided for @resendCodeIn.
   ///
   /// In en, this message translates to:
-  /// **'You can resend the code in 30 seconds'**
+  /// **'You can resend the code in '**
   String get resendCodeIn;
+
+  /// No description provided for @seconds.
+  ///
+  /// In en, this message translates to:
+  /// **'seconds'**
+  String get seconds;
 
   /// No description provided for @otpVerificationDescription.
   ///
@@ -1065,6 +1101,234 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Invalid tab index'**
   String get invalidTabIndex;
+
+  /// No description provided for @vtrEnterEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your email address'**
+  String get vtrEnterEmail;
+
+  /// No description provided for @vtrInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address'**
+  String get vtrInvalidEmail;
+
+  /// No description provided for @vtrPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Password is required'**
+  String get vtrPasswordRequired;
+
+  /// No description provided for @vtrPasswordTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must be at least 8 characters long'**
+  String get vtrPasswordTooShort;
+
+  /// No description provided for @vtrPasswordUppercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one uppercase letter'**
+  String get vtrPasswordUppercase;
+
+  /// No description provided for @vtrPasswordLowercase.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one lowercase letter'**
+  String get vtrPasswordLowercase;
+
+  /// No description provided for @vtrPasswordNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one number'**
+  String get vtrPasswordNumber;
+
+  /// No description provided for @vtrPasswordSpecial.
+  ///
+  /// In en, this message translates to:
+  /// **'Password must contain at least one special character'**
+  String get vtrPasswordSpecial;
+
+  /// No description provided for @vtrEnterFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your full name'**
+  String get vtrEnterFullName;
+
+  /// No description provided for @vtrInvalidFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name must contain only letters and spaces (2-50 characters)'**
+  String get vtrInvalidFullName;
+
+  /// No description provided for @vtrInvalidContact.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter valid contact no'**
+  String get vtrInvalidContact;
+
+  /// No description provided for @vtrConfirmPasswordRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm your password'**
+  String get vtrConfirmPasswordRequired;
+
+  /// No description provided for @vtrPasswordsDoNotMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Passwords do not match'**
+  String get vtrPasswordsDoNotMatch;
+
+  /// No description provided for @vtrEnterOtp.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter OTP'**
+  String get vtrEnterOtp;
+
+  /// No description provided for @vtrOtpLength.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP must be 4 digits'**
+  String get vtrOtpLength;
+
+  /// No description provided for @vtrOtpInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'OTP must contain only numbers'**
+  String get vtrOtpInvalid;
+
+  /// No description provided for @vtrFieldRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Field cannot be empty'**
+  String get vtrFieldRequired;
+
+  /// No description provided for @errNoInternet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get errNoInternet;
+
+  /// No description provided for @errTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Request timed out. Please try again later.'**
+  String get errTimeout;
+
+  /// No description provided for @errUnexpected.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please try again.'**
+  String get errUnexpected;
+
+  /// No description provided for @errInternalServer.
+  ///
+  /// In en, this message translates to:
+  /// **'Internal server error. Please try again.'**
+  String get errInternalServer;
+
+  /// No description provided for @errUnauthorized.
+  ///
+  /// In en, this message translates to:
+  /// **'Unauthorized Request'**
+  String get errUnauthorized;
+
+  /// No description provided for @errInvalidRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Request'**
+  String get errInvalidRequest;
+
+  /// No description provided for @errInvalidInput.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid Input Exception'**
+  String get errInvalidInput;
+
+  /// No description provided for @errCommunication.
+  ///
+  /// In en, this message translates to:
+  /// **'Error During Communication'**
+  String get errCommunication;
+
+  /// No description provided for @errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'The email address is already registered. Please use a different email.'**
+  String get errEmailInUse;
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'The email address provided is invalid. Please enter a valid email.'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'The password is too weak. Please choose a stronger password.'**
+  String get errWeakPassword;
+
+  /// No description provided for @errUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This user account has been disabled. Please contact support for assistance.'**
+  String get errUserDisabled;
+
+  /// No description provided for @errUserNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid login details. User not found.'**
+  String get errUserNotFound;
+
+  /// No description provided for @errWrongPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Incorrect password. Please check your password and try again.'**
+  String get errWrongPassword;
+
+  /// No description provided for @errTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many requests. Please try again later.'**
+  String get errTooManyRequests;
+
+  /// No description provided for @errSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign-in failed. Please try again.'**
+  String get errSignInFailed;
+
+  /// No description provided for @errInvalidVerificationCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid verification code. Please enter a valid code.'**
+  String get errInvalidVerificationCode;
+
+  /// No description provided for @errQuotaExceeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Quota exceeded. Please try again later.'**
+  String get errQuotaExceeded;
+
+  /// No description provided for @confirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm'**
+  String get confirm;
+
+  /// No description provided for @addStop.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Stop'**
+  String get addStop;
+
+  /// No description provided for @availableVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Vehicle'**
+  String get availableVehicle;
 }
 
 class _AppLocalizationsDelegate

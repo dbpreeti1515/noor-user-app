@@ -52,7 +52,6 @@ class Homescreen extends StatelessWidget {
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.marketBottomBar);
-  
                 },
                 title: L10n.tr.explore,
                 title2: L10n.tr.marketPlace,
@@ -65,14 +64,14 @@ class Homescreen extends StatelessWidget {
                 title2: L10n.tr.seller,
               ),
               Container(
-                decoration: BoxDecoration( 
+                decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(mq.width * 0.023),
                   color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
                 height: mq.height * 0.050,
                 child: MyMontserratText(
-                  text: L10n.tr.startSellingToday,
+                  text: L10n.tr.joinSellerTitle,
                   maxLines: 1,
                   color: AppColor.textGrey,
                   fontSize: mq.width * .028,

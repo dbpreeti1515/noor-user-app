@@ -116,8 +116,8 @@ class ReusableButton2 extends StatelessWidget {
       onTap: (isEnable && !isLoading) ? onTap : null,
       child: Container(
         alignment: Alignment.center,
-        height: height ?? sizer.h(44),
-        width: width ?? sizer.w(362),
+        height: height ?? sizer.h(48),
+        width: width ?? sizer.w(390),
         decoration: BoxDecoration(
           color:
               (isEnable && !isLoading)

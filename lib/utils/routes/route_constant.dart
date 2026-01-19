@@ -1,6 +1,7 @@
 class RouteConstants {
   //-----------------------------------------reuben ----------------------------------------
   static const String initialRoute = 'splash_screen';
+  static const String animationOnboarding = 'animation_onboarding';
   static const String onboarding = 'onboarding_screen';
 
   // Prashant
@@ -57,6 +58,7 @@ class RouteConstants {
 class AppRoutes {
   //------------------------------------------ delivery side ---------------------------
   static const String initialRoute = '/';
+  static const String animationOnboarding = '/animation_onboarding';
   static const String onboarding = '/onboarding';
 
   // Prashant

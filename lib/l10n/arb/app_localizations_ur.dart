@@ -33,6 +33,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get onboardingHeading2_3 => 'جڑے رہیے';
 
   @override
+  String get logisticPartnerTitle =>
+      'بلا رکاوٹ ترسیل کے لیے آپ کا لاجسٹکس پارٹنر';
+
+  @override
+  String get logisticPartnerSubtitle =>
+      'ہماری لاجسٹکس سروس آپ کی تمام شپنگ ضروریات کے لیے مکمل حل فراہم کرتی ہے';
+
+  @override
   String get onboardingDesc1 =>
       'گاڑی کا انتخاب کریں، اپنی منزل طے کریں، اور باقی کام ہمیں کرنے دیں۔';
 
@@ -55,6 +63,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get next => 'اگلا';
+
+  @override
+  String get getStarted => 'شروع کریں';
 
   @override
   String get otpVerification => 'او ٹی پی کی تصدیق';
@@ -88,6 +99,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get agreeWith => 'سے اتفاق کرتا ہوں';
 
   @override
+  String get acceptTerms => 'براہِ کرم شرائط و ضوابط قبول کریں';
+
+  @override
   String get termsAndConditions => 'شرائط و ضوابط';
 
   @override
@@ -106,7 +120,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get contactPhoneNumber => 'رابطہ فون نمبر';
 
   @override
-  String get forgotpass => 'پاس ورڈ بھول گئے';
+  String get forgotpass => 'پاس ورڈ بھول گئے ؟';
 
   @override
   String get password => 'پاس ورڈ';
@@ -317,8 +331,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get seller => 'فروخت کنندہ';
 
   @override
-  String get startSellingToday =>
-      'بطور سیلر شامل ہوں اور آج ہی اپنی پروڈکٹ فروخت کرنا شروع کریں!';
+  String get startSellingToday => 'آج ہی فروخت شروع کریں!';
+
+  @override
+  String get joinSellerTitle =>
+      'بطور فروخت کنندہ شامل ہوں اور آج ہی اپنی مصنوعات فروخت کرنا شروع کریں!';
 
   @override
   String get forgotOtpVerification => 'او ٹی پی کی تصدیق بھول گئے';
@@ -485,7 +502,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'ہم نے آپ کے فون نمبر پر ون ٹائم پاس ورڈ (OTP) بھیجا ہے۔ براہ کرم اپنا پاس ورڈ دوبارہ ترتیب دینے کے لیے OTP درج کریں۔';
 
   @override
-  String get resendCodeIn => 'آپ 30 سیکنڈ میں کوڈ دوبارہ بھیج سکتے ہیں۔';
+  String get resendCodeIn => 'آپ کوڈ دوبارہ بھیج سکتے ہیں ';
+
+  @override
+  String get seconds => ' سیکنڈ میں';
 
   @override
   String get otpVerificationDescription =>
@@ -512,4 +532,135 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get invalidTabIndex => 'غلط ٹیب انڈیکس';
+
+  @override
+  String get vtrEnterEmail => 'براہ کرم اپنا ای میل ایڈریس درج کریں';
+
+  @override
+  String get vtrInvalidEmail => 'ایک درست ای میل ایڈریس درج کریں';
+
+  @override
+  String get vtrPasswordRequired => 'پاس ورڈ درکار ہے';
+
+  @override
+  String get vtrPasswordTooShort => 'پاس ورڈ کم از کم 8 حروف طویل ہونا چاہیے';
+
+  @override
+  String get vtrPasswordUppercase =>
+      'پاس ورڈ میں کم از کم ایک بڑا حرف ہونا ضروری ہے';
+
+  @override
+  String get vtrPasswordLowercase =>
+      'پاس ورڈ میں کم از کم ایک چھوٹا حرف ہونا ضروری ہے';
+
+  @override
+  String get vtrPasswordNumber => 'پاس ورڈ میں کم از کم ایک نمبر ہونا ضروری ہے';
+
+  @override
+  String get vtrPasswordSpecial =>
+      'پاس ورڈ میں کم از کم ایک خاص کردار ہونا ضروری ہے';
+
+  @override
+  String get vtrEnterFullName => 'براہ کرم اپنا پورا نام درج کریں';
+
+  @override
+  String get vtrInvalidFullName =>
+      'پورے نام میں صرف حروف اور خالی جگہیں ہونی چاہئیں (2-50 حروف)';
+
+  @override
+  String get vtrInvalidContact => 'براہ کرم درست رابطہ نمبر درج کریں';
+
+  @override
+  String get vtrConfirmPasswordRequired =>
+      'براہ کرم اپنے پاس ورڈ کی تصدیق کریں';
+
+  @override
+  String get vtrPasswordsDoNotMatch => 'پاس ورڈ مماثل نہیں ہیں';
+
+  @override
+  String get vtrEnterOtp => 'براہ کرم OTP درج کریں';
+
+  @override
+  String get vtrOtpLength => 'OTP 4 ہندسوں کا ہونا چاہیے';
+
+  @override
+  String get vtrOtpInvalid => 'OTP میں صرف نمبر ہونے چاہئیں';
+
+  @override
+  String get vtrFieldRequired => 'فیلڈ خالی نہیں ہو سکتا';
+
+  @override
+  String get errNoInternet => 'انٹرنیٹ کنکشن نہیں ہے';
+
+  @override
+  String get errTimeout =>
+      'درخواست کا وقت ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errUnexpected =>
+      'ایک غیر متوقع غلطی ہوئی ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInternalServer =>
+      'اندرونی سرور کی غلطی۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errUnauthorized => 'غیر مجاز درخواست';
+
+  @override
+  String get errInvalidRequest => 'غلط درخواست';
+
+  @override
+  String get errInvalidInput => 'غلط ان پٹ استثنا';
+
+  @override
+  String get errCommunication => 'مواصلت کے دوران غلطی';
+
+  @override
+  String get errEmailInUse =>
+      'ای میل ایڈریس پہلے سے رجسٹرڈ ہے۔ براہ کرم ایک مختلف ای میل استعمال کریں۔';
+
+  @override
+  String get errInvalidEmail =>
+      'فراہم کردہ ای میل ایڈریس غلط ہے۔ براہ کرم ایک درست ای میل درج کریں۔';
+
+  @override
+  String get errWeakPassword =>
+      'پاس ورڈ بہت کمزور ہے۔ براہ کرم ایک مضبوط پاس ورڈ منتخب کریں۔';
+
+  @override
+  String get errUserDisabled =>
+      'یہ صارف اکاؤنٹ غیر فعال کر دیا گیا ہے۔ براہ کرم مدد کے لیے سپورٹ سے رابطہ کریں۔';
+
+  @override
+  String get errUserNotFound => 'لاگ ان کی تفصیلات غلط ہیں۔ صارف نہیں ملا۔';
+
+  @override
+  String get errWrongPassword =>
+      'غلط پاس ورڈ۔ براہ کرم اپنا پاس ورڈ چیک کریں اور دوبارہ کوشش کریں۔';
+
+  @override
+  String get errTooManyRequests =>
+      'بہت زیادہ درخواستیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get errSignInFailed =>
+      'سائن ان ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInvalidVerificationCode =>
+      'تصدیقی کوڈ غلط ہے۔ براہ کرم ایک درست کوڈ درج کریں۔';
+
+  @override
+  String get errQuotaExceeded =>
+      'کوٹہ ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+
+  @override
+  String get confirm => 'تصدیق کریں';
+
+  @override
+  String get addStop => 'اسٹاپ شامل کریں';
+
+  @override
+  String get availableVehicle => 'دستیاب گاڑیاں';
 }

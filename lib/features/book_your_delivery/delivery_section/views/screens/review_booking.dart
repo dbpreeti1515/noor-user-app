@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/review_booking_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/feedback_bottomsheet.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -12,6 +14,7 @@ import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class ReviewBookingScreen extends StatelessWidget {
   const ReviewBookingScreen({super.key});
@@ -26,7 +29,7 @@ class ReviewBookingScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: SimpleAppbar(
-        title: 'Review Booking',
+        title: L10n.tr.reviewBooking,
         leadingWidth: mq.width * .05,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: mq.width * .055),
       ),
@@ -87,9 +90,14 @@ class ReviewBookingScreen extends StatelessWidget {
                           ],
                         ),
                         Spacer(),
-                        SvgPicture.asset(
-                          AppSvg.chatFrame,
-                          width: mq.width * .103,
+                        GestureDetector(
+                          onTap: () {
+                            context.pushNamed(RouteConstants.chatDetails);
+                          },
+                          child: SvgPicture.asset(
+                            AppSvg.chatFrame,
+                            width: mq.width * .103,
+                          ),
                         ),
                       ],
                     ),

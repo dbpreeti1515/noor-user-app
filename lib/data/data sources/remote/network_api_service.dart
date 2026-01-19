@@ -11,6 +11,7 @@ import '../../../utils/constants/app_urls.dart';
 
 import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
+import '../../../core/l10n/l10n_service.dart';
 
 typedef MapSS = Map<String, String>;
 typedef MapSD = Map<String, dynamic>;
@@ -115,10 +116,10 @@ class DioNetworkApiServices {
       _handleDioException(e, showToastOnError);
     } on SocketException {
       // Fluttertoast.showToast(msg: "No Internet Connection");
-      throw FetchDataException("No Internet Connection");
+      throw FetchDataException(L10n.tr.errNoInternet);
     } on TimeoutException {
-      Fluttertoast.showToast(msg: "Request timed out. Please try again later.");
-      throw FetchDataException("Request timed out. Please try again later.");
+      Fluttertoast.showToast(msg: L10n.tr.errTimeout);
+      throw FetchDataException(L10n.tr.errTimeout);
     } catch (e) {
       log('❌ Error occurred: $e');
       throw FetchDataException("An unexpected error occurred: ${e.toString()}");
@@ -177,17 +178,15 @@ class DioNetworkApiServices {
     if (e.type == DioExceptionType.connectionTimeout ||
         e.type == DioExceptionType.sendTimeout ||
         e.type == DioExceptionType.receiveTimeout) {
-      Fluttertoast.showToast(msg: "Request timed out. Please try again later.");
-      throw FetchDataException("Request timed out.");
+      Fluttertoast.showToast(msg: L10n.tr.errTimeout);
+      throw FetchDataException(L10n.tr.errTimeout);
     } else if (e.type == DioExceptionType.badResponse) {
       final statusCode = e.response?.statusCode;
       final responseData = e.response?.data;
       String errorMessage = "An error occurred.";
 
       if (statusCode == 500) {
-        throw InternalSeverException(
-          "Internal server error. Please try again.",
-        );
+        throw InternalSeverException(L10n.tr.errInternalServer);
       }
 
       // Attempt to extract the 'message' from the body, similar to your original logic
@@ -208,7 +207,7 @@ class DioNetworkApiServices {
       throw ApiException(errorMessage);
     } else if (e.type == DioExceptionType.connectionError) {
       // Fluttertoast.showToast(msg: "No Internet Connection");
-      throw FetchDataException("No Internet Connection");
+      throw FetchDataException(L10n.tr.errNoInternet);
     } else {
       throw FetchDataException("Dio Error: ${e.message}");
     }

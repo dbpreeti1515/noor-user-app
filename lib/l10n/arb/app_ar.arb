@@ -204,5 +204,16 @@
   "errQuotaExceeded": "تم تجاوز الحصة. يرجى المحاولة مرة أخرى لاحقًا.",
   "confirm": "تأكيد",
   "addStop": "إضافة توقف",
-  "availableVehicle": "السيارات المتاحة"
+  "availableVehicle": "السيارات المتاحة",
+  "findTheBestDeals": "گھریلو ضروری اشیاء پر بہترین سودے تلاش کریں۔",
+  "householdEssentials": "گھریلو اور ضروری اشیاء",
+  "electronics": "الیکٹرانکس",
+  "findSearchProduct": "فائنڈ سرچ پروڈکٹ",
+  "allProducts": "تمام مصنوعات",
+  "buyNow": "ابھی خریدیں",
+  "aboutThisItem": "اس آئٹم کے بارے میں",
+  "productDetail": "پروڈکٹ تفصیل",
+  "brand": "برانڈ : ",
+  "coreMaterial": "کور میٹریل : ",
+  "vehicleSeviceType": "گاڑی سروس کی قسم : "
 }

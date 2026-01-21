@@ -656,4 +656,37 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get availableVehicle => 'السيارات المتاحة';
+
+  @override
+  String get findTheBestDeals => 'گھریلو ضروری اشیاء پر بہترین سودے تلاش کریں۔';
+
+  @override
+  String get householdEssentials => 'گھریلو اور ضروری اشیاء';
+
+  @override
+  String get electronics => 'الیکٹرانکس';
+
+  @override
+  String get findSearchProduct => 'فائنڈ سرچ پروڈکٹ';
+
+  @override
+  String get allProducts => 'تمام مصنوعات';
+
+  @override
+  String get buyNow => 'ابھی خریدیں';
+
+  @override
+  String get aboutThisItem => 'اس آئٹم کے بارے میں';
+
+  @override
+  String get productDetail => 'پروڈکٹ تفصیل';
+
+  @override
+  String get brand => 'برانڈ : ';
+
+  @override
+  String get coreMaterial => 'کور میٹریل : ';
+
+  @override
+  String get vehicleSeviceType => 'گاڑی سروس کی قسم : ';
 }

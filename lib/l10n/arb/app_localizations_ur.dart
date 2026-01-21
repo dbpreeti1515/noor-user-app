@@ -663,4 +663,37 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get availableVehicle => 'دستیاب گاڑیاں';
+
+  @override
+  String get findTheBestDeals => 'Find the best deals on home essentials';
+
+  @override
+  String get householdEssentials => 'Household & Essentials';
+
+  @override
+  String get electronics => 'Electronics';
+
+  @override
+  String get findSearchProduct => 'Find search Product';
+
+  @override
+  String get allProducts => 'All Products';
+
+  @override
+  String get buyNow => 'Buy Now';
+
+  @override
+  String get aboutThisItem => 'About this item';
+
+  @override
+  String get productDetail => 'Product Detail';
+
+  @override
+  String get brand => 'Brand : ';
+
+  @override
+  String get coreMaterial => 'Core Material : ';
+
+  @override
+  String get vehicleSeviceType => 'Vehicle Sevice Type : ';
 }

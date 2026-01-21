@@ -7,10 +7,11 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
-import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/features/profile/controller/my_profile_screen_controller.dart';
+import 'package:seer_app/utils/constants/app_colors.dart'; 
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
+
+import '../../controller/my_profile_Screen_controller.dart';
 
 class MyProfileScreen extends StatelessWidget {
   MyProfileScreen({super.key});

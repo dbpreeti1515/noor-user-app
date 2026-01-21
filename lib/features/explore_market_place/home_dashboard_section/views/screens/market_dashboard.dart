@@ -6,12 +6,13 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/co
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/categories_items.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+
+import '../../../../../utils/components/appbar/transparent_appBar.dart';
 
 class MarketDashboard extends StatelessWidget {
   const MarketDashboard({super.key});

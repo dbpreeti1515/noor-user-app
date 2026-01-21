@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
+import '../../../../../utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
@@ -48,7 +48,7 @@ class Homescreen extends StatelessWidget {
                 title: L10n.tr.bookYour,
                 title2: L10n.tr.delivery,
               ),
-
+    
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.marketBottomBar);

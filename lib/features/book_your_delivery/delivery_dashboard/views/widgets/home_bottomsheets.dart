@@ -142,7 +142,7 @@ class HomeBottomSheets {
                       backgroundColor: AppColor.greenText,
                       textColor: AppColor.bgColor,
                     ),
-                    SizedBox(height: mq.height * .01),
+                    SizedBox(height: mq.height * .04),
                   ],
                 ),
               );

@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import 'storage_utility.dart';
 class UserPreferences {
   final AppLocalStorage _storage = AppLocalStorage.instance();
@@ -20,7 +22,7 @@ class UserPreferences {
   // -- Set token (auth token)
   Future<void> setToken(String authToken) async {
     await _storage.writeData('x-auth-token', authToken);
-    print("Token Saved --> $authToken");
+    debugPrint("Token Saved --> $authToken");
   }
 
   // -- Get token (auth token)
@@ -37,7 +39,7 @@ class UserPreferences {
   Future<void> printToken() async {
     final token = await getToken();
     if (token != null) {
-      print("Token: $token");
+      debugPrint("Token: $token");
     }
   }
 
@@ -54,7 +56,7 @@ class UserPreferences {
   // -- Set device token
   Future<void> setDeviceToken(String deviceToken) async {
     await _storage.writeData('device_token', deviceToken);
-    print("Device Token Saved --> $deviceToken");
+    debugPrint("Device Token Saved --> $deviceToken");
   }
 
   // -- Get device token
@@ -71,7 +73,7 @@ class UserPreferences {
   Future<void> printDeviceToken() async {
     final deviceToken = await getDeviceToken();
     if (deviceToken != null) {
-      print("Device Token: $deviceToken");
+      debugPrint("Device Token: $deviceToken");
     }
   }
 

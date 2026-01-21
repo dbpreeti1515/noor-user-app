@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
@@ -24,7 +25,7 @@ class AddProductScreen extends StatelessWidget {
     var mq = MediaQuery.of(context).size;
     return Scaffold(
       appBar: SimpleAppbar(
-        title: 'Add Product',
+        title: L10n.tr.addProduct,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
       ),
       body: SingleChildScrollView(
@@ -36,23 +37,23 @@ class AddProductScreen extends StatelessWidget {
               CustomTextField(
                 controller: controller.productNameController,
                 borderRadius: mq.width * .025,
-                hintText: 'Enter Product Name',
+                hintText: L10n.tr.enterProductName,
                 labalFontWeight: FontWeight.w500,
-                labalText: 'Product Name',
+                labalText: L10n.tr.productName,
               ),
 
               CustomTextField(
                 controller: controller.descriptionController,
-                hintText: 'Enter Description',
+                hintText: L10n.tr.enterDescription,
                 isNotesField: true,
                 labalFontWeight: FontWeight.w500,
-                labalText: 'Description',
+                labalText: L10n.tr.description,
                 maxLines: 4,
                 borderRadius: mq.width * .025,
               ),
               SizedBox(height: mq.width * .025),
               CustomExpandedDropdown(
-                title: "Category",
+                title: L10n.tr.category,
                 controller: dropdownController,
                 buttonWidth: mq.width * .9,
                 buttonHeight: mq.height * .06,
@@ -61,15 +62,15 @@ class AddProductScreen extends StatelessWidget {
               SizedBox(height: mq.width * .025),
               CustomTextField(
                 controller: controller.priceController,
-                hintText: 'Enter Product Price',
+                hintText: L10n.tr.enterProductPrice,
                 labalFontWeight: FontWeight.w500,
-                labalText: 'Price',
+                labalText: L10n.tr.price,
                 borderRadius: mq.width * .025,
                 keyboardType: TextInputType.number,
               ),
               SizedBox(height: mq.width * .025),
               MyMontserratText(
-                text: 'Product Images',
+                text: L10n.tr.productImages,
                 color: AppColor.shelterBlack,
                 fontSize: mq.width * .046,
                 fontWeight: FontWeight.w600,
@@ -178,7 +179,7 @@ class AddProductScreen extends StatelessWidget {
                 },
                 height: mq.width * .11,
                 width: mq.width * .9,
-                text: 'Save',
+                text: L10n.tr.save,
                 backgroundColor: AppColor.greenText,
                 textColor: AppColor.white,
                 borderRadius: mq.width * .025,

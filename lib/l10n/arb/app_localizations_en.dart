@@ -656,4 +656,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get availableVehicle => 'Available Vehicle';
+
+  @override
+  String get findTheBestDeals => 'Find the best deals on home essentials';
+
+  @override
+  String get householdEssentials => 'Household & Essentials';
+
+  @override
+  String get electronics => 'Electronics';
+
+  @override
+  String get findSearchProduct => 'Find search Product';
+
+  @override
+  String get allProducts => 'All Products';
+
+  @override
+  String get buyNow => 'Buy Now';
+
+  @override
+  String get aboutThisItem => 'About this item';
+
+  @override
+  String get productDetail => 'Product Detail';
+
+  @override
+  String get brand => 'Brand : ';
+
+  @override
+  String get coreMaterial => 'Core Material : ';
+
+  @override
+  String get vehicleSeviceType => 'Vehicle Sevice Type : ';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get totalDelivery => 'Total Delivery';
+
+  @override
+  String get totalProduct => 'Total Product';
+
+  @override
+  String get customerChat => 'Customer Chat';
+
+  @override
+  String get addProduct => 'Add Product';
+
+  @override
+  String get productName => 'Product Name';
+
+  @override
+  String get enterProductName => 'Enter Product Name';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get enterDescription => 'Enter Description';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get enterProductPrice => 'Enter Product Price';
+
+  @override
+  String get productImages => 'Product Images';
+
+  @override
+  String get save => 'Save';
 }

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/key_points.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/seller_card.dart';
@@ -60,7 +61,7 @@ class MarketProductDetail extends StatelessWidget {
               onTap: () {},
               height: mq.width * .12,
               width: mq.width * .56,
-              text: 'Buy Now',
+              text: L10n.tr.buyNow,
               backgroundColor: AppColor.greenText,
               textColor: AppColor.white,
             ),
@@ -129,7 +130,7 @@ class MarketProductDetail extends StatelessWidget {
               ),
               SizedBox(height: mq.height * .02),
               MyMontserratText(
-                text: 'Seller',
+                text: L10n.tr.seller,
                 fontSize: mq.width * .037,
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
@@ -144,7 +145,7 @@ class MarketProductDetail extends StatelessWidget {
               ),
               SizedBox(height: mq.height * .02),
               MyMontserratText(
-                text: 'About this item',
+                text: L10n.tr.aboutThisItem,
                 fontSize: mq.width * .037,
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
@@ -160,7 +161,7 @@ class MarketProductDetail extends StatelessWidget {
               ),
               SizedBox(height: mq.height * .02),
               MyMontserratText(
-                text: 'Product Detail',
+                text: L10n.tr.productDetail,
                 fontSize: mq.width * .037,
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
@@ -169,7 +170,7 @@ class MarketProductDetail extends StatelessWidget {
               Row(
                 children: [
                   MyMontserratText(
-                    text: 'Brand : ',
+                    text: L10n.tr.brand,
                     fontSize: mq.width * .032,
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
@@ -187,7 +188,7 @@ class MarketProductDetail extends StatelessWidget {
               Row(
                 children: [
                   MyMontserratText(
-                    text: 'Core Material : ',
+                    text: L10n.tr.coreMaterial,
                     fontSize: mq.width * .032,
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
@@ -205,7 +206,7 @@ class MarketProductDetail extends StatelessWidget {
               Row(
                 children: [
                   MyMontserratText(
-                    text: 'Vehicle Sevice Type : ',
+                    text: L10n.tr.vehicleSeviceType,
                     fontSize: mq.width * .032,
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,

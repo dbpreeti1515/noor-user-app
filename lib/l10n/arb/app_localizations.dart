@@ -1329,6 +1329,156 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Available Vehicle'**
   String get availableVehicle;
+
+  /// No description provided for @findTheBestDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the best deals on home essentials'**
+  String get findTheBestDeals;
+
+  /// No description provided for @householdEssentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Household & Essentials'**
+  String get householdEssentials;
+
+  /// No description provided for @electronics.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronics'**
+  String get electronics;
+
+  /// No description provided for @findSearchProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Find search Product'**
+  String get findSearchProduct;
+
+  /// No description provided for @allProducts.
+  ///
+  /// In en, this message translates to:
+  /// **'All Products'**
+  String get allProducts;
+
+  /// No description provided for @buyNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy Now'**
+  String get buyNow;
+
+  /// No description provided for @aboutThisItem.
+  ///
+  /// In en, this message translates to:
+  /// **'About this item'**
+  String get aboutThisItem;
+
+  /// No description provided for @productDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Detail'**
+  String get productDetail;
+
+  /// No description provided for @brand.
+  ///
+  /// In en, this message translates to:
+  /// **'Brand : '**
+  String get brand;
+
+  /// No description provided for @coreMaterial.
+  ///
+  /// In en, this message translates to:
+  /// **'Core Material : '**
+  String get coreMaterial;
+
+  /// No description provided for @vehicleSeviceType.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Sevice Type : '**
+  String get vehicleSeviceType;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashboard'**
+  String get dashboard;
+
+  /// No description provided for @totalDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Delivery'**
+  String get totalDelivery;
+
+  /// No description provided for @totalProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Product'**
+  String get totalProduct;
+
+  /// No description provided for @customerChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Customer Chat'**
+  String get customerChat;
+
+  /// No description provided for @addProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Product'**
+  String get addProduct;
+
+  /// No description provided for @productName.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Name'**
+  String get productName;
+
+  /// No description provided for @enterProductName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Product Name'**
+  String get enterProductName;
+
+  /// No description provided for @description.
+  ///
+  /// In en, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @enterDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Description'**
+  String get enterDescription;
+
+  /// No description provided for @category.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get category;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @enterProductPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Product Price'**
+  String get enterProductPrice;
+
+  /// No description provided for @productImages.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Images'**
+  String get productImages;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
 }
 
 class _AppLocalizationsDelegate

@@ -656,4 +656,79 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get availableVehicle => 'السيارات المتاحة';
+
+  @override
+  String get findTheBestDeals => 'گھریلو ضروری اشیاء پر بہترین سودے تلاش کریں۔';
+
+  @override
+  String get householdEssentials => 'گھریلو اور ضروری اشیاء';
+
+  @override
+  String get electronics => 'الیکٹرانکس';
+
+  @override
+  String get findSearchProduct => 'فائنڈ سرچ پروڈکٹ';
+
+  @override
+  String get allProducts => 'تمام مصنوعات';
+
+  @override
+  String get buyNow => 'ابھی خریدیں';
+
+  @override
+  String get aboutThisItem => 'اس آئٹم کے بارے میں';
+
+  @override
+  String get productDetail => 'پروڈکٹ تفصیل';
+
+  @override
+  String get brand => 'برانڈ : ';
+
+  @override
+  String get coreMaterial => 'کور میٹریل : ';
+
+  @override
+  String get vehicleSeviceType => 'گاڑی سروس کی قسم : ';
+
+  @override
+  String get dashboard => 'ڈیش بورڈ';
+
+  @override
+  String get totalDelivery => 'ٹولٹل دیلیویس';
+
+  @override
+  String get totalProduct => 'ٹولٹل پروڈکٹ';
+
+  @override
+  String get customerChat => 'کسٹمر چٹ';
+
+  @override
+  String get addProduct => 'پروڈکٹ اضافہ کریں';
+
+  @override
+  String get productName => 'پروڈکٹ نام';
+
+  @override
+  String get enterProductName => 'پروڈکٹ نام داخل کریں';
+
+  @override
+  String get description => 'توضیحات';
+
+  @override
+  String get enterDescription => 'توضیحات داخل کریں';
+
+  @override
+  String get category => 'کیفیٹ';
+
+  @override
+  String get price => 'پیس';
+
+  @override
+  String get enterProductPrice => 'پروڈکٹ پیس داخل کریں';
+
+  @override
+  String get productImages => 'پروڈکٹ ایمیجز';
+
+  @override
+  String get save => 'سافٹ';
 }

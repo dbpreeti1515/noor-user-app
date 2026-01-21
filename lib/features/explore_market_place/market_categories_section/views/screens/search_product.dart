@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/filter_product_card.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -37,7 +38,7 @@ class SearchProduct extends StatelessWidget {
                       cursorWidth: 1,
                       cursorColor: AppColor.grey,
                       cursorHeight: mq.width * .05,
-                      hintText: 'Find the best deals on home essentials',
+                      hintText: L10n.tr.findTheBestDeals,
                       hintSize: mq.width * .032,
                       hintWeight: FontWeight.w600,
                       hintTextColor: AppColor.borderColor,

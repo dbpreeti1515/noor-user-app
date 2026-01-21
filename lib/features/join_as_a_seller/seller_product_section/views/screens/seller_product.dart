@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/widgets/product_view_listtile.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -19,7 +20,7 @@ class SellerProduct extends StatelessWidget {
     var mq = MediaQuery.of(context).size;
 
     return Scaffold(
-      appBar: SimpleAppbar(title: 'My Product', centerTitle: true),
+      appBar: SimpleAppbar(title: L10n.tr.myProduct, centerTitle: true),
       floatingActionButton: FloatingActionButton(
         elevation: 0,
         shape: const CircleBorder(),

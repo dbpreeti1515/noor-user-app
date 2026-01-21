@@ -213,9 +213,9 @@
   "buyNow": "اشترِ الآن",
   "aboutThisItem": "عن هذا العنصر",
   "productDetail": "تفاصيل المنتج",
-  "brand": "العلامة التجارية :",
-  "coreMaterial": "المواد الأساسية :",
-  "vehicleSeviceType": "نوع خدمة السيارة :",
+  "brand": "العلامة التجارية : ",
+  "coreMaterial": "المواد الأساسية : ",
+  "vehicleSeviceType": "نوع خدمة السيارة : ",
   "dashboard": "لوحة التحكم",
   "totalDelivery": "إجمالي التسليمات",
   "totalProduct": "إجمالي المنتجات",
@@ -227,5 +227,7 @@
   "price": "السعر",
   "enterProductPrice": "السعر داخل کریں",
   "productImages": "صور المنتج",
-  "save": "حفظ"
+  "save": "حفظ",
+  "buy": "بیوی",
+  "myProduct": "می پروڈکٹ"
 }

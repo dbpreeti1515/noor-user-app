@@ -1479,6 +1479,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save'**
   String get save;
+
+  /// No description provided for @buy.
+  ///
+  /// In en, this message translates to:
+  /// **'Buy'**
+  String get buy;
+
+  /// No description provided for @myProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'My Product'**
+  String get myProduct;
 }
 
 class _AppLocalizationsDelegate

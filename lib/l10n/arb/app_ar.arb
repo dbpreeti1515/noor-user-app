@@ -215,5 +215,19 @@
   "productDetail": "پروڈکٹ تفصیل",
   "brand": "برانڈ : ",
   "coreMaterial": "کور میٹریل : ",
-  "vehicleSeviceType": "گاڑی سروس کی قسم : "
+  "vehicleSeviceType": "گاڑی سروس کی قسم : ",
+  "dashboard": "ڈیش بورڈ",
+  "totalDelivery": "ٹولٹل دیلیویس",
+  "totalProduct": "ٹولٹل پروڈکٹ",
+  "customerChat": "کسٹمر چٹ",
+  "addProduct": "پروڈکٹ اضافہ کریں",
+  "enterProductName": "پروڈکٹ نام داخل کریں",
+  "productName": "پروڈکٹ نام",
+  "enterDescription": "توضیحات داخل کریں",
+  "description": "توضیحات",
+  "category": "کیفیٹ",
+  "price": "پیس",
+  "enterProductPrice": "پروڈکٹ پیس داخل کریں",
+  "productImages": "پروڈکٹ ایمیجز",
+  "save": "سافٹ"
 }

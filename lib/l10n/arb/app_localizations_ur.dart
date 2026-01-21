@@ -665,35 +665,78 @@ class AppLocalizationsUr extends AppLocalizations {
   String get availableVehicle => 'دستیاب گاڑیاں';
 
   @override
-  String get findTheBestDeals => 'Find the best deals on home essentials';
+  String get findTheBestDeals =>
+      'اعثر على أفضل العروض على مستلزمات المنزل الأساسية';
 
   @override
-  String get householdEssentials => 'Household & Essentials';
+  String get householdEssentials => 'مستلزمات المنزل الأساسية';
 
   @override
-  String get electronics => 'Electronics';
+  String get electronics => 'الإلكترونيات';
 
   @override
-  String get findSearchProduct => 'Find search Product';
+  String get findSearchProduct => 'ابحث عن المنتجات';
 
   @override
-  String get allProducts => 'All Products';
+  String get allProducts => 'جميع المنتجات';
 
   @override
-  String get buyNow => 'Buy Now';
+  String get buyNow => 'اشترِ الآن';
 
   @override
-  String get aboutThisItem => 'About this item';
+  String get aboutThisItem => 'عن هذا العنصر';
 
   @override
-  String get productDetail => 'Product Detail';
+  String get productDetail => 'تفاصيل المنتج';
 
   @override
-  String get brand => 'Brand : ';
+  String get brand => 'العلامة التجارية :';
 
   @override
-  String get coreMaterial => 'Core Material : ';
+  String get coreMaterial => 'المواد الأساسية :';
 
   @override
-  String get vehicleSeviceType => 'Vehicle Sevice Type : ';
+  String get vehicleSeviceType => 'نوع خدمة السيارة :';
+
+  @override
+  String get dashboard => 'لوحة التحكم';
+
+  @override
+  String get totalDelivery => 'إجمالي التسليمات';
+
+  @override
+  String get totalProduct => 'إجمالي المنتجات';
+
+  @override
+  String get customerChat => 'محادثة العميل';
+
+  @override
+  String get addProduct => 'Add Product';
+
+  @override
+  String get productName => 'اسم المنتج';
+
+  @override
+  String get enterProductName => 'Enter Product Name';
+
+  @override
+  String get description => 'توضیحات';
+
+  @override
+  String get enterDescription => 'توضیحات داخل کریں';
+
+  @override
+  String get category => 'النوع';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get enterProductPrice => 'السعر داخل کریں';
+
+  @override
+  String get productImages => 'صور المنتج';
+
+  @override
+  String get save => 'حفظ';
 }

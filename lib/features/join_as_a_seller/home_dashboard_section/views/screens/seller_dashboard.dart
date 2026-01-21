@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -37,7 +38,7 @@ class SellerDashboard extends StatelessWidget {
               ),
               SizedBox(width: mq.width * .025),
               MyMontserratText(
-                text: 'Dashboard',
+                text: L10n.tr.dashboard,
                 fontSize: mq.width * .037,
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
@@ -79,12 +80,12 @@ class SellerDashboard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   CountContainer(
-                    title: 'Total Delivery',
+                    title: L10n.tr.totalDelivery,
                     count: '05',
                     color: AppColor.texthighlight.withAlpha((.1 * 255).round()),
                   ),
                   CountContainer(
-                    title: 'Total Product',
+                    title: L10n.tr.totalProduct,
                     count: '10',
                     color: AppColor.primaryColor3.withAlpha((.1 * 255).round()),
                   ),
@@ -102,7 +103,7 @@ class SellerDashboard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       MyMontserratText(
-                        text: 'Customer Chat',
+                        text: L10n.tr.customerChat,
                         fontSize: mq.width * .037,
                         color: AppColor.shelterBlack,
                         fontWeight: FontWeight.w600,

@@ -689,4 +689,46 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vehicleSeviceType => 'Vehicle Sevice Type : ';
+
+  @override
+  String get dashboard => 'Dashboard';
+
+  @override
+  String get totalDelivery => 'Total Delivery';
+
+  @override
+  String get totalProduct => 'Total Product';
+
+  @override
+  String get customerChat => 'Customer Chat';
+
+  @override
+  String get addProduct => 'Add Product';
+
+  @override
+  String get productName => 'Product Name';
+
+  @override
+  String get enterProductName => 'Enter Product Name';
+
+  @override
+  String get description => 'Description';
+
+  @override
+  String get enterDescription => 'Enter Description';
+
+  @override
+  String get category => 'Category';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get enterProductPrice => 'Enter Product Price';
+
+  @override
+  String get productImages => 'Product Images';
+
+  @override
+  String get save => 'Save';
 }

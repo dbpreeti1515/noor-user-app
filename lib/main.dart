@@ -44,7 +44,7 @@ class MyApp extends StatelessWidget {
     final languageController = Get.find<LanguageController>();
     return Obx(
       () => MaterialApp.router(
-        title: "Seer-app",
+        title: "Seer-App",
         debugShowCheckedModeBanner: false,
         routerConfig: AppRouter.router,
         locale: languageController.appLocale.value,

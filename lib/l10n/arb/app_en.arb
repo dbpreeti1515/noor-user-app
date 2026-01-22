@@ -229,5 +229,7 @@
   "price": "Price",
   "enterProductPrice": "Enter Product Price",
   "productImages": "Product Images",
-  "save": "Save"
+  "save": "Save",
+  "buy": "Buy",
+  "myProduct": "My Product"
 }

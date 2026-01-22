@@ -731,4 +731,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get save => 'سافٹ';
+
+  @override
+  String get buy => 'بیوی';
+
+  @override
+  String get myProduct => 'می پروڈکٹ';
 }

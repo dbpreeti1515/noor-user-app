@@ -731,4 +731,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get save => 'Save';
+
+  @override
+  String get buy => 'Buy';
+
+  @override
+  String get myProduct => 'My Product';
 }

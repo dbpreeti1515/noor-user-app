@@ -690,13 +690,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get productDetail => 'تفاصيل المنتج';
 
   @override
-  String get brand => 'العلامة التجارية :';
+  String get brand => 'العلامة التجارية : ';
 
   @override
-  String get coreMaterial => 'المواد الأساسية :';
+  String get coreMaterial => 'المواد الأساسية : ';
 
   @override
-  String get vehicleSeviceType => 'نوع خدمة السيارة :';
+  String get vehicleSeviceType => 'نوع خدمة السيارة : ';
 
   @override
   String get dashboard => 'لوحة التحكم';
@@ -739,4 +739,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get save => 'حفظ';
+
+  @override
+  String get buy => 'بیوی';
+
+  @override
+  String get myProduct => 'می پروڈکٹ';
 }

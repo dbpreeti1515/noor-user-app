@@ -1491,6 +1491,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'My Product'**
   String get myProduct;
+
+  /// No description provided for @noProductsAddedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No Products Added Yet'**
+  String get noProductsAddedYet;
+
+  /// No description provided for @getStartedByAddingYourFirstProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started by adding your first product to your store and reach customers'**
+  String get getStartedByAddingYourFirstProduct;
+
+  /// No description provided for @passwordCreatedSuccessfullyLoginAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Password created successfully login again'**
+  String get passwordCreatedSuccessfullyLoginAgain;
 }
 
 class _AppLocalizationsDelegate

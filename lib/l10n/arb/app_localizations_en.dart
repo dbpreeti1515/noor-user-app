@@ -737,4 +737,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get myProduct => 'My Product';
+
+  @override
+  String get noProductsAddedYet => 'No Products Added Yet';
+
+  @override
+  String get getStartedByAddingYourFirstProduct =>
+      'Get started by adding your first product to your store and reach customers';
+
+  @override
+  String get passwordCreatedSuccessfullyLoginAgain =>
+      'Password created successfully login again';
 }

@@ -231,5 +231,8 @@
   "productImages": "Product Images",
   "save": "Save",
   "buy": "Buy",
-  "myProduct": "My Product"
+  "myProduct": "My Product",
+  "noProductsAddedYet": "No Products Added Yet",
+  "getStartedByAddingYourFirstProduct": "Get started by adding your first product to your store and reach customers",
+  "passwordCreatedSuccessfullyLoginAgain": "Password created successfully login again"
 }

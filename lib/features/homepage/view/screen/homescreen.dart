@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import '../../../../../utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -28,8 +29,8 @@ class Homescreen extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: mq.width * 0.05,
-          vertical: mq.height * 0.03,
+          horizontal: AppSizer.width * 0.05,
+          vertical: AppSizer.height * 0.03,
         ),
         child: Container(
           decoration: BoxDecoration(
@@ -48,7 +49,7 @@ class Homescreen extends StatelessWidget {
                 title: L10n.tr.bookYour,
                 title2: L10n.tr.delivery,
               ),
-    
+
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.marketBottomBar);
@@ -69,12 +70,12 @@ class Homescreen extends StatelessWidget {
                   color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
-                height: mq.height * 0.050,
+                height: AppSizer.height * 0.050,
                 child: MyMontserratText(
                   text: L10n.tr.joinSellerTitle,
                   maxLines: 1,
                   color: AppColor.textGrey,
-                  fontSize: mq.width * .028,
+                  fontSize: AppSizer.width * .028,
                   fontWeight: FontWeight.w600,
                 ),
               ),

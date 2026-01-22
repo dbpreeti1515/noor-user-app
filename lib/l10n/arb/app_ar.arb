@@ -231,5 +231,8 @@
   "productImages": "پروڈکٹ ایمیجز",
   "save": "سافٹ",
   "buy": "بیوی",
-  "myProduct": "می پروڈکٹ"
+  "myProduct": "می پروڈکٹ",
+  "noProductsAddedYet": "می پروڈکٹ اضافہ نہیں کیا جا سکتا",
+  "getStartedByAddingYourFirstProduct": "ابدأ بإضافة منتجك الأول",
+  "passwordCreatedSuccessfullyLoginAgain": "تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو"
 }

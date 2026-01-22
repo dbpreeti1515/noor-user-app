@@ -745,4 +745,14 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get myProduct => 'می پروڈکٹ';
+
+  @override
+  String get noProductsAddedYet => 'می پروڈکٹ اضافہ نہیں کیا جا سکتا';
+
+  @override
+  String get getStartedByAddingYourFirstProduct => 'ابدأ بإضافة منتجك الأول';
+
+  @override
+  String get passwordCreatedSuccessfullyLoginAgain =>
+      'تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو';
 }

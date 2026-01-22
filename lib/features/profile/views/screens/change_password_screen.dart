@@ -10,6 +10,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class ChangePasswordScreen extends StatelessWidget {
@@ -140,6 +141,23 @@ class ChangePasswordScreen extends StatelessWidget {
                                   controller.newPasswordController.text,
                             ),
                       ),
+                    ),
+                    SizedBox(height: height * 0.01),
+                    Row(
+                      children: [
+                        const Spacer(),
+                        InkWell(
+                          onTap: () {
+                            context.push(AppRoutes.forgotPass);
+                          },
+                          child: MyMontserratText(
+                            text: L10n.tr.forgotpass,
+                            color: AppColor.textGrey,
+                            fontSize: width * 0.03,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ],
                     ),
                   ],
                 ),

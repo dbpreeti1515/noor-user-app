@@ -663,4 +663,80 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get availableVehicle => 'دستیاب گاڑیاں';
+
+  @override
+  String get findTheBestDeals =>
+      'اعثر على أفضل العروض على مستلزمات المنزل الأساسية';
+
+  @override
+  String get householdEssentials => 'مستلزمات المنزل الأساسية';
+
+  @override
+  String get electronics => 'الإلكترونيات';
+
+  @override
+  String get findSearchProduct => 'ابحث عن المنتجات';
+
+  @override
+  String get allProducts => 'جميع المنتجات';
+
+  @override
+  String get buyNow => 'اشترِ الآن';
+
+  @override
+  String get aboutThisItem => 'عن هذا العنصر';
+
+  @override
+  String get productDetail => 'تفاصيل المنتج';
+
+  @override
+  String get brand => 'العلامة التجارية :';
+
+  @override
+  String get coreMaterial => 'المواد الأساسية :';
+
+  @override
+  String get vehicleSeviceType => 'نوع خدمة السيارة :';
+
+  @override
+  String get dashboard => 'لوحة التحكم';
+
+  @override
+  String get totalDelivery => 'إجمالي التسليمات';
+
+  @override
+  String get totalProduct => 'إجمالي المنتجات';
+
+  @override
+  String get customerChat => 'محادثة العميل';
+
+  @override
+  String get addProduct => 'Add Product';
+
+  @override
+  String get productName => 'اسم المنتج';
+
+  @override
+  String get enterProductName => 'Enter Product Name';
+
+  @override
+  String get description => 'توضیحات';
+
+  @override
+  String get enterDescription => 'توضیحات داخل کریں';
+
+  @override
+  String get category => 'النوع';
+
+  @override
+  String get price => 'السعر';
+
+  @override
+  String get enterProductPrice => 'السعر داخل کریں';
+
+  @override
+  String get productImages => 'صور المنتج';
+
+  @override
+  String get save => 'حفظ';
 }

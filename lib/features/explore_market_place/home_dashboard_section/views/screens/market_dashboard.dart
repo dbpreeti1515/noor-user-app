@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/categories_items.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
@@ -39,11 +40,15 @@ class MarketDashboard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomTextField(
+                onTap: () {
+                  context.push(AppRoutes.searchProduct);
+                },
+                readOnly: true,
                 textFieldColor: AppColor.textFieldColor4,
                 cursorWidth: 1,
                 cursorColor: AppColor.grey,
                 cursorHeight: mq.width * .05,
-                hintText: 'Find search Product',
+                hintText: L10n.tr.findSearchProduct,
                 hintWeight: FontWeight.w600,
                 hintTextColor: AppColor.borderColor,
                 hintSize: mq.width * .032,
@@ -55,7 +60,7 @@ class MarketDashboard extends StatelessWidget {
               ),
               SizedBox(height: mq.height * .01),
               MyMontserratText(
-                text: 'Categories',
+                text: L10n.tr.categories,
                 fontSize: mq.width * .037,
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
@@ -64,7 +69,7 @@ class MarketDashboard extends StatelessWidget {
               SizedBox(height: mq.height * 0.22, child: ImageSliding()),
               SizedBox(height: mq.height * .01),
               MyMontserratText(
-                text: 'All Products',
+                text: L10n.tr.allProducts,
                 fontSize: mq.width * .037,
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,

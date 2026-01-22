@@ -174,7 +174,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterYourPassword => 'Enter your password';
 
   @override
-  String get enterUserFullName => 'Enter user full name';
+  String get enterUserFullName => 'Enter user\'s full name';
 
   @override
   String get editProfile => 'Edit Profile';

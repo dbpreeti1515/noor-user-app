@@ -7,7 +7,6 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_bottmsheet.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
@@ -17,6 +16,8 @@ import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+
+import '../../../../../utils/components/appbar/transparent_appBar.dart';
 
 class DeliveryDashboard extends StatelessWidget {
   const DeliveryDashboard({super.key});

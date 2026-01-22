@@ -166,7 +166,7 @@ class LoginScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           context.pushNamed(RouteConstants.signup);
-                          print("------------------Login page------------");
+                          debugPrint("------------------Login page------------");
                         },
                         child: MyMontserratText(
                           text: L10n.tr.signup,

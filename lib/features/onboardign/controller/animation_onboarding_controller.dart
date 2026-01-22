@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:video_player/video_player.dart';
 
@@ -21,7 +22,7 @@ class AnimationOnboardingController extends GetxController {
       videoController.play();
       isInitialized.value = true;
     } catch (e) {
-      print("Error initializing video: $e");
+      debugPrint("Error initializing video: $e");
     }
   }
 

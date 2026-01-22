@@ -421,7 +421,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterUserFullName.
   ///
   /// In en, this message translates to:
-  /// **'Enter user full name'**
+  /// **'Enter user\'s full name'**
   String get enterUserFullName;
 
   /// No description provided for @editProfile.

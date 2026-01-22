@@ -9,8 +9,8 @@ class FeedbackController extends GetxController {
     final text = feedbackTextController.text;
     final star = rating.value;
 
-    print('Rating: $star');
-    print('Feedback: $text');
+    debugPrint('Rating: $star');
+    debugPrint('Feedback: $text');
 
     Get.back(); // Close bottom sheet
     Get.snackbar("Thank You!", "Your feedback has been submitted.");

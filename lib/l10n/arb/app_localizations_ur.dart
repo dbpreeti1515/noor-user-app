@@ -65,6 +65,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get next => 'اگلا';
 
   @override
+  String get getStart => 'ابدأ';
+
+  @override
   String get getStarted => 'شروع کریں';
 
   @override

@@ -63,6 +63,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next => 'التالي';
 
   @override
+  String get getStart => 'ابدأ';
+
+  @override
   String get getStarted => 'ابدأ';
 
   @override

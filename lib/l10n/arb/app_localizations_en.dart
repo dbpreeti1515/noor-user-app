@@ -65,6 +65,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
+  String get getStart => 'Get Start';
+
+  @override
   String get getStarted => 'Get Started';
 
   @override

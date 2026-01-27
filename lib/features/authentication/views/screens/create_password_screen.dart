@@ -4,11 +4,13 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/create_password_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -145,6 +147,13 @@ class CreatePasswordScreen extends StatelessWidget {
                       // if (formKey1.currentState!.validate()) {
                       //   context.pushNamed(RouteConstants.login);
                       // }
+                      ///---------Logout ----------
+                      AppSnackBar.showSnackbar(
+                        type: SnackbarType.info,
+                        context: context,
+                        title: 'Logout',
+                        message: L10n.tr.passwordCreatedSuccessfullyLoginAgain,
+                      );
                       context.pushNamed(RouteConstants.login);
                     },
                     height: height * 0.05,

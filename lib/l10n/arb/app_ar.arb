@@ -16,6 +16,7 @@
   "signInToContinue": "تسجيل الدخول للمتابعة",
   "skip": "تخطي",
   "next": "التالي",
+  "getStart": "ابدأ",
   "getStarted": "ابدأ",
   "otpVerification": "التحقق من رمز OTP",
   "resendOtp": "إعادة إرسال الرمز",
@@ -33,7 +34,7 @@
   "sendOtp": "إرسال OTP",
   "signup": "إنشاء حساب",
   "fullname": "الاسم الكامل",
-  "contactPhoneNumber": "رقم هاتف للتواصل",
+  "contactPhoneNumber": "رقم التليفون",
   "forgotpass": "نسيت كلمة المرور؟",
   "password": "كلمة المرور",
   "dontHaveAccount": "ليس لديك حساب؟",
@@ -50,7 +51,7 @@
   "feedback": "التعليقات",
   "howCanWeHelpYou": "كيف يمكننا مساعدتك؟",
   "reviewBooking": "مراجعة الحجز",
-  "enterContactPhoneNumber": "أدخل رقم هاتف للتواصل",
+  "enterContactPhoneNumber": "أدخل رقم الهاتف",
   "enterYourPassword": "أدخل كلمة المرور الخاصة بك",
   "enterUserFullName": "أدخل الاسم الكامل للمستخدم",
   "editProfile": "تعديل الملف الشخصي",
@@ -231,5 +232,11 @@
   "productImages": "پروڈکٹ ایمیجز",
   "save": "سافٹ",
   "buy": "بیوی",
-  "myProduct": "می پروڈکٹ"
+  "myProduct": "می پروڈکٹ",
+  "noProductsAddedYet": "می پروڈکٹ اضافہ نہیں کیا جا سکتا",
+  "getStartedByAddingYourFirstProduct": "ابدأ بإضافة منتجك الأول",
+  "passwordCreatedSuccessfullyLoginAgain": "تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو",
+  "forgotYourPassword": "فائنڈ سرچ پروڈکٹ",
+  "weGotYouCovered": "لا تقلق، نحن هنا لمساعدتك. أدخل بريدك الإلكتروني المسجل لإعادة تعيين كلمة مرورك. سنرسل إليك رمز التحقق (OTP) عبر بريدك الإلكتروني للخطوات التالية.",
+  "getOTP": "احصل على كلمة مرور لمرة واحدة"
 }

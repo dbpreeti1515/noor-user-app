@@ -170,7 +170,7 @@ class OnboardingInfo extends StatelessWidget {
                 },
                 height: width * 0.11,
                 width: width * 0.34,
-                text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
+                text: isLastPage ? L10n.tr.getStart : L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
                 borderRadius: 50.0,

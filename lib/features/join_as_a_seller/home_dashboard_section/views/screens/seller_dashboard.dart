@@ -70,7 +70,7 @@ class SellerDashboard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyMontserratText(
-                text: 'Welcome back, Abdullah!',
+                text: '${L10n.tr.welcomeBack}, Abdullah!',
                 fontSize: mq.width * .046,
                 color: AppColor.black,
                 fontWeight: FontWeight.w600,

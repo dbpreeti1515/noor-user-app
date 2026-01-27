@@ -63,6 +63,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get next => 'التالي';
 
   @override
+  String get getStart => 'ابدأ';
+
+  @override
   String get getStarted => 'ابدأ';
 
   @override
@@ -115,7 +118,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullname => 'الاسم الكامل';
 
   @override
-  String get contactPhoneNumber => 'رقم هاتف للتواصل';
+  String get contactPhoneNumber => 'رقم التليفون';
 
   @override
   String get forgotpass => 'نسيت كلمة المرور؟';
@@ -166,7 +169,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get reviewBooking => 'مراجعة الحجز';
 
   @override
-  String get enterContactPhoneNumber => 'أدخل رقم هاتف للتواصل';
+  String get enterContactPhoneNumber => 'أدخل رقم الهاتف';
 
   @override
   String get enterYourPassword => 'أدخل كلمة المرور الخاصة بك';
@@ -737,4 +740,24 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get myProduct => 'می پروڈکٹ';
+
+  @override
+  String get noProductsAddedYet => 'می پروڈکٹ اضافہ نہیں کیا جا سکتا';
+
+  @override
+  String get getStartedByAddingYourFirstProduct => 'ابدأ بإضافة منتجك الأول';
+
+  @override
+  String get passwordCreatedSuccessfullyLoginAgain =>
+      'تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو';
+
+  @override
+  String get forgotYourPassword => 'فائنڈ سرچ پروڈکٹ';
+
+  @override
+  String get weGotYouCovered =>
+      'لا تقلق، نحن هنا لمساعدتك. أدخل بريدك الإلكتروني المسجل لإعادة تعيين كلمة مرورك. سنرسل إليك رمز التحقق (OTP) عبر بريدك الإلكتروني للخطوات التالية.';
+
+  @override
+  String get getOTP => 'احصل على كلمة مرور لمرة واحدة';
 }

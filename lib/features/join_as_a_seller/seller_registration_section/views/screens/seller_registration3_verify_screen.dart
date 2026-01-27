@@ -174,7 +174,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                 },
                 height: height * 0.06,
                 width: width * .9,
-                text: "Next",
+                text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
               ),

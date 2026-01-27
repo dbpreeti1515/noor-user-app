@@ -62,7 +62,7 @@ class SellerProduct extends StatelessWidget {
             width: mq.width * .37,
           ),
           MyMontserratText(
-            text: 'No Products Added Yet',
+            text: L10n.tr.noProductsAddedYet,
             color: AppColor.greenText,
             fontSize: mq.width * .037,
             fontWeight: FontWeight.w700,
@@ -71,8 +71,7 @@ class SellerProduct extends StatelessWidget {
           Padding(
             padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
             child: MyMontserratText(
-              text:
-                  'Get started by adding your first product to your store and reach customers.',
+              text: L10n.tr.getStartedByAddingYourFirstProduct,
               color: AppColor.grey,
               fontSize: mq.width * .037,
               fontWeight: FontWeight.w500,

@@ -10,6 +10,7 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class BiddingScreen extends StatelessWidget {
@@ -17,54 +18,42 @@ class BiddingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
     final controller = Get.put(BiddingController());
-    var mq = MediaQuery.of(context).size;
 
     return Scaffold(
       appBar: SimpleAppbar(title: L10n.tr.bidding),
-
-      // floatingActionButton: ElevatedButton(
-      //   onPressed: () {
-      // final controller = Get.find<BiddingController>();
-      // controller.setBiddingAvailable();
-      //   },
-      //   child: MyMontserratText(
-      //     text: 'Bidd Test',
-      //     color: AppColor.black,
-      //     fontSize: 18,
-      //   ),
-      // ),
       body: Center(
         child: Obx(() {
           if (controller.isBiddingAvailable.value) {
             return SingleChildScrollView(
               child: Padding(
-                padding: EdgeInsets.all(mq.width * .04),
+                padding: EdgeInsets.all(sizer.w(17)),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const BidTimerWidget(),
-                    SizedBox(height: mq.height * .015),
+                    SizedBox(height: sizer.h(14)),
                     DeliveryCardWidget(),
-                    SizedBox(height: mq.height * .015),
+                    SizedBox(height: sizer.h(14)),
                     SizedBox(
-                      width: mq.width * .9,
+                      width: sizer.w(387),
                       child: Card(
                         child: Padding(
-                          padding: EdgeInsets.all(mq.width * .015),
+                          padding: EdgeInsets.all(sizer.w(6)),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisAlignment: MainAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              SizedBox(height: mq.height * .01),
+                              SizedBox(height: sizer.h(9)),
                               MyMontserratText(
                                 text: L10n.tr.driverBids,
                                 color: AppColor.black,
-                                fontSize: mq.width * .032,
+                                fontSize: sizer.w(14),
                                 fontWeight: FontWeight.w600,
                               ),
-                              SizedBox(height: mq.height * .01),
+                              SizedBox(height: sizer.h(9)),
                               ListView.builder(
                                 shrinkWrap: true,
                                 physics: NeverScrollableScrollPhysics(),
@@ -97,12 +86,12 @@ class BiddingScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 SvgPicture.asset(AppSvg.emptyBidding),
-                SizedBox(height: mq.height * .02),
+                SizedBox(height: sizer.h(19)),
                 MyMontserratText(
                   text: L10n.tr.emptyBidding,
                   maxLines: 2,
                   color: AppColor.textBlackColor,
-                  fontSize: mq.width * .04,
+                  fontSize: sizer.w(17),
                   fontWeight: FontWeight.normal,
                   textAlign: TextAlign.center,
                 ),

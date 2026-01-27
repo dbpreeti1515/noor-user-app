@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class StatusContainer extends StatelessWidget {
   final String? title;
@@ -18,20 +19,20 @@ class StatusContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Container(
       padding: EdgeInsets.symmetric(
-        horizontal: mq.width * .035,
-        vertical: mq.width * .012,
+        horizontal: sizer.w(15),
+        vertical: sizer.w(5),
       ),
       decoration: BoxDecoration(
         color: containerColor,
-        borderRadius: BorderRadius.circular(radius ?? mq.width * .02),
+        borderRadius: BorderRadius.circular(radius ?? sizer.w(9)),
       ),
       child: MyMontserratText(
         text: title.toString(),
         color: textColor,
-        fontSize: fontSize ?? mq.width * .028,
+        fontSize: fontSize ?? sizer.w(12),
         fontWeight: FontWeight.w600,
       ),
     );

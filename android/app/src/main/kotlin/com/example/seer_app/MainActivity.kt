@@ -1,4 +1,4 @@
-package com.example.seer_app
+package com.app.asri_app
 
 import io.flutter.embedding.android.FlutterActivity
 

@@ -9,6 +9,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/vi
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class MarketProductDetail extends StatelessWidget {
@@ -16,21 +17,18 @@ class MarketProductDetail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     final controller = Get.put(MarketProductDetailController());
 
     return Scaffold(
       bottomNavigationBar: Container(
         alignment: Alignment.center,
-        height: mq.height * .08,
+        height: sizer.h(75),
         decoration: BoxDecoration(
-          border: Border.all(
-            width: mq.width * .0005,
-            color: AppColor.borderColor,
-          ),
+          border: Border.all(width: 0.5, color: AppColor.borderColor),
           borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(mq.width * .05),
-            topRight: Radius.circular(mq.width * .05),
+            topLeft: Radius.circular(sizer.w(21)),
+            topRight: Radius.circular(sizer.w(21)),
           ),
         ),
 
@@ -43,14 +41,14 @@ class MarketProductDetail extends StatelessWidget {
               children: [
                 MyMontserratText(
                   text: 'Total Price',
-                  fontSize: mq.width * .037,
+                  fontSize: sizer.w(16),
                   maxLines: 1,
                   color: AppColor.dateGrey,
                   fontWeight: FontWeight.w600,
                 ),
                 MyMontserratText(
                   text: '\$120.00',
-                  fontSize: mq.width * .046,
+                  fontSize: sizer.w(20),
                   maxLines: 1,
                   color: AppColor.textColor,
                   fontWeight: FontWeight.w600,
@@ -59,8 +57,8 @@ class MarketProductDetail extends StatelessWidget {
             ),
             ReusableButton(
               onTap: () {},
-              height: mq.width * .12,
-              width: mq.width * .56,
+              height: sizer.w(51),
+              width: sizer.w(241),
               text: L10n.tr.buyNow,
               backgroundColor: AppColor.greenText,
               textColor: AppColor.white,
@@ -70,15 +68,15 @@ class MarketProductDetail extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: mq.width * .1),
+              SizedBox(height: sizer.w(43)),
               Stack(
                 children: [
                   SizedBox(
-                    height: mq.width * .99,
+                    height: sizer.w(426),
                     child: PageView.builder(
                       controller: controller.pageController,
                       onPageChanged: controller.onPageChanged,
@@ -95,15 +93,15 @@ class MarketProductDetail extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    left: mq.height * .01,
+                    left: sizer.h(9),
                     child: SafeArea(
                       child: GestureDetector(
                         onTap: () => context.pop(),
                         child: CircleAvatar(
                           child: SvgPicture.asset(
                             AppSvg.arrowBackContainer,
-                            height: mq.width * .4,
-                            width: mq.width * .4,
+                            height: sizer.w(172),
+                            width: sizer.w(172),
                           ),
                         ),
                       ),
@@ -111,31 +109,31 @@ class MarketProductDetail extends StatelessWidget {
                   ),
                 ],
               ),
-              SizedBox(height: mq.height * .02),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: 'Bosch F002G40087 Type UR4AC Spark Plug',
-                fontSize: mq.width * .032,
+                fontSize: sizer.w(14),
                 maxLines: 1,
                 color: AppColor.greenText,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: mq.height * .005),
+              SizedBox(height: sizer.h(5)),
               MyMontserratText(
                 text:
                     'High heat conductivity with ground electrode made from nickel alloy and large copper core',
-                fontSize: mq.width * .032,
+                fontSize: sizer.w(14),
                 maxLines: 2,
                 color: AppColor.textColor,
                 fontWeight: FontWeight.w400,
               ),
-              SizedBox(height: mq.height * .02),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: L10n.tr.seller,
-                fontSize: mq.width * .037,
+                fontSize: sizer.w(16),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: mq.height * .02),
+              SizedBox(height: sizer.h(18)),
 
               SellerCard(
                 imageUrl:
@@ -143,14 +141,14 @@ class MarketProductDetail extends StatelessWidget {
                 name: 'Jane Cooper',
                 subtitle: 'Global Bazaar Emporium',
               ),
-              SizedBox(height: mq.height * .02),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: L10n.tr.aboutThisItem,
-                fontSize: mq.width * .037,
+                fontSize: sizer.w(16),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: mq.height * .02),
+              SizedBox(height: sizer.h(18)),
               KeyPoints(
                 keyPoint:
                     'High heat conductivity with ground electrode made from nickel alloy and large copper core: For a smoother engine operation and a steady acceleration',
@@ -159,67 +157,67 @@ class MarketProductDetail extends StatelessWidget {
                 keyPoint:
                     'High heat conductivity with ground electrode made from nickel alloy and large copper core: For a smoother engine operation and a steady acceleration',
               ),
-              SizedBox(height: mq.height * .02),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: L10n.tr.productDetail,
-                fontSize: mq.width * .037,
+                fontSize: sizer.w(16),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: mq.height * .005),
+              SizedBox(height: sizer.h(5)),
               Row(
                 children: [
                   MyMontserratText(
                     text: L10n.tr.brand,
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
                   ),
                   MyMontserratText(
                     text: 'Bosch',
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.textGreyColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ],
               ),
-              SizedBox(height: mq.height * .005),
+              SizedBox(height: sizer.h(5)),
 
               Row(
                 children: [
                   MyMontserratText(
                     text: L10n.tr.coreMaterial,
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
                   ),
                   MyMontserratText(
                     text: 'Nickel',
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.textGreyColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ],
               ),
-              SizedBox(height: mq.height * .005),
+              SizedBox(height: sizer.h(5)),
 
               Row(
                 children: [
                   MyMontserratText(
                     text: L10n.tr.vehicleSeviceType,
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
                   ),
                   MyMontserratText(
                     text: 'Motorcycle',
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.textGreyColor,
                     fontWeight: FontWeight.w600,
                   ),
                 ],
               ),
-              SizedBox(height: mq.height * .1),
+              SizedBox(height: sizer.h(93)),
             ],
           ),
         ),

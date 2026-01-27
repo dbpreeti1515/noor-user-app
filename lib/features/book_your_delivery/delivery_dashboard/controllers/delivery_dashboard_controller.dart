@@ -1,10 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 
 class DeliveryDashboardController extends GetxController {
-  //------------------------------ Text Controllers ----------------
-  final nameController = TextEditingController();
-  final phoneController = TextEditingController();
+  // ----------------------------- TextField Controllers ----------------
+  final senderNameController = TextEditingController();
+  final senderPhoneController = TextEditingController();
+  final pickupDateController = DateInputController();
+  final pickupTimeController = TextEditingController();
+  final pickupLocationController = TextEditingController();
+
+  final orderTypeController = TextEditingController();
+  final weightController = TextEditingController();
+  final lengthController = TextEditingController();
+  final widthController = TextEditingController();
+  final heightController = TextEditingController();
+  final descriptionController = TextEditingController();
 
   //------------------------------ Vehicle Selections ----------------
   /// Selected index from main vehicle list (horizontal)
@@ -13,23 +24,33 @@ class DeliveryDashboardController extends GetxController {
   /// Selected sub-category vehicle from bottom sheet
   var selectedSubVehicleIndex = (-1).obs;
 
+  /// Whether the user has confirmed their vehicle selection
+  var isVehicleConfirmed = false.obs;
+
   //------------------------------ Drop-Off Fields ----------------
   final dropOffList = <int>[].obs;
 
-  //------------------------------ Lifecycle ----------------
-  @override
-  void dispose() {
-    nameController.dispose();
-    phoneController.dispose();
-    super.dispose();
-  }
-
   //------------------------------ Helper Functions ----------------
 
-  /// Clear both selections (if needed)
-  void clearSelections() {
+  /// Select a main vehicle category and reset sub-vehicle selection
+  void selectMainVehicle(int index) {
+    selectedMainVehicleIndex.value = index;
+    selectedSubVehicleIndex.value = -1;
+    isVehicleConfirmed.value = false;
+  }
+
+  /// Confirm the selection
+  void confirmVehicle() {
+    if (selectedSubVehicleIndex.value != -1) {
+      isVehicleConfirmed.value = true;
+    }
+  }
+
+  /// Reset selection to allow changing vehicle
+  void changeVehicle() {
     selectedMainVehicleIndex.value = -1;
     selectedSubVehicleIndex.value = -1;
+    isVehicleConfirmed.value = false;
   }
 
   /// Add drop-off field (if empty)
@@ -43,44 +64,35 @@ class DeliveryDashboardController extends GetxController {
   void removeDropOff(int index) {
     dropOffList.remove(index);
   }
+
+  /// Clear all form controllers
+  void clearControllers() {
+    senderNameController.clear();
+    senderPhoneController.clear();
+    pickupDateController.textEditingController.clear();
+    pickupTimeController.clear();
+    pickupLocationController.clear();
+    orderTypeController.clear();
+    weightController.clear();
+    lengthController.clear();
+    widthController.clear();
+    heightController.clear();
+    descriptionController.clear();
+  }
+
+  @override
+  void onClose() {
+    senderNameController.dispose();
+    senderPhoneController.dispose();
+    pickupDateController.dispose();
+    pickupTimeController.dispose();
+    pickupLocationController.dispose();
+    orderTypeController.dispose();
+    weightController.dispose();
+    lengthController.dispose();
+    widthController.dispose();
+    heightController.dispose();
+    descriptionController.dispose();
+    super.onClose();
+  }
 }
-
-// import 'package:flutter/material.dart';
-// import 'package:get/get.dart';
-
-// class DeliveryDashboardController extends GetxController {
-//   @override
-//   void dispose() {
-//     nameController.dispose();
-//     phoneController.dispose();
-//     super.dispose();
-//   }
-
-//   //------------------------------controller----------------
-//   final nameController = TextEditingController();
-//   final phoneController = TextEditingController();
-
-//   //--------------------------var /list selection----------
-//   var selectedVehicleIndex = (-1).obs;
-//   final dropOffList = <int>[].obs;
-
-//   //---------------------------helper function----------------
-
-//   // void selectVehicle(int index) {
-//   //   selectedVehicleIndex.value = index;
-//   // }
-
-//   void clearSelection() {
-//     selectedVehicleIndex.value = -1;
-//   }
-
-//   void addDropOff() {
-//     if (dropOffList.isEmpty) {
-//       dropOffList.add(1);
-//     }
-//   }
-
-//   void removeDropOff(int index) {
-//     dropOffList.remove(index);
-//   }
-// }

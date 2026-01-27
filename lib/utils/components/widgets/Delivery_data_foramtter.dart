@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class DeliveryDataForamtter extends StatelessWidget {
   final String? name;
@@ -25,7 +26,7 @@ class DeliveryDataForamtter extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -36,26 +37,26 @@ class DeliveryDataForamtter extends StatelessWidget {
               text: nameTitle ?? '',
               color: AppColor.textColor,
               fontWeight: FontWeight.w500,
-              fontSize: mq.width * .033,
+              fontSize: sizer.w(14),
             ),
             MyMontserratText(
               text: name ?? '',
               color: AppColor.textGrey,
               fontWeight: FontWeight.normal,
-              fontSize: mq.width * .027,
+              fontSize: sizer.w(12),
             ),
-            SizedBox(height: mq.height * .01),
+            SizedBox(height: sizer.h(9)),
             MyMontserratText(
               text: dateTitle ?? '',
               color: AppColor.textColor,
               fontWeight: FontWeight.w500,
-              fontSize: mq.width * .033,
+              fontSize: sizer.w(14),
             ),
             MyMontserratText(
               text: date ?? '',
               color: AppColor.textGrey,
               fontWeight: FontWeight.normal,
-              fontSize: mq.width * .027,
+              fontSize: sizer.w(12),
             ),
           ],
         ),
@@ -66,26 +67,26 @@ class DeliveryDataForamtter extends StatelessWidget {
               text: phoneTitle ?? '',
               color: AppColor.textColor,
               fontWeight: FontWeight.w500,
-              fontSize: mq.width * .033,
+              fontSize: sizer.w(14),
             ),
             MyMontserratText(
               text: phoneNumber ?? '',
               color: AppColor.textGrey,
               fontWeight: FontWeight.normal,
-              fontSize: mq.width * .027,
+              fontSize: sizer.w(12),
             ),
-            SizedBox(height: mq.height * .01),
+            SizedBox(height: sizer.h(9)),
             MyMontserratText(
               text: timeTitle ?? '',
               color: AppColor.textColor,
               fontWeight: FontWeight.w500,
-              fontSize: mq.width * .033,
+              fontSize: sizer.w(14),
             ),
             MyMontserratText(
               text: time ?? '',
               color: AppColor.textGrey,
               fontWeight: FontWeight.normal,
-              fontSize: mq.width * .027,
+              fontSize: sizer.w(12),
             ),
           ],
         ),

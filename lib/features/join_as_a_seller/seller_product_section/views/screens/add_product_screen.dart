@@ -10,6 +10,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class AddProductScreen extends StatelessWidget {
@@ -22,7 +23,7 @@ class AddProductScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(AddProductScreenController());
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.addProduct,
@@ -30,13 +31,13 @@ class AddProductScreen extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(mq.width * .05),
+          padding: EdgeInsets.all(sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               CustomTextField(
                 controller: controller.productNameController,
-                borderRadius: mq.width * .025,
+                borderRadius: sizer.w(11),
                 hintText: L10n.tr.enterProductName,
                 labalFontWeight: FontWeight.w500,
                 labalText: L10n.tr.productName,
@@ -49,49 +50,47 @@ class AddProductScreen extends StatelessWidget {
                 labalFontWeight: FontWeight.w500,
                 labalText: L10n.tr.description,
                 maxLines: 4,
-                borderRadius: mq.width * .025,
+                borderRadius: sizer.w(11),
               ),
-              SizedBox(height: mq.width * .025),
+              SizedBox(height: sizer.w(11)),
               CustomExpandedDropdown(
                 title: L10n.tr.category,
                 controller: dropdownController,
-                buttonWidth: mq.width * .9,
-                buttonHeight: mq.height * .06,
+                buttonWidth: sizer.w(387),
+                buttonHeight: sizer.h(56),
                 listOfItems: controller.categoryOptions,
               ),
-              SizedBox(height: mq.width * .025),
+              SizedBox(height: sizer.w(11)),
               CustomTextField(
                 controller: controller.priceController,
                 hintText: L10n.tr.enterProductPrice,
                 labalFontWeight: FontWeight.w500,
                 labalText: L10n.tr.price,
-                borderRadius: mq.width * .025,
+                borderRadius: sizer.w(11),
                 keyboardType: TextInputType.number,
               ),
-              SizedBox(height: mq.width * .025),
+              SizedBox(height: sizer.w(11)),
               MyMontserratText(
                 text: L10n.tr.productImages,
                 color: AppColor.shelterBlack,
-                fontSize: mq.width * .046,
+                fontSize: sizer.w(20),
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: mq.width * .025),
+              SizedBox(height: sizer.w(11)),
               Obx(
                 () =>
                     controller.images.isEmpty
                         ? GestureDetector(
                           onTap: controller.pickImage,
                           child: Container(
-                            width: mq.width * 0.23,
-                            height: mq.width * 0.23,
+                            width: sizer.w(99),
+                            height: sizer.w(99),
                             decoration: BoxDecoration(
                               color: AppColor.white,
                               border: Border.all(
                                 color: AppColor.textfieldColor,
                               ),
-                              borderRadius: BorderRadius.circular(
-                                mq.width * .04,
-                              ),
+                              borderRadius: BorderRadius.circular(sizer.w(17)),
                             ),
                             child: SvgPicture.asset(
                               AppSvg.addIcon,
@@ -108,18 +107,18 @@ class AddProductScreen extends StatelessWidget {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(
-                                    mq.width * .04,
+                                    sizer.w(17),
                                   ),
                                   child: Image.file(
                                     controller.images[index],
-                                    width: mq.width * 0.25,
-                                    height: mq.width * 0.25,
+                                    width: sizer.w(107),
+                                    height: sizer.w(107),
                                     fit: BoxFit.cover,
                                   ),
                                 ),
                                 Positioned(
-                                  top: mq.width * .001,
-                                  right: mq.width * .001,
+                                  top: sizer.w(1),
+                                  right: sizer.w(1),
                                   child: GestureDetector(
                                     onTap: () => controller.removeImage(index),
                                     child: Container(
@@ -132,7 +131,7 @@ class AddProductScreen extends StatelessWidget {
                                       padding: const EdgeInsets.all(4),
                                       child: Icon(
                                         Icons.close,
-                                        size: mq.width * .05,
+                                        size: sizer.w(21),
                                         color: AppColor.white,
                                       ),
                                     ),
@@ -144,8 +143,8 @@ class AddProductScreen extends StatelessWidget {
                             GestureDetector(
                               onTap: controller.pickImage,
                               child: Container(
-                                width: mq.width * 0.25,
-                                height: mq.width * 0.25,
+                                width: sizer.w(107),
+                                height: sizer.w(107),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   border: Border.all(
@@ -162,7 +161,7 @@ class AddProductScreen extends StatelessWidget {
                           ),
                         ),
               ),
-              SizedBox(height: mq.width * .08),
+              SizedBox(height: sizer.w(34)),
 
               ReusableButton(
                 onTap: () {
@@ -177,12 +176,12 @@ class AddProductScreen extends StatelessWidget {
                   controller.productNameController.clear();
                   context.pop(productData);
                 },
-                height: mq.width * .11,
-                width: mq.width * .9,
+                height: sizer.w(47),
+                width: sizer.w(387),
                 text: L10n.tr.save,
                 backgroundColor: AppColor.greenText,
                 textColor: AppColor.white,
-                borderRadius: mq.width * .025,
+                borderRadius: sizer.w(11),
               ),
             ],
           ),

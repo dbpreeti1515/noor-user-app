@@ -85,14 +85,14 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: labalSize ?? sizer.w(16),
+              fontSize: labalSize ?? sizer.w(14),
               fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
         SizedBox(height: labalheight ?? sizer.h(8)),
         SizedBox(
-          height: height,
+          // height: height ?? sizer.h(56),
           child: TextFormField(
             readOnly: readOnly ?? false,
             onTap: onTap,
@@ -146,8 +146,7 @@ class CustomTextField extends StatelessWidget {
               hintText: hintText,
               hintStyle: GoogleFonts.montserrat(
                 color: hintTextColor ?? AppColor.textGreyColor,
-
-                fontSize: hintSize ?? sizer.w(16),
+                fontSize: hintSize ?? sizer.w(14),
                 fontWeight: hintWeight ?? FontWeight.w500,
               ),
               contentPadding: EdgeInsets.symmetric(
@@ -232,57 +231,56 @@ class PickupDetailCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
 
     return GestureDetector(
       onTap: onTap,
       child: Stack(
         children: [
           Container(
-            margin: EdgeInsets.only(top: height * 0.010), // Space for label
-            padding: EdgeInsets.all(width * 0.020),
+            margin: EdgeInsets.only(top: sizer.h(9)), // Space for label
+            padding: EdgeInsets.all(sizer.w(9)),
             decoration: BoxDecoration(
               color: AppColor.white,
               border: Border.all(color: AppColor.textfieldColor, width: 1.2),
-              borderRadius: BorderRadius.circular(width * 0.02),
+              borderRadius: BorderRadius.circular(sizer.w(9)),
             ),
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Padding(
-                  padding: EdgeInsets.all(width * .02),
+                  padding: EdgeInsets.all(sizer.w(9)),
                   child: SvgPicture.asset(
                     AppSvg.shipping,
-                    width: width * 0.05,
-                    height: width * 0.05,
+                    width: sizer.w(21),
+                    height: sizer.w(21),
                   ),
                 ),
-                SizedBox(width: width * 0.035),
+                SizedBox(width: sizer.w(15)),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: height * 0.005),
+                      SizedBox(height: sizer.h(5)),
                       if (pickupDetails != null) ...[
                         MyMontserratText(
                           text:
                               '${pickupDetails!.name} • ${pickupDetails!.phone}',
-                          fontSize: width * 0.030,
+                          fontSize: sizer.w(13),
                           fontWeight: FontWeight.w600,
                           color: AppColor.textBlackColor,
                         ),
-                        SizedBox(height: height * .008),
+                        SizedBox(height: sizer.h(7)),
                         MyMontserratText(
                           text: pickupDetails!.address,
-                          fontSize: width * 0.028,
+                          fontSize: sizer.w(12),
                           color: AppColor.textGreyColor,
                           fontWeight: FontWeight.w500,
                         ),
                       ] else ...[
                         MyMontserratText(
                           text: 'Enter Details',
-                          fontSize: width * 0.038,
+                          fontSize: sizer.w(16),
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                         ),
@@ -293,8 +291,8 @@ class PickupDetailCard extends StatelessWidget {
                 if (showRemoveIcon)
                   Padding(
                     padding: EdgeInsets.symmetric(
-                      horizontal: width * .02,
-                      vertical: height * .01,
+                      horizontal: sizer.w(9),
+                      vertical: sizer.h(9),
                     ),
                     child: GestureDetector(
                       onTap: onRemove,
@@ -304,8 +302,8 @@ class PickupDetailCard extends StatelessWidget {
                           AppColor.textGreyColor,
                           BlendMode.srcIn,
                         ),
-                        width: width * 0.05,
-                        height: width * 0.05,
+                        width: sizer.w(21),
+                        height: sizer.w(21),
                       ),
                     ),
                   ),
@@ -314,14 +312,14 @@ class PickupDetailCard extends StatelessWidget {
           ),
           // Label
           Positioned(
-            left: width * 0.04,
+            left: sizer.w(17),
             top: 0,
             child: Container(
               color: AppColor.white,
               padding: EdgeInsets.symmetric(horizontal: 6),
               child: MyMontserratText(
                 text: label,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(15),
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),

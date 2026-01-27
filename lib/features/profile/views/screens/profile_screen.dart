@@ -30,14 +30,14 @@ class ProfileScreen extends StatelessWidget {
           children: [
             Container(
               padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(20),
-                vertical: sizer.w(15),
+                horizontal: sizer.w(21),
+                vertical: sizer.h(14),
               ),
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(sizer.w(20)),
-                  bottomRight: Radius.circular(sizer.w(20)),
+                  bottomLeft: Radius.circular(sizer.w(21)),
+                  bottomRight: Radius.circular(sizer.w(21)),
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -55,7 +55,7 @@ class ProfileScreen extends StatelessWidget {
                     radius: sizer.w(28),
                     backgroundImage: AssetImage(AppImages.profileDummy),
                   ),
-                  SizedBox(width: sizer.w(24)),
+                  SizedBox(width: sizer.w(26)),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +69,7 @@ class ProfileScreen extends StatelessWidget {
                               fontWeight: FontWeight.w600,
                               color: AppColor.textColor,
                             ),
-                            SizedBox(width: sizer.w(24)),
+                            SizedBox(width: sizer.w(21)),
                             GestureDetector(
                               onTap: () {
                                 context.pushNamed(RouteConstants.myProfile);
@@ -78,24 +78,24 @@ class ProfileScreen extends StatelessWidget {
                                 decorationColor: AppColor.primaryColor2,
                                 textDecoration: TextDecoration.underline,
                                 text: L10n.tr.editProfile,
-                                fontSize: sizer.w(14),
+                                fontSize: sizer.w(15),
                                 fontWeight: FontWeight.w500,
                                 color: AppColor.primaryColor2,
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: sizer.w(5)),
+                        SizedBox(height: sizer.h(5)),
                         MyMontserratText(
                           text: 'abdullahnoor@gmail.com',
-                          fontSize: sizer.w(16),
+                          fontSize: sizer.w(17),
                           fontWeight: FontWeight.w500,
                           color: AppColor.textGreyColor,
                         ),
-                        SizedBox(height: sizer.w(5)),
+                        SizedBox(height: sizer.h(5)),
                         MyMontserratText(
                           text: '9991239992',
-                          fontSize: sizer.w(16),
+                          fontSize: sizer.w(17),
                           fontWeight: FontWeight.w500,
                           color: AppColor.black,
                         ),

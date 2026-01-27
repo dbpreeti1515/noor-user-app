@@ -8,6 +8,7 @@ import 'package:seer_app/features/onboardign/controller/onboarding_controller.da
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 // ignore: must_be_immutable
@@ -17,11 +18,10 @@ class OnboardingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
-      SystemUiOverlayStyle(
+      const SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
@@ -31,8 +31,8 @@ class OnboardingScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.05,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(46),
         ),
         child: Obx(
           () => Column(
@@ -48,9 +48,7 @@ class OnboardingScreen extends StatelessWidget {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Padding(
-                          padding: EdgeInsets.symmetric(
-                            vertical: height * 0.01,
-                          ),
+                          padding: EdgeInsets.symmetric(vertical: sizer.h(9)),
                           child: SvgPicture.asset(
                             controller.svgList[index],
                             fit: BoxFit.cover,
@@ -107,45 +105,44 @@ class OnboardingInfo extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     final controller = Get.find<OnbaordingController>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: width * 0.8,
+          width: sizer.w(344),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyMontserratText(
                 textAlign: TextAlign.start,
                 text: title,
-                fontSize: width * 0.065,
+                fontSize: sizer.w(28),
                 fontWeight: FontWeight.w500,
                 color: AppColor.textBlackColor,
               ),
               MyMontserratText(
                 text: title2,
-                fontSize: width * 0.06,
+                fontSize: sizer.w(26),
                 fontWeight: FontWeight.w700,
                 color: AppColor.textBlackColor,
               ),
             ],
           ),
         ),
-        SizedBox(height: height * 0.02),
+        SizedBox(height: sizer.h(18)),
         Text(
           description,
           textAlign: TextAlign.start,
           style: GoogleFonts.montserrat(
-            fontSize: width * 0.04,
+            fontSize: sizer.w(17),
             fontWeight: FontWeight.w500,
             color: AppColor.textGreyColor,
           ),
         ),
-        SizedBox(height: height * 0.05),
+        SizedBox(height: sizer.h(46)),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
@@ -154,11 +151,11 @@ class OnboardingInfo extends StatelessWidget {
               count: pageCount,
               onDotClicked: onDotClicked,
               effect: ExpandingDotsEffect(
-                dotHeight: height * 0.012,
-                dotWidth: width * 0.035,
+                dotHeight: sizer.h(11),
+                dotWidth: sizer.w(15),
                 dotColor: AppColor.primaryColor2.withAlpha((0.5 * 255).round()),
                 activeDotColor: AppColor.primaryColor2,
-                spacing: width * 0.02,
+                spacing: sizer.w(9),
               ),
             ),
             Obx(() {
@@ -168,8 +165,8 @@ class OnboardingInfo extends StatelessWidget {
                 onTap: () {
                   controller.nextPage(context);
                 },
-                height: width * 0.11,
-                width: width * 0.34,
+                height: sizer.w(47),
+                width: sizer.w(146),
                 text: isLastPage ? L10n.tr.getStart : L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
@@ -178,7 +175,7 @@ class OnboardingInfo extends StatelessWidget {
             }),
           ],
         ),
-        SizedBox(height: height * 0.05),
+        SizedBox(height: sizer.h(46)),
       ],
     );
   }

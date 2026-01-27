@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/utils/components/tabbar/tab_bar_controller.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CustomTabBar extends StatelessWidget {
   final controller = Get.put(TabBarController());
@@ -12,7 +13,7 @@ class CustomTabBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Column(
       children: [
         TabBar(
@@ -22,11 +23,11 @@ class CustomTabBar extends StatelessWidget {
           labelColor: AppColor.textBlackColor,
           unselectedLabelColor: AppColor.textColor,
           labelStyle: TextStyle(
-            fontSize: mq.width * .04,
+            fontSize: sizer.w(17),
             fontWeight: FontWeight.w500,
           ),
           unselectedLabelStyle: TextStyle(
-            fontSize: mq.width * .04,
+            fontSize: sizer.w(17),
             fontWeight: FontWeight.w500,
           ),
           indicatorWeight: 1,

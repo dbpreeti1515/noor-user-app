@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.seer_app"
+    namespace = "com.app.asri_app"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -20,7 +20,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.seer_app"
+        applicationId = "com.app.asri_app"
         minSdk = 24
         targetSdk = 35
         versionCode = flutter.versionCode

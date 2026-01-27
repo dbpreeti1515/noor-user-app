@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class ProfileWithRating extends StatelessWidget {
   final String? imageUrl;
@@ -9,15 +10,15 @@ class ProfileWithRating extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return SizedBox(
-      width: mq.width * 0.18,
-      height: mq.width * 0.18,
+      width: sizer.w(77),
+      height: sizer.w(77),
       child: Stack(
         children: [
           Container(
             alignment: Alignment.center,
-            height: mq.width * 0.15,
+            height: sizer.w(65),
             decoration: BoxDecoration(shape: BoxShape.circle),
             clipBehavior: Clip.antiAlias,
             child:
@@ -25,16 +26,16 @@ class ProfileWithRating extends StatelessWidget {
                     ? Image.network(
                       imageUrl.toString(),
                       fit: BoxFit.cover,
-                      height: mq.width * 0.15,
+                      height: sizer.w(65),
                     )
                     : Icon(Icons.person),
           ),
           Positioned(
-            bottom: mq.width * .0001,
-            right: mq.width * .028,
+            bottom: sizer.w(0.04),
+            right: sizer.w(12),
             child: Container(
-              height: mq.height * .03,
-              width: mq.width * .12,
+              height: sizer.h(28),
+              width: sizer.w(52),
               decoration: BoxDecoration(
                 color: AppColor.bgColor,
                 borderRadius: BorderRadius.circular(15),
@@ -45,14 +46,14 @@ class ProfileWithRating extends StatelessWidget {
                 children: [
                   MyMontserratText(
                     text: rating ?? '',
-                    fontSize: mq.width * .028,
+                    fontSize: sizer.w(12),
                     color: AppColor.textGreyColor3,
                     fontWeight: FontWeight.w600,
                   ),
                   Icon(
                     Icons.star,
                     color: AppColor.texthighlight,
-                    size: mq.width * .05,
+                    size: sizer.w(21),
                   ),
                 ],
               ),

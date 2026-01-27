@@ -5,6 +5,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/controller
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class OrderCard extends StatelessWidget {
@@ -33,14 +34,14 @@ class OrderCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     var controller = ReviewBookingScreenController(statusValue: statusValue);
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(vertical: mq.width * .02),
+        padding: EdgeInsets.symmetric(vertical: sizer.w(9)),
         child: SizedBox(
-          width: mq.width * .90,
+          width: sizer.w(387),
           child: Card(
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
@@ -50,21 +51,21 @@ class OrderCard extends StatelessWidget {
               children: [
                 Padding(
                   padding: EdgeInsets.only(
-                    top: mq.width * .05,
-                    left: mq.width * .05,
-                    right: mq.width * .05,
+                    top: sizer.w(21),
+                    left: sizer.w(21),
+                    right: sizer.w(21),
                   ),
                   child: SizedBox(
-                    height: mq.width * .48,
+                    height: sizer.w(206),
                     child: Column(
                       children: [
                         Row(
                           children: [
                             SvgPicture.asset(
                               AppSvg.orderIcon,
-                              height: mq.width * .115,
+                              height: sizer.w(49),
                             ),
-                            SizedBox(width: mq.width * .04),
+                            SizedBox(width: sizer.w(17)),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -72,14 +73,14 @@ class OrderCard extends StatelessWidget {
                                   text: 'Order',
                                   color: AppColor.textGreyColor,
                                   fontWeight: FontWeight.w500,
-                                  fontSize: mq.width * .028,
+                                  fontSize: sizer.w(12),
                                 ),
-                                SizedBox(height: mq.height * .005),
+                                SizedBox(height: sizer.h(5)),
                                 MyMontserratText(
                                   text: orderId,
                                   color: AppColor.textfieldColor,
                                   fontWeight: FontWeight.w600,
-                                  fontSize: mq.width * .028,
+                                  fontSize: sizer.w(12),
                                 ),
                               ],
                             ),
@@ -94,7 +95,7 @@ class OrderCard extends StatelessWidget {
                           ],
                         ),
 
-                        SizedBox(height: mq.height * .02),
+                        SizedBox(height: sizer.h(19)),
 
                         // Pickup Section
                         Row(
@@ -102,39 +103,41 @@ class OrderCard extends StatelessWidget {
                           children: [
                             SvgPicture.asset(
                               AppSvg.pickUp,
-                              height: mq.width * .11,
+                              height: sizer.w(47),
                             ),
-                            SizedBox(width: mq.width * .02),
+                            SizedBox(width: sizer.w(9)),
                             Expanded(
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.start,
-                                spacing: mq.width * .003,
+                                // Use a fixed gap or sizedbox between items if spacing is not supported in the flutter version
                                 children: [
                                   MyMontserratText(
                                     text: 'Pick-Up',
-                                    fontSize: mq.width * .032,
+                                    fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w600,
                                     color: AppColor.greenText2,
                                   ),
+                                  SizedBox(height: sizer.w(1)),
                                   MyMontserratText(
                                     text: pickupAddress,
-                                    fontSize: mq.width * .032,
+                                    fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w500,
                                     color: AppColor.textBlackColor,
                                     maxLines: 1,
                                   ),
+                                  SizedBox(height: sizer.w(1)),
                                   Row(
                                     children: [
                                       MyMontserratText(
                                         text: "$pickupName  • ",
-                                        fontSize: mq.width * .028,
+                                        fontSize: sizer.w(12),
                                         fontWeight: FontWeight.w500,
                                         color: AppColor.textColor,
                                         maxLines: 1,
                                       ),
                                       MyMontserratText(
                                         text: pickupPhone,
-                                        fontSize: mq.width * .028,
+                                        fontSize: sizer.w(12),
                                         fontWeight: FontWeight.w500,
                                         color: AppColor.borderColor,
                                         maxLines: 1,
@@ -147,7 +150,7 @@ class OrderCard extends StatelessWidget {
                           ],
                         ),
 
-                        SizedBox(height: mq.height * .01),
+                        SizedBox(height: sizer.h(9)),
 
                         // Drop-Off Section
                         Row(
@@ -155,41 +158,42 @@ class OrderCard extends StatelessWidget {
                           children: [
                             SvgPicture.asset(
                               AppSvg.dropOff,
-                              height: mq.width * .11,
+                              height: sizer.w(47),
                             ),
-                            SizedBox(width: mq.width * .02),
+                            SizedBox(width: sizer.w(9)),
                             Expanded(
                               child: Column(
-                                spacing: mq.width * .003,
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   MyMontserratText(
                                     text: 'Drop-Off',
-                                    fontSize: mq.width * .032,
+                                    fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w600,
                                     color: AppColor.texthighlight.withAlpha(
                                       (.6 * 255).round(),
                                     ),
                                   ),
+                                  SizedBox(height: sizer.w(1)),
                                   MyMontserratText(
                                     text: dropOffAddress,
-                                    fontSize: mq.width * .032,
+                                    fontSize: sizer.w(14),
                                     fontWeight: FontWeight.w500,
                                     color: AppColor.textBlackColor,
                                     maxLines: 1,
                                   ),
+                                  SizedBox(height: sizer.w(1)),
                                   Row(
                                     children: [
                                       MyMontserratText(
                                         text: "$dropOffName  • ",
-                                        fontSize: mq.width * .027,
+                                        fontSize: sizer.w(12),
                                         fontWeight: FontWeight.w500,
                                         color: AppColor.textColor,
                                         maxLines: 1,
                                       ),
                                       MyMontserratText(
                                         text: dropOffPhone,
-                                        fontSize: mq.width * .027,
+                                        fontSize: sizer.w(12),
                                         fontWeight: FontWeight.w500,
                                         color: AppColor.borderColor,
                                         maxLines: 1,
@@ -205,9 +209,9 @@ class OrderCard extends StatelessWidget {
                     ),
                   ),
                 ),
-                SizedBox(height: mq.height * .01),
+                SizedBox(height: sizer.h(9)),
                 Container(
-                  height: mq.height * .055,
+                  height: sizer.h(51),
                   width: double.infinity,
                   decoration: BoxDecoration(
                     color: AppColor.primaryColor2.withAlpha((.9 * 255).round()),
@@ -220,10 +224,10 @@ class OrderCard extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SvgPicture.asset(AppSvg.trackIcon),
-                      SizedBox(width: mq.width * .015),
+                      SizedBox(width: sizer.w(6)),
                       MyMontserratText(
                         text: 'Track',
-                        fontSize: mq.width * .038,
+                        fontSize: sizer.w(16),
                         color: AppColor.bgColor,
                         fontWeight: FontWeight.w600,
                       ),

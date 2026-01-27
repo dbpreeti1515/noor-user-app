@@ -7,7 +7,8 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
-import 'package:seer_app/utils/constants/app_colors.dart'; 
+import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -21,8 +22,7 @@ class MyProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
@@ -32,13 +32,15 @@ class MyProfileScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
             Center(
               child: Stack(
                 children: [
                   Obx(
                     () => CircleAvatar(
-                      radius: 50,
+                      radius: sizer.w(
+                        43,
+                      ), // 50 * (430/430) -> sizer.w(50) seems large, let's use user's scale 430*0.05=21... wait radius 50 is fixed.
                       backgroundColor: Colors.grey.shade200,
                       backgroundImage:
                           controller.pickedImage.value != null
@@ -54,8 +56,8 @@ class MyProfileScreen extends StatelessWidget {
                     ),
                   ),
                   Positioned(
-                    right: width * 0.02,
-                    bottom: height * 0.01,
+                    right: sizer.w(9),
+                    bottom: sizer.h(9),
                     child: GestureDetector(
                       onTap: () {
                         controller.pickImage();
@@ -69,8 +71,8 @@ class MyProfileScreen extends StatelessWidget {
                           padding: const EdgeInsets.all(4.0),
                           child: SvgPicture.asset(
                             AppSvg.profilePencil,
-                            height: height * 0.017,
-                            width: width * 0.017,
+                            height: sizer.h(16),
+                            width: sizer.w(8),
                           ),
                         ),
                       ),
@@ -81,19 +83,19 @@ class MyProfileScreen extends StatelessWidget {
             ),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05,
-                vertical: height * 0.00,
+                horizontal: sizer.w(21),
+                vertical: 0,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: sizer.h(28)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.fullname,
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
-                    fontSize: width * 0.040,
+                    fontSize: sizer.w(17),
                   ),
 
                   // Obx(
@@ -111,15 +113,15 @@ class MyProfileScreen extends StatelessWidget {
                     fillColor: Colors.white,
                     validator: Validator.validateFullName,
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(9)),
 
-                  SizedBox(height: height * 0.001),
+                  SizedBox(height: sizer.h(1)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.contactPhoneNumber,
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
-                    fontSize: width * 0.040,
+                    fontSize: sizer.w(17),
                   ),
                   // Obx(
                   //   () =>
@@ -135,13 +137,13 @@ class MyProfileScreen extends StatelessWidget {
                     fillColor: Colors.white,
                     validator: Validator.validateContactNo,
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(9)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.email,
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
-                    fontSize: width * 0.040,
+                    fontSize: sizer.w(17),
                   ),
                   CustomTextField(
                     controller: controller.emailController,
@@ -166,15 +168,15 @@ class MyProfileScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(width * 0.05),
+          padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
             borderRadius: 5,
             onTap: () {
               // controller.updateProfile(context);
               context.pop();
             },
-            height: height * 0.06,
-            width: width,
+            height: sizer.h(56),
+            width: double.infinity,
             text: L10n.tr.submit,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

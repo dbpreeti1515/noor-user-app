@@ -9,6 +9,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerRegistration2BusinessScreen extends StatelessWidget {
@@ -20,8 +21,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+    final sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -32,20 +32,20 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+            padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.03),
+                SizedBox(height: sizer.h(28)),
 
                 MyMontserratText(
                   text: L10n.tr.businessInformation,
-                  fontSize: width * 0.05,
+                  fontSize: sizer.w(21),
                   fontWeight: FontWeight.w700,
                   color: AppColor.textBlackColor,
                 ),
 
-                SizedBox(height: height * 0.03),
+                SizedBox(height: sizer.h(28)),
 
                 CustomTextField(
                   labalText: L10n.tr.businessShopName,
@@ -54,7 +54,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   fillColor: AppColor.white,
                 ),
 
-                SizedBox(height: height * 0.015),
+                SizedBox(height: sizer.h(14)),
 
                 CustomExpandedDropdown(
                   // validator: (value) {
@@ -62,12 +62,12 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   // },
                   title: L10n.tr.businessType,
                   controller: dropdownController,
-                  buttonWidth: width * .9,
-                  buttonHeight: height * .06,
+                  buttonWidth: sizer.w(387),
+                  buttonHeight: sizer.h(56),
                   listOfItems: controller.businessTypeOptions,
                 ),
 
-                SizedBox(height: height * 0.015),
+                SizedBox(height: sizer.h(14)),
 
                 CustomTextField(
                   labalText: L10n.tr.enterVatRegistrationNumber,
@@ -76,7 +76,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   fillColor: Colors.white,
                 ),
 
-                SizedBox(height: height * 0.015),
+                SizedBox(height: sizer.h(14)),
 
                 Row(
                   children: [
@@ -88,7 +88,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                         fillColor: Colors.white,
                       ),
                     ),
-                    SizedBox(width: width * 0.03),
+                    SizedBox(width: sizer.w(13)),
                     Expanded(
                       child: CustomTextField(
                         labalText: L10n.tr.street,
@@ -100,7 +100,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   ],
                 ),
 
-                SizedBox(height: height * 0.015),
+                SizedBox(height: sizer.h(14)),
 
                 CustomTextField(
                   labalText: L10n.tr.postCode,
@@ -109,7 +109,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   fillColor: Colors.white,
                 ),
 
-                SizedBox(height: height * 0.015),
+                SizedBox(height: sizer.h(14)),
 
                 CustomTextField(
                   labalText: L10n.tr.businessPhoneNumber,
@@ -118,7 +118,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
                   fillColor: Colors.white,
                 ),
 
-                SizedBox(height: height * 0.02),
+                SizedBox(height: sizer.h(18)),
               ],
             ),
           ),
@@ -127,16 +127,16 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.02,
+            horizontal: sizer.w(21),
+            vertical: sizer.h(18),
           ),
           child: ReusableButton(
             borderRadius: 6,
             onTap: () {
               context.pushNamed(RouteConstants.sellerregistration3);
             },
-            height: height * 0.06,
-            width: width,
+            height: sizer.h(56),
+            width: AppSizer.width,
             text: L10n.tr.next,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

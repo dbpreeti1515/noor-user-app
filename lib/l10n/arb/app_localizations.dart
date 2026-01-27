@@ -151,7 +151,7 @@ abstract class AppLocalizations {
   /// No description provided for @logisticPartnerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your logistics partner for seamless delivery'**
+  /// **'Your Logistic partner for similes delivery'**
   String get logisticPartnerTitle;
 
   /// No description provided for @logisticPartnerSubtitle.
@@ -1533,6 +1533,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get OTP'**
   String get getOTP;
+
+  /// No description provided for @selectVehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Vehicle'**
+  String get selectVehicle;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @select.
+  ///
+  /// In en, this message translates to:
+  /// **'Select'**
+  String get select;
+
+  /// No description provided for @confirmAndProceed.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm And Proceed'**
+  String get confirmAndProceed;
+
+  /// No description provided for @addLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Location'**
+  String get addLocation;
+
+  /// No description provided for @senderLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender Location'**
+  String get senderLocation;
+
+  /// No description provided for @pickUpLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick Up Location'**
+  String get pickUpLocation;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @time.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get time;
+
+  /// No description provided for @enterDate.
+  ///
+  /// In en, this message translates to:
+  /// **'DD/MM/YYYY'**
+  String get enterDate;
+
+  /// No description provided for @enterSenderFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Sender\'s Full Name'**
+  String get enterSenderFullName;
+
+  /// No description provided for @sendersName.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender\'s Name'**
+  String get sendersName;
+
+  /// No description provided for @sendersPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sender\'s Phone'**
+  String get sendersPhone;
+
+  /// No description provided for @enterSenderPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Sender\'s Phone'**
+  String get enterSenderPhone;
+
+  /// No description provided for @addProductDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Product Details'**
+  String get addProductDetails;
 }
 
 class _AppLocalizationsDelegate

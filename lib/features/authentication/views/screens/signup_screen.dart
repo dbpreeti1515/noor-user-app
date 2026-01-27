@@ -22,8 +22,6 @@ class SignupScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
     final sizer = AppSizer(context);
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
@@ -37,8 +35,8 @@ class SignupScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(9),
         ),
         child: SingleChildScrollView(
           child: Form(
@@ -46,33 +44,33 @@ class SignupScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.09),
+                SizedBox(height: sizer.h(84)),
                 SvgPicture.asset(
                   AppSvg.appLogo,
-                  height: height * 0.0666,
-                  width: width * 0.517,
+                  height: sizer.h(62),
+                  width: sizer.w(222),
                 ),
-                SizedBox(height: height * 0.03),
+                SizedBox(height: sizer.h(28)),
                 MyMontserratText(
                   text: L10n.tr.createYourAccount,
-                  fontSize: width * 0.055,
+                  fontSize: sizer.w(24),
                   fontWeight: FontWeight.w700,
                   color: AppColor.textBlackColor,
                 ),
                 MyMontserratText(
                   text: L10n.tr.createYourAccountdesc,
-                  fontSize: width * 0.032,
+                  fontSize: sizer.w(14),
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
                 ),
-                SizedBox(height: height * 0.03),
+                SizedBox(height: sizer.h(28)),
 
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: L10n.tr.fullname,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.040,
+                  fontSize: sizer.w(17),
                 ),
                 CustomTextField(
                   controller: controller.emailController,
@@ -83,10 +81,10 @@ class SignupScreen extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
-                  borderRadius: width * .03,
+                  borderRadius: sizer.w(13),
                   validator: Validator.validateFullName,
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: sizer.h(9)),
 
                 // --------- Password Input ---------
                 MyMontserratText(
@@ -94,7 +92,7 @@ class SignupScreen extends StatelessWidget {
                   text: L10n.tr.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.037,
+                  fontSize: sizer.w(16),
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
@@ -105,16 +103,16 @@ class SignupScreen extends StatelessWidget {
                     fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
-                  borderRadius: width * .03,
+                  borderRadius: sizer.w(13),
                   validator: Validator.validateContactNo,
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: sizer.h(9)),
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: L10n.tr.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.037,
+                  fontSize: sizer.w(16),
                 ),
 
                 Obx(
@@ -123,7 +121,7 @@ class SignupScreen extends StatelessWidget {
                     hintText: L10n.tr.enterYourPassword,
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
-                    borderRadius: width * .03,
+                    borderRadius: sizer.w(13),
                     prefixIcon: SvgPicture.asset(
                       AppSvg.lock,
                       fit: BoxFit.scaleDown,
@@ -141,7 +139,7 @@ class SignupScreen extends StatelessWidget {
                     validator: Validator.validatePassword,
                   ),
                 ),
-                SizedBox(height: height * 0.02),
+                SizedBox(height: sizer.h(18)),
 
                 // --------- Checkbox & Description ---------
                 Row(
@@ -157,24 +155,24 @@ class SignupScreen extends StatelessWidget {
                         ),
                       );
                     }),
-                    SizedBox(width: width * .02),
+                    SizedBox(width: sizer.w(9)),
                     MyMontserratText(
                       text: L10n.tr.agreeWith,
                       color: AppColor.textGreyColor,
-                      fontSize: width * 0.035,
+                      fontSize: sizer.w(15),
                       fontWeight: FontWeight.w500,
                     ),
-                    SizedBox(width: width * .01),
+                    SizedBox(width: sizer.w(4)),
                     MyMontserratText(
                       text: L10n.tr.termsAndConditions,
                       color: AppColor.textColor,
-                      fontSize: width * 0.035,
+                      fontSize: sizer.w(15),
                       fontWeight: FontWeight.w500,
                       textDecoration: TextDecoration.underline,
                     ),
                   ],
                 ),
-                SizedBox(height: height * 0.15),
+                SizedBox(height: sizer.h(140)),
                 // --------- Login Button ---------
                 ReusableButton(
                   borderRadius: 10.0,
@@ -187,20 +185,20 @@ class SignupScreen extends StatelessWidget {
                       }
                     }
                   },
-                  height: height * 0.05,
-                  width: width,
+                  height: sizer.h(46),
+                  width: double.infinity,
                   text: L10n.tr.sendOtp,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),
-                SizedBox(height: height * 0.025),
+                SizedBox(height: sizer.h(23)),
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       MyMontserratText(
                         text: L10n.tr.iAlreadyHaveAnAccount,
-                        fontSize: width * 0.04,
+                        fontSize: sizer.w(17),
                         fontWeight: FontWeight.w500,
                         color: AppColor.textBlackColor,
                       ),
@@ -210,7 +208,7 @@ class SignupScreen extends StatelessWidget {
                         },
                         child: MyMontserratText(
                           text: L10n.tr.login,
-                          fontSize: width * 0.04,
+                          fontSize: sizer.w(17),
                           fontWeight: FontWeight.w500,
                           color: AppColor.primaryColor2,
                         ),

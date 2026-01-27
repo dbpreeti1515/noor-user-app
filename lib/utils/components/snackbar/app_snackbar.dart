@@ -15,8 +15,6 @@ class AppSnackBar {
     String message = '',
     SnackbarType type = SnackbarType.success, // Default type is success
   }) {
-    final width = MediaQuery.sizeOf(context).width;
-
     // Determine the color and icon based on the type
     Color getColor(SnackbarType type) {
       switch (type) {
@@ -52,7 +50,7 @@ class AppSnackBar {
           children: [
             // Leading Colored Bar
             Container(
-              width: width * 0.028,
+              width: AppSizer.width * 0.028,
               constraints: BoxConstraints(
                 minHeight:
                     AppSizer.height *
@@ -66,10 +64,10 @@ class AppSnackBar {
                 color: getColor(type),
               ),
             ),
-            SizedBox(width: width * 0.03),
+            SizedBox(width: AppSizer.width * 0.03),
             // Icon
             Center(child: Icon(getIcon(type), color: getColor(type))),
-            SizedBox(width: width * 0.03),
+            SizedBox(width: AppSizer.width * 0.03),
             // Title and Message
             Expanded(
               child: Padding(

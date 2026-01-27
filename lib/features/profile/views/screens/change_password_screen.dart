@@ -9,6 +9,7 @@ import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
@@ -23,8 +24,7 @@ class ChangePasswordScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.changePassword,
@@ -33,11 +33,11 @@ class ChangePasswordScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: width * 0.05,
-                vertical: height * 0.00,
+                horizontal: sizer.w(21),
+                vertical: 0,
               ),
               child: Form(
                 key: _formKey,
@@ -49,7 +49,7 @@ class ChangePasswordScreen extends StatelessWidget {
                       text: L10n.tr.currentPassword,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
-                      fontSize: width * 0.035,
+                      fontSize: sizer.w(15),
                     ),
                     Obx(
                       () => CustomTextField(
@@ -74,13 +74,13 @@ class ChangePasswordScreen extends StatelessWidget {
                         fillColor: Colors.white,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(height: sizer.h(9)),
                     MyMontserratText(
                       textAlign: TextAlign.start,
                       text: L10n.tr.newpassword,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
-                      fontSize: width * 0.035,
+                      fontSize: sizer.w(15),
                     ),
                     Obx(
                       () => CustomTextField(
@@ -106,13 +106,13 @@ class ChangePasswordScreen extends StatelessWidget {
                         fillColor: Colors.white,
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(height: sizer.h(9)),
                     MyMontserratText(
                       textAlign: TextAlign.center,
                       text: L10n.tr.confirmpassword,
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
-                      fontSize: width * 0.035,
+                      fontSize: sizer.w(15),
                     ),
                     Obx(
                       () => CustomTextField(
@@ -142,7 +142,7 @@ class ChangePasswordScreen extends StatelessWidget {
                             ),
                       ),
                     ),
-                    SizedBox(height: height * 0.01),
+                    SizedBox(height: sizer.h(9)),
                     Row(
                       children: [
                         const Spacer(),
@@ -153,7 +153,7 @@ class ChangePasswordScreen extends StatelessWidget {
                           child: MyMontserratText(
                             text: L10n.tr.forgotpass,
                             color: AppColor.textGrey,
-                            fontSize: width * 0.03,
+                            fontSize: sizer.w(13),
                             fontWeight: FontWeight.w600,
                           ),
                         ),
@@ -168,7 +168,7 @@ class ChangePasswordScreen extends StatelessWidget {
       ),
       bottomNavigationBar: SafeArea(
         child: Padding(
-          padding: EdgeInsets.all(width * 0.05),
+          padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
             borderRadius: 5,
             onTap: () {
@@ -178,8 +178,8 @@ class ChangePasswordScreen extends StatelessWidget {
               // controller.updateProfile(context);
               context.pop();
             },
-            height: height * 0.06,
-            width: width,
+            height: sizer.h(56),
+            width: double.infinity,
             text: L10n.tr.submit,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

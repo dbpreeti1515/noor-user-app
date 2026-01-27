@@ -5,6 +5,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/features/profile/controller/notifcation_screen_controller.dart';
 
 class NotificationScreen extends StatelessWidget {
@@ -15,8 +16,7 @@ class NotificationScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.notification,
@@ -25,30 +25,30 @@ class NotificationScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
 
             Obx(
               () => Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.05,
-                  vertical: height * 0.01,
+                  horizontal: sizer.w(21),
+                  vertical: sizer.h(9),
                 ),
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     MyMontserratText(
                       text: L10n.tr.allNotification,
-                      fontSize: width * 0.04,
+                      fontSize: sizer.w(17),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                     ),
                     FlutterSwitch(
                       padding: 1.5,
-                      width: width * .12,
-                      height: width * .07,
-                      toggleSize: width * .06,
+                      width: sizer.w(51),
+                      height: sizer.w(30),
+                      toggleSize: sizer.w(26),
                       value: controller.allNotification.value,
-                      borderRadius: width * .05,
+                      borderRadius: sizer.w(21),
                       activeColor: AppColor.primaryColor2,
                       inactiveColor: AppColor.textfieldColor,
                       toggleColor: AppColor.white,
@@ -64,8 +64,8 @@ class NotificationScreen extends StatelessWidget {
             Obx(
               () => Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.05,
-                  vertical: height * 0.02,
+                  horizontal: sizer.w(21),
+                  vertical: sizer.h(18),
                 ),
                 child: Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -76,14 +76,14 @@ class NotificationScreen extends StatelessWidget {
                         children: [
                           MyMontserratText(
                             text: L10n.tr.chatNotifications,
-                            fontSize: width * 0.04,
+                            fontSize: sizer.w(17),
                             fontWeight: FontWeight.w600,
                             color: AppColor.textBlackColor,
                           ),
-                          SizedBox(height: 4),
+                          const SizedBox(height: 4),
                           MyMontserratText(
                             text: L10n.tr.chatNotificationDescription,
-                            fontSize: width * 0.03,
+                            fontSize: sizer.w(13),
                             fontWeight: FontWeight.w500,
                             color: AppColor.textGreyColor,
                           ),
@@ -92,11 +92,11 @@ class NotificationScreen extends StatelessWidget {
                     ),
                     FlutterSwitch(
                       padding: 1.5,
-                      width: width * .12,
-                      height: width * .07,
-                      toggleSize: width * .06,
+                      width: sizer.w(51),
+                      height: sizer.w(30),
+                      toggleSize: sizer.w(26),
                       value: controller.chatNotification.value,
-                      borderRadius: width * .05,
+                      borderRadius: sizer.w(21),
                       activeColor: AppColor.primaryColor2,
                       inactiveColor: AppColor.textfieldColor,
                       toggleColor: AppColor.white,

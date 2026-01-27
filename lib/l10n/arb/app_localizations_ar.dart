@@ -33,7 +33,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingHeading2_3 => 'ابق على اتصال';
 
   @override
-  String get logisticPartnerTitle => 'شريكك اللوجستي للتوصيل السلس';
+  String get logisticPartnerTitle => 'شريكك اللوجستي لتوصيل سلس';
 
   @override
   String get logisticPartnerSubtitle =>
@@ -760,4 +760,49 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get getOTP => 'احصل على كلمة مرور لمرة واحدة';
+
+  @override
+  String get selectVehicle => 'حدد المركبة';
+
+  @override
+  String get change => 'يتغير';
+
+  @override
+  String get select => 'اختيار';
+
+  @override
+  String get confirmAndProceed => 'التأكيد والمتابعة';
+
+  @override
+  String get addLocation => 'إضافة موقع';
+
+  @override
+  String get senderLocation => 'موقع المرسل';
+
+  @override
+  String get pickUpLocation => 'موقع الاستلام';
+
+  @override
+  String get date => 'التاريخ';
+
+  @override
+  String get time => 'الوقت';
+
+  @override
+  String get enterDate => 'يوم/شهر/سنة';
+
+  @override
+  String get enterSenderFullName => 'أدخل الاسم الكامل للمرسل';
+
+  @override
+  String get sendersName => 'اسم المرسل';
+
+  @override
+  String get sendersPhone => 'هاتف المرسل';
+
+  @override
+  String get enterSenderPhone => 'أدخل هاتف المرسل';
+
+  @override
+  String get addProductDetails => 'إضافة تفاصيل المنتج';
 }

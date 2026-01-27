@@ -15,26 +15,26 @@ class AppLocalizationsUr extends AppLocalizations {
   String get login => 'لاگ ان';
 
   @override
-  String get onboardingHeading1_1 => 'قابل اعتماد بکنگ';
+  String get onboardingHeading1_1 => 'قابلِ اعتماد بکنگ';
 
   @override
   String get onboardingHeading1_2 => 'ریئل ٹائم ٹریکنگ';
 
   @override
-  String get onboardingHeading1_3 => 'ان ایپ چیٹ اور سپورٹ';
+  String get onboardingHeading1_3 => 'ایپ میں چیٹ اور سپورٹ';
 
   @override
   String get onboardingHeading2_1 => 'سیکنڈوں میں اپنی ڈیلیوری بک کریں';
 
   @override
-  String get onboardingHeading2_2 => 'ہر حرکت کو لائیو ٹریک کریں';
+  String get onboardingHeading2_2 => 'ہر حرکت کو براہِ راست ٹریک کریں';
 
   @override
-  String get onboardingHeading2_3 => 'جڑے رہیے';
+  String get onboardingHeading2_3 => 'ہمیشہ جڑے رہیں';
 
   @override
   String get logisticPartnerTitle =>
-      'بلا رکاوٹ ترسیل کے لیے آپ کا لاجسٹکس پارٹنر';
+      'بلا رکاوٹ ڈیلیوری کے لیے آپ کا لاجسٹکس پارٹنر';
 
   @override
   String get logisticPartnerSubtitle =>
@@ -42,18 +42,18 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get onboardingDesc1 =>
-      'گاڑی کا انتخاب کریں، اپنی منزل طے کریں، اور باقی کام ہمیں کرنے دیں۔';
+      'گاڑی منتخب کریں، منزل طے کریں اور باقی کام ہمیں کرنے دیں۔';
 
   @override
   String get onboardingDesc2 =>
-      'پک اپ سے لے کر ڈیلیوری تک ریئل ٹائم لوکیشن اپ ڈیٹس کے ساتھ باخبر رہیں';
+      'پک اپ سے ڈیلیوری تک ریئل ٹائم لوکیشن اپ ڈیٹس کے ساتھ باخبر رہیں۔';
 
   @override
   String get onboardingDesc3 =>
-      'اپنے ڈرائیور سے بات کریں یا ایپ سے براہ راست سپورٹ حاصل کریں۔';
+      'ڈرائیور سے چیٹ کریں یا ایپ کے ذریعے براہِ راست سپورٹ حاصل کریں۔';
 
   @override
-  String get welcomeBack => 'خوش آمدید';
+  String get welcomeBack => 'دوبارہ خوش آمدید';
 
   @override
   String get signInToContinue => 'جاری رکھنے کے لیے سائن ان کریں';
@@ -65,7 +65,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get next => 'اگلا';
 
   @override
-  String get getStart => 'ابدأ';
+  String get getStart => 'شروع کریں';
 
   @override
   String get getStarted => 'شروع کریں';
@@ -74,7 +74,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get otpVerification => 'او ٹی پی کی تصدیق';
 
   @override
-  String get resendOtp => 'دوبارہ کوڈ بھیجیں';
+  String get resendOtp => 'کوڈ دوبارہ بھیجیں';
 
   @override
   String get verifyOtp => 'او ٹی پی کی تصدیق کریں';
@@ -96,10 +96,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get createYourAccountdesc =>
-      'صرف چند ٹیپس میں قابل اعتماد ڈیلیوری کی بکنگ شروع کریں۔';
+      'چند ٹیپس میں قابلِ اعتماد ڈیلیوری بک کرنا شروع کریں۔';
 
   @override
-  String get agreeWith => 'سے اتفاق کرتا ہوں';
+  String get agreeWith => 'اتفاق کرتا ہوں';
 
   @override
   String get acceptTerms => 'براہِ کرم شرائط و ضوابط قبول کریں';
@@ -108,7 +108,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get termsAndConditions => 'شرائط و ضوابط';
 
   @override
-  String get iAlreadyHaveAnAccount => 'میرا پہلے سے ہی ایک اکاؤنٹ ہے؟';
+  String get iAlreadyHaveAnAccount => 'کیا آپ کا پہلے سے اکاؤنٹ ہے؟';
 
   @override
   String get sendOtp => 'او ٹی پی بھیجیں';
@@ -123,7 +123,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get contactPhoneNumber => 'فون نمبر';
 
   @override
-  String get forgotpass => 'پاس ورڈ بھول گئے ؟';
+  String get forgotpass => 'پاس ورڈ بھول گئے؟';
 
   @override
   String get password => 'پاس ورڈ';
@@ -144,7 +144,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get email => 'ای میل';
 
   @override
-  String get submit => 'جمع کرائیں';
+  String get submit => 'جمع کریں';
 
   @override
   String get currentPassword => 'موجودہ پاس ورڈ';
@@ -156,19 +156,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get privacyPolicy => 'رازداری کی پالیسی';
 
   @override
-  String get notification => 'نوٹیفکیشن';
+  String get notification => 'اطلاعات';
 
   @override
-  String get helpSupport => 'مدد اور تعاون';
+  String get helpSupport => 'مدد اور سپورٹ';
 
   @override
   String get feedback => 'فیڈ بیک';
 
   @override
-  String get howCanWeHelpYou => 'ہم آپ کی کیا مدد کر سکتے ہیں؟';
+  String get howCanWeHelpYou => 'ہم آپ کی کس طرح مدد کر سکتے ہیں؟';
 
   @override
-  String get reviewBooking => 'بکنگ کا جائزہ لیں';
+  String get reviewBooking => 'بکنگ کا جائزہ';
 
   @override
   String get enterContactPhoneNumber => 'فون نمبر درج کریں';
@@ -183,7 +183,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get editProfile => 'پروفائل میں ترمیم کریں';
 
   @override
-  String get saveAddresses => 'محفوظ پتے';
+  String get saveAddresses => 'پتے محفوظ کریں';
 
   @override
   String get supportLegal => 'سپورٹ اور قانونی';
@@ -213,7 +213,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get createNewPassword => 'نیا پاس ورڈ بنائیں';
 
   @override
-  String get enterConfirmPassword => 'اپنا کنفرم پاس ورڈ درج کریں';
+  String get enterConfirmPassword => 'کنفرم پاس ورڈ درج کریں';
 
   @override
   String get yes => 'ہاں';
@@ -223,24 +223,24 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get feedbackQuestion1 =>
-      'سوال 1: ایپ استعمال کرنے کے اپنے مجموعی تجربے سے آپ کتنے مطمئن ہیں؟';
+      'سوال 1: ایپ استعمال کرنے کے مجموعی تجربے سے آپ کتنے مطمئن ہیں؟';
 
   @override
   String get feedbackQuestion2 =>
-      'سوال 2: کیا آپ کو چیٹ کی خصوصیت مواصلت کے لیے مددگار لگی؟';
+      'سوال 2: کیا چیٹ فیچر مواصلت کے لیے مددگار تھا؟';
 
   @override
   String get feedbackQuestion3 =>
-      'سوال 3: آپ مستقبل کی اپ ڈیٹس میں کون سی خصوصیات شامل دیکھنا چاہیں گے؟';
+      'سوال 3: آپ مستقبل کی اپ ڈیٹس میں کون سی خصوصیات دیکھنا چاہیں گے؟';
 
   @override
-  String get feedbackQuestion4 => 'سوال 4: ایپ کو نیویگیٹ کرنا کتنا آسان تھا؟';
+  String get feedbackQuestion4 => 'سوال 4: ایپ کو استعمال کرنا کتنا آسان تھا؟';
 
   @override
   String get feedbackQuestion5 => 'سوال 5: اضافی تبصرے یا تجاویز۔';
 
   @override
-  String get feedbackHint => 'ان پٹ کو 500 حروف تک قبول کرنا چاہئے';
+  String get feedbackHint => 'ان پٹ زیادہ سے زیادہ 500 حروف تک ہونا چاہیے';
 
   @override
   String get writeUs => 'ہمیں لکھیں:';
@@ -252,19 +252,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get allNotification => 'تمام اطلاعات';
 
   @override
-  String get chatNotifications => 'چیٹ نوٹیفکیشن';
+  String get chatNotifications => 'چیٹ اطلاعات';
 
   @override
   String get chatNotificationDescription =>
-      'نیا پیغام آنے پر اطلاعات موصول کریں۔';
+      'نیا پیغام موصول ہونے پر اطلاع حاصل کریں۔';
 
   @override
-  String get loremIpsumTitle =>
-      'لورم ایبم پرنٹنگ اور ٹائپ سیٹنگ کی صنعت کا محض ایک ڈمی ٹیکسٹ ہے۔';
+  String get loremIpsumTitle => 'لورم ایبسم ایک ڈمی متن ہے';
 
   @override
   String get loremIpsumContent =>
-      'یہ ایک طویل عرصے سے ثابت شدہ حقیقت ہے کہ کسی صفحے کا پڑھنے کے قابل مواد پڑھنے والے کو متن کی بیرونی شکل یا صفحہ پر پیراگراف کی شکل سے ہٹاتا ہے۔ یہی وجہ ہے کہ \'یہاں متنی مواد ہے، یہاں متنی مواد ہے\' استعمال کرنے کے بجائے لورم ایبم کا طریقہ استعمال کیا جاتا ہے کیونکہ یہ پڑھنے کے قابل متن کی طرح لگتا ہے۔ ڈیسک ٹاپ پبلشنگ کے بہت سے پروگرام اور ویب پیج ایڈیٹرز اب لورم ایبم کو اپنے پہلے سے طے شدہ ماڈل ٹیکسٹ کے طور پر استعمال کرتے ہیں، اور اگر آپ کسی بھی سرچ انجن میں \'lorem ipsum\' درج کرتے ہیں تو بہت سی نئی ویب سائٹس سرچ کے نتائج میں ظاہر ہوں گی۔ برسوں کے دوران لورم ایبم کے نئے اور مختلف ورژن سامنے آئے ہیں، کبھی اتفاقاً، اور کبھی جان بوجھ کر، جیسے اس میں کچھ مزاحیہ جملے ڈالنا۔';
+      'لورم ایبسم پرنٹنگ اور ٹائپ سیٹنگ کی صنعت کا ایک معیاری ڈمی متن ہے۔';
 
   @override
   String get changeLanguage => 'زبان تبدیل کریں';
@@ -287,13 +286,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get nutritionSubHeading =>
-      'ایک صحت مند آپ کے لیے اپنی غذائیت اور ہائیڈریشن کو بہتر بنائیں۔';
+      'صحت مند زندگی کے لیے اپنی غذائیت اور ہائیڈریشن بہتر بنائیں۔';
 
   @override
   String get searchHintFocused => 'پروڈکٹس تلاش کریں...';
 
   @override
-  String get searchHintDefault => 'کھانے، کھانوں یا اجزاء کی تلاش کریں...';
+  String get searchHintDefault => 'کھانے، اشیاء یا اجزاء تلاش کریں...';
 
   @override
   String get mealBreakfast => 'ناشتہ';
@@ -306,14 +305,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noInternetMessage =>
-      'آپ اس وقت آف لائن ہیں۔ براہ کرم اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
+      'آپ اس وقت آف لائن ہیں۔ براہِ کرم انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
 
   @override
-  String get noInternetTitle => 'انٹرنیٹ کنکشن نہیں ہے';
+  String get noInternetTitle => 'انٹرنیٹ کنکشن موجود نہیں';
 
   @override
-  String get noInternetSubTitle =>
-      'آپ اس وقت آف لائن ہیں۔ براہ کرم اپنا انٹرنیٹ کنکشن چیک کریں اور دوبارہ کوشش کریں۔';
+  String get noInternetSubTitle => 'براہِ کرم انٹرنیٹ کنکشن چیک کریں۔';
 
   @override
   String get bookYour => 'بک کریں';
@@ -348,29 +346,29 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get emptyBidding =>
-      'ایسا لگتا ہے کہ ابھی تک کوئی بولی نہیں لگائی گئی ہے۔ براہ کرم پہلے ڈیلیوری بنائیں';
+      'ابھی تک کوئی بولی نہیں لگی۔ براہِ کرم پہلے ڈیلیوری بنائیں۔';
 
   @override
-  String get sellerRegistration => 'سیلر رجسٹریشن';
+  String get sellerRegistration => 'فروخت کنندہ کی رجسٹریشن';
 
   @override
   String get basicInformation => 'بنیادی معلومات';
 
   @override
-  String get dateOfBirth => 'تاریخ پیدائش';
+  String get dateOfBirth => 'تاریخِ پیدائش';
 
   @override
   String get businessInformation => 'کاروباری معلومات';
 
   @override
-  String get businessShopName => 'کاروبار/دکان کا نام';
+  String get businessShopName => 'کاروبار / دکان کا نام';
 
   @override
   String get businessType => 'کاروبار کی قسم';
 
   @override
   String get enterVatRegistrationNumber =>
-      'اپنا 15 ہندسوں کا VAT رجسٹریشن نمبر درج کریں';
+      'اپنا 15 ہندسوں کا VAT نمبر درج کریں';
 
   @override
   String get vatRegistrationNumber => 'VAT رجسٹریشن نمبر';
@@ -422,7 +420,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'ہمارے پلیٹ فارم میں شامل ہوں اور آج ہی فروخت شروع کریں!';
 
   @override
-  String get accessLargeCustomerBase => 'ایک بڑے کسٹمر بیس تک رسائی';
+  String get accessLargeCustomerBase => 'بڑے کسٹمر بیس تک رسائی';
 
   @override
   String get connectMillionsBuyers => 'لاکھوں ممکنہ خریداروں سے جڑیں۔';
@@ -438,7 +436,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get ensureSafeTransactions =>
-      'محفوظ اور قابل اعتماد لین دین کو یقینی بنائیں۔';
+      'محفوظ اور قابلِ اعتماد لین دین کو یقینی بنائیں۔';
 
   @override
   String get registration => 'رجسٹریشن';
@@ -450,10 +448,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get locationNotFound => 'مقام نہیں ملا';
 
   @override
-  String get tankerTruck => 'ٹانکر ٹرک';
+  String get tankerTruck => 'ٹینکر ٹرک';
 
   @override
-  String get truckSpecs => '5 ٹن تک، 15m³\\n6m x 2.5m x 2m';
+  String get truckSpecs => '5 ٹن تک، 15m³\n6m x 2.5m x 2m';
 
   @override
   String get deliveryDetails => 'ڈیلیوری کی تفصیلات';
@@ -489,10 +487,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get deliveryProductDescription => 'ڈیلیوری پروڈکٹ کی تفصیل';
 
   @override
-  String get productDescriptionHint => 'مصنوعات کی تفصیل';
+  String get productDescriptionHint => 'پروڈکٹ کی تفصیل';
 
   @override
-  String get createBid => 'بولی بنائیں';
+  String get createBid => 'بولی لگائیں';
 
   @override
   String get bidding => 'بولی';
@@ -502,21 +500,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get forgotOtpDescription =>
-      'ہم نے آپ کے فون نمبر پر ون ٹائم پاس ورڈ (OTP) بھیجا ہے۔ براہ کرم اپنا پاس ورڈ دوبارہ ترتیب دینے کے لیے OTP درج کریں۔';
+      'ہم نے آپ کے فون نمبر پر OTP بھیجا ہے۔ براہِ کرم پاس ورڈ ری سیٹ کرنے کے لیے OTP درج کریں۔';
 
   @override
   String get resendCodeIn => 'آپ کوڈ دوبارہ بھیج سکتے ہیں ';
 
   @override
-  String get seconds => ' سیکنڈ میں';
+  String get seconds => 'سیکنڈ میں';
 
   @override
   String get otpVerificationDescription =>
-      'اپنے فون نمبر پر بھیجا گیا 6 ہندسوں کا کوڈ درج کریں جس کے آخر میں *****1223 ہے۔';
+      'اپنے فون نمبر پر بھیجا گیا 6 ہندسوں کا کوڈ درج کریں';
 
   @override
   String get createPasswordDescription =>
-      'اپنے اکاؤنٹ کو محفوظ بنانے کے لیے ایک مضبوط پاس ورڈ بنائیں۔ کم از کم 8 حروف استعمال کریں، بشمول بڑے حروف، نمبر، اور خصوصی علامتیں۔';
+      'اپنے اکاؤنٹ کو محفوظ بنانے کے لیے مضبوط پاس ورڈ بنائیں۔';
 
   @override
   String get confirmPasswordHint => 'پاس ورڈ کی تصدیق کریں';
@@ -537,51 +535,46 @@ class AppLocalizationsUr extends AppLocalizations {
   String get invalidTabIndex => 'غلط ٹیب انڈیکس';
 
   @override
-  String get vtrEnterEmail => 'براہ کرم اپنا ای میل ایڈریس درج کریں';
+  String get vtrEnterEmail => 'براہِ کرم اپنا ای میل درج کریں';
 
   @override
-  String get vtrInvalidEmail => 'ایک درست ای میل ایڈریس درج کریں';
+  String get vtrInvalidEmail => 'درست ای میل درج کریں';
 
   @override
   String get vtrPasswordRequired => 'پاس ورڈ درکار ہے';
 
   @override
-  String get vtrPasswordTooShort => 'پاس ورڈ کم از کم 8 حروف طویل ہونا چاہیے';
+  String get vtrPasswordTooShort => 'پاس ورڈ کم از کم 8 حروف کا ہونا چاہیے';
 
   @override
-  String get vtrPasswordUppercase =>
-      'پاس ورڈ میں کم از کم ایک بڑا حرف ہونا ضروری ہے';
+  String get vtrPasswordUppercase => 'کم از کم ایک بڑا حرف شامل ہونا چاہیے';
 
   @override
-  String get vtrPasswordLowercase =>
-      'پاس ورڈ میں کم از کم ایک چھوٹا حرف ہونا ضروری ہے';
+  String get vtrPasswordLowercase => 'کم از کم ایک چھوٹا حرف شامل ہونا چاہیے';
 
   @override
-  String get vtrPasswordNumber => 'پاس ورڈ میں کم از کم ایک نمبر ہونا ضروری ہے';
+  String get vtrPasswordNumber => 'کم از کم ایک نمبر شامل ہونا چاہیے';
 
   @override
-  String get vtrPasswordSpecial =>
-      'پاس ورڈ میں کم از کم ایک خاص کردار ہونا ضروری ہے';
+  String get vtrPasswordSpecial => 'کم از کم ایک خاص علامت شامل ہونا چاہیے';
 
   @override
-  String get vtrEnterFullName => 'براہ کرم اپنا پورا نام درج کریں';
+  String get vtrEnterFullName => 'براہِ کرم پورا نام درج کریں';
 
   @override
-  String get vtrInvalidFullName =>
-      'پورے نام میں صرف حروف اور خالی جگہیں ہونی چاہئیں (2-50 حروف)';
+  String get vtrInvalidFullName => 'نام صرف حروف اور اسپیس پر مشتمل ہو';
 
   @override
-  String get vtrInvalidContact => 'براہ کرم درست رابطہ نمبر درج کریں';
+  String get vtrInvalidContact => 'درست فون نمبر درج کریں';
 
   @override
-  String get vtrConfirmPasswordRequired =>
-      'براہ کرم اپنے پاس ورڈ کی تصدیق کریں';
+  String get vtrConfirmPasswordRequired => 'براہِ کرم پاس ورڈ کی تصدیق کریں';
 
   @override
   String get vtrPasswordsDoNotMatch => 'پاس ورڈ مماثل نہیں ہیں';
 
   @override
-  String get vtrEnterOtp => 'براہ کرم OTP درج کریں';
+  String get vtrEnterOtp => 'براہِ کرم OTP درج کریں';
 
   @override
   String get vtrOtpLength => 'OTP 4 ہندسوں کا ہونا چاہیے';
@@ -590,22 +583,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vtrOtpInvalid => 'OTP میں صرف نمبر ہونے چاہئیں';
 
   @override
-  String get vtrFieldRequired => 'فیلڈ خالی نہیں ہو سکتا';
+  String get vtrFieldRequired => 'فیلڈ خالی نہیں ہو سکتی';
 
   @override
   String get errNoInternet => 'انٹرنیٹ کنکشن نہیں ہے';
 
   @override
-  String get errTimeout =>
-      'درخواست کا وقت ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+  String get errTimeout => 'درخواست کا وقت ختم ہو گیا';
 
   @override
-  String get errUnexpected =>
-      'ایک غیر متوقع غلطی ہوئی ہے۔ براہ کرم دوبارہ کوشش کریں۔';
+  String get errUnexpected => 'ایک غیر متوقع خرابی پیش آئی';
 
   @override
-  String get errInternalServer =>
-      'اندرونی سرور کی غلطی۔ براہ کرم دوبارہ کوشش کریں۔';
+  String get errInternalServer => 'اندرونی سرور کی خرابی';
 
   @override
   String get errUnauthorized => 'غیر مجاز درخواست';
@@ -614,49 +604,40 @@ class AppLocalizationsUr extends AppLocalizations {
   String get errInvalidRequest => 'غلط درخواست';
 
   @override
-  String get errInvalidInput => 'غلط ان پٹ استثنا';
+  String get errInvalidInput => 'غلط ان پٹ';
 
   @override
-  String get errCommunication => 'مواصلت کے دوران غلطی';
+  String get errCommunication => 'مواصلاتی خرابی';
 
   @override
-  String get errEmailInUse =>
-      'ای میل ایڈریس پہلے سے رجسٹرڈ ہے۔ براہ کرم ایک مختلف ای میل استعمال کریں۔';
+  String get errEmailInUse => 'ای میل پہلے سے رجسٹرڈ ہے';
 
   @override
-  String get errInvalidEmail =>
-      'فراہم کردہ ای میل ایڈریس غلط ہے۔ براہ کرم ایک درست ای میل درج کریں۔';
+  String get errInvalidEmail => 'غلط ای میل ایڈریس';
 
   @override
-  String get errWeakPassword =>
-      'پاس ورڈ بہت کمزور ہے۔ براہ کرم ایک مضبوط پاس ورڈ منتخب کریں۔';
+  String get errWeakPassword => 'پاس ورڈ کمزور ہے';
 
   @override
-  String get errUserDisabled =>
-      'یہ صارف اکاؤنٹ غیر فعال کر دیا گیا ہے۔ براہ کرم مدد کے لیے سپورٹ سے رابطہ کریں۔';
+  String get errUserDisabled => 'یہ اکاؤنٹ غیر فعال ہے';
 
   @override
-  String get errUserNotFound => 'لاگ ان کی تفصیلات غلط ہیں۔ صارف نہیں ملا۔';
+  String get errUserNotFound => 'صارف نہیں ملا';
 
   @override
-  String get errWrongPassword =>
-      'غلط پاس ورڈ۔ براہ کرم اپنا پاس ورڈ چیک کریں اور دوبارہ کوشش کریں۔';
+  String get errWrongPassword => 'غلط پاس ورڈ';
 
   @override
-  String get errTooManyRequests =>
-      'بہت زیادہ درخواستیں۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+  String get errTooManyRequests => 'بہت زیادہ درخواستیں';
 
   @override
-  String get errSignInFailed =>
-      'سائن ان ناکام ہو گیا۔ براہ کرم دوبارہ کوشش کریں۔';
+  String get errSignInFailed => 'سائن ان ناکام ہو گیا';
 
   @override
-  String get errInvalidVerificationCode =>
-      'تصدیقی کوڈ غلط ہے۔ براہ کرم ایک درست کوڈ درج کریں۔';
+  String get errInvalidVerificationCode => 'غلط تصدیقی کوڈ';
 
   @override
-  String get errQuotaExceeded =>
-      'کوٹہ ختم ہو گیا۔ براہ کرم بعد میں دوبارہ کوشش کریں۔';
+  String get errQuotaExceeded => 'کوٹہ ختم ہو گیا';
 
   @override
   String get confirm => 'تصدیق کریں';
@@ -668,104 +649,149 @@ class AppLocalizationsUr extends AppLocalizations {
   String get availableVehicle => 'دستیاب گاڑیاں';
 
   @override
-  String get findTheBestDeals =>
-      'اعثر على أفضل العروض على مستلزمات المنزل الأساسية';
+  String get findTheBestDeals => 'گھریلو ضروریات پر بہترین ڈیلز تلاش کریں';
 
   @override
-  String get householdEssentials => 'مستلزمات المنزل الأساسية';
+  String get householdEssentials => 'گھریلو اشیاء';
 
   @override
-  String get electronics => 'الإلكترونيات';
+  String get electronics => 'الیکٹرانکس';
 
   @override
-  String get findSearchProduct => 'ابحث عن المنتجات';
+  String get findSearchProduct => 'پروڈکٹ تلاش کریں';
 
   @override
-  String get allProducts => 'جميع المنتجات';
+  String get allProducts => 'تمام مصنوعات';
 
   @override
-  String get buyNow => 'اشترِ الآن';
+  String get buyNow => 'ابھی خریدیں';
 
   @override
-  String get aboutThisItem => 'عن هذا العنصر';
+  String get aboutThisItem => 'اس آئٹم کے بارے میں';
 
   @override
-  String get productDetail => 'تفاصيل المنتج';
+  String get productDetail => 'پروڈکٹ کی تفصیل';
 
   @override
-  String get brand => 'العلامة التجارية : ';
+  String get brand => 'برانڈ:';
 
   @override
-  String get coreMaterial => 'المواد الأساسية : ';
+  String get coreMaterial => 'بنیادی مواد:';
 
   @override
-  String get vehicleSeviceType => 'نوع خدمة السيارة : ';
+  String get vehicleSeviceType => 'گاڑی کی سروس کی قسم:';
 
   @override
-  String get dashboard => 'لوحة التحكم';
+  String get dashboard => 'ڈیش بورڈ';
 
   @override
-  String get totalDelivery => 'إجمالي التسليمات';
+  String get totalDelivery => 'کل ڈیلیوریز';
 
   @override
-  String get totalProduct => 'إجمالي المنتجات';
+  String get totalProduct => 'کل مصنوعات';
 
   @override
-  String get customerChat => 'محادثة العميل';
+  String get customerChat => 'کسٹمر چیٹ';
 
   @override
-  String get addProduct => 'Add Product';
+  String get addProduct => 'پروڈکٹ شامل کریں';
 
   @override
-  String get productName => 'اسم المنتج';
+  String get productName => 'پروڈکٹ کا نام';
 
   @override
-  String get enterProductName => 'Enter Product Name';
+  String get enterProductName => 'پروڈکٹ کا نام درج کریں';
 
   @override
-  String get description => 'توضیحات';
+  String get description => 'تفصیل';
 
   @override
-  String get enterDescription => 'توضیحات داخل کریں';
+  String get enterDescription => 'تفصیل درج کریں';
 
   @override
-  String get category => 'النوع';
+  String get category => 'کیٹیگری';
 
   @override
-  String get price => 'السعر';
+  String get price => 'قیمت';
 
   @override
-  String get enterProductPrice => 'السعر داخل کریں';
+  String get enterProductPrice => 'قیمت درج کریں';
 
   @override
-  String get productImages => 'صور المنتج';
+  String get productImages => 'پروڈکٹ کی تصاویر';
 
   @override
-  String get save => 'حفظ';
+  String get save => 'محفوظ کریں';
 
   @override
-  String get buy => 'بیوی';
+  String get buy => 'خریدیں';
 
   @override
-  String get myProduct => 'می پروڈکٹ';
+  String get myProduct => 'میری پروڈکٹ';
 
   @override
-  String get noProductsAddedYet => 'می پروڈکٹ اضافہ نہیں کیا جا سکتا';
+  String get noProductsAddedYet => 'ابھی تک کوئی پروڈکٹ شامل نہیں کی گئی';
 
   @override
-  String get getStartedByAddingYourFirstProduct => 'ابدأ بإضافة منتجك الأول';
+  String get getStartedByAddingYourFirstProduct =>
+      'اپنی پہلی پروڈکٹ شامل کر کے آغاز کریں';
 
   @override
   String get passwordCreatedSuccessfullyLoginAgain =>
-      'تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو';
+      'پاس ورڈ کامیابی سے بن گیا، دوبارہ لاگ ان کریں';
 
   @override
-  String get forgotYourPassword => 'فائنڈ سرچ پروڈکٹ';
+  String get forgotYourPassword => 'پاس ورڈ بھول گئے؟';
 
   @override
   String get weGotYouCovered =>
-      'لا تقلق، نحن هنا لمساعدتك. أدخل بريدك الإلكتروني المسجل لإعادة تعيين كلمة مرورك. سنرسل إليك رمز التحقق (OTP) عبر بريدك الإلكتروني للخطوات التالية.';
+      'فکر نہ کریں، ہم مدد کے لیے موجود ہیں۔ اپنا رجسٹرڈ ای میل درج کریں۔';
 
   @override
-  String get getOTP => 'احصل على كلمة مرور لمرة واحدة';
+  String get getOTP => 'او ٹی پی حاصل کریں';
+
+  @override
+  String get selectVehicle => 'گاڑی منتخب کریں';
+
+  @override
+  String get change => 'تبدیل کریں';
+
+  @override
+  String get select => 'منتخب کریں';
+
+  @override
+  String get confirmAndProceed => 'تصدیق کریں اور آگے بڑھیں';
+
+  @override
+  String get addLocation => 'مقام شامل کریں';
+
+  @override
+  String get senderLocation => 'مرسل کا مقام';
+
+  @override
+  String get pickUpLocation => 'پک اپ کا مقام';
+
+  @override
+  String get date => 'تاریخ';
+
+  @override
+  String get time => 'وقت';
+
+  @override
+  String get enterDate => 'تاریخ درج کریں';
+
+  @override
+  String get enterSenderFullName => 'مرسل کا پورا نام درج کریں';
+
+  @override
+  String get sendersName => 'مرسل کا نام';
+
+  @override
+  String get sendersPhone => 'مرسل کا فون';
+
+  @override
+  String get enterSenderPhone => 'مرسل کا فون درج کریں';
+
+  @override
+  String get addProductDetails => 'پروڈکٹ کی تفصیلات شامل کریں';
 }

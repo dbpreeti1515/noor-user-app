@@ -6,8 +6,8 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class ReusableButton extends StatelessWidget {
   final VoidCallback onTap;
-  final double height;
-  final double width;
+  final double? height;
+  final double? width;
   final String text;
   final Color backgroundColor;
   final Color textColor;
@@ -15,12 +15,13 @@ class ReusableButton extends StatelessWidget {
   final TextStyle? textStyle;
   final BorderSide? borderSide;
   final IconData? iconData;
+  final Color? iconColor;
 
   const ReusableButton({
     super.key,
     required this.onTap,
-    required this.height,
-    required this.width,
+    this.height,
+    this.width,
     required this.text,
     required this.backgroundColor,
     required this.textColor,
@@ -28,15 +29,17 @@ class ReusableButton extends StatelessWidget {
     this.textStyle,
     this.borderSide,
     this.iconData,
+    this.iconColor,
   });
 
   @override
   Widget build(BuildContext context) {
+    final AppSizer sizer = AppSizer(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
         alignment: Alignment.center,
-        height: height,
+        height: height ?? sizer.h(48),
         width: width,
         decoration: BoxDecoration(
           color: backgroundColor,
@@ -52,8 +55,8 @@ class ReusableButton extends StatelessWidget {
             iconData != null
                 ? Row(
                   children: [
-                    Icon(iconData, color: textColor),
-                    SizedBox(width: width * .05),
+                    Icon(iconData, color: iconColor ?? textColor),
+                    SizedBox(width: sizer.w(8)),
                   ],
                 )
                 : const SizedBox.shrink(),

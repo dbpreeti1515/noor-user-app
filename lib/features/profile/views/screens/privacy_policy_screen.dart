@@ -3,14 +3,14 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class PrivacyPolicyScreen extends StatelessWidget {
   const PrivacyPolicyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.privacyPolicy,
@@ -21,11 +21,11 @@ class PrivacyPolicyScreen extends StatelessWidget {
       body: SingleChildScrollView(
         child: Column(
           children: [
-            SizedBox(height: height * 0.03),
+            SizedBox(height: sizer.h(28)),
             Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: width * 0.06,
-                vertical: height * 0.01,
+                horizontal: sizer.w(26),
+                vertical: sizer.h(9),
               ),
               child: SingleChildScrollView(
                 child: Column(
@@ -33,15 +33,15 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   children: [
                     MyMontserratText(
                       text: L10n.tr.loremIpsumTitle,
-                      fontSize: width * 0.04,
+                      fontSize: sizer.w(17),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                     ),
-                    SizedBox(height: height * 0.03),
+                    SizedBox(height: sizer.h(28)),
                     MyMontserratText(
                       maxLines: 20,
                       text: L10n.tr.loremIpsumContent,
-                      fontSize: width * 0.03,
+                      fontSize: sizer.w(13),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textGreyColor,
                     ),

@@ -4,6 +4,7 @@ import 'package:seer_app/features/join_as_a_seller/seller_product_section/contro
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class ProductViewListtile extends StatelessWidget {
   final Map<String, dynamic> product;
@@ -19,16 +20,16 @@ class ProductViewListtile extends StatelessWidget {
     var statuscontroller = Get.put(
       ProductViewListtileController(statusValue: statusValue),
     );
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return SizedBox(
-      height: mq.width * .16,
-      width: mq.width * .1,
+      height: sizer.w(69),
+      width: sizer.w(43),
       child: ListTile(
         leading: Container(
-          width: mq.width * .13,
-          height: mq.width * .13,
+          width: sizer.w(56),
+          height: sizer.w(56),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(mq.width * .025),
+            borderRadius: BorderRadius.circular(sizer.w(11)),
           ),
           clipBehavior: Clip.hardEdge,
           child: Image.network(
@@ -38,13 +39,13 @@ class ProductViewListtile extends StatelessWidget {
         ),
         title: MyMontserratText(
           text: product['name'] ?? '',
-          fontSize: mq.width * .037,
+          fontSize: sizer.w(16),
           fontWeight: FontWeight.w700,
           color: AppColor.black,
         ),
         subtitle: MyMontserratText(
           text: 'SAR ${product['price']}',
-          fontSize: mq.width * .032,
+          fontSize: sizer.w(14),
           fontWeight: FontWeight.w400,
           color: AppColor.greenText,
         ),

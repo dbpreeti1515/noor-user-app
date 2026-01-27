@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -47,13 +48,13 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark, // Black icons
       child: Container(
         color: Colors.transparent,
-        padding: EdgeInsets.symmetric(horizontal: mq.width * 0.05),
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
         child: SafeArea(
           bottom: false,
           child: SizedBox(
@@ -64,16 +65,16 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 showLocationIcon
                     ? SvgPicture.asset(
                       AppSvg.locationBlackIcon,
-                      height: mq.height * 0.04,
-                      width: mq.width * 0.04,
+                      height: sizer.h(37),
+                      width: sizer.w(17),
                       colorFilter: ColorFilter.mode(
                         iconColor ?? AppColor.textColor,
                         BlendMode.srcIn,
                       ),
                     )
                     : Container(
-                      width: mq.width * 0.12,
-                      height: mq.width * 0.12,
+                      width: sizer.w(52),
+                      height: sizer.w(52),
                       decoration: const BoxDecoration(shape: BoxShape.circle),
                       clipBehavior: Clip.antiAlias,
                       child: Image.network(
@@ -81,7 +82,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                         fit: BoxFit.cover,
                       ),
                     ),
-                SizedBox(width: mq.width * 0.02),
+                SizedBox(width: sizer.w(9)),
                 Expanded(
                   child: InkWell(
                     onTap: onTap,
@@ -94,13 +95,13 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                             MyMontserratText(
                               text: title,
                               color: textColor ?? AppColor.textColor,
-                              fontSize: mq.width * .033,
+                              fontSize: sizer.w(14),
                             ),
-                            SizedBox(width: mq.width * 0.01),
+                            SizedBox(width: sizer.w(4)),
                             SvgPicture.asset(
                               AppSvg.arrowDown,
-                              height: mq.height * 0.01,
-                              width: mq.width * 0.01,
+                              height: sizer.h(9),
+                              width: sizer.w(4),
                               colorFilter: ColorFilter.mode(
                                 iconColor ?? AppColor.white,
                                 BlendMode.srcIn,
@@ -111,7 +112,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                         MyMontserratText(
                           text: currentLocation ?? 'Location Not Found',
                           color: textColor ?? AppColor.borderColor,
-                          fontSize: mq.width * .03,
+                          fontSize: sizer.w(13),
                           fontWeight: FontWeight.w500,
                         ),
                       ],
@@ -130,12 +131,10 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                                 );
                               },
                           child: Container(
-                            height: mq.width * 0.12,
-                            width: mq.width * 0.12,
+                            height: sizer.w(52),
+                            width: sizer.w(52),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                mq.width * .1,
-                              ),
+                              borderRadius: BorderRadius.circular(sizer.w(43)),
                               color:
                                   containerColor ??
                                   AppColor.dividerColor.withAlpha(
@@ -157,22 +156,20 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                           onTap: walletTap,
                           child: SvgPicture.asset(
                             walletIcon.toString(),
-                            height: mq.width * 0.08,
-                            width: mq.width * 0.08,
+                            height: sizer.w(34),
+                            width: sizer.w(34),
                           ),
                         )
                         : const SizedBox.shrink(),
-                    SizedBox(width: mq.width * .01),
+                    SizedBox(width: sizer.w(4)),
                     profileIcon
                         ? InkWell(
                           onTap: profileTap,
                           child: Container(
-                            height: mq.width * 0.12,
-                            width: mq.width * 0.12,
+                            height: sizer.w(52),
+                            width: sizer.w(52),
                             decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(
-                                mq.width * .1,
-                              ),
+                              borderRadius: BorderRadius.circular(sizer.w(43)),
                               color: AppColor.dividerColor.withAlpha(
                                 (.1 * 255).round(),
                               ),

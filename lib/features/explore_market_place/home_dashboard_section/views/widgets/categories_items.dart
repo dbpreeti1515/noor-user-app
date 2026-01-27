@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/categories_items_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CategoryListView extends StatelessWidget {
   CategoryListView({super.key});
@@ -14,15 +15,15 @@ class CategoryListView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return SizedBox(
-      height: mq.height * .155,
+      height: sizer.h(144),
       child: Obx(
         () => ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: mq.width * .016),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(7)),
           itemCount: controller.categories.length,
-          separatorBuilder: (_, __) => SizedBox(width: mq.width * .035),
+          separatorBuilder: (_, __) => SizedBox(width: sizer.w(15)),
           itemBuilder: (context, index) {
             final item = controller.categories[index];
             return CategoryItem(iconPath: item['icon']!, label: item['label']!);
@@ -41,23 +42,23 @@ class CategoryItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Container(
       alignment: Alignment.center,
-      height: mq.height * .23,
-      width: mq.width * .16,
+      height: sizer.h(214),
+      width: sizer.w(69),
       child: Column(
         children: [
           Container(
-            height: mq.width * 0.22,
-            width: mq.width * 0.22,
-            padding: EdgeInsets.all(mq.width * .03),
+            height: sizer.w(95),
+            width: sizer.w(95),
+            padding: EdgeInsets.all(sizer.w(13)),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: AppColor.primaryColor2.withAlpha((.05 * 255).round()),
             ),
             child: Padding(
-              padding: EdgeInsets.all(mq.width * .012),
+              padding: EdgeInsets.all(sizer.w(5)),
               child: SvgPicture.asset(
                 iconPath,
                 colorFilter: ColorFilter.mode(
@@ -70,7 +71,7 @@ class CategoryItem extends StatelessWidget {
           ),
           MyMontserratText(
             text: label,
-            fontSize: mq.width * .027,
+            fontSize: sizer.w(12),
             color: AppColor.black,
             fontWeight: FontWeight.w500,
             textAlign: TextAlign.center,

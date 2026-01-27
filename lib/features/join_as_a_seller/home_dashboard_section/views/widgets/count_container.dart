@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CountContainer extends StatelessWidget {
   final String title;
@@ -15,14 +16,14 @@ class CountContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Container(
       alignment: Alignment.center,
-      height: mq.width * .26,
-      width: mq.width * .42,
+      height: sizer.w(112),
+      width: sizer.w(181),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(mq.width * .035),
+        borderRadius: BorderRadius.circular(sizer.w(15)),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
@@ -30,14 +31,14 @@ class CountContainer extends StatelessWidget {
         children: [
           MyMontserratText(
             text: title,
-            fontSize: mq.width * .041,
+            fontSize: sizer.w(18),
             color: AppColor.shelterBlack,
             fontWeight: FontWeight.w500,
           ),
-          SizedBox(height: mq.width * .02),
+          SizedBox(height: sizer.w(9)),
           MyMontserratText(
             text: count,
-            fontSize: mq.width * .055,
+            fontSize: sizer.w(24),
             color: AppColor.shelterBlack,
             fontWeight: FontWeight.w700,
           ),

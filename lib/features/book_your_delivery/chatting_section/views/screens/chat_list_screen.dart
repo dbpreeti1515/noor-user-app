@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class ChatListScreen extends StatelessWidget {
@@ -10,12 +11,12 @@ class ChatListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(title: 'Chat'),
 
       body: Padding(
-        padding: EdgeInsets.all(mq.width * .01),
+        padding: EdgeInsets.all(sizer.w(4)),
         child: ListView(
           children: [
             ChatTile(

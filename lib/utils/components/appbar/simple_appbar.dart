@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final String title;
@@ -29,11 +30,11 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return AppBar(
-      leadingWidth: leadingWidth ?? mq.width * .03,
-      toolbarHeight: mq.height * .09,
+      leadingWidth: leadingWidth ?? sizer.w(13),
+      toolbarHeight: sizer.h(84),
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       centerTitle: centerTitle ?? false,
       title: Row(
@@ -46,15 +47,15 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                 child: leadingIcon,
               )
               : SizedBox.shrink(),
-          SizedBox(width: mq.width * .03),
+          SizedBox(width: sizer.w(13)),
           profileIcon != null
               ? InkWell(onTap: profileTap, child: profileIcon)
               : SizedBox.shrink(),
-          SizedBox(width: mq.width * .03),
+          SizedBox(width: sizer.w(13)),
           MyMontserratText(
             text: title.toString(),
             color: AppColor.textBlackColor,
-            fontSize: mq.width * .046,
+            fontSize: sizer.w(20),
             fontWeight: FontWeight.w600,
           ),
         ],
@@ -63,7 +64,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       actions: [
         trailingIcon != null
             ? Padding(
-              padding: EdgeInsets.all(mq.width * .05),
+              padding: EdgeInsets.all(sizer.w(21)),
               child: InkWell(onTap: trailingTap, child: trailingIcon),
             )
             : SizedBox.shrink(),
@@ -71,8 +72,8 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
       shadowColor: AppColor.borderColor,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(mq.width * .04),
-          bottomRight: Radius.circular(mq.width * .04),
+          bottomLeft: Radius.circular(sizer.w(17)),
+          bottomRight: Radius.circular(sizer.w(17)),
         ),
       ),
     );

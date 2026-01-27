@@ -8,22 +8,22 @@ import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 void showFeedbackBottomSheet(BuildContext context) {
   final controller = Get.put(FeedbackController());
-  final mq = MediaQuery.of(context).size;
+  final sizer = AppSizer(context);
 
   showModalBottomSheet(
     context: context,
     isScrollControlled: true, // Important!
     backgroundColor: Colors.white,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(mq.width * .075),
-      ),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(32))),
     ),
     builder: (context) {
+      final sizer = AppSizer(context);
       return SafeArea(
         child: Padding(
           padding: EdgeInsets.only(
@@ -32,8 +32,8 @@ void showFeedbackBottomSheet(BuildContext context) {
           child: SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: mq.width * .05,
-                vertical: mq.height * .03,
+                horizontal: sizer.w(21),
+                vertical: sizer.h(28),
               ),
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -41,7 +41,7 @@ void showFeedbackBottomSheet(BuildContext context) {
                 children: [
                   MyMontserratText(
                     text: 'Share Your Feedback',
-                    fontSize: mq.width * .046,
+                    fontSize: sizer.w(20),
                     color: AppColor.black,
                     textAlign: TextAlign.center,
                     fontWeight: FontWeight.w600,
@@ -50,18 +50,18 @@ void showFeedbackBottomSheet(BuildContext context) {
                   MyMontserratText(
                     text:
                         "Please take a moment to rate your experience\nand provide feedback about the Driver",
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.textGreyColor2,
                     textAlign: TextAlign.center,
                     fontWeight: FontWeight.w400,
                   ),
-                  SizedBox(height: mq.height * .02),
+                  SizedBox(height: sizer.h(19)),
 
                   Obx(
                     () => RatingBar.builder(
                       initialRating: controller.rating.value,
                       minRating: 1,
-                      itemPadding: EdgeInsets.all(mq.width * .015),
+                      itemPadding: EdgeInsets.all(sizer.w(6)),
                       direction: Axis.horizontal,
                       allowHalfRating: false,
                       itemCount: 5,
@@ -73,7 +73,7 @@ void showFeedbackBottomSheet(BuildContext context) {
                               AppColor.hightlightIcon,
                               BlendMode.srcIn,
                             ),
-                            height: mq.width * .093,
+                            height: sizer.w(40),
                           ),
                       onRatingUpdate: (value) {
                         controller.rating.value = value;
@@ -81,7 +81,7 @@ void showFeedbackBottomSheet(BuildContext context) {
                     ),
                   ),
 
-                  SizedBox(height: mq.height * .01),
+                  SizedBox(height: sizer.h(9)),
                   CustomTextField(
                     controller: controller.feedbackTextController,
                     hintText: 'Write Feedback',
@@ -90,7 +90,7 @@ void showFeedbackBottomSheet(BuildContext context) {
                     labalText: 'Feedback Driver',
                     maxLines: 4,
                   ),
-                  SizedBox(height: mq.height * .015),
+                  SizedBox(height: sizer.h(14)),
 
                   ReusableButton2(
                     onTap: () {
@@ -98,8 +98,8 @@ void showFeedbackBottomSheet(BuildContext context) {
                       print(controller.rating.value);
                       context.pop();
                     },
-                    height: mq.height * .06,
-                    width: mq.width,
+                    height: sizer.h(56),
+                    width: sizer.w(430),
                     text: 'Send',
                     isEnable: true,
                     textColor: AppColor.bgColor,

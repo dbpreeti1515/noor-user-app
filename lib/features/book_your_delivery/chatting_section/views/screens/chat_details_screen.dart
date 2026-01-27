@@ -5,6 +5,7 @@ import 'package:seer_app/features/book_your_delivery/chatting_section/controller
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
@@ -15,8 +16,7 @@ class ChatDetailsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -25,7 +25,7 @@ class ChatDetailsScreen extends StatelessWidget {
         title: 'Cameron Williamson',
         leadingIcon: SvgPicture.asset(AppSvg.backbutton),
         profileIcon: CircleAvatar(
-          radius: width * 0.05,
+          radius: sizer.w(21),
           backgroundImage: AssetImage(AppImages.profileDummy),
         ),
       ),
@@ -33,7 +33,7 @@ class ChatDetailsScreen extends StatelessWidget {
         children: [
           SingleChildScrollView(
             reverse: true,
-            padding: EdgeInsets.only(top: height * 0.01),
+            padding: EdgeInsets.only(top: sizer.h(9)),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -71,7 +71,7 @@ class ChatDetailsScreen extends StatelessWidget {
                   isSender: true,
                   time: "Friday 5:50pm",
                 ),
-                SizedBox(height: height * .1),
+                SizedBox(height: sizer.h(93)),
               ],
             ),
           ),
@@ -81,8 +81,8 @@ class ChatDetailsScreen extends StatelessWidget {
               decoration: BoxDecoration(
                 color: AppColor.white,
                 borderRadius: BorderRadius.only(
-                  topLeft: Radius.circular(width * 0.03),
-                  topRight: Radius.circular(width * 0.03),
+                  topLeft: Radius.circular(sizer.w(13)),
+                  topRight: Radius.circular(sizer.w(13)),
                 ),
                 boxShadow: [
                   BoxShadow(
@@ -93,29 +93,29 @@ class ChatDetailsScreen extends StatelessWidget {
                 ],
               ),
               padding: EdgeInsets.symmetric(
-                horizontal: width * 0.04,
-                vertical: height * 0.01,
+                horizontal: sizer.w(17),
+                vertical: sizer.h(9),
               ),
               child: SafeArea(
                 child: Row(
                   children: [
                     Expanded(
                       child: Container(
-                        padding: EdgeInsets.symmetric(horizontal: width * 0.04),
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
                         decoration: BoxDecoration(
                           color: AppColor.textfieldColor.withAlpha(
                             (.1 * 255).round(),
                           ),
-                          borderRadius: BorderRadius.circular(width * 0.03),
+                          borderRadius: BorderRadius.circular(sizer.w(13)),
                           border: Border.all(
-                            width: width * .0002,
+                            width: sizer.w(0.1),
                             color: AppColor.textBlackColor,
                           ),
                         ),
                         child: TextField(
                           controller: textController,
                           style: TextStyle(
-                            fontSize: width * 0.035,
+                            fontSize: sizer.w(15),
                             color: AppColor.textBlackColor,
                           ),
                           decoration: InputDecoration(
@@ -123,21 +123,21 @@ class ChatDetailsScreen extends StatelessWidget {
                             border: InputBorder.none,
                             hintStyle: TextStyle(
                               color: AppColor.textGreyColor,
-                              fontSize: width * 0.035,
+                              fontSize: sizer.w(15),
                             ),
                           ),
                           cursorColor: AppColor.greenText,
                         ),
                       ),
                     ),
-                    SizedBox(width: width * 0.03),
+                    SizedBox(width: sizer.w(13)),
                     GestureDetector(
                       onTap: () {
                         textController.clear();
                       },
                       child: CircleAvatar(
                         backgroundColor: AppColor.greenText,
-                        radius: width * 0.06,
+                        radius: sizer.w(26),
                         child: Icon(Icons.send, color: Colors.white, size: 20),
                       ),
                     ),
@@ -170,20 +170,19 @@ class ChatBubble extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
 
     if (isSender) {
       return Padding(
-        padding: EdgeInsets.symmetric(vertical: height * 0.01),
+        padding: EdgeInsets.symmetric(vertical: sizer.h(9)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             Padding(
-              padding: EdgeInsets.only(right: width * 0.04),
+              padding: EdgeInsets.only(right: sizer.w(17)),
               child: MyMontserratText(
                 text: 'You',
-                fontSize: width * 0.035,
+                fontSize: sizer.w(15),
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),
@@ -192,11 +191,11 @@ class ChatBubble extends StatelessWidget {
               alignment: Alignment.centerRight,
               child: Container(
                 padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.04,
-                  vertical: height * 0.01,
+                  horizontal: sizer.w(17),
+                  vertical: sizer.h(9),
                 ),
-                margin: EdgeInsets.symmetric(horizontal: width * 0.04),
-                constraints: BoxConstraints(maxWidth: width * 0.78),
+                margin: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+                constraints: BoxConstraints(maxWidth: sizer.w(335)),
                 decoration: BoxDecoration(
                   color: AppColor.greenText,
                   borderRadius: BorderRadius.only(
@@ -210,15 +209,15 @@ class ChatBubble extends StatelessWidget {
                   children: [
                     MyMontserratText(
                       text: message,
-                      fontSize: width * 0.037,
+                      fontSize: sizer.w(16),
                       fontWeight: FontWeight.w500,
                       color: Colors.white,
                       maxLines: 100,
                     ),
-                    SizedBox(height: width * .01),
+                    SizedBox(height: sizer.w(4)),
                     MyMontserratText(
                       text: time,
-                      fontSize: width * 0.03,
+                      fontSize: sizer.w(13),
                       fontWeight: FontWeight.w500,
                       color: AppColor.chatSenderTimes,
                     ),
@@ -232,8 +231,8 @@ class ChatBubble extends StatelessWidget {
     } else {
       return Padding(
         padding: EdgeInsets.symmetric(
-          vertical: height * 0.01,
-          horizontal: width * 0.04,
+          vertical: sizer.h(9),
+          horizontal: sizer.w(17),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -247,31 +246,31 @@ class ChatBubble extends StatelessWidget {
                       )
                       : SvgPicture.asset(
                         AppSvg.dummyNoProfile,
-                        width: width * 0.1,
-                        height: width * 0.1,
+                        width: sizer.w(43),
+                        height: sizer.w(43),
                       ),
             ),
-            SizedBox(width: width * 0.02),
+            SizedBox(width: sizer.w(9)),
             Flexible(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   MyMontserratText(
                     text: senderName ?? 'Unknown',
-                    fontSize: width * 0.035,
+                    fontSize: sizer.w(15),
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
                   ),
                   Container(
                     padding: EdgeInsets.symmetric(
-                      horizontal: width * 0.04,
-                      vertical: height * 0.01,
+                      horizontal: sizer.w(17),
+                      vertical: sizer.h(9),
                     ),
-                    margin: EdgeInsets.only(top: height * 0.005),
+                    margin: EdgeInsets.only(top: sizer.h(5)),
                     decoration: BoxDecoration(
                       color: AppColor.chatContainer,
                       borderRadius: BorderRadius.only(
-                        bottomLeft: Radius.circular(width * 0.03),
+                        bottomLeft: Radius.circular(sizer.w(13)),
                       ),
                     ),
                     child: Column(
@@ -279,15 +278,15 @@ class ChatBubble extends StatelessWidget {
                       children: [
                         MyMontserratText(
                           text: message,
-                          fontSize: width * 0.037,
+                          fontSize: sizer.w(16),
                           fontWeight: FontWeight.w500,
                           color: Colors.black,
                           maxLines: 100,
                         ),
-                        SizedBox(height: width * .02),
+                        SizedBox(height: sizer.w(9)),
                         MyMontserratText(
                           text: time,
-                          fontSize: width * 0.03,
+                          fontSize: sizer.w(13),
                           fontWeight: FontWeight.w500,
                           color: AppColor.chatTime,
                         ),

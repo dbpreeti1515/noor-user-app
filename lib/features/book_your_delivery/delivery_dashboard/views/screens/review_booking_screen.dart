@@ -10,6 +10,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/widgets/Delivery_data_foramtter.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class HomeReviewBookingScreen extends StatelessWidget {
@@ -17,39 +18,36 @@ class HomeReviewBookingScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     final controller = Get.put(ReviewBookingController());
-    var mq = MediaQuery.of(context).size;
+
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
         title: L10n.tr.reviewBooking,
-        leadingWidth: width * .05,
-        leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: width * .055),
+        leadingWidth: sizer.w(21),
+        leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: sizer.w(24)),
       ),
-
       body: SingleChildScrollView(
         child: Column(
           children: [
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+              padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(19)),
                   Container(
                     decoration: BoxDecoration(
                       border: Border.all(
                         width: 1,
                         color: AppColor.textfieldColor.withAlpha(60),
                       ),
-
                       borderRadius: BorderRadius.circular(12),
                     ),
                     padding: EdgeInsets.symmetric(
-                      vertical: height * 0.01,
-                      horizontal: width * 0.04,
+                      vertical: sizer.h(9),
+                      horizontal: sizer.w(17),
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -59,39 +57,36 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           children: [
                             SvgPicture.asset(
                               AppSvg.truck,
-                              width: width * 0.18,
-                              height: height * 0.034,
+                              width: sizer.w(77),
+                              height: sizer.h(32),
                             ),
-                            SizedBox(height: height * 0.02),
+                            SizedBox(height: sizer.h(19)),
                             MyMontserratText(
                               text: L10n.tr.tankerTruck,
                               color: AppColor.textGreyColor,
-                              fontSize: width * 0.03,
+                              fontSize: sizer.w(13),
                               fontWeight: FontWeight.w600,
                             ),
                           ],
                         ),
                         MyMontserratText(
                           text: L10n.tr.truckSpecs,
-                          fontSize: width * 0.03,
+                          fontSize: sizer.w(13),
                           color: AppColor.textGreyColor,
                         ),
                       ],
                     ),
                   ),
-
-                  SizedBox(height: height * 0.02),
-
+                  SizedBox(height: sizer.h(19)),
                   // Delivery Details
                   Container(
                     width: double.infinity,
-                    padding: EdgeInsets.all(width * 0.04),
+                    padding: EdgeInsets.all(sizer.w(17)),
                     decoration: BoxDecoration(
                       border: Border.all(
                         width: 1,
                         color: AppColor.textfieldColor.withAlpha(60),
                       ),
-
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: Column(
@@ -99,11 +94,11 @@ class HomeReviewBookingScreen extends StatelessWidget {
                       children: [
                         MyMontserratText(
                           text: L10n.tr.deliveryDetails,
-                          fontSize: mq.width * .032,
+                          fontSize: sizer.w(14),
                           color: AppColor.black,
                           fontWeight: FontWeight.w600,
                         ),
-                        SizedBox(height: mq.height * .005),
+                        SizedBox(height: sizer.h(5)),
 
                         /// Pick Up Section
                         GestureDetector(
@@ -125,7 +120,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           return Align(
                             alignment: Alignment.center,
                             child: SizedBox(
-                              width: mq.width * .62,
+                              width: sizer.w(267),
                               child: DeliveryDataForamtter(
                                 nameTitle: L10n.tr.senderName,
                                 name: 'Abdulla Noor',
@@ -160,7 +155,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           return Align(
                             alignment: Alignment.center,
                             child: SizedBox(
-                              width: mq.width * .62,
+                              width: sizer.w(267),
                               child: DeliveryDataForamtter(
                                 nameTitle: L10n.tr.receiverName,
                                 name: 'Prashant Kushwaha',
@@ -177,17 +172,17 @@ class HomeReviewBookingScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(19)),
                   MyMontserratText(
                     text: L10n.tr.deliveryProductDescription,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.032,
+                    fontSize: sizer.w(14),
                     fontWeight: FontWeight.w600,
                   ),
                   CustomTextField(
                     hintText: L10n.tr.productDescriptionHint,
                     maxLines: 4,
-                    hintSize: width * 0.032,
+                    hintSize: sizer.w(14),
                     keyboardType: TextInputType.multiline,
                     isNotesField: true,
                     fillColor: Colors.white,
@@ -201,13 +196,13 @@ class HomeReviewBookingScreen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: mq.width * .05,
-            vertical: mq.width * .05,
+            horizontal: sizer.w(21),
+            vertical: sizer.w(21),
           ),
           child: ReusableButton2(
             onTap: () {},
-            height: height * .05,
-            width: width * 1,
+            height: sizer.h(47),
+            width: sizer.w(430),
             text: L10n.tr.createBid,
             isEnable: true,
             textColor: AppColor.bgColor,
@@ -241,6 +236,9 @@ class LabelValueRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
+    final effectiveFontSize = fontSize == 14.0 ? sizer.w(14) : fontSize;
+
     return Padding(
       padding: EdgeInsets.symmetric(
         horizontal: horizontalPadding,
@@ -255,13 +253,13 @@ class LabelValueRow extends StatelessWidget {
               children: [
                 MyMontserratText(
                   text: label1,
-                  fontSize: fontSize,
+                  fontSize: effectiveFontSize,
                   fontWeight: FontWeight.w500,
                   color: AppColor.black,
                 ),
                 MyMontserratText(
                   text: value1,
-                  fontSize: fontSize,
+                  fontSize: effectiveFontSize,
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
                 ),
@@ -274,13 +272,13 @@ class LabelValueRow extends StatelessWidget {
               children: [
                 MyMontserratText(
                   text: label2,
-                  fontSize: fontSize,
+                  fontSize: effectiveFontSize,
                   fontWeight: FontWeight.w500,
                   color: AppColor.black,
                 ),
                 MyMontserratText(
                   text: value2,
-                  fontSize: fontSize,
+                  fontSize: effectiveFontSize,
                   fontWeight: FontWeight.w400,
                   color: AppColor.textGreyColor,
                 ),

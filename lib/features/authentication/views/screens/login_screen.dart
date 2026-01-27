@@ -9,6 +9,7 @@ import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
@@ -20,8 +21,7 @@ class LoginScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -34,8 +34,8 @@ class LoginScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(9),
         ),
         child: SingleChildScrollView(
           child: Form(
@@ -43,26 +43,26 @@ class LoginScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: height * 0.09),
+                SizedBox(height: sizer.h(84)),
                 SvgPicture.asset(
                   AppSvg.appLogo,
-                  height: height * 0.0666,
-                  width: width * 0.517,
+                  height: sizer.h(62),
+                  width: sizer.w(222),
                 ),
-                SizedBox(height: height * 0.03),
+                SizedBox(height: sizer.h(28)),
                 MyMontserratText(
                   text: L10n.tr.welcomeBack,
-                  fontSize: width * 0.055,
+                  fontSize: sizer.w(24),
                   fontWeight: FontWeight.w700,
                   color: AppColor.textBlackColor,
                 ),
                 MyMontserratText(
                   text: L10n.tr.signInToContinue,
-                  fontSize: width * 0.038,
+                  fontSize: sizer.w(16),
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
                 ),
-                SizedBox(height: height * 0.03),
+                SizedBox(height: sizer.h(28)),
 
                 // --------- Password Input ---------
                 MyMontserratText(
@@ -70,13 +70,13 @@ class LoginScreen extends StatelessWidget {
                   text: L10n.tr.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.037,
+                  fontSize: sizer.w(16),
                 ),
                 CustomTextField(
                   controller: controller.phoneController,
                   hintText: L10n.tr.enterContactPhoneNumber,
                   keyboardType: TextInputType.phone,
-                  borderRadius: width * .03,
+                  borderRadius: sizer.w(13),
                   prefixIcon: SvgPicture.asset(
                     AppSvg.call,
                     fit: BoxFit.scaleDown,
@@ -84,14 +84,14 @@ class LoginScreen extends StatelessWidget {
                   fillColor: Colors.white,
                   validator: Validator.validateContactNo,
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: sizer.h(9)),
 
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: L10n.tr.password,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
-                  fontSize: width * 0.037,
+                  fontSize: sizer.w(16),
                 ),
 
                 Obx(
@@ -117,7 +117,7 @@ class LoginScreen extends StatelessWidget {
                     validator: Validator.validatePassword,
                   ),
                 ),
-                SizedBox(height: height * 0.01),
+                SizedBox(height: sizer.h(9)),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
@@ -127,7 +127,7 @@ class LoginScreen extends StatelessWidget {
                       },
                       child: MyMontserratText(
                         text: L10n.tr.forgotpass,
-                        fontSize: width * 0.037,
+                        fontSize: sizer.w(16),
                         fontWeight: FontWeight.w500,
                         color: AppColor.textGreyColor,
                       ),
@@ -135,7 +135,7 @@ class LoginScreen extends StatelessWidget {
                   ],
                 ),
 
-                SizedBox(height: height * 0.27),
+                SizedBox(height: sizer.h(252)),
 
                 // --------- Login Button ---------
                 ReusableButton(
@@ -146,31 +146,33 @@ class LoginScreen extends StatelessWidget {
                     // }
                     context.pushNamed(RouteConstants.otpVerification);
                   },
-                  height: height * 0.05,
-                  width: width,
+                  height: sizer.h(46),
+                  width: double.infinity,
                   text: L10n.tr.login,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),
-                SizedBox(height: height * 0.025),
+                SizedBox(height: sizer.h(23)),
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       MyMontserratText(
                         text: L10n.tr.dontHaveAccount,
-                        fontSize: width * 0.04,
+                        fontSize: sizer.w(17),
                         fontWeight: FontWeight.w500,
                         color: AppColor.textBlackColor,
                       ),
                       GestureDetector(
                         onTap: () {
                           context.pushNamed(RouteConstants.signup);
-                          debugPrint("------------------Login page------------");
+                          debugPrint(
+                            "------------------Login page------------",
+                          );
                         },
                         child: MyMontserratText(
                           text: L10n.tr.signup,
-                          fontSize: width * 0.04,
+                          fontSize: sizer.w(17),
                           fontWeight: FontWeight.w500,
                           color: AppColor.primaryColor2,
                         ),

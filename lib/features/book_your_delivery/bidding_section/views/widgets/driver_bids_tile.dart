@@ -3,6 +3,7 @@ import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class DriverBidsTile extends StatelessWidget {
   final String rating;
@@ -21,19 +22,19 @@ class DriverBidsTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return ListTile(
-      contentPadding: EdgeInsets.symmetric(horizontal: mq.width * .015),
+      contentPadding: EdgeInsets.symmetric(horizontal: sizer.w(6)),
       leading: ProfileWithRating(rating: rating, imageUrl: imageUrl),
       title: MyMontserratText(
         text: rate.toString(),
         color: AppColor.black,
-        fontSize: mq.width * .037,
+        fontSize: sizer.w(16),
       ),
       subtitle: MyMontserratText(
         text: name.toString(),
         color: AppColor.textGrey,
-        fontSize: mq.width * .032,
+        fontSize: sizer.w(14),
         fontWeight: FontWeight.w500,
       ),
       trailing: GestureDetector(
@@ -42,8 +43,8 @@ class DriverBidsTile extends StatelessWidget {
           title: 'See Detail',
           containerColor: AppColor.greenText.withAlpha((0.1 * 255).round()),
           textColor: AppColor.greenText,
-          radius: mq.width * .15,
-          fontSize: mq.width * .032,
+          radius: sizer.w(65),
+          fontSize: sizer.w(14),
         ),
       ),
     );

@@ -10,6 +10,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/vi
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -21,7 +22,7 @@ class MarketDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final productController = Get.put(MarketDashboardController());
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: TransparentAppBar(
@@ -35,7 +36,7 @@ class MarketDashboard extends StatelessWidget {
       ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -47,43 +48,42 @@ class MarketDashboard extends StatelessWidget {
                 textFieldColor: AppColor.textFieldColor4,
                 cursorWidth: 1,
                 cursorColor: AppColor.grey,
-                cursorHeight: mq.width * .05,
+                cursorHeight: sizer.w(21),
                 hintText: L10n.tr.findSearchProduct,
                 hintWeight: FontWeight.w600,
                 hintTextColor: AppColor.borderColor,
-                hintSize: mq.width * .032,
-                borderRadius: mq.width * .02,
+                hintSize: sizer.w(14),
+                borderRadius: sizer.w(9),
                 prefixIcon: SvgPicture.asset(
                   AppSvg.searchIcon,
                   fit: BoxFit.scaleDown,
                 ),
               ),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(9)),
               MyMontserratText(
                 text: L10n.tr.categories,
-                fontSize: mq.width * .037,
+                fontSize: sizer.w(16),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
               CategoryListView(),
-              SizedBox(height: mq.height * 0.22, child: ImageSliding()),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(205), child: ImageSliding()),
+              SizedBox(height: sizer.h(9)),
               MyMontserratText(
                 text: L10n.tr.allProducts,
-                fontSize: mq.width * .037,
+                fontSize: sizer.w(16),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(9)),
               SizedBox(
-                height: mq.width * .52,
+                height: sizer.w(224),
                 child: Obx(
                   () => SizedBox(
-                    height: mq.width * .52,
+                    height: sizer.w(224),
                     child: ListView.separated(
                       scrollDirection: Axis.horizontal,
-                      separatorBuilder:
-                          (_, __) => SizedBox(width: mq.width * .05),
+                      separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
                       itemCount: productController.productList.length,
                       itemBuilder: (context, index) {
                         final product = productController.productList[index];
@@ -101,18 +101,18 @@ class MarketDashboard extends StatelessWidget {
                   ),
                 ),
               ),
-              SizedBox(height: mq.height * .03),
+              SizedBox(height: sizer.h(28)),
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Padding(
-                  padding: EdgeInsets.only(bottom: mq.height * .01),
+                  padding: EdgeInsets.only(bottom: sizer.h(9)),
                   child: SvgPicture.asset(
                     AppSvg.transparentBg,
                     fit: BoxFit.contain,
                   ),
                 ),
               ),
-              SizedBox(height: mq.height * .03),
+              SizedBox(height: sizer.h(28)),
             ],
           ),
         ),

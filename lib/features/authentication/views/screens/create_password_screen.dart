@@ -8,6 +8,7 @@ import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/constants/enum.dart';
@@ -23,14 +24,13 @@ class CreatePasswordScreen extends StatelessWidget {
   final formKey1 = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.01,
+            horizontal: sizer.w(21),
+            vertical: sizer.h(9),
           ),
           child: SingleChildScrollView(
             child: Form(
@@ -38,7 +38,7 @@ class CreatePasswordScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: height * 0.08),
+                  SizedBox(height: sizer.h(75)),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -48,42 +48,42 @@ class CreatePasswordScreen extends StatelessWidget {
                         },
                         child: SvgPicture.asset(
                           AppSvg.backbutton,
-                          height: height * 0.013,
-                          width: width * 0.014,
+                          height: sizer.h(12),
+                          width: sizer.w(6),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: sizer.h(28)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.createpass,
                     fontWeight: FontWeight.w700,
                     color: AppColor.primaryColor2,
-                    fontSize: width * 0.060,
+                    fontSize: sizer.w(26),
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(9)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
                     text: L10n.tr.createPasswordDescription,
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
                     maxLines: 5,
-                    fontSize: width * 0.031,
+                    fontSize: sizer.w(13),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(18)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
                     text: L10n.tr.newpassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.037,
+                    fontSize: sizer.w(16),
                   ),
                   Obx(
                     () => CustomTextField(
                       validator: Validator.validatePassword,
                       controller: controller.newPasswordController,
-                      borderRadius: width * .03,
+                      borderRadius: sizer.w(13),
                       hintText: L10n.tr.createNewPassword,
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscure.value,
@@ -103,13 +103,13 @@ class CreatePasswordScreen extends StatelessWidget {
                       fillColor: Colors.white,
                     ),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(18)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
                     text: L10n.tr.confirmpassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.037,
+                    fontSize: sizer.w(16),
                   ),
                   Obx(
                     () => CustomTextField(
@@ -119,7 +119,7 @@ class CreatePasswordScreen extends StatelessWidget {
                             valController:
                                 controller.newPasswordController.text,
                           ),
-                      borderRadius: width * .03,
+                      borderRadius: sizer.w(13),
                       controller: controller.confirmPasswordController,
                       hintText: L10n.tr.confirmPasswordHint,
                       keyboardType: TextInputType.visiblePassword,
@@ -140,7 +140,7 @@ class CreatePasswordScreen extends StatelessWidget {
                       fillColor: Colors.white,
                     ),
                   ),
-                  SizedBox(height: height * 0.32),
+                  SizedBox(height: sizer.h(298)),
 
                   ReusableButton(
                     onTap: () {
@@ -156,9 +156,9 @@ class CreatePasswordScreen extends StatelessWidget {
                       );
                       context.pushNamed(RouteConstants.login);
                     },
-                    height: height * 0.05,
+                    height: sizer.h(46),
                     borderRadius: 10.0,
-                    width: width,
+                    width: double.infinity,
                     text: L10n.tr.createpass,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.primaryColor1,

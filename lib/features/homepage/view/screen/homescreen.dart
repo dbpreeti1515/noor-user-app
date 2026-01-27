@@ -15,7 +15,7 @@ class Homescreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -30,8 +30,8 @@ class Homescreen extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: AppSizer.width * 0.05,
-          vertical: AppSizer.height * 0.03,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(28),
         ),
         child: Container(
           decoration: BoxDecoration(
@@ -67,21 +67,21 @@ class Homescreen extends StatelessWidget {
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(mq.width * 0.023),
+                  borderRadius: BorderRadius.circular(sizer.w(10)),
                   color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
-                height: AppSizer.height * 0.050,
+                height: sizer.h(46),
                 child: MyMontserratText(
                   text: L10n.tr.joinSellerTitle,
                   maxLines: 1,
                   color: AppColor.textGrey,
-                  fontSize: AppSizer.width * .028,
+                  fontSize: sizer.w(12),
                   fontWeight: FontWeight.w600,
                 ),
               ),
-              SizedBox(height: mq.height * 0.02),
-              SizedBox(height: mq.height * 0.22, child: ImageSliding()),
+              SizedBox(height: sizer.h(19)),
+              SizedBox(height: sizer.h(205), child: ImageSliding()),
             ],
           ),
         ),

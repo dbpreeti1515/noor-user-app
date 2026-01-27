@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class Notifications extends StatelessWidget {
@@ -10,7 +11,7 @@ class Notifications extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
         title: 'Notification',
@@ -21,12 +22,12 @@ class Notifications extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             SvgPicture.asset(AppSvg.alertNotify),
-            SizedBox(height: mq.width * .05),
+            SizedBox(height: sizer.w(21)),
             MyMontserratText(
               text: 'No notification',
               color: AppColor.black,
               fontWeight: FontWeight.w600,
-              fontSize: mq.width * .047,
+              fontSize: sizer.w(20),
             ),
           ],
         ),

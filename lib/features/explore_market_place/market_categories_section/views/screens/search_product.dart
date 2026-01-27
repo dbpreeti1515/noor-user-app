@@ -5,6 +5,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/filter_product_card.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class SearchProduct extends StatelessWidget {
@@ -12,16 +13,16 @@ class SearchProduct extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.all(mq.width * .05),
+          padding: EdgeInsets.all(sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.center,
             mainAxisSize: MainAxisSize.max,
             children: [
-              SizedBox(height: mq.width * .1),
+              SizedBox(height: sizer.w(43)),
               Row(
                 children: [
                   InkWell(
@@ -30,19 +31,19 @@ class SearchProduct extends StatelessWidget {
                     },
                     child: SvgPicture.asset(AppSvg.backIcon),
                   ),
-                  SizedBox(width: mq.width * .025),
+                  SizedBox(width: sizer.w(11)),
                   Expanded(
                     child: CustomTextField(
                       autofocus: true,
                       textFieldColor: AppColor.textFieldColor4,
                       cursorWidth: 1,
                       cursorColor: AppColor.grey,
-                      cursorHeight: mq.width * .05,
+                      cursorHeight: sizer.w(21),
                       hintText: L10n.tr.findTheBestDeals,
-                      hintSize: mq.width * .032,
+                      hintSize: sizer.w(14),
                       hintWeight: FontWeight.w600,
                       hintTextColor: AppColor.borderColor,
-                      borderRadius: mq.width * .02,
+                      borderRadius: sizer.w(9),
                       prefixIcon: SvgPicture.asset(
                         AppSvg.searchIcon,
                         fit: BoxFit.scaleDown,
@@ -57,12 +58,12 @@ class SearchProduct extends StatelessWidget {
               ),
               GridView.count(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 crossAxisCount: 2,
-                childAspectRatio: mq.width * .2 / (mq.width * .3),
-                crossAxisSpacing: mq.width * 0.04,
-                mainAxisSpacing: mq.width * 0.04,
-                padding: EdgeInsets.symmetric(vertical: mq.width * .05),
+                childAspectRatio: sizer.w(86) / sizer.w(129),
+                crossAxisSpacing: sizer.w(17),
+                mainAxisSpacing: sizer.w(17),
+                padding: EdgeInsets.symmetric(vertical: sizer.w(21)),
                 children: [
                   FilterProductCard(
                     imageUrl:

@@ -8,6 +8,7 @@ import 'package:seer_app/utils/components/appbar/transparent_appBar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -17,7 +18,7 @@ class MarketCategoryScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     var controller = MarketCategoryController();
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: TransparentAppBar(
@@ -29,7 +30,7 @@ class MarketCategoryScreen extends StatelessWidget {
           context.push(AppRoutes.profile);
         },
       ),
-      // appBar: AppBar(toolbarHeight: mq.width * .03),
+      // appBar: AppBar(toolbarHeight: sizer.w(13)),
       // appBar: TransparentAppBar(
       //   currentLocation: 'Location Not Found',
       //   iconColor: AppColor.redIcon,
@@ -43,7 +44,7 @@ class MarketCategoryScreen extends StatelessWidget {
       // ),
       body: SingleChildScrollView(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -55,39 +56,39 @@ class MarketCategoryScreen extends StatelessWidget {
                 textFieldColor: AppColor.textFieldColor4,
                 cursorWidth: 1,
                 cursorColor: AppColor.grey,
-                cursorHeight: mq.width * .05,
+                cursorHeight: sizer.w(21),
                 hintText: L10n.tr.findTheBestDeals,
-                hintSize: mq.width * .032,
+                hintSize: sizer.w(14),
                 hintWeight: FontWeight.w600,
                 hintTextColor: AppColor.borderColor,
-                borderRadius: mq.width * .02,
+                borderRadius: sizer.w(9),
                 prefixIcon: SvgPicture.asset(
                   AppSvg.searchIcon,
                   fit: BoxFit.scaleDown,
                 ),
               ),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(9)),
               MyMontserratText(
                 text: L10n.tr.categories,
-                fontSize: mq.width * .046,
+                fontSize: sizer.w(20),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(9)),
               MyMontserratText(
                 text: L10n.tr.householdEssentials,
-                fontSize: mq.width * .039,
+                fontSize: sizer.w(17),
                 color: AppColor.black,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(9)),
               GridView.count(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 crossAxisCount: 4, // 2 columns
-                childAspectRatio: mq.width * .2 / (mq.width * .3),
-                crossAxisSpacing: mq.width * 0.04,
-                mainAxisSpacing: mq.width * 0.04,
+                childAspectRatio: sizer.w(86) / sizer.w(129),
+                crossAxisSpacing: sizer.w(17),
+                mainAxisSpacing: sizer.w(17),
                 children:
                     controller.categories
                         .map(
@@ -98,21 +99,21 @@ class MarketCategoryScreen extends StatelessWidget {
                         )
                         .toList(),
               ),
-              SizedBox(height: mq.height * .015),
+              SizedBox(height: sizer.h(14)),
               MyMontserratText(
                 text: L10n.tr.electronics,
-                fontSize: mq.width * .039,
+                fontSize: sizer.w(17),
                 color: AppColor.black,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: mq.height * .01),
+              SizedBox(height: sizer.h(9)),
               GridView.count(
                 shrinkWrap: true,
-                physics: NeverScrollableScrollPhysics(),
+                physics: const NeverScrollableScrollPhysics(),
                 crossAxisCount: 4, // 2 columns
-                childAspectRatio: mq.width * .2 / (mq.width * .3),
-                crossAxisSpacing: mq.width * 0.04,
-                mainAxisSpacing: mq.width * 0.04,
+                childAspectRatio: sizer.w(86) / sizer.w(129),
+                crossAxisSpacing: sizer.w(17),
+                mainAxisSpacing: sizer.w(17),
                 children:
                     controller.categories
                         .map(

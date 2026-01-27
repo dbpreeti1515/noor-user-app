@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class DateInputField extends StatelessWidget {
   final String hintText;
@@ -22,33 +23,35 @@ class DateInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyMontserratText(
           text: title,
-          fontSize: mq.width * .035,
+          fontSize: sizer.w(15),
           fontWeight: FontWeight.w600,
           color: AppColor.textBlackColor,
         ),
-        SizedBox(height: mq.height * .01),
-        Obx(() {
-          final _ = controller.isValidDOB.value;
-          return Container(
+        SizedBox(height: sizer.h(9)),
+        InkWell(
+          onTap: () {
+            controller.selectDate(context);
+          },
+          child: Container(
             width: width ?? double.infinity,
-            height: mq.height * .06,
+            height: sizer.h(56),
             decoration: BoxDecoration(
               color: Colors.white,
-              borderRadius: BorderRadius.circular(mq.width * .023),
+              borderRadius: BorderRadius.circular(sizer.w(10)),
               border: Border.all(color: AppColor.textfieldColor, width: 1.5),
             ),
             child: Row(
               children: [
-                IconButton(
-                  onPressed: () => controller.selectDate(context),
-                  icon: Icon(
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
+                  child: Icon(
                     Icons.calendar_month_outlined,
                     color: AppColor.borderColor,
                   ),
@@ -60,22 +63,25 @@ class DateInputField extends StatelessWidget {
                     cursorColor: AppColor.borderColor,
                     validator: validator,
                     onChanged: (value) => controller.formatDate(value),
-                    style: TextStyle(
+                    onTap: () {
+                      controller.selectDate(context);
+                    },
+                    style: GoogleFonts.montserrat(
                       color: Colors.black,
-                      fontSize: mq.width * 0.034,
+                      fontSize: sizer.w(15),
                       fontWeight: FontWeight.w500,
                     ),
                     decoration: InputDecoration(
                       hintText: hintText,
-                      hintStyle: TextStyle(
+                      hintStyle: GoogleFonts.montserrat(
                         color: AppColor.textGrey,
-                        fontSize: mq.width * .034,
+                        fontSize: sizer.w(15),
                         fontWeight: FontWeight.w400,
                       ),
                       border: InputBorder.none,
                       isDense: true,
                       contentPadding: EdgeInsets.symmetric(
-                        vertical: mq.height * .018,
+                        vertical: sizer.h(17),
                         horizontal: 4,
                       ),
                     ),
@@ -83,8 +89,8 @@ class DateInputField extends StatelessWidget {
                 ),
               ],
             ),
-          );
-        }),
+          ),
+        ),
       ],
     );
   }

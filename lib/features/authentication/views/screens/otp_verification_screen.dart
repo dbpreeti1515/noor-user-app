@@ -8,6 +8,7 @@ import 'package:seer_app/features/authentication/controller/otp_verification_con
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -20,8 +21,7 @@ class OtpVerificationScreen extends StatelessWidget {
   );
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.sizeOf(context).width;
-    final height = MediaQuery.sizeOf(context).height;
+    final sizer = AppSizer(context);
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -34,14 +34,14 @@ class OtpVerificationScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: width * 0.05,
-          vertical: height * 0.01,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(9),
         ),
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.08),
+              SizedBox(height: sizer.h(75)),
               Row(
                 children: [
                   GestureDetector(
@@ -50,28 +50,28 @@ class OtpVerificationScreen extends StatelessWidget {
                     },
                     child: SvgPicture.asset(
                       AppSvg.backbutton,
-                      height: height * 0.013,
-                      width: width * 0.014,
+                      height: sizer.h(12),
+                      width: sizer.w(6),
                     ),
                   ),
                 ],
               ),
-              SizedBox(height: height * 0.05),
+              SizedBox(height: sizer.h(46)),
               MyMontserratText(
                 text: L10n.tr.otpVerification,
-                fontSize: width * 0.060,
+                fontSize: sizer.w(26),
                 fontWeight: FontWeight.w700,
                 color: AppColor.primaryColor2,
               ),
-              SizedBox(height: height * 0.01),
+              SizedBox(height: sizer.h(9)),
               MyMontserratText(
                 text: L10n.tr.otpVerificationDescription,
-                fontSize: width * 0.035,
+                fontSize: sizer.w(15),
                 maxLines: 5,
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(28)),
               Obx(
                 () => PinCodeTextField(
                   appContext: context,
@@ -86,16 +86,16 @@ class OtpVerificationScreen extends StatelessWidget {
                   hintCharacter: '_',
                   textStyle: TextStyle(
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.05,
+                    fontSize: sizer.w(21),
                     fontWeight: FontWeight.w600,
                   ),
-                  errorTextSpace: height * 0.04,
-                  errorTextMargin: EdgeInsets.only(top: height * 0.01),
+                  errorTextSpace: sizer.h(37),
+                  errorTextMargin: EdgeInsets.only(top: sizer.h(9)),
                   pinTheme: PinTheme(
                     shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(width * 0.02),
-                    fieldHeight: height * 0.07,
-                    fieldWidth: width * 0.17,
+                    borderRadius: BorderRadius.circular(sizer.w(9)),
+                    fieldHeight: sizer.h(65),
+                    fieldWidth: sizer.w(73),
                     activeFillColor: AppColor.textfieldColor2,
                     inactiveFillColor: AppColor.textfieldColor2,
                     selectedFillColor: AppColor.textfieldColor2,
@@ -129,7 +129,7 @@ class OtpVerificationScreen extends StatelessWidget {
                             : '',
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
-                    fontSize: width * 0.040,
+                    fontSize: sizer.w(17),
                   );
                 }),
               ),
@@ -147,13 +147,13 @@ class OtpVerificationScreen extends StatelessWidget {
                           controller.countdown.value > 0
                               ? AppColor.textGreyColor
                               : AppColor.primaryColor2,
-                      fontSize: width * 0.040,
+                      fontSize: sizer.w(17),
                     ),
                   );
                 }),
               ),
 
-              SizedBox(height: height * 0.38),
+              SizedBox(height: sizer.h(354)),
               ReusableButton(
                 borderRadius: 10.0,
                 onTap: () {
@@ -162,8 +162,8 @@ class OtpVerificationScreen extends StatelessWidget {
                   // }
                   context.pushNamed(RouteConstants.homescreen);
                 },
-                height: height * 0.05,
-                width: width,
+                height: sizer.h(46),
+                width: double.infinity,
                 text: L10n.tr.verifyOtp,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,

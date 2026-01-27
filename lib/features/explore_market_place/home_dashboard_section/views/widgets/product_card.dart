@@ -3,6 +3,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class ProductCard extends StatelessWidget {
   final String? imageUrl;
@@ -21,15 +22,15 @@ class ProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: mq.width * .32,
-        padding: EdgeInsets.all(mq.width * .02),
+        width: sizer.w(138),
+        padding: EdgeInsets.all(sizer.w(9)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(mq.width * .05),
-          border: Border.all(width: mq.width * .003, color: AppColor.border2),
+          borderRadius: BorderRadius.circular(sizer.w(21)),
+          border: Border.all(width: 1, color: AppColor.border2),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -37,12 +38,12 @@ class ProductCard extends StatelessWidget {
           children: [
             Container(
               alignment: Alignment.center,
-              width: mq.width * .28,
-              height: mq.width * .20,
-              padding: EdgeInsets.all(mq.width * .02),
+              width: sizer.w(120),
+              height: sizer.w(86),
+              padding: EdgeInsets.all(sizer.w(9)),
               decoration: BoxDecoration(
                 color: AppColor.containerColor2.withAlpha((.05 * 255).round()),
-                borderRadius: BorderRadius.circular(mq.width * .03),
+                borderRadius: BorderRadius.circular(sizer.w(13)),
               ),
               child:
                   imageUrl != null
@@ -50,31 +51,31 @@ class ProductCard extends StatelessWidget {
                       : Icon(Icons.gif_box_outlined),
             ),
 
-            SizedBox(height: mq.height * .004),
+            SizedBox(height: sizer.h(4)),
 
             MyMontserratText(
               text: productName,
-              fontSize: mq.width * .032,
+              fontSize: sizer.w(14),
               maxLines: 2,
               color: AppColor.naturalBlack,
               fontWeight: FontWeight.w600,
             ),
-            SizedBox(height: mq.height * .0035),
+            SizedBox(height: sizer.h(3)),
 
             MyMontserratText(
               text: productQuantity,
-              fontSize: mq.width * .027,
+              fontSize: sizer.w(12),
               maxLines: 2,
               color: AppColor.naturalGrey,
               fontWeight: FontWeight.w600,
             ),
-            SizedBox(height: mq.height * .0035),
+            SizedBox(height: sizer.h(3)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 MyMontserratText(
                   text: price,
-                  fontSize: mq.width * .027,
+                  fontSize: sizer.w(12),
                   maxLines: 2,
                   color: AppColor.naturalBlack,
                   fontWeight: FontWeight.w800,
@@ -82,13 +83,13 @@ class ProductCard extends StatelessWidget {
                 ReusableButton2(
                   isEnable: true,
                   onTap: onTap,
-                  height: mq.width * .06,
-                  width: mq.width * .125,
+                  height: sizer.w(26),
+                  width: sizer.w(54),
                   text: L10n.tr.buy,
                   textColor: AppColor.white,
-                  borderRadius: mq.width * .02,
+                  borderRadius: sizer.w(9),
                   textStyle: TextStyle(
-                    fontSize: mq.width * .027,
+                    fontSize: sizer.w(12),
                     color: AppColor.white,
                     fontWeight: FontWeight.w800,
                   ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class FilterProductCard extends StatelessWidget {
   final String? imageUrl;
@@ -18,15 +19,15 @@ class FilterProductCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: mq.width * .32,
-        padding: EdgeInsets.all(mq.width * .04),
+        width: sizer.w(138),
+        padding: EdgeInsets.all(sizer.w(17)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(mq.width * .05),
-          border: Border.all(width: mq.width * .003, color: AppColor.border2),
+          borderRadius: BorderRadius.circular(sizer.w(21)),
+          border: Border.all(width: 1, color: AppColor.border2),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -39,38 +40,38 @@ class FilterProductCard extends StatelessWidget {
                       : Icon(Icons.gif_box_outlined),
             ),
 
-            SizedBox(height: mq.height * .004),
+            SizedBox(height: sizer.h(4)),
 
             MyMontserratText(
               text: productName,
-              fontSize: mq.width * .025,
+              fontSize: sizer.w(11),
               maxLines: 2,
               color: AppColor.naturalBlack,
               fontWeight: FontWeight.w600,
             ),
 
-            SizedBox(height: mq.height * .0035),
+            SizedBox(height: sizer.h(3)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 MyMontserratText(
                   text: price,
-                  fontSize: mq.width * .038,
+                  fontSize: sizer.w(16),
                   maxLines: 2,
                   color: AppColor.greenText,
                   fontWeight: FontWeight.w600,
                 ),
                 ReusableButton(
                   onTap: onTap,
-                  height: mq.width * .075,
-                  width: mq.width * .135,
+                  height: sizer.w(32),
+                  width: sizer.w(58),
                   text: 'ADD',
                   textColor: AppColor.white,
-                  borderRadius: mq.width * .02,
+                  borderRadius: sizer.w(9),
                   backgroundColor: AppColor.white,
                   borderSide: BorderSide(color: AppColor.greenText),
                   textStyle: TextStyle(
-                    fontSize: mq.width * .032,
+                    fontSize: sizer.w(14),
                     color: AppColor.greenText,
                     fontWeight: FontWeight.w600,
                   ),

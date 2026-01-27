@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class ChatTile extends StatelessWidget {
@@ -23,11 +24,11 @@ class ChatTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return GestureDetector(
       onTap: onTap,
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: padding ?? mq.width * .02),
+        padding: EdgeInsets.symmetric(horizontal: padding ?? sizer.w(9)),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.end,
           mainAxisSize: MainAxisSize.min,
@@ -36,29 +37,29 @@ class ChatTile extends StatelessWidget {
               contentPadding: EdgeInsets.zero,
               dense: true,
               minLeadingWidth: 0,
-              horizontalTitleGap: mq.width * .01,
+              horizontalTitleGap: sizer.w(4),
               leading: CircleAvatar(
-                radius: mq.width * .09,
+                radius: sizer.w(39),
                 child: Container(
                   decoration: BoxDecoration(shape: BoxShape.circle),
                   clipBehavior: Clip.antiAlias,
                   child: Image.network(
                     imageUrl,
                     fit: BoxFit.cover,
-                    height: mq.width * 0.15,
+                    height: sizer.w(65),
                   ),
                 ),
               ),
               title: MyMontserratText(
                 text: name,
-                fontSize: mq.width * .041,
+                fontSize: sizer.w(18),
                 color: AppColor.primaryBlack,
                 fontWeight: FontWeight.w600,
                 maxLines: 1,
               ),
               subtitle: MyMontserratText(
                 text: message,
-                fontSize: mq.width * .032,
+                fontSize: sizer.w(14),
                 color: AppColor.primaryDarkGrey,
                 fontWeight: FontWeight.w400,
                 maxLines: 1,
@@ -69,16 +70,16 @@ class ChatTile extends StatelessWidget {
               children: [
                 MyMontserratText(
                   text: time,
-                  fontSize: mq.width * .027,
+                  fontSize: sizer.w(12),
                   color: AppColor.primaryBlack,
                   fontWeight: FontWeight.w400,
                   maxLines: 1,
                 ),
-                SizedBox(width: mq.width * .01),
+                SizedBox(width: sizer.w(4)),
                 SvgPicture.asset(
                   AppSvg.msgSeen,
-                  height: mq.height * .012,
-                  width: mq.width * .035,
+                  height: sizer.h(11),
+                  width: sizer.w(15),
                   fit: BoxFit.scaleDown,
                   colorFilter: ColorFilter.mode(
                     AppColor.primaryBlack,

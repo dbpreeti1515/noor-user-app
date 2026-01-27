@@ -34,7 +34,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logisticPartnerTitle =>
-      'Your logistics partner for seamless delivery';
+      'Your Logistic partner for similes delivery';
 
   @override
   String get logisticPartnerSubtitle =>
@@ -761,4 +761,49 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get getOTP => 'Get OTP';
+
+  @override
+  String get selectVehicle => 'Select Vehicle';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get select => 'Select';
+
+  @override
+  String get confirmAndProceed => 'Confirm And Proceed';
+
+  @override
+  String get addLocation => 'Add Location';
+
+  @override
+  String get senderLocation => 'Sender Location';
+
+  @override
+  String get pickUpLocation => 'Pick Up Location';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get time => 'Time';
+
+  @override
+  String get enterDate => 'DD/MM/YYYY';
+
+  @override
+  String get enterSenderFullName => 'Enter Sender\'s Full Name';
+
+  @override
+  String get sendersName => 'Sender\'s Name';
+
+  @override
+  String get sendersPhone => 'Sender\'s Phone';
+
+  @override
+  String get enterSenderPhone => 'Enter Sender\'s Phone';
+
+  @override
+  String get addProductDetails => 'Add Product Details';
 }

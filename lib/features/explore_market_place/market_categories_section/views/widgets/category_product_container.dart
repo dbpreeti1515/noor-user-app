@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CategoryProductContainer extends StatelessWidget {
   final String imageUrl;
@@ -13,27 +14,27 @@ class CategoryProductContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return SizedBox(
-      height: mq.width * .3,
-      width: mq.width * .2,
+      height: sizer.w(129),
+      width: sizer.w(86),
       child: Column(
         children: [
           Container(
-            width: mq.width * .21,
-            height: mq.width * .2,
+            width: sizer.w(90),
+            height: sizer.w(86),
             decoration: BoxDecoration(
               color: AppColor.greenText.withAlpha((.05 * 255).round()),
-              borderRadius: BorderRadius.circular(mq.width * .03),
+              borderRadius: BorderRadius.circular(sizer.w(13)),
             ),
             child: Padding(
-              padding: EdgeInsets.all(mq.width * .015),
+              padding: EdgeInsets.all(sizer.w(6)),
               child: Image.network(imageUrl, fit: BoxFit.contain),
             ),
           ),
           MyMontserratText(
             text: title ?? '',
-            fontSize: mq.width * .027,
+            fontSize: sizer.w(12),
             color: AppColor.textColor,
             fontWeight: FontWeight.w500,
             textAlign: TextAlign.center,

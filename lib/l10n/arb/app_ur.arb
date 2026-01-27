@@ -33,7 +33,7 @@
   "sendOtp": "او ٹی پی بھیجیں",
   "signup": "سائن اپ",
   "fullname": "پورا نام",
-  "contactPhoneNumber": "رابطہ فون نمبر",
+  "contactPhoneNumber": "فون نمبر",
   "forgotpass": "پاس ورڈ بھول گئے ؟",
   "password": "پاس ورڈ",
   "dontHaveAccount": "کیا آپ کا اکاؤنٹ نہیں ہے؟",
@@ -50,7 +50,7 @@
   "feedback": "فیڈ بیک",
   "howCanWeHelpYou": "ہم آپ کی کیا مدد کر سکتے ہیں؟",
   "reviewBooking": "بکنگ کا جائزہ لیں",
-  "enterContactPhoneNumber": "رابطہ فون نمبر درج کریں",
+  "enterContactPhoneNumber": "فون نمبر درج کریں",
   "enterYourPassword": "اپنا پاس ورڈ درج کریں",
   "enterUserFullName": "صارف کا پورا نام درج کریں",
   "editProfile": "پروفائل میں ترمیم کریں",
@@ -232,5 +232,8 @@
   "myProduct": "می پروڈکٹ",
   "noProductsAddedYet": "می پروڈکٹ اضافہ نہیں کیا جا سکتا",
   "getStartedByAddingYourFirstProduct": "ابدأ بإضافة منتجك الأول",
-  "passwordCreatedSuccessfullyLoginAgain": "تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو"
+  "passwordCreatedSuccessfullyLoginAgain": "تم ایجاد کردن کوئی پاس ورڈ بنایا جا سکتا گھریلو",
+  "forgotYourPassword": "فائنڈ سرچ پروڈکٹ",
+  "weGotYouCovered": "لا تقلق، نحن هنا لمساعدتك. أدخل بريدك الإلكتروني المسجل لإعادة تعيين كلمة مرورك. سنرسل إليك رمز التحقق (OTP) عبر بريدك الإلكتروني للخطوات التالية.",
+  "getOTP": "احصل على كلمة مرور لمرة واحدة"
 }

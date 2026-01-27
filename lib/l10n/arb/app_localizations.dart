@@ -307,7 +307,7 @@ abstract class AppLocalizations {
   /// No description provided for @contactPhoneNumber.
   ///
   /// In en, this message translates to:
-  /// **'Contact Phone Number'**
+  /// **'Phone Number'**
   String get contactPhoneNumber;
 
   /// No description provided for @forgotpass.
@@ -409,7 +409,7 @@ abstract class AppLocalizations {
   /// No description provided for @enterContactPhoneNumber.
   ///
   /// In en, this message translates to:
-  /// **'Enter contact phone number'**
+  /// **'Enter phone number'**
   String get enterContactPhoneNumber;
 
   /// No description provided for @enterYourPassword.
@@ -1509,6 +1509,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Password created successfully login again'**
   String get passwordCreatedSuccessfullyLoginAgain;
+
+  /// No description provided for @forgotYourPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot Your Password?'**
+  String get forgotYourPassword;
+
+  /// No description provided for @weGotYouCovered.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ve got you covered. Enter your registered email to reset your password. We will send an OTP code to your email for the next steps.'**
+  String get weGotYouCovered;
+
+  /// No description provided for @getOTP.
+  ///
+  /// In en, this message translates to:
+  /// **'Get OTP'**
+  String get getOTP;
 }
 
 class _AppLocalizationsDelegate

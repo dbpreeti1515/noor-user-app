@@ -33,7 +33,7 @@
   "sendOtp": "Send OTP",
   "signup": "Sign Up",
   "fullname": "Full Name",
-  "contactPhoneNumber": "Contact Phone Number",
+  "contactPhoneNumber": "Phone Number",
   "forgotpass": "Forgot Password ?",
   "password": "Password",
   "dontHaveAccount": "Don't have an account?",
@@ -50,7 +50,7 @@
   "feedback": "Feedback",
   "howCanWeHelpYou": "How can we help you?",
   "reviewBooking": "Review Booking",
-  "enterContactPhoneNumber": "Enter contact phone number",
+  "enterContactPhoneNumber": "Enter phone number",
   "enterYourPassword": "Enter your password",
   "enterUserFullName": "Enter user's full name",
   "editProfile": "Edit Profile",
@@ -234,5 +234,8 @@
   "myProduct": "My Product",
   "noProductsAddedYet": "No Products Added Yet",
   "getStartedByAddingYourFirstProduct": "Get started by adding your first product to your store and reach customers",
-  "passwordCreatedSuccessfullyLoginAgain": "Password created successfully login again"
+  "passwordCreatedSuccessfullyLoginAgain": "Password created successfully login again",
+  "forgotYourPassword": "Forgot Your Password?",
+  "weGotYouCovered": "We've got you covered. Enter your registered email to reset your password. We will send an OTP code to your email for the next steps.",
+  "getOTP": "Get OTP"
 }

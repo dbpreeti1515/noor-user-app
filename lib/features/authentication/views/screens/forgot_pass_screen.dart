@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/authentication/controller/forgot_password_controller.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -52,15 +52,14 @@ class ForgotPassScreen extends StatelessWidget {
                 ),
                 SizedBox(height: height * 0.02),
                 MyMontserratText(
-                  text: "Forgot Your Password?",
+                  text: L10n.tr.forgotYourPassword,
                   fontSize: width * 0.065,
                   fontWeight: FontWeight.w700,
                   color: AppColor.primaryColor2,
                 ),
                 SizedBox(height: height * 0.005),
                 MyMontserratText(
-                  text:
-                      "We've got you covered. Enter your registered email to reset your password. We will send an OTP code to your email for the next steps.",
+                  text: L10n.tr.weGotYouCovered,
                   fontSize: width * 0.035,
                   maxLines: 5,
                   fontWeight: FontWeight.w500,
@@ -69,7 +68,7 @@ class ForgotPassScreen extends StatelessWidget {
                 SizedBox(height: height * 0.02),
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: "Contact Phone Number",
+                  text: L10n.tr.contactPhoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: width * 0.037,
@@ -79,7 +78,7 @@ class ForgotPassScreen extends StatelessWidget {
                   validator: Validator.validateContactNo,
                   borderRadius: width * .03,
                   controller: controller.phoneController,
-                  hintText: "Enter user full name",
+                  hintText: L10n.tr.enterContactPhoneNumber,
                   keyboardType: TextInputType.phone,
                   prefixIcon: SvgPicture.asset(
                     AppSvg.call,
@@ -98,7 +97,7 @@ class ForgotPassScreen extends StatelessWidget {
                   },
                   height: height * 0.05,
                   width: width,
-                  text: "Get OTP",
+                  text: L10n.tr.getOTP,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),

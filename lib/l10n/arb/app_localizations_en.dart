@@ -117,7 +117,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fullname => 'Full Name';
 
   @override
-  String get contactPhoneNumber => 'Contact Phone Number';
+  String get contactPhoneNumber => 'Phone Number';
 
   @override
   String get forgotpass => 'Forgot Password ?';
@@ -168,7 +168,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reviewBooking => 'Review Booking';
 
   @override
-  String get enterContactPhoneNumber => 'Enter contact phone number';
+  String get enterContactPhoneNumber => 'Enter phone number';
 
   @override
   String get enterYourPassword => 'Enter your password';
@@ -748,4 +748,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get passwordCreatedSuccessfullyLoginAgain =>
       'Password created successfully login again';
+
+  @override
+  String get forgotYourPassword => 'Forgot Your Password?';
+
+  @override
+  String get weGotYouCovered =>
+      'We\'ve got you covered. Enter your registered email to reset your password. We will send an OTP code to your email for the next steps.';
+
+  @override
+  String get getOTP => 'Get OTP';
 }

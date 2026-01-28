@@ -16,4 +16,10 @@ class LoginController extends GetxController {
   void toggleCheckbox() {
     isChecked.value = !isChecked.value;
   }
+
+  //-------------------------- Clear Controllers--------------------------
+  void clearControllers() {
+    phoneController.clear();
+    passwordController.clear();
+  }
 }

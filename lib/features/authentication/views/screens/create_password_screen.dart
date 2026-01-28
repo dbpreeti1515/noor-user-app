@@ -4,26 +4,24 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/create_password_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
-import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class CreatePasswordScreen extends StatelessWidget {
-  CreatePasswordScreen({super.key});
+  const CreatePasswordScreen({super.key});
 
-  final CreatePasswordController controller = Get.put(
-    CreatePasswordController(),
-  );
-  final formKey1 = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
+    final CreatePasswordController controller = Get.put(
+      CreatePasswordController(),
+    );
+    final formKey = GlobalKey<FormState>();
     final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
@@ -34,7 +32,7 @@ class CreatePasswordScreen extends StatelessWidget {
           ),
           child: SingleChildScrollView(
             child: Form(
-              key: formKey1,
+              key: formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -144,17 +142,16 @@ class CreatePasswordScreen extends StatelessWidget {
 
                   ReusableButton(
                     onTap: () {
-                      // if (formKey1.currentState!.validate()) {
-                      //   context.pushNamed(RouteConstants.login);
-                      // }
-                      ///---------Logout ----------
-                      AppSnackBar.showSnackbar(
-                        type: SnackbarType.info,
-                        context: context,
-                        title: 'Logout',
-                        message: L10n.tr.passwordCreatedSuccessfullyLoginAgain,
-                      );
-                      context.pushNamed(RouteConstants.login);
+                      if (formKey.currentState!.validate()) {
+                        // AppSnackBar.showSnackbar(
+                        //   type: SnackbarType.success,
+                        //   context: context,
+                        //   title: 'Logout',
+                        //   message:
+                        //       L10n.tr.passwordCreatedSuccessfullyLoginAgain,
+                        // );
+                        context.pushNamed(RouteConstants.login);
+                      }
                     },
                     height: sizer.h(46),
                     borderRadius: 10.0,

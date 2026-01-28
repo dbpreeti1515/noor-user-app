@@ -18,11 +18,12 @@ import 'package:seer_app/utils/validators/validators.dart';
 class SignupScreen extends StatelessWidget {
   SignupScreen({super.key});
   final SignupController controller = Get.put(SignupController());
-  final formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final formKey = GlobalKey<FormState>();
+
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -204,7 +205,7 @@ class SignupScreen extends StatelessWidget {
                       ),
                       GestureDetector(
                         onTap: () {
-                          context.pushNamed(RouteConstants.login);
+                          context.goNamed(RouteConstants.login);
                         },
                         child: MyMontserratText(
                           text: L10n.tr.login,

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg2_controller.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
@@ -25,10 +25,7 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: SimpleAppbar(
-        title: L10n.tr.sellerRegistration,
-        leadingIcon: const Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 1),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Padding(
@@ -40,8 +37,8 @@ class SellerRegistration2BusinessScreen extends StatelessWidget {
 
                 MyMontserratText(
                   text: L10n.tr.businessInformation,
-                  fontSize: sizer.w(21),
-                  fontWeight: FontWeight.w700,
+                  fontSize: sizer.w(20),
+                  fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                 ),
 

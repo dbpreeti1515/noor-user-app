@@ -24,6 +24,7 @@ class DriverBidsTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return ListTile(
+      onTap: onTap,
       contentPadding: EdgeInsets.symmetric(horizontal: sizer.w(6)),
       leading: ProfileWithRating(rating: rating, imageUrl: imageUrl),
       title: MyMontserratText(
@@ -37,15 +38,12 @@ class DriverBidsTile extends StatelessWidget {
         fontSize: sizer.w(14),
         fontWeight: FontWeight.w500,
       ),
-      trailing: GestureDetector(
-        onTap: onTap,
-        child: StatusContainer(
-          title: 'See Detail',
-          containerColor: AppColor.greenText.withAlpha((0.1 * 255).round()),
-          textColor: AppColor.greenText,
-          radius: sizer.w(65),
-          fontSize: sizer.w(14),
-        ),
+      trailing: StatusContainer(
+        title: 'See Detail',
+        containerColor: AppColor.greenText.withAlpha((0.1 * 255).round()),
+        textColor: AppColor.greenText,
+        radius: sizer.w(65),
+        fontSize: sizer.w(14),
       ),
     );
   }

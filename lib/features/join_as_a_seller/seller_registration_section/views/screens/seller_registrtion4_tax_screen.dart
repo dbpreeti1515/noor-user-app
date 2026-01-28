@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg4_controller.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -21,10 +21,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return Scaffold(
-      appBar: SimpleAppbar(
-        title: L10n.tr.sellerRegistration,
-        leadingIcon: Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 3),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:pin_code_fields/pin_code_fields.dart';
+import 'package:pinput/pinput.dart';
 import 'package:seer_app/features/authentication/controller/otp_verification_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -22,6 +22,8 @@ class OtpVerificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final formKey = GlobalKey<FormState>();
+
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -30,145 +32,160 @@ class OtpVerificationScreen extends StatelessWidget {
         statusBarBrightness: Brightness.light,
       ),
     );
-    return Scaffold(
-      backgroundColor: AppColor.primaryColor1,
-      body: Padding(
-        padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(21),
-          vertical: sizer.h(9),
-        ),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: sizer.h(75)),
-              Row(
-                children: [
-                  GestureDetector(
-                    onTap: () {
-                      context.pop();
-                    },
-                    child: SvgPicture.asset(
-                      AppSvg.backbutton,
-                      height: sizer.h(12),
-                      width: sizer.w(6),
+    return Form(
+      key: formKey,
+      child: Scaffold(
+        backgroundColor: AppColor.primaryColor1,
+        body: Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(21),
+            vertical: sizer.h(9),
+          ),
+          child: SingleChildScrollView(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: sizer.h(75)),
+                Row(
+                  children: [
+                    GestureDetector(
+                      onTap: () {
+                        context.pop();
+                      },
+                      child: SvgPicture.asset(
+                        AppSvg.backbutton,
+                        height: sizer.h(12),
+                        width: sizer.w(6),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-              SizedBox(height: sizer.h(46)),
-              MyMontserratText(
-                text: L10n.tr.otpVerification,
-                fontSize: sizer.w(26),
-                fontWeight: FontWeight.w700,
-                color: AppColor.primaryColor2,
-              ),
-              SizedBox(height: sizer.h(9)),
-              MyMontserratText(
-                text: L10n.tr.otpVerificationDescription,
-                fontSize: sizer.w(15),
-                maxLines: 5,
-                fontWeight: FontWeight.w500,
-                color: AppColor.textGreyColor,
-              ),
-              SizedBox(height: sizer.h(28)),
-              Obx(
-                () => PinCodeTextField(
-                  appContext: context,
-                  length: 4,
-                  // controller: controller.otpController,
-                  onChanged: (value) {
-                    // if (controller.hasError.value) {
-                    //   controller.hasError.value = false;
-                    // }
-                  },
-                  keyboardType: TextInputType.number,
-                  hintCharacter: '_',
-                  textStyle: TextStyle(
-                    color: AppColor.textBlackColor,
-                    fontSize: sizer.w(21),
-                    fontWeight: FontWeight.w600,
-                  ),
-                  errorTextSpace: sizer.h(37),
-                  errorTextMargin: EdgeInsets.only(top: sizer.h(9)),
-                  pinTheme: PinTheme(
-                    shape: PinCodeFieldShape.box,
-                    borderRadius: BorderRadius.circular(sizer.w(9)),
-                    fieldHeight: sizer.h(65),
-                    fieldWidth: sizer.w(73),
-                    activeFillColor: AppColor.textfieldColor2,
-                    inactiveFillColor: AppColor.textfieldColor2,
-                    selectedFillColor: AppColor.textfieldColor2,
-                    // Underline via box shadow trick
-                    activeColor:
-                        controller.hasError.value
-                            ? Colors.red
-                            : AppColor.textfieldColor,
-                    inactiveColor:
-                        controller.hasError.value
-                            ? Colors.red
-                            : AppColor.textfieldColor,
-                    selectedColor:
-                        controller.hasError.value
-                            ? Colors.red
-                            : AppColor.textfieldColor,
-                  ),
-                  cursorColor: AppColor.textBlackColor,
-                  enableActiveFill: true,
-                  animationType: AnimationType.fade,
-                  validator: Validator.validateOtp,
+                  ],
                 ),
-              ),
-              Center(
-                child: Obx(() {
-                  return MyMontserratText(
-                    textAlign: TextAlign.center,
-                    text:
-                        controller.countdown.value > 0
-                            ? "${L10n.tr.resendCodeIn}${controller.countdown.value} ${L10n.tr.seconds}"
-                            : '',
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.textGreyColor,
-                    fontSize: sizer.w(17),
-                  );
-                }),
-              ),
-              Center(
-                child: Obx(() {
-                  return GestureDetector(
-                    onTap: () {
-                      controller.startTimer();
-                    },
-                    child: MyMontserratText(
-                      textAlign: TextAlign.center,
-                      text: L10n.tr.resendOtp,
-                      fontWeight: FontWeight.w600,
-                      color:
-                          controller.countdown.value > 0
-                              ? AppColor.textGreyColor
-                              : AppColor.primaryColor2,
-                      fontSize: sizer.w(17),
+                SizedBox(height: sizer.h(46)),
+                MyMontserratText(
+                  text: L10n.tr.otpVerification,
+                  fontSize: sizer.w(26),
+                  fontWeight: FontWeight.w700,
+                  color: AppColor.primaryColor2,
+                ),
+                SizedBox(height: sizer.h(9)),
+                MyMontserratText(
+                  text: L10n.tr.otpVerificationDescription,
+                  fontSize: sizer.w(15),
+                  maxLines: 5,
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.textGreyColor,
+                ),
+                SizedBox(height: sizer.h(28)),
+                Center(
+                  child: Pinput(
+                    preFilledWidget: Text(
+                      '_',
+                      style: TextStyle(
+                        fontSize: sizer.w(24),
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.textGrey,
+                      ),
                     ),
-                  );
-                }),
-              ),
+                    errorPinTheme: PinTheme(
+                      width: sizer.w(77),
+                      height: sizer.h(65),
+                      decoration: BoxDecoration(
+                        color: AppColor.textfieldColor2,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                        border: Border.all(color: AppColor.redIcon),
+                      ),
+                    ),
+                    errorTextStyle: TextStyle(
+                      fontSize: sizer.w(12),
+                      fontWeight: FontWeight.w400,
+                      color: AppColor.redIcon,
+                    ),
+                    controller: controller.otpController,
+                    length: 4,
+                    defaultPinTheme: PinTheme(
+                      width: sizer.w(77),
+                      height: sizer.h(65),
+                      textStyle: TextStyle(
+                        fontSize: sizer.w(24),
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.textColor,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.textfieldColor2,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                        border: Border.all(color: AppColor.textGrey),
+                      ),
+                    ),
+                    submittedPinTheme: PinTheme(
+                      width: sizer.w(77),
+                      height: sizer.h(65),
+                      textStyle: TextStyle(
+                        fontSize: sizer.w(24),
+                        fontWeight: FontWeight.w600,
+                        color: AppColor.textColor,
+                      ),
+                      decoration: BoxDecoration(
+                        color: AppColor.textfieldColor2,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                        border: Border.all(color: AppColor.textGrey),
+                      ),
+                    ),
+                    separatorBuilder: (index) => SizedBox(width: sizer.w(22)),
+                    validator: (value) => Validator.validateOtp(value),
+                  ),
+                ),
+                SizedBox(height: sizer.h(21)),
+                Center(
+                  child: Obx(() {
+                    return MyMontserratText(
+                      textAlign: TextAlign.center,
+                      text:
+                          controller.countdown.value > 0
+                              ? "${L10n.tr.resendCodeIn}${controller.countdown.value} ${L10n.tr.seconds}"
+                              : '',
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.textGreyColor,
+                      fontSize: sizer.w(17),
+                    );
+                  }),
+                ),
+                SizedBox(height: sizer.h(4)),
 
-              SizedBox(height: sizer.h(354)),
-              ReusableButton(
-                borderRadius: 10.0,
-                onTap: () {
-                  // if (controller.validateOtpInput()) {
-                  //   context.pushNamed(RouteConstants.homescreen);
-                  // }
-                  context.pushNamed(RouteConstants.homescreen);
-                },
-                height: sizer.h(46),
-                width: double.infinity,
-                text: L10n.tr.verifyOtp,
-                backgroundColor: AppColor.primaryColor2,
-                textColor: AppColor.primaryColor1,
-              ),
-            ],
+                Center(
+                  child: Obx(() {
+                    return GestureDetector(
+                      onTap: () {
+                        controller.startTimer();
+                      },
+                      child: MyMontserratText(
+                        textAlign: TextAlign.center,
+                        text: L10n.tr.resendOtp,
+                        fontWeight: FontWeight.w600,
+                        color:
+                            controller.countdown.value > 0
+                                ? AppColor.textGreyColor
+                                : AppColor.primaryColor2,
+                        fontSize: sizer.w(17),
+                      ),
+                    );
+                  }),
+                ),
+
+                SizedBox(height: sizer.h(354)),
+                ReusableButton(
+                  borderRadius: 10.0,
+                  onTap: () {
+                    if (formKey.currentState!.validate()) {
+                      context.goNamed(RouteConstants.homescreen);
+                    }
+                    // context.goNamed(RouteConstants.homescreen);
+                  },
+                  text: L10n.tr.verifyOtp,
+                  backgroundColor: AppColor.primaryColor2,
+                  textColor: AppColor.primaryColor1,
+                ),
+              ],
+            ),
           ),
         ),
       ),

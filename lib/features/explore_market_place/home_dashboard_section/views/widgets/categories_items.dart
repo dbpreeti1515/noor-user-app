@@ -26,7 +26,11 @@ class CategoryListView extends StatelessWidget {
           separatorBuilder: (_, __) => SizedBox(width: sizer.w(15)),
           itemBuilder: (context, index) {
             final item = controller.categories[index];
-            return CategoryItem(iconPath: item['icon']!, label: item['label']!);
+            return CategoryItem(
+              iconPath: item['icon']!,
+              label: item['label']!,
+              onTap: () {},
+            );
           },
         ),
       ),
@@ -37,47 +41,58 @@ class CategoryListView extends StatelessWidget {
 class CategoryItem extends StatelessWidget {
   final String iconPath;
   final String label;
+  final Function()? onTap;
 
-  const CategoryItem({super.key, required this.iconPath, required this.label});
+  const CategoryItem({
+    super.key,
+    required this.iconPath,
+    required this.label,
+    this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    return Container(
-      alignment: Alignment.center,
-      height: sizer.h(214),
-      width: sizer.w(69),
-      child: Column(
-        children: [
-          Container(
-            height: sizer.w(95),
-            width: sizer.w(95),
-            padding: EdgeInsets.all(sizer.w(13)),
-            decoration: BoxDecoration(
-              shape: BoxShape.circle,
-              color: AppColor.primaryColor2.withAlpha((.05 * 255).round()),
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(sizer.w(5)),
-              child: SvgPicture.asset(
-                iconPath,
-                colorFilter: ColorFilter.mode(
-                  AppColor.primaryColor2,
-                  BlendMode.srcIn,
+    return InkWell(
+      highlightColor: Colors.transparent,
+      splashColor: Colors.transparent,
+      onTap: onTap,
+      child: Container(
+        alignment: Alignment.center,
+        height: sizer.h(214),
+        width: sizer.w(69),
+        child: Column(
+          children: [
+            Container(
+              height: sizer.w(95),
+              width: sizer.w(95),
+              padding: EdgeInsets.all(sizer.w(13)),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColor.primaryColor2.withAlpha((.05 * 255).round()),
+              ),
+              child: Padding(
+                padding: EdgeInsets.all(sizer.w(5)),
+                child: SvgPicture.asset(
+                  iconPath,
+                  colorFilter: ColorFilter.mode(
+                    AppColor.primaryColor2,
+                    BlendMode.srcIn,
+                  ),
+                  fit: BoxFit.scaleDown,
                 ),
-                fit: BoxFit.scaleDown,
               ),
             ),
-          ),
-          MyMontserratText(
-            text: label,
-            fontSize: sizer.w(12),
-            color: AppColor.black,
-            fontWeight: FontWeight.w500,
-            textAlign: TextAlign.center,
-            maxLines: 2,
-          ),
-        ],
+            MyMontserratText(
+              text: label,
+              fontSize: sizer.w(12),
+              color: AppColor.black,
+              fontWeight: FontWeight.w500,
+              textAlign: TextAlign.center,
+              maxLines: 2,
+            ),
+          ],
+        ),
       ),
     );
   }

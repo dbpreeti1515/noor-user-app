@@ -4,7 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg1_controller.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -13,6 +13,7 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
 class SellerRegistration1Screen extends StatelessWidget {
   SellerRegistration1Screen({super.key});
@@ -24,10 +25,7 @@ class SellerRegistration1Screen extends StatelessWidget {
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: SimpleAppbar(
-        title: L10n.tr.sellerRegistration,
-        leadingIcon: Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 0),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -38,8 +36,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                 padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
                 child: MyMontserratText(
                   text: L10n.tr.basicInformation,
-                  fontSize: sizer.w(21),
-                  fontWeight: FontWeight.w700,
+                  fontSize: sizer.w(20),
+                  fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                 ),
               ),
@@ -107,10 +105,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                         controller: controller.nameController,
                         hintText: L10n.tr.enterYourName,
                         keyboardType: TextInputType.name,
-
-                        // isPassword: controller.isObscure.value,
                         fillColor: Colors.white,
-                        // validator: Validator.validateFullName,
+                        validator: Validator.validateFullName,
                       ),
 
                       SizedBox(height: sizer.h(14)),
@@ -120,10 +116,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                         controller: controller.phoneController,
                         hintText: L10n.tr.enterContactPhoneNumber,
                         keyboardType: TextInputType.phone,
-
-                        // isPassword: controller.isObscure.value,
                         fillColor: Colors.white,
-                        // validator: Validator.validateContactNo,
+                        validator: Validator.validateContactNo,
                       ),
 
                       SizedBox(height: sizer.h(14)),
@@ -133,11 +127,11 @@ class SellerRegistration1Screen extends StatelessWidget {
                         hintText: L10n.tr.enterYourEmail,
                         keyboardType: TextInputType.emailAddress,
                         fillColor: Colors.white,
-                        // validator: Validator.validateEmail,
+                        validator: Validator.validateEmail,
                       ),
                       SizedBox(height: sizer.h(14)),
                       DateInputField(
-                        hintText: 'DD-MM-YYYY',
+                        hintText: L10n.tr.enterDate,
                         title: L10n.tr.dateOfBirth,
                         controller: controller.dateController,
                       ),

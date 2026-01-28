@@ -17,11 +17,12 @@ import 'package:seer_app/utils/validators/validators.dart';
 class LoginScreen extends StatelessWidget {
   LoginScreen({super.key});
   final LoginController controller = Get.put(LoginController());
-  final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final formKey = GlobalKey<FormState>();
+
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -39,7 +40,7 @@ class LoginScreen extends StatelessWidget {
         ),
         child: SingleChildScrollView(
           child: Form(
-            key: _formKey,
+            key: formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -123,6 +124,7 @@ class LoginScreen extends StatelessWidget {
                   children: [
                     GestureDetector(
                       onTap: () {
+                        controller.clearControllers();
                         context.pushNamed(RouteConstants.forgotPass);
                       },
                       child: MyMontserratText(
@@ -141,7 +143,7 @@ class LoginScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    // if (_formKey.currentState!.validate()) {
+                    // if (formKey.currentState!.validate()) {
                     //   context.pushNamed(RouteConstants.otpVerification);
                     // }
                     context.pushNamed(RouteConstants.otpVerification);
@@ -165,10 +167,8 @@ class LoginScreen extends StatelessWidget {
                       ),
                       GestureDetector(
                         onTap: () {
-                          context.pushNamed(RouteConstants.signup);
-                          debugPrint(
-                            "------------------Login page------------",
-                          );
+                          controller.clearControllers();
+                          context.goNamed(RouteConstants.signup);
                         },
                         child: MyMontserratText(
                           text: L10n.tr.signup,

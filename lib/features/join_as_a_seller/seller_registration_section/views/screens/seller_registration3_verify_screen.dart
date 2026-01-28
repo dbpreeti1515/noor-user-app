@@ -7,7 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -39,10 +39,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: SimpleAppbar(
-        title: L10n.tr.sellerRegistration,
-        leadingIcon: const Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 2),
       body: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
@@ -52,9 +49,9 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
               SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: L10n.tr.identityVerification,
-                fontWeight: FontWeight.w700,
                 color: AppColor.textBlackColor,
-                fontSize: sizer.w(21),
+                fontSize: sizer.w(20),
+                fontWeight: FontWeight.w600,
               ),
               SizedBox(height: sizer.h(28)),
 

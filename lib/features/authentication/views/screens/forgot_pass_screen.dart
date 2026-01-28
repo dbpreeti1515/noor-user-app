@@ -13,12 +13,14 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class ForgotPassScreen extends StatelessWidget {
-  ForgotPassScreen({super.key});
-  final ForgotPasswordController controller = Get.put(
-    ForgotPasswordController(),
-  );
+  const ForgotPassScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
+    final formKey = GlobalKey<FormState>();
+    final ForgotPasswordController controller = Get.put(
+      ForgotPasswordController(),
+    );
     final width = MediaQuery.sizeOf(context).width;
     final height = MediaQuery.sizeOf(context).height;
     return Scaffold(
@@ -30,7 +32,7 @@ class ForgotPassScreen extends StatelessWidget {
         ),
         child: SingleChildScrollView(
           child: Form(
-            key: controller.formKey,
+            key: formKey,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -90,10 +92,10 @@ class ForgotPassScreen extends StatelessWidget {
                 ReusableButton(
                   borderRadius: 10.0,
                   onTap: () {
-                    // if (controller.formKey.currentState!.validate()) {
-                    //   context.pushNamed(RouteConstants.forgetOtpVerification);
-                    // }
-                    context.pushNamed(RouteConstants.forgetOtpVerification);
+                    if (formKey.currentState!.validate()) {
+                      context.pushNamed(RouteConstants.forgetOtpVerification);
+                    }
+                    // context.pushNamed(RouteConstants.forgetOtpVerification);
                   },
                   height: height * 0.05,
                   width: width,

@@ -794,4 +794,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get addProductDetails => 'پروڈکٹ کی تفصیلات شامل کریں';
+
+  @override
+  String get totalPrice => 'ٹولر کی پیس';
 }

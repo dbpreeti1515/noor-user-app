@@ -56,6 +56,11 @@ class DeliveryDashboard extends StatelessWidget {
           context.pushNamed(RouteConstants.profile);
         },
         profileIcon: false,
+        walletIcon: true,
+        walletTap: () {
+          print('-----------wallet tap----------------');
+          context.pushNamed(RouteConstants.walletScreen);
+        },
         showLocationIcon: false,
         title: 'Abdullah Noor',
         textColor: AppColor.white,

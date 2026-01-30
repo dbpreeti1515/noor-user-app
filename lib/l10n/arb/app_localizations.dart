@@ -1623,6 +1623,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Product Details'**
   String get addProductDetails;
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Price'**
+  String get totalPrice;
 }
 
 class _AppLocalizationsDelegate

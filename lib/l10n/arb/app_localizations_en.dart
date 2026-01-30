@@ -806,4 +806,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addProductDetails => 'Add Product Details';
+
+  @override
+  String get totalPrice => 'Total Price';
 }

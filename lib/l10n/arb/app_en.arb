@@ -253,5 +253,6 @@
   "sendersName": "Sender's Name",
   "sendersPhone": "Sender's Phone",
   "enterSenderPhone": "Enter Sender's Phone",
-  "addProductDetails": "Add Product Details"
+  "addProductDetails": "Add Product Details",
+  "totalPrice": "Total Price"
 }

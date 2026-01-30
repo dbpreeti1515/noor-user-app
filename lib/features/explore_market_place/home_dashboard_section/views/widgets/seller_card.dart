@@ -23,8 +23,8 @@ class SellerCard extends StatelessWidget {
       children: [
         Container(
           alignment: Alignment.center,
-          height: sizer.w(65),
-          width: sizer.w(15),
+          height: sizer.h(64),
+          width: sizer.w(64),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColor.containerColor2.withAlpha((.1 * 255).round()),

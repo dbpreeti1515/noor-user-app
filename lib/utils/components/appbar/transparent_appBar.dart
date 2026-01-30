@@ -10,7 +10,7 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 
 class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   final String? currentLocation;
-  final String? walletIcon;
+  final bool walletIcon;
   final VoidCallback? onBackTap;
   final VoidCallback? onCartTap;
   final bool notificationIcon;
@@ -40,7 +40,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.title = 'Your Location',
     this.textColor,
     this.onTap,
-    this.walletIcon,
+    this.walletIcon = false,
     this.walletTap,
     this.profileColor,
     this.containerColor,
@@ -121,46 +121,54 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                 ),
                 Row(
                   children: [
-                    notificationIcon
-                        ? InkWell(
-                          onTap:
-                              notificationTap ??
-                              () {
-                                context.pushNamed(
-                                  RouteConstants.emptyNotifications,
-                                );
-                              },
-                          child: Container(
-                            height: sizer.w(52),
-                            width: sizer.w(52),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(sizer.w(43)),
-                              color:
-                                  containerColor ??
-                                  AppColor.dividerColor.withAlpha(
-                                    (.1 * 255).round(),
-                                  ),
-                            ),
-                            child: SvgPicture.asset(
-                              AppSvg.notification,
-                              fit: BoxFit.scaleDown,
-                              colorFilter: ColorFilter.mode(
-                                iconColor ?? AppColor.black,
-                                BlendMode.srcIn,
-                              ),
-                            ),
-                          ),
-                        )
-                        : walletIcon != null
-                        ? InkWell(
-                          onTap: walletTap,
+                    if (walletIcon)
+                      InkWell(
+                        onTap: walletTap,
+                        child: Container(
+                          height: sizer.h(44),
+                          width: sizer.w(44),
                           child: SvgPicture.asset(
-                            walletIcon.toString(),
-                            height: sizer.w(34),
-                            width: sizer.w(34),
+                            AppSvg.walletIconn,
+                            fit: BoxFit.scaleDown,
+                            colorFilter: ColorFilter.mode(
+                              iconColor ?? AppColor.black,
+                              BlendMode.srcIn,
+                            ),
                           ),
-                        )
-                        : const SizedBox.shrink(),
+                        ),
+                      ),
+                    SizedBox(width: sizer.w(8)),
+                    if (notificationIcon)
+                      InkWell(
+                        onTap:
+                            notificationTap ??
+                            () {
+                              context.pushNamed(
+                                RouteConstants.emptyNotifications,
+                              );
+                            },
+                        child: Container(
+                          height: sizer.h(44),
+                          width: sizer.w(44),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(sizer.w(43)),
+                            color:
+                                containerColor ??
+                                AppColor.dividerColor.withAlpha(
+                                  (.1 * 255).round(),
+                                ),
+                          ),
+                          child: SvgPicture.asset(
+                            AppSvg.notification,
+                            fit: BoxFit.scaleDown,
+                            colorFilter: ColorFilter.mode(
+                              iconColor ?? AppColor.black,
+                              BlendMode.srcIn,
+                            ),
+                          ),
+                        ),
+                      ),
+
                     SizedBox(width: sizer.w(4)),
                     profileIcon
                         ? InkWell(

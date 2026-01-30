@@ -259,5 +259,6 @@
   "packageDimensions": "أبعاد الطرد",
   "length": "الطول",
   "width": "العرض",
-  "height": "الارتفاع"
+  "height": "الارتفاع",
+  "totalPrice": "السعر الكلي"
 }

@@ -805,4 +805,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addProductDetails => 'إضافة تفاصيل المنتج';
+
+  @override
+  String get totalPrice => 'السعر الكلي';
 }

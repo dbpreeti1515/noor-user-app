@@ -34,63 +34,91 @@ class MarketBottomBar extends StatelessWidget {
                 ? pages[controller.selectedIndex.value - 1]
                 : Center(child: Text(L10n.tr.invalidTabIndex)),
 
-        bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: AppColor.greenText,
-          unselectedItemColor: Colors.grey,
-          currentIndex: controller.selectedIndex.value,
-          onTap: (index) {
-            if (index == 0) {
-              context.go(AppRoutes.homescreen);
-              controller.changeIndex(1);
-            } else {
-              controller.changeIndex(index);
-            }
-          },
-          items: [
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: appSizer.h(10),
-                  left: appSizer.w(10),
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.grey.shade300, width: 1),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 10,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(appSizer.w(24)),
+              topRight: Radius.circular(appSizer.w(24)),
+            ),
+            child: BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
+
+              backgroundColor: Colors.white,
+              selectedItemColor: AppColor.greenText,
+              unselectedItemColor: Colors.grey,
+              currentIndex: controller.selectedIndex.value,
+
+              onTap: (index) {
+                if (index == 0) {
+                  context.go(AppRoutes.homescreen);
+                  controller.changeIndex(1);
+                } else {
+                  controller.changeIndex(index);
+                }
+              },
+              items: [
+                BottomNavigationBarItem(
+                  icon: Padding(
+                    padding: EdgeInsets.only(
+                      top: appSizer.h(10),
+                      left: appSizer.w(10),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SvgPicture.asset(
+                          AppSvg.bottomIcon,
+                          height: appSizer.w(20),
+                        ),
+                        SizedBox(height: appSizer.h(4)),
+                        SvgPicture.asset(
+                          AppSvg.appLogo,
+                          height: appSizer.w(18),
+                        ),
+                      ],
+                    ),
+                  ),
+                  label: '',
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(20)),
-                    SizedBox(height: appSizer.h(4)),
-                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(18)),
-                  ],
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    controller.selectedIndex.value == 1
+                        ? AppSvg.greenHome
+                        : AppSvg.blackHome,
+                  ),
+                  label: L10n.tr.home,
                 ),
-              ),
-              label: '',
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    controller.selectedIndex.value == 2
+                        ? AppSvg.greenCategory
+                        : AppSvg.blackCategory,
+                  ),
+                  label: L10n.tr.categories,
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    controller.selectedIndex.value == 3
+                        ? AppSvg.greenChat
+                        : AppSvg.blackChat,
+                  ),
+                  label: L10n.tr.chatting,
+                ),
+              ],
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 1
-                    ? AppSvg.greenHome
-                    : AppSvg.blackHome,
-              ),
-              label: L10n.tr.home,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 2
-                    ? AppSvg.greenCategory
-                    : AppSvg.blackCategory,
-              ),
-              label: L10n.tr.categories,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 3
-                    ? AppSvg.greenChat
-                    : AppSvg.blackChat,
-              ),
-              label: L10n.tr.chatting,
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -29,7 +29,7 @@ class ProductCard extends StatelessWidget {
         width: sizer.w(138),
         padding: EdgeInsets.all(sizer.w(9)),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(sizer.w(21)),
+          borderRadius: BorderRadius.circular(sizer.w(16)),
           border: Border.all(width: 1, color: AppColor.border2),
         ),
         child: Column(
@@ -38,8 +38,8 @@ class ProductCard extends StatelessWidget {
           children: [
             Container(
               alignment: Alignment.center,
-              width: sizer.w(120),
-              height: sizer.w(86),
+              width: sizer.w(116),
+              height: sizer.h(100),
               padding: EdgeInsets.all(sizer.w(9)),
               decoration: BoxDecoration(
                 color: AppColor.containerColor2.withAlpha((.05 * 255).round()),

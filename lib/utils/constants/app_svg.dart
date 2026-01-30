@@ -98,4 +98,5 @@ class AppSvg {
   static const String baseOil = 'assets/svgs/base_oil.svg';
 
   static const String languageIcon = 'assets/svgs/language.svg';
+  static const String walletIconn = 'assets/svgs/wallet_icon.svg';
 }

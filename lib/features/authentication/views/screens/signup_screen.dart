@@ -9,6 +9,7 @@ import 'package:seer_app/features/authentication/controller/signup_controller.da
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
+import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -66,14 +67,8 @@ class SignupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: sizer.h(28)),
 
-                MyMontserratText(
-                  textAlign: TextAlign.center,
-                  text: L10n.tr.fullname,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.textBlackColor,
-                  fontSize: sizer.w(17),
-                ),
                 CustomTextField(
+                  labalText: L10n.tr.fullname,
                   controller: controller.emailController,
                   hintText: L10n.tr.enterUserFullName,
                   keyboardType: TextInputType.emailAddress,
@@ -95,30 +90,18 @@ class SignupScreen extends StatelessWidget {
                   color: AppColor.textBlackColor,
                   fontSize: sizer.w(16),
                 ),
-                CustomTextField(
+                SizedBox(height: sizer.h(9)),
+                PhoneInputField(
                   controller: controller.phoneController,
                   hintText: L10n.tr.enterContactPhoneNumber,
-                  keyboardType: TextInputType.phone,
-                  prefixIcon: SvgPicture.asset(
-                    AppSvg.call,
-                    fit: BoxFit.scaleDown,
-                  ),
-                  fillColor: Colors.white,
-                  borderRadius: sizer.w(13),
-                  validator: Validator.validateContactNo,
                 ),
+
                 SizedBox(height: sizer.h(9)),
-                MyMontserratText(
-                  textAlign: TextAlign.center,
-                  text: L10n.tr.password,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.textBlackColor,
-                  fontSize: sizer.w(16),
-                ),
 
                 Obx(
                   () => CustomTextField(
                     controller: controller.passwordController,
+                    labalText: L10n.tr.password,
                     hintText: L10n.tr.enterYourPassword,
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isObscure.value,
@@ -140,7 +123,38 @@ class SignupScreen extends StatelessWidget {
                     validator: Validator.validatePassword,
                   ),
                 ),
-                SizedBox(height: sizer.h(18)),
+                SizedBox(height: sizer.h(9)),
+
+                Obx(
+                  () => CustomTextField(
+                    controller: controller.confirmPasswordController,
+                    labalText: L10n.tr.confirmpassword,
+                    hintText: L10n.tr.confirmPasswordHint,
+                    keyboardType: TextInputType.visiblePassword,
+                    isPassword: controller.isConfirmObscure.value,
+                    borderRadius: sizer.w(13),
+                    prefixIcon: SvgPicture.asset(
+                      AppSvg.lock,
+                      fit: BoxFit.scaleDown,
+                    ),
+                    suffixIcon: GestureDetector(
+                      onTap: controller.toggleConfirmPasswordVisibility,
+                      child: SvgPicture.asset(
+                        controller.isConfirmObscure.value
+                            ? AppSvg.eyeClose
+                            : AppSvg.eyeOpen,
+                        fit: BoxFit.scaleDown,
+                      ),
+                    ),
+                    fillColor: Colors.white,
+                    validator:
+                        (value) => Validator.validateConfirmPassword(
+                          value: value,
+                          valController: controller.passwordController.text,
+                        ),
+                  ),
+                ),
+                SizedBox(height: sizer.h(10)),
 
                 // --------- Checkbox & Description ---------
                 Row(
@@ -176,18 +190,22 @@ class SignupScreen extends StatelessWidget {
                 SizedBox(height: sizer.h(140)),
                 // --------- Login Button ---------
                 ReusableButton(
-                  borderRadius: 10.0,
                   onTap: () {
                     if (formKey.currentState!.validate()) {
                       if (controller.isChecked.value == true) {
-                        context.pushNamed(RouteConstants.otpVerification);
+                        context.pushNamed(
+                          RouteConstants.otpVerification,
+                          extra: {
+                            'number':
+                                "+${controller.phoneController.value.countryCode}${controller.phoneController.value.nsn}",
+                          },
+                        );
+                        controller.clearControllers();
                       } else {
                         Fluttertoast.showToast(msg: L10n.tr.acceptTerms);
                       }
                     }
                   },
-                  height: sizer.h(46),
-                  width: double.infinity,
                   text: L10n.tr.sendOtp,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
@@ -206,6 +224,7 @@ class SignupScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           context.goNamed(RouteConstants.login);
+                          controller.clearControllers();
                         },
                         child: MyMontserratText(
                           text: L10n.tr.login,

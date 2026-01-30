@@ -153,9 +153,6 @@ class CreatePasswordScreen extends StatelessWidget {
                         context.pushNamed(RouteConstants.login);
                       }
                     },
-                    height: sizer.h(46),
-                    borderRadius: 10.0,
-                    width: double.infinity,
                     text: L10n.tr.createpass,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.primaryColor1,

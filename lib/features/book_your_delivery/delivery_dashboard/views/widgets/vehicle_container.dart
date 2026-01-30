@@ -27,18 +27,11 @@ class VehicleContainer extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
 
-    // return Obx(() {
-    // final isSelected = controller.selectedMainVehicleIndex.value == index;
-
     return Container(
       padding: EdgeInsets.symmetric(horizontal: sizer.w(4)),
       decoration: BoxDecoration(
         color: AppColor.bgColor,
         borderRadius: BorderRadius.circular(16),
-        // border: Border.all(
-        //   color: isSelected ? Colors.green : Colors.transparent,
-        //   width: 2,
-        // ),
       ),
       child: Column(
         children: [
@@ -67,5 +60,70 @@ class VehicleContainer extends StatelessWidget {
       ),
     );
     // });
+  }
+}
+
+class SelectedVehicleContainer extends StatelessWidget {
+  final DeliveryDashboardController deliveryController;
+  final int mainIndex;
+  final bool isBidding;
+  const SelectedVehicleContainer({
+    super.key,
+    required this.deliveryController,
+    required this.mainIndex,
+    this.isBidding = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
+
+    return Container(
+      padding: isBidding ? EdgeInsets.zero : EdgeInsets.all(sizer.w(17)),
+      decoration:
+          isBidding
+              ? null
+              : BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(sizer.w(10)),
+                border: Border.all(color: Colors.grey.shade200),
+              ),
+      child: Row(
+        children: [
+          Container(
+            height: sizer.h(93),
+            width: sizer.w(129),
+            padding: EdgeInsets.all(sizer.w(8)),
+            decoration: BoxDecoration(
+              color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
+              borderRadius: BorderRadius.circular(sizer.w(10)),
+            ),
+            child: SvgPicture.asset(
+              deliveryController.subVehicles[mainIndex]['image']!,
+              fit: BoxFit.contain,
+            ),
+          ),
+          SizedBox(width: sizer.w(17)),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              MyMontserratText(
+                text: deliveryController.subVehicles[mainIndex]['title']!,
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w600,
+                color: AppColor.textColor,
+              ),
+              SizedBox(height: 4),
+              MyMontserratText(
+                text: deliveryController.subVehicles[mainIndex]['desc']!,
+                fontSize: sizer.w(12),
+                color: AppColor.textGreyColor,
+                fontWeight: FontWeight.w500,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
   }
 }

@@ -95,7 +95,7 @@ void showFeedbackBottomSheet(BuildContext context) {
                   ReusableButton2(
                     onTap: () {
                       debugPrint(controller.feedbackTextController.text);
-                      print(controller.rating.value);
+                      debugPrint(controller.rating.value.toString());
                       context.pop();
                     },
                     height: sizer.h(56),

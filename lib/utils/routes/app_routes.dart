@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/authentication/views/screens/account_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/create_password_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/forget_otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/forgot_pass_screen.dart';
@@ -104,6 +105,16 @@ class AppRouter {
                 _buildTransitionPage(context, state, Homescreen()),
       ),
       GoRoute(
+        name: RouteConstants.accountVerification,
+        path: AppRoutes.accountVerification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              AccountVerificationScreen(),
+            ),
+      ),
+      GoRoute(
         name: RouteConstants.signup,
         path: AppRoutes.signup,
         pageBuilder:
@@ -141,9 +152,15 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.otpVerification,
         path: AppRoutes.otpVerification,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, OtpVerificationScreen()),
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            OtpVerificationScreen(phoneNumber: phoneNumber),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.createPassword,
@@ -155,12 +172,15 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.forgetOtpVerification,
         path: AppRoutes.forgetOtpVerification,
-        pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              ForgetOtpVerificationScreen(),
-            ),
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            ForgetOtpVerificationScreen(phoneNumber: phoneNumber),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.profile,

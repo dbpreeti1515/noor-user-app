@@ -7,7 +7,6 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
-import 'package:seer_app/utils/constants/app_svg.dart';
 
 class SelectVehicleBottomSheet extends StatelessWidget {
   const SelectVehicleBottomSheet({super.key});
@@ -16,23 +15,6 @@ class SelectVehicleBottomSheet extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final controller = Get.put(DeliveryDashboardController());
-    final subVehicles = [
-      {
-        'title': 'Light Truck',
-        'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.truck,
-      },
-      {
-        'title': 'Light Truck',
-        'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.truck,
-      },
-      {
-        'title': 'Light Truck',
-        'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.truck,
-      },
-    ];
 
     return Padding(
       padding: EdgeInsets.only(
@@ -63,8 +45,8 @@ class SelectVehicleBottomSheet extends StatelessWidget {
             ),
           ),
           SizedBox(height: sizer.h(14)),
-          ...List.generate(subVehicles.length, (index) {
-            final item = subVehicles[index];
+          ...List.generate(controller.subVehicles.length, (index) {
+            final item = controller.subVehicles[index];
             return Padding(
               padding: EdgeInsets.symmetric(vertical: sizer.h(9)),
               child: VehicleOptionCard(

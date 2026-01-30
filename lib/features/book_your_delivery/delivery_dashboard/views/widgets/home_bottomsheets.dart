@@ -178,9 +178,6 @@ class HomeBottomSheets {
                         controller.clearControllers();
                         context.pop();
                       },
-                      height: sizer.h(47),
-                      borderRadius: 10,
-                      width: sizer.w(387),
                       text: L10n.tr.confirmAndProceed,
                       backgroundColor: AppColor.greenText,
                       textColor: AppColor.bgColor,
@@ -234,9 +231,6 @@ class HomeBottomSheets {
                         onTap: () {
                           context.pop();
                         },
-                        height: sizer.h(56),
-                        borderRadius: 10,
-                        width: sizer.w(430),
                         text: L10n.tr.confirmAndProceed,
                         backgroundColor: AppColor.greenText,
                         textColor: AppColor.bgColor,

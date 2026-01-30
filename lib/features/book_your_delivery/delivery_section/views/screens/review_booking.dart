@@ -9,7 +9,7 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/widgets/Delivery_data_foramtter.dart';
+import 'package:seer_app/utils/components/widgets/delivery_data_foramtter.dart';
 import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 

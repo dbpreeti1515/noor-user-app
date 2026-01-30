@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
-import '../../../../../utils/components/appbar/transparent_appBar.dart';
+import '../../../../utils/components/appbar/transparent_app_bar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';

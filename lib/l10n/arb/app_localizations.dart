@@ -151,7 +151,7 @@ abstract class AppLocalizations {
   /// No description provided for @logisticPartnerTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your Logistic partner for similes delivery'**
+  /// **'Your Logistic partner for seamless delivery'**
   String get logisticPartnerTitle;
 
   /// No description provided for @logisticPartnerSubtitle.
@@ -493,7 +493,7 @@ abstract class AppLocalizations {
   /// No description provided for @createNewPassword.
   ///
   /// In en, this message translates to:
-  /// **'Create New Password'**
+  /// **'Create new password'**
   String get createNewPassword;
 
   /// No description provided for @enterConfirmPassword.
@@ -1063,7 +1063,7 @@ abstract class AppLocalizations {
   /// No description provided for @otpVerificationDescription.
   ///
   /// In en, this message translates to:
-  /// **'Enter the 6-digit code sent to your phone number ending in *****1223'**
+  /// **'Enter the 4-digit code sent to your phone number ending with '**
   String get otpVerificationDescription;
 
   /// No description provided for @createPasswordDescription.
@@ -1623,6 +1623,181 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Product Details'**
   String get addProductDetails;
+
+  /// No description provided for @minWeightNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note: Minimum weight is 0.50 kg'**
+  String get minWeightNote;
+
+  /// No description provided for @packageDimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Package Dimensions'**
+  String get packageDimensions;
+
+  /// No description provided for @length.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get length;
+
+  /// No description provided for @width.
+  ///
+  /// In en, this message translates to:
+  /// **'Width'**
+  String get width;
+
+  /// No description provided for @height.
+  ///
+  /// In en, this message translates to:
+  /// **'Height'**
+  String get height;
+
+  /// No description provided for @verifyViaAbsher.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify via Absher'**
+  String get verifyViaAbsher;
+
+  /// No description provided for @abshirAccountVerification.
+  ///
+  /// In en, this message translates to:
+  /// **'Abshir Account Verification'**
+  String get abshirAccountVerification;
+
+  /// No description provided for @yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is currently under verification by our team. You’ll receive a notification once the process is complete. Please check back later for updates.'**
+  String
+  get yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates;
+
+  /// No description provided for @approximateWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate Weight'**
+  String get approximateWeight;
+
+  /// No description provided for @cm.
+  ///
+  /// In en, this message translates to:
+  /// **'cm'**
+  String get cm;
+
+  /// No description provided for @enterNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter National ID'**
+  String get enterNationalId;
+
+  /// No description provided for @enterProductDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Product Description'**
+  String get enterProductDescription;
+
+  /// No description provided for @enterWeightOfPackageInKgs.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter weight of package in kgs'**
+  String get enterWeightOfPackageInKgs;
+
+  /// No description provided for @h.
+  ///
+  /// In en, this message translates to:
+  /// **'H'**
+  String get h;
+
+  /// No description provided for @kg.
+  ///
+  /// In en, this message translates to:
+  /// **'kg'**
+  String get kg;
+
+  /// No description provided for @l.
+  ///
+  /// In en, this message translates to:
+  /// **'L'**
+  String get l;
+
+  /// No description provided for @liquidProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Liquid Product'**
+  String get liquidProduct;
+
+  /// No description provided for @orderType.
+  ///
+  /// In en, this message translates to:
+  /// **'Order Type'**
+  String get orderType;
+
+  /// No description provided for @physicsProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Physical Product'**
+  String get physicsProduct;
+
+  /// No description provided for @w.
+  ///
+  /// In en, this message translates to:
+  /// **'W'**
+  String get w;
+
+  /// No description provided for @addBidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Bid Amount'**
+  String get addBidAmount;
+
+  /// No description provided for @enterBidAmmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Bid Amount'**
+  String get enterBidAmmount;
+
+  /// No description provided for @bidClose.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid Close'**
+  String get bidClose;
+
+  /// No description provided for @bidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid Amount'**
+  String get bidAmount;
+
+  /// No description provided for @bidPlacedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid Placed On'**
+  String get bidPlacedOn;
+
+  /// No description provided for @bidCloseDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Bidding timer is over. Please create a new delivery to proceed'**
+  String get bidCloseDescription;
+
+  /// No description provided for @createNewDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'Create New Delivery'**
+  String get createNewDelivery;
+
+  /// No description provided for @seeDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'See Detail'**
+  String get seeDetail;
+
+  /// No description provided for @search.
+  ///
+  /// In en, this message translates to:
+  /// **'Search'**
+  String get search;
 }
 
 class _AppLocalizationsDelegate

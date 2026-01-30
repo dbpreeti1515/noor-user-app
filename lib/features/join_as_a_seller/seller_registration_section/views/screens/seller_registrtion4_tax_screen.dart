@@ -80,12 +80,10 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
               ),
               SizedBox(height: sizer.w(21)),
               ReusableButton(
-                borderRadius: 6,
                 onTap: () {
                   context.pushNamed(RouteConstants.sellerBottomBar);
                 },
-                height: sizer.h(56),
-                width: sizer.w(387),
+              
                 text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,

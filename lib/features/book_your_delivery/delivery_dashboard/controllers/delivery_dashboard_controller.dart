@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class DeliveryDashboardController extends GetxController {
   // ----------------------------- TextField Controllers ----------------
@@ -18,6 +19,31 @@ class DeliveryDashboardController extends GetxController {
   final descriptionController = TextEditingController();
 
   //------------------------------ Vehicle Selections ----------------
+  final subVehicles = [
+    {
+      'title': 'Light Truck',
+      'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
+      'image': AppSvg.truck,
+    },
+    {
+      'title': 'Light Truck',
+      'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
+      'image': AppSvg.van,
+    },
+    {
+      'title': 'Light Truck',
+      'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
+      'image': AppSvg.truck,
+    },
+  ];
+
+  final List<Map<String, String>> vehicleList = [
+    {'title': 'Tanker Truck', 'image': AppSvg.truck},
+    {'title': 'Refrigerated Van', 'image': AppSvg.van},
+    {'title': 'FlatBed Truck', 'image': AppSvg.truck},
+    {'title': 'Box Truck', 'image': AppSvg.van},
+  ];
+
   /// Selected index from main vehicle list (horizontal)
   var selectedMainVehicleIndex = (-1).obs;
 

@@ -170,7 +170,6 @@ class ChangePasswordScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
-            borderRadius: 5,
             onTap: () {
               // if (_formKey.currentState!.validate()) {
               //   // Submit the form

@@ -116,12 +116,9 @@ class SellerScreen extends StatelessWidget {
                       SizedBox(height: sizer.h(9)),
 
                       ReusableButton(
-                        borderRadius: 10.0,
                         onTap: () {
                           context.pushNamed(RouteConstants.sellerregistration1);
                         },
-                        height: sizer.h(46),
-                        width: AppSizer.width,
                         text: L10n.tr.registration,
                         backgroundColor: AppColor.primaryColor2,
                         textColor: AppColor.primaryColor1,

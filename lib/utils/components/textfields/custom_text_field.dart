@@ -85,7 +85,7 @@ class CustomTextField extends StatelessWidget {
         labalText != null
             ? MyMontserratText(
               text: labalText ?? '',
-              fontSize: labalSize ?? sizer.w(14),
+              fontSize: labalSize ?? sizer.w(16),
               fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )

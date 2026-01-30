@@ -34,7 +34,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logisticPartnerTitle =>
-      'Your Logistic partner for similes delivery';
+      'Your Logistic partner for seamless delivery';
 
   @override
   String get logisticPartnerSubtitle =>
@@ -210,7 +210,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get enterYourEmail => 'Enter your email';
 
   @override
-  String get createNewPassword => 'Create New Password';
+  String get createNewPassword => 'Create new password';
 
   @override
   String get enterConfirmPassword => 'Enter your confirm password';
@@ -511,7 +511,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get otpVerificationDescription =>
-      'Enter the 6-digit code sent to your phone number ending in *****1223';
+      'Enter the 4-digit code sent to your phone number ending with ';
 
   @override
   String get createPasswordDescription =>
@@ -806,4 +806,94 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addProductDetails => 'Add Product Details';
+
+  @override
+  String get minWeightNote => 'Note: Minimum weight is 0.50 kg';
+
+  @override
+  String get packageDimensions => 'Package Dimensions';
+
+  @override
+  String get length => 'Length';
+
+  @override
+  String get width => 'Width';
+
+  @override
+  String get height => 'Height';
+
+  @override
+  String get verifyViaAbsher => 'Verify via Absher';
+
+  @override
+  String get abshirAccountVerification => 'Abshir Account Verification';
+
+  @override
+  String
+  get yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates =>
+      'Your account is currently under verification by our team. You’ll receive a notification once the process is complete. Please check back later for updates.';
+
+  @override
+  String get approximateWeight => 'Approximate Weight';
+
+  @override
+  String get cm => 'cm';
+
+  @override
+  String get enterNationalId => 'Enter National ID';
+
+  @override
+  String get enterProductDescription => 'Enter Product Description';
+
+  @override
+  String get enterWeightOfPackageInKgs => 'Enter weight of package in kgs';
+
+  @override
+  String get h => 'H';
+
+  @override
+  String get kg => 'kg';
+
+  @override
+  String get l => 'L';
+
+  @override
+  String get liquidProduct => 'Liquid Product';
+
+  @override
+  String get orderType => 'Order Type';
+
+  @override
+  String get physicsProduct => 'Physical Product';
+
+  @override
+  String get w => 'W';
+
+  @override
+  String get addBidAmount => 'Add Bid Amount';
+
+  @override
+  String get enterBidAmmount => 'Enter Bid Amount';
+
+  @override
+  String get bidClose => 'Bid Close';
+
+  @override
+  String get bidAmount => 'Bid Amount';
+
+  @override
+  String get bidPlacedOn => 'Bid Placed On';
+
+  @override
+  String get bidCloseDescription =>
+      'Bidding timer is over. Please create a new delivery to proceed';
+
+  @override
+  String get createNewDelivery => 'Create New Delivery';
+
+  @override
+  String get seeDetail => 'See Detail';
+
+  @override
+  String get search => 'Search';
 }

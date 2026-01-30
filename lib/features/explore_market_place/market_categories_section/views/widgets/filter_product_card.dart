@@ -63,11 +63,9 @@ class FilterProductCard extends StatelessWidget {
                 ),
                 ReusableButton(
                   onTap: onTap,
-                  height: sizer.w(32),
                   width: sizer.w(58),
                   text: 'ADD',
                   textColor: AppColor.white,
-                  borderRadius: sizer.w(9),
                   backgroundColor: AppColor.white,
                   borderSide: BorderSide(color: AppColor.greenText),
                   textStyle: TextStyle(

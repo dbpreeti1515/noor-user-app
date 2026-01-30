@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/delievery_card.dart';
-import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/review_booking_controller.dart';
+import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
+import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
-import 'package:seer_app/utils/components/widgets/Delivery_data_foramtter.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -19,8 +22,10 @@ class HomeReviewBookingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.put(ReviewBookingController());
-
+    final deliveryController = Get.find<DeliveryDashboardController>();
+    final mainIndex = deliveryController.selectedSubVehicleIndex.value;
+    final biddingController = Get.put(BiddingController());
+    final bottomBarController = Get.find<BottomBarController>();
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(
@@ -37,155 +42,87 @@ class HomeReviewBookingScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   SizedBox(height: sizer.h(19)),
-                  Container(
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        width: 1,
-                        color: AppColor.textfieldColor.withAlpha(60),
-                      ),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    padding: EdgeInsets.symmetric(
-                      vertical: sizer.h(9),
-                      horizontal: sizer.w(17),
-                    ),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SvgPicture.asset(
-                              AppSvg.truck,
-                              width: sizer.w(77),
-                              height: sizer.h(32),
-                            ),
-                            SizedBox(height: sizer.h(19)),
-                            MyMontserratText(
-                              text: L10n.tr.tankerTruck,
-                              color: AppColor.textGreyColor,
-                              fontSize: sizer.w(13),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ],
-                        ),
-                        MyMontserratText(
-                          text: L10n.tr.truckSpecs,
-                          fontSize: sizer.w(13),
-                          color: AppColor.textGreyColor,
-                        ),
-                      ],
-                    ),
+                  SelectedVehicleContainer(
+                    deliveryController: deliveryController,
+                    mainIndex: mainIndex,
                   ),
                   SizedBox(height: sizer.h(19)),
                   // Delivery Details
                   Container(
                     width: double.infinity,
-                    padding: EdgeInsets.all(sizer.w(17)),
+                    padding: EdgeInsets.all(sizer.w(20)),
                     decoration: BoxDecoration(
+                      color: AppColor.white,
+                      borderRadius: BorderRadius.circular(sizer.w(10)),
                       border: Border.all(
+                        color: AppColor.black.withAlpha((.05 * 255).round()),
                         width: 1,
-                        color: AppColor.textfieldColor.withAlpha(60),
                       ),
-                      borderRadius: BorderRadius.circular(12),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withAlpha((0.02 * 255).round()),
+                          blurRadius: 10,
+                          spreadRadius: 0,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        MyMontserratText(
-                          text: L10n.tr.deliveryDetails,
-                          fontSize: sizer.w(14),
-                          color: AppColor.black,
-                          fontWeight: FontWeight.w600,
+                    child: DeliveryDetailCard(
+                      items: [
+                        DeliveryDetailItemData(
+                          title: "Pick Up",
+                          address:
+                              "2972 Westheimer Rd. Santa Ana, Illinois 85486",
+                          iconPath: AppSvg.pickUp,
+                          isPickUp: true,
+                          senderName: "Abdullah Noor",
+                          phoneNumber: "123 123 1234",
+                          pickupDate: "20/07/2025",
+                          pickupTime: "03:00 PM",
+                          initiallyExpanded: false,
                         ),
-                        SizedBox(height: sizer.h(5)),
-
-                        /// Pick Up Section
-                        GestureDetector(
-                          onTap: controller.togglePickup,
-                          child: Obx(
-                            () => SectionHeader(
-                              title: L10n.tr.pickUp,
-                              iconPath: AppSvg.pickUp,
-                              subTitle:
-                                  '2972 Westheimer Rd. Santa Ana, Illinois 85486',
-                              isExpanded: controller.showPickupDetails.value,
-                            ),
-                          ),
+                        DeliveryDetailItemData(
+                          title: "Drop Off",
+                          address: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+                          iconPath: AppSvg.dropOff,
+                          isPickUp: false,
+                          receiverName: "Prashant Kushwaha",
+                          receiverNumber: "999 399 9257",
+                          orderType: "Liquid Product",
+                          approximateWeight: "40 Kg",
+                          dimensions: "30 X 20 X 10 cm",
+                          description:
+                              "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
+                          initiallyExpanded: false,
                         ),
-                        Obx(() {
-                          if (!controller.showPickupDetails.value) {
-                            return const SizedBox.shrink();
-                          }
-                          return Align(
-                            alignment: Alignment.center,
-                            child: SizedBox(
-                              width: sizer.w(267),
-                              child: DeliveryDataForamtter(
-                                nameTitle: L10n.tr.senderName,
-                                name: 'Abdulla Noor',
-                                dateTitle: L10n.tr.pickUpDate,
-                                date: '25/08/2025',
-                                phoneTitle: 'Phone Number',
-                                phoneNumber: '123 123 1234',
-                                timeTitle: L10n.tr.pickUpTime,
-                                time: '10:00pm',
-                              ),
-                            ),
-                          );
-                        }),
-
-                        /// Drop Off Section
-                        GestureDetector(
-                          onTap: controller.toggleDropoff,
-                          child: Obx(
-                            () => SectionHeader(
-                              title: L10n.tr.dropOff,
-                              iconPath: AppSvg.dropOff,
-                              subTitle:
-                                  '2972 Westheimer Rd. Santa Ana, Illinois 85486',
-                              isExpanded: controller.showDropoffDetails.value,
-                            ),
-                          ),
+                        DeliveryDetailItemData(
+                          title: "Drop Off",
+                          address: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+                          iconPath: AppSvg.dropOff,
+                          isPickUp: false,
+                          receiverName: "Prashant Kushwaha",
+                          receiverNumber: "999 399 9257",
+                          orderType: "Liquid Product",
+                          approximateWeight: "40 Kg",
+                          dimensions: "30 X 20 X 10 cm",
+                          description:
+                              "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
+                          initiallyExpanded: false,
                         ),
-                        Obx(() {
-                          if (!controller.showDropoffDetails.value) {
-                            return const SizedBox.shrink();
-                          }
-                          return Align(
-                            alignment: Alignment.center,
-                            child: SizedBox(
-                              width: sizer.w(267),
-                              child: DeliveryDataForamtter(
-                                nameTitle: L10n.tr.receiverName,
-                                name: 'Prashant Kushwaha',
-                                dateTitle: L10n.tr.dropOffDate,
-                                date: '26/08/2025',
-                                phoneTitle: 'Phone Number',
-                                phoneNumber: '123 123 1234',
-                                timeTitle: L10n.tr.dropOffTime,
-                                time: '10:00pm',
-                              ),
-                            ),
-                          );
-                        }),
                       ],
                     ),
                   ),
+
                   SizedBox(height: sizer.h(19)),
                   MyMontserratText(
-                    text: L10n.tr.deliveryProductDescription,
+                    text: L10n.tr.addBidAmount,
                     color: AppColor.textBlackColor,
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w600,
                   ),
                   CustomTextField(
-                    hintText: L10n.tr.productDescriptionHint,
-                    maxLines: 4,
+                    hintText: L10n.tr.enterBidAmmount,
                     hintSize: sizer.w(14),
-                    keyboardType: TextInputType.multiline,
-                    isNotesField: true,
-                    fillColor: Colors.white,
                   ),
                 ],
               ),
@@ -193,14 +130,19 @@ class HomeReviewBookingScreen extends StatelessWidget {
           ],
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(
-            horizontal: sizer.w(21),
-            vertical: sizer.w(21),
-          ),
+      bottomNavigationBar: Padding(
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(21),
+          vertical: sizer.w(21),
+        ),
+        child: SafeArea(
           child: ReusableButton2(
-            onTap: () {},
+            onTap: () {
+              biddingController.isBiddingAvailable.value = true;
+              bottomBarController.changeIndex(3);
+              biddingController.startTimer(context);
+              context.pop();
+            },
             height: sizer.h(47),
             width: sizer.w(430),
             text: L10n.tr.createBid,

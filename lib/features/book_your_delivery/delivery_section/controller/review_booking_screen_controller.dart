@@ -3,8 +3,8 @@ import 'package:get/get.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
 class ReviewBookingScreenController extends GetxController {
-  RxInt pickUpStatus = 0.obs;
-  RxInt dropOffStatus = 0.obs;
+  RxInt pickUpStatus = 1.obs;
+  RxInt dropOffStatus = 1.obs;
 
   ReviewBookingScreenController({
     required int pickupValue,

@@ -12,7 +12,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
-import '../../controller/my_profile_Screen_controller.dart';
+import '../../controller/myprofile_screen_controller.dart';
 
 class MyProfileScreen extends StatelessWidget {
   MyProfileScreen({super.key});
@@ -170,7 +170,6 @@ class MyProfileScreen extends StatelessWidget {
         child: Padding(
           padding: EdgeInsets.all(sizer.w(21)),
           child: ReusableButton(
-            borderRadius: 5,
             onTap: () {
               // controller.updateProfile(context);
               context.pop();

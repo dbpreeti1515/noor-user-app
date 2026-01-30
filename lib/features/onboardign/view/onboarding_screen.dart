@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/onboardign/controller/onboarding_controller.dart';
+import 'package:seer_app/features/onboardign/model/on_boarding_model.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -19,9 +19,10 @@ class OnboardingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
-      const SystemUiOverlayStyle(
+      SystemUiOverlayStyle(
         statusBarColor: Colors.transparent,
         statusBarIconBrightness: Brightness.dark,
         statusBarBrightness: Brightness.light,
@@ -31,53 +32,117 @@ class OnboardingScreen extends StatelessWidget {
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(21),
-          vertical: sizer.h(46),
+          horizontal: sizer.w(22),
+          vertical: sizer.h(21),
         ),
-        child: Obx(
-          () => Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: PageView.builder(
-                  controller: controller.pageController,
-                  onPageChanged: controller.onPageUpdateIndicator,
-                  itemCount: controller.heading.length,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Padding(
-                          padding: EdgeInsets.symmetric(vertical: sizer.h(9)),
-                          child: SvgPicture.asset(
-                            controller.svgList[index],
-                            fit: BoxFit.cover,
-                            alignment: Alignment.center,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
-              ),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: PageView.builder(
+                controller: controller.pageController,
+                onPageChanged: controller.onPageUpdateIndicator,
 
-              OnboardingInfo(
-                title: controller.heading[controller.currentIndex.value],
-                title2: controller.heading2[controller.currentIndex.value],
-                description:
-                    controller.description[controller.currentIndex.value],
-                pageController: controller.pageController,
-                pageCount: controller.heading2.length,
-                onDotClicked: (index) {
-                  controller.pageController.animateToPage(
-                    index,
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
+                itemCount: controller.items.length,
+                itemBuilder: (context, index) {
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Align(
+                        alignment: Alignment.center,
+                        child: Obx(() {
+                          final isActive =
+                              controller.currentIndex.value == index;
+                          return TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0.0, end: isActive ? 1.0 : 0.0),
+                            duration: const Duration(milliseconds: 600),
+                            curve: Curves.easeOutBack,
+                            builder: (context, value, child) {
+                              return Opacity(
+                                opacity: value.clamp(0.0, 1.0),
+                                child: Transform.scale(
+                                  scale: 0.7 + (0.3 * value),
+                                  child: child,
+                                ),
+                              );
+                            },
+                            child: SvgPicture.asset(
+                              controller.items[index].svgPath,
+                              fit: BoxFit.cover,
+                              alignment: Alignment.center,
+                              height: sizer.h(258),
+                              width: sizer.w(387),
+                            ),
+                          );
+                        }),
+                      ),
+                      SizedBox(height: sizer.h(99)),
+                      OnboardingInfo(
+                        item: controller.items[index],
+                        index: index,
+                        controller: controller,
+                        pageController: controller.pageController,
+                        onDotClicked: (index) {
+                          controller.pageController.animateToPage(
+                            index,
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut,
+                          );
+                        },
+                      ),
+                    ],
                   );
                 },
               ),
-            ],
-          ),
+            ),
+
+            //sSizedBox(height: sizer.h(100)),
+            SafeArea(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SmoothPageIndicator(
+                    controller: controller.pageController,
+                    count: controller.items.length,
+                    onDotClicked: (index) {
+                      controller.pageController.animateToPage(
+                        index,
+                        duration: const Duration(milliseconds: 300),
+                        curve: Curves.easeInOut,
+                      );
+                    },
+                    effect: ExpandingDotsEffect(
+                      dotHeight: sizer.h(11),
+                      dotWidth: sizer.w(15),
+                      dotColor: AppColor.primaryColor2.withAlpha(
+                        (0.5 * 255).round(),
+                      ),
+                      activeDotColor: AppColor.primaryColor2,
+                      spacing: sizer.w(4),
+                    ),
+                  ),
+                  Obx(() {
+                    final isLastPage =
+                        controller.currentIndex.value ==
+                        controller.items.length - 1;
+
+                    return ReusableButton(
+                      onTap: () {
+                        controller.nextPage(context);
+                      },
+                      width: sizer.w(150),
+                      borderRadius: sizer.w(25),
+                      text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
+                      backgroundColor: AppColor.primaryColor2,
+                      textColor: AppColor.primaryColor1,
+                    );
+                  }),
+                ],
+              ),
+            ),
+            SizedBox(height: sizer.h(15)),
+          ],
         ),
       ),
     );
@@ -85,19 +150,18 @@ class OnboardingScreen extends StatelessWidget {
 }
 
 class OnboardingInfo extends StatelessWidget {
-  final String title;
-  final String title2;
-  final String description;
-
+  final OnboardingItem item;
+  final int index;
+  final OnbaordingController controller;
   final PageController pageController;
   final int pageCount;
   final Function(int)? onDotClicked;
 
   const OnboardingInfo({
     super.key,
-    required this.title,
-    required this.title2,
-    required this.description,
+    required this.item,
+    required this.index,
+    required this.controller,
     required this.pageController,
     this.pageCount = 3,
     this.onDotClicked,
@@ -106,7 +170,6 @@ class OnboardingInfo extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.find<OnbaordingController>();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -116,66 +179,85 @@ class OnboardingInfo extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MyMontserratText(
-                textAlign: TextAlign.start,
-                text: title,
-                fontSize: sizer.w(28),
-                fontWeight: FontWeight.w500,
-                color: AppColor.textBlackColor,
-              ),
-              MyMontserratText(
-                text: title2,
-                fontSize: sizer.w(26),
-                fontWeight: FontWeight.w700,
-                color: AppColor.textBlackColor,
-              ),
+              Obx(() {
+                final isActive = controller.currentIndex.value == index;
+                return TweenAnimationBuilder<double>(
+                  tween: Tween(begin: 0.0, end: isActive ? 1.0 : 0.0),
+                  duration: const Duration(milliseconds: 600),
+                  curve: Curves.easeOut,
+                  builder: (context, value, child) {
+                    return Opacity(
+                      opacity: value.clamp(0.0, 1.0),
+                      child: Transform.translate(
+                        offset: Offset(0, 20 * (1 - value)),
+                        child: child,
+                      ),
+                    );
+                  },
+                  child: MyMontserratText(
+                    textAlign: TextAlign.start,
+                    text: item.title,
+                    fontSize: sizer.w(32),
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textColor,
+                    maxLines: 2,
+                  ),
+                );
+              }),
             ],
           ),
         ),
-        SizedBox(height: sizer.h(18)),
-        Text(
-          description,
-          textAlign: TextAlign.start,
-          style: GoogleFonts.montserrat(
-            fontSize: sizer.w(17),
-            fontWeight: FontWeight.w500,
-            color: AppColor.textGreyColor,
-          ),
-        ),
-        SizedBox(height: sizer.h(46)),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            SmoothPageIndicator(
-              controller: pageController,
-              count: pageCount,
-              onDotClicked: onDotClicked,
-              effect: ExpandingDotsEffect(
-                dotHeight: sizer.h(11),
-                dotWidth: sizer.w(15),
-                dotColor: AppColor.primaryColor2.withAlpha((0.5 * 255).round()),
-                activeDotColor: AppColor.primaryColor2,
-                spacing: sizer.w(9),
-              ),
-            ),
-            Obx(() {
-              final isLastPage = controller.currentIndex.value == pageCount - 1;
+        SizedBox(height: sizer.w(8)),
 
-              return ReusableButton(
-                onTap: () {
-                  controller.nextPage(context);
-                },
-                height: sizer.w(47),
-                width: sizer.w(146),
-                text: isLastPage ? L10n.tr.getStart : L10n.tr.next,
-                backgroundColor: AppColor.primaryColor2,
-                textColor: AppColor.primaryColor1,
-                borderRadius: 50.0,
+        Obx(() {
+          final isActive = controller.currentIndex.value == index;
+          return TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0.0, end: isActive ? 1.0 : 0.0),
+            duration: const Duration(milliseconds: 800),
+            curve: Curves.easeOut,
+            builder: (context, value, child) {
+              return Opacity(
+                opacity: value.clamp(0.0, 1.0),
+                child: Transform.translate(
+                  offset: Offset(0, 15 * (1 - value)),
+                  child: child,
+                ),
               );
-            }),
-          ],
-        ),
-        SizedBox(height: sizer.h(46)),
+            },
+            child: MyMontserratText(
+              text: item.heading,
+              fontSize: sizer.w(32),
+              color: AppColor.textColor,
+              fontWeight: FontWeight.w700,
+              maxLines: 4,
+            ),
+          );
+        }),
+        SizedBox(height: sizer.w(12)),
+        Obx(() {
+          final isActive = controller.currentIndex.value == index;
+          return TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0.0, end: isActive ? 1.0 : 0.0),
+            duration: const Duration(milliseconds: 800),
+            curve: Curves.easeOut,
+            builder: (context, value, child) {
+              return Opacity(
+                opacity: value.clamp(0.0, 1.0),
+                child: Transform.translate(
+                  offset: Offset(0, 15 * (1 - value)),
+                  child: child,
+                ),
+              );
+            },
+            child: MyMontserratText(
+              text: item.description,
+              fontSize: sizer.w(15),
+              color: AppColor.textGreyColor,
+              fontWeight: FontWeight.w500,
+              maxLines: 4,
+            ),
+          );
+        }),
       ],
     );
   }

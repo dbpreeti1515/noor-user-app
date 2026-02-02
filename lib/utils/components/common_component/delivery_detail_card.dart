@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -37,46 +38,6 @@ class DeliveryDetailCard extends StatelessWidget {
       ],
     );
   }
-}
-
-class DeliveryDetailItemData {
-  final String title;
-  final String address;
-  final String iconPath;
-  final bool isPickUp;
-
-  // Pick Up Fields
-  final String? senderName;
-  final String? phoneNumber;
-  final String? pickupDate;
-  final String? pickupTime;
-
-  // Drop Off Fields
-  final String? receiverName;
-  final String? receiverNumber;
-  final String? orderType;
-  final String? approximateWeight;
-  final String? dimensions;
-  final String? description;
-  final bool initiallyExpanded;
-
-  DeliveryDetailItemData({
-    required this.title,
-    required this.address,
-    required this.iconPath,
-    required this.isPickUp,
-    this.senderName,
-    this.phoneNumber,
-    this.pickupDate,
-    this.pickupTime,
-    this.receiverName,
-    this.receiverNumber,
-    this.orderType,
-    this.approximateWeight,
-    this.dimensions,
-    this.description,
-    this.initiallyExpanded = false,
-  });
 }
 
 class DeliveryDetailItem extends StatefulWidget {
@@ -181,9 +142,9 @@ class _DeliveryDetailItemState extends State<DeliveryDetailItem> {
                           ] else ...[
                             _buildGridRow(
                               sizer,
-                              label1: "Reviver Name",
+                              label1: "Receiver Name",
                               value1: widget.data.receiverName ?? '',
-                              label2: "Reviver Number",
+                              label2: "Receiver Number",
                               value2: widget.data.receiverNumber ?? '',
                             ),
                             SizedBox(height: sizer.w(15)),

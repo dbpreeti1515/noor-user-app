@@ -3,40 +3,40 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/controller/create_password_controller.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class CreatePasswordScreen extends StatelessWidget {
-  CreatePasswordScreen({super.key});
+  const CreatePasswordScreen({super.key});
 
-  final CreatePasswordController controller = Get.put(
-    CreatePasswordController(),
-  );
-  final formKey1 = GlobalKey<FormState>();
   @override
   Widget build(BuildContext context) {
-    final width = MediaQuery.of(context).size.width;
-    final height = MediaQuery.of(context).size.height;
+    final CreatePasswordController controller = Get.put(
+      CreatePasswordController(),
+    );
+    final formKey = GlobalKey<FormState>();
+    final sizer = AppSizer(context);
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.01,
+            horizontal: sizer.w(21),
+            vertical: sizer.h(9),
           ),
           child: SingleChildScrollView(
             child: Form(
-              key: formKey1,
+              key: formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: height * 0.08),
+                  SizedBox(height: sizer.h(75)),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: [
@@ -46,88 +46,68 @@ class CreatePasswordScreen extends StatelessWidget {
                         },
                         child: SvgPicture.asset(
                           AppSvg.backbutton,
-                          height: height * 0.013,
-                          width: width * 0.014,
+                          height: sizer.h(12),
+                          width: sizer.w(6),
                         ),
                       ),
                     ],
                   ),
-                  SizedBox(height: height * 0.03),
+                  SizedBox(height: sizer.h(28)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: AppStrings.createpass,
+                    text: L10n.tr.createpass,
                     fontWeight: FontWeight.w700,
                     color: AppColor.primaryColor2,
-                    fontSize: width * 0.060,
+                    fontSize: sizer.w(26),
                   ),
-                  SizedBox(height: height * 0.01),
+                  SizedBox(height: sizer.h(9)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
-                    text:
-                        "Create a strong password to secure your account. Use at least 8 characters, including uppercase letters, numbers, and special symbols.",
+                    text: L10n.tr.createPasswordDescription,
                     fontWeight: FontWeight.w500,
                     color: AppColor.textGreyColor,
                     maxLines: 5,
-                    fontSize: width * 0.031,
+                    fontSize: sizer.w(13),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(18)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: AppStrings.newpassword,
+                    text: L10n.tr.newpassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.037,
+                    fontSize: sizer.w(16),
                   ),
                   Obx(
                     () => CustomTextField(
                       validator: Validator.validatePassword,
                       controller: controller.newPasswordController,
-                      textFieldHeight: width * .14,
-                      borderRadius: width * .03,
-                      hintText: "Create New Password",
+                      borderRadius: sizer.w(13),
+                      hintText: L10n.tr.createNewPassword,
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscure.value,
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          AppSvg.lock,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                      prefixIcon: SvgPicture.asset(
+                        AppSvg.lock,
+                        fit: BoxFit.scaleDown,
                       ),
                       suffixIcon: GestureDetector(
                         onTap: controller.togglePasswordVisibility,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.02,
-                            vertical: height * 0.02,
-                          ),
-                          child: SvgPicture.asset(
-                            controller.isObscure.value
-                                ? AppSvg.eyeClose
-                                : AppSvg.eyeOpen,
-                            height: height * 0.03,
-                            width: width * 0.01,
-                          ),
+                        child: SvgPicture.asset(
+                          controller.isObscure.value
+                              ? AppSvg.eyeClose
+                              : AppSvg.eyeOpen,
+                          fit: BoxFit.scaleDown,
                         ),
                       ),
                       fillColor: Colors.white,
-                      // validator: (value) => Validator.validateConfirmPassword(
-                      //   value: value,
-                      //   valController: controller.passwordController.text,
-                      // ),
                     ),
                   ),
-                  SizedBox(height: height * 0.02),
+                  SizedBox(height: sizer.h(18)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
-                    text: AppStrings.confirmpassword,
+                    text: L10n.tr.confirmpassword,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
-                    fontSize: width * 0.037,
+                    fontSize: sizer.w(16),
                   ),
                   Obx(
                     () => CustomTextField(
@@ -137,55 +117,43 @@ class CreatePasswordScreen extends StatelessWidget {
                             valController:
                                 controller.newPasswordController.text,
                           ),
-                      textFieldHeight: width * .14,
-                      borderRadius: width * .03,
+                      borderRadius: sizer.w(13),
                       controller: controller.confirmPasswordController,
-                      hintText: "Confirm  Password",
+                      hintText: L10n.tr.confirmPasswordHint,
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscureConfirm.value,
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: width * 0.02,
-                          vertical: height * 0.02,
-                        ),
-                        child: SvgPicture.asset(
-                          AppSvg.lock,
-                          height: height * 0.03,
-                          width: width * 0.01,
-                        ),
+                      prefixIcon: SvgPicture.asset(
+                        AppSvg.lock,
+                        fit: BoxFit.scaleDown,
                       ),
                       suffixIcon: GestureDetector(
                         onTap: controller.toggleConfirmPasswordVisibility,
-                        child: Padding(
-                          padding: EdgeInsets.symmetric(
-                            horizontal: width * 0.02,
-                            vertical: height * 0.02,
-                          ),
-                          child: SvgPicture.asset(
-                            controller.isObscureConfirm.value
-                                ? AppSvg.eyeClose
-                                : AppSvg.eyeOpen,
-                            height: height * 0.03,
-                            width: width * 0.01,
-                          ),
+                        child: SvgPicture.asset(
+                          controller.isObscureConfirm.value
+                              ? AppSvg.eyeClose
+                              : AppSvg.eyeOpen,
+                          fit: BoxFit.scaleDown,
                         ),
                       ),
                       fillColor: Colors.white,
                     ),
                   ),
-                  SizedBox(height: height * 0.32),
+                  SizedBox(height: sizer.h(298)),
 
                   ReusableButton(
                     onTap: () {
-                      // if (formKey1.currentState!.validate()) {
-                      //   context.pushNamed(RouteConstants.login);
-                      // }
-                      context.pushNamed(RouteConstants.login);
+                      if (formKey.currentState!.validate()) {
+                        // AppSnackBar.showSnackbar(
+                        //   type: SnackbarType.success,
+                        //   context: context,
+                        //   title: 'Logout',
+                        //   message:
+                        //       L10n.tr.passwordCreatedSuccessfullyLoginAgain,
+                        // );
+                        context.pushNamed(RouteConstants.login);
+                      }
                     },
-                    height: height * 0.05,
-                    borderRadius: 10.0,
-                    width: width,
-                    text: AppStrings.createpass,
+                    text: L10n.tr.createpass,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.primaryColor1,
                   ),

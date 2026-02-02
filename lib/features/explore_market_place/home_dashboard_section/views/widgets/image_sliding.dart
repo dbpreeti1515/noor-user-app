@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/image_sliding_controller.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ImageSliding extends StatelessWidget {
@@ -11,7 +12,7 @@ class ImageSliding extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final controller = Get.put(ImageSlidingController());
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return Column(
       children: [
@@ -22,18 +23,18 @@ class ImageSliding extends StatelessWidget {
             itemCount: controller.imageAssets.length,
             itemBuilder: (context, index) {
               return Container(
-                padding: EdgeInsets.all(mq.width * .06),
+                padding: EdgeInsets.all(sizer.w(26)),
                 decoration: BoxDecoration(
                   color: AppColor.containerColor.withAlpha((.1 * 255).round()),
-                  borderRadius: BorderRadius.circular(mq.width * .025),
+                  borderRadius: BorderRadius.circular(sizer.w(11)),
                 ),
-                width: mq.width * .35,
+                width: sizer.w(150),
                 child: SvgPicture.asset(controller.imageAssets[index]),
               );
             },
           ),
         ),
-        SizedBox(height: mq.height * .01),
+        SizedBox(height: sizer.h(9)),
         Obx(() {
           final _ = controller.currentIndex.value;
           return SmoothPageIndicator(

@@ -2,62 +2,46 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg1_controller.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
 class SellerRegistration1Screen extends StatelessWidget {
   SellerRegistration1Screen({super.key});
   final SellerReg1Controller controller = Get.put(SellerReg1Controller());
   final _formKey = GlobalKey<FormState>();
-  // final TextEditingController _dobController = TextEditingController();
-
-  // Future<void> _selectDate(BuildContext context) async {
-  //   DateTime? picked = await showDatePicker(
-  //     context: context,
-  //     initialDate: DateTime(2000, 1, 1),
-  //     firstDate: DateTime(1900),
-  //     lastDate: DateTime.now(),
-  //   );
-  //   if (picked != null) {
-  //     _dobController.text =
-  //         "${picked.day.toString().padLeft(2, '0')}/${picked.month.toString().padLeft(2, '0')}/${picked.year}";
-  //   }
-  // }
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+    final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: SimpleAppbar(
-        title: 'Seller registration',
-        leadingIcon: Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 0),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(28)),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+                padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
                 child: MyMontserratText(
-                  text: "Basic Information",
-                  fontSize: width * 0.05,
-                  fontWeight: FontWeight.w700,
+                  text: L10n.tr.basicInformation,
+                  fontSize: sizer.w(20),
+                  fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                 ),
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(28)),
               Center(
                 child: Stack(
                   children: [
@@ -79,8 +63,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                       ),
                     ),
                     Positioned(
-                      right: width * 0.02,
-                      bottom: height * 0.01,
+                      right: sizer.w(9),
+                      bottom: sizer.h(9),
                       child: GestureDetector(
                         onTap: () {
                           controller.pickImage();
@@ -94,8 +78,8 @@ class SellerRegistration1Screen extends StatelessWidget {
                             padding: const EdgeInsets.all(4.0),
                             child: SvgPicture.asset(
                               AppSvg.profilePencil,
-                              height: height * 0.017,
-                              width: width * 0.017,
+                              height: sizer.h(16),
+                              width: sizer.w(7),
                             ),
                           ),
                         ),
@@ -107,52 +91,48 @@ class SellerRegistration1Screen extends StatelessWidget {
 
               Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: width * 0.05,
-                  vertical: height * 0.00,
+                  horizontal: sizer.w(21),
+                  vertical: 0,
                 ),
                 child: Form(
                   key: _formKey,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      SizedBox(height: height * 0.03),
+                      SizedBox(height: sizer.h(28)),
                       CustomTextField(
-                        labalText: AppStrings.fullname,
+                        labalText: L10n.tr.fullname,
                         controller: controller.nameController,
-                        hintText: "Enter your name",
+                        hintText: L10n.tr.enterYourName,
                         keyboardType: TextInputType.name,
-
-                        // isPassword: controller.isObscure.value,
                         fillColor: Colors.white,
-                        // validator: Validator.validateFullName,
+                        validator: Validator.validateFullName,
                       ),
 
-                      SizedBox(height: height * 0.015),
+                      SizedBox(height: sizer.h(14)),
 
                       CustomTextField(
-                        labalText: 'Contact Phone Number',
+                        labalText: L10n.tr.contactPhoneNumber,
                         controller: controller.phoneController,
-                        hintText: "Enter Contact Phone Number",
+                        hintText: L10n.tr.enterContactPhoneNumber,
                         keyboardType: TextInputType.phone,
-
-                        // isPassword: controller.isObscure.value,
                         fillColor: Colors.white,
-                        // validator: Validator.validateContactNo,
+                        validator: Validator.validateContactNo,
                       ),
 
-                      SizedBox(height: height * 0.015),
+                      SizedBox(height: sizer.h(14)),
                       CustomTextField(
-                        labalText: AppStrings.email,
+                        labalText: L10n.tr.email,
                         controller: controller.emailController,
-                        hintText: "Enter your email",
+                        hintText: L10n.tr.enterYourEmail,
                         keyboardType: TextInputType.emailAddress,
                         fillColor: Colors.white,
-                        // validator: Validator.validateEmail,
+                        validator: Validator.validateEmail,
                       ),
-                      SizedBox(height: height * 0.015),
+                      SizedBox(height: sizer.h(14)),
                       DateInputField(
-                        hintText: 'DD-MM-YYYY',
-                        title: "Date of Birth",
+                        hintText: L10n.tr.enterDate,
+                        title: L10n.tr.dateOfBirth,
                         controller: controller.dateController,
                       ),
                     ],
@@ -166,18 +146,16 @@ class SellerRegistration1Screen extends StatelessWidget {
       bottomNavigationBar: SafeArea(
         child: Padding(
           padding: EdgeInsets.symmetric(
-            horizontal: width * 0.05,
-            vertical: height * 0.02,
+            horizontal: sizer.w(21),
+            vertical: sizer.h(18),
           ),
           child: ReusableButton(
-            borderRadius: 6,
             onTap: () {
               controller.dateController.textEditingController.clear();
               context.pushNamed(RouteConstants.sellerregistration2);
             },
-            height: height * 0.06,
-            width: width,
-            text: "Next",
+        
+            text: L10n.tr.next,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,
           ),

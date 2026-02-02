@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/onboardign/model/on_boarding_model.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class OnbaordingController extends GetxController {
@@ -9,28 +10,25 @@ class OnbaordingController extends GetxController {
   Rx<int> currentIndex = 0.obs;
   final PageController pageController = PageController();
 
-  List<String> heading = [
-    AppStrings.onboardingHeading1_1,
-    AppStrings.onboardingHeading1_2,
-    AppStrings.onboardingHeading1_3,
-  ];
-
-  List<String> heading2 = [
-    AppStrings.onboardingHeading2_1,
-    AppStrings.onboardingHeading2_2,
-    AppStrings.onboardingHeading2_3,
-  ];
-
-  List<String> description = [
-    AppStrings.onboardingDesc1,
-    AppStrings.onboardingDesc2,
-    AppStrings.onboardingDesc3,
-  ];
-
-  final List<String> svgList = [
-    "assets/svgs/Onboarding_1.svg",
-    "assets/svgs/Onboarding_2.svg",
-    "assets/svgs/Onboarding_3.svg",
+  final List<OnboardingItem> items = [
+    OnboardingItem(
+      title: L10n.tr.onboardingHeading1_1,
+      heading: L10n.tr.onboardingHeading2_1,
+      description: L10n.tr.onboardingDesc1,
+      svgPath: "assets/svgs/Onboarding_1.svg",
+    ),
+    OnboardingItem(
+      title: L10n.tr.onboardingHeading1_2,
+      heading: L10n.tr.onboardingHeading2_2,
+      description: L10n.tr.onboardingDesc2,
+      svgPath: "assets/svgs/Onboarding_2.svg",
+    ),
+    OnboardingItem(
+      title: L10n.tr.onboardingHeading1_3,
+      heading: L10n.tr.onboardingHeading2_3,
+      description: L10n.tr.onboardingDesc3,
+      svgPath: "assets/svgs/Onboarding_3.svg",
+    ),
   ];
 
   void onPageUpdateIndicator(index) {
@@ -45,7 +43,7 @@ class OnbaordingController extends GetxController {
   }
 
   void nextPage(BuildContext context) {
-    if (currentIndex.value < svgList.length - 1) {
+    if (currentIndex.value < items.length - 1) {
       pageController.nextPage(
         duration: const Duration(milliseconds: 300),
         curve: Curves.easeInOut,

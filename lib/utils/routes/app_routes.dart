@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/authentication/views/screens/account_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/create_password_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/forget_otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/forgot_pass_screen.dart';
@@ -8,6 +9,9 @@ import 'package:seer_app/features/authentication/views/screens/otp_verification_
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/add_money_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/transaction_history_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/wallet_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/seller_bottom_bar.dart';
@@ -18,18 +22,20 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
+import 'package:seer_app/features/onboardign/view/animation_onboarding.dart';
 import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/review_booking.dart';
-import 'package:seer_app/features/profile/views/change_password_screen.dart';
-import 'package:seer_app/features/profile/views/feedback_screen.dart';
-import 'package:seer_app/features/profile/views/help_support_screen.dart';
-import 'package:seer_app/features/profile/views/my_profile_screen.dart';
-import 'package:seer_app/features/profile/views/notification_screen.dart';
-import 'package:seer_app/features/profile/views/privacy_policy_screen.dart';
-import 'package:seer_app/features/profile/views/profile_screen.dart';
-import 'package:seer_app/features/profile/views/terms_and_condition_screen.dart';
+import 'package:seer_app/features/profile/views/screens/change_language_screen.dart';
+import 'package:seer_app/features/profile/views/screens/change_password_screen.dart';
+import 'package:seer_app/features/profile/views/screens/feedback_screen.dart';
+import 'package:seer_app/features/profile/views/screens/help_support_screen.dart';
+import 'package:seer_app/features/profile/views/screens/my_profile_screen.dart';
+import 'package:seer_app/features/profile/views/screens/notification_screen.dart';
+import 'package:seer_app/features/profile/views/screens/privacy_policy_screen.dart';
+import 'package:seer_app/features/profile/views/screens/profile_screen.dart';
+import 'package:seer_app/features/profile/views/screens/terms_and_condition_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
@@ -39,6 +45,9 @@ import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.d
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class AppRouter {
+  static final GlobalKey<NavigatorState> navigatorKey =
+      GlobalKey<NavigatorState>();
+
   static Page _buildTransitionPage(
     BuildContext context,
     GoRouterState state,
@@ -54,6 +63,7 @@ class AppRouter {
   }
 
   static GoRouter router = GoRouter(
+    navigatorKey: navigatorKey,
     routes: [
       GoRoute(
         name: RouteConstants.initialRoute,
@@ -61,6 +71,13 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, SplashScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.animationOnboarding,
+        path: AppRoutes.animationOnboarding,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, AnimationOnboarding()),
       ),
       GoRoute(
         name: RouteConstants.login,
@@ -89,6 +106,16 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, Homescreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.accountVerification,
+        path: AppRoutes.accountVerification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              AccountVerificationScreen(),
+            ),
       ),
       GoRoute(
         name: RouteConstants.signup,
@@ -128,9 +155,15 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.otpVerification,
         path: AppRoutes.otpVerification,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, OtpVerificationScreen()),
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            OtpVerificationScreen(phoneNumber: phoneNumber),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.createPassword,
@@ -142,12 +175,15 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.forgetOtpVerification,
         path: AppRoutes.forgetOtpVerification,
-        pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              ForgetOtpVerificationScreen(),
-            ),
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            ForgetOtpVerificationScreen(phoneNumber: phoneNumber),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.profile,
@@ -229,8 +265,8 @@ class AppRouter {
                 _buildTransitionPage(context, state, MarketDashboard()),
       ),
       GoRoute(
-        name: RouteConstants.productDetail,
-        path: AppRoutes.productDetail,
+        name: RouteConstants.marketproductDetail,
+        path: AppRoutes.marketproductDetail,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, MarketProductDetail()),
@@ -326,6 +362,38 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, Notifications()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.changeLanguage,
+        path: AppRoutes.changeLanguage,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, ChangeLanguageScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.walletScreen,
+        path: AppRoutes.walletScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, WalletScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.addMoney,
+        path: AppRoutes.addMoney,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, AddMoneyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.seeAllTransactions,
+        path: AppRoutes.seeAllTransactions,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              TransactionHistoryScreen(),
+            ),
       ),
     ],
   );

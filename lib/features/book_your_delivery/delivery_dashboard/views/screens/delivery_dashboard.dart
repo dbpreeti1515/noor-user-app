@@ -2,20 +2,23 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_bottmsheet.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
 
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+
+import '../../../../../utils/components/appbar/transparent_app_bar.dart';
 
 class DeliveryDashboard extends StatelessWidget {
   const DeliveryDashboard({super.key});
@@ -32,17 +35,10 @@ class DeliveryDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     final DeliveryDashboardController deliveryController = Get.put(
       DeliveryDashboardController(),
     );
-
-    final List<Map<String, String>> vehicleList = [
-      {'title': 'Tanker Truck', 'image': AppSvg.truck},
-      {'title': 'Refrigerated Van', 'image': AppSvg.van},
-      {'title': 'FlatBed Truck', 'image': AppSvg.truck},
-      {'title': 'Box Truck', 'image': AppSvg.van},
-    ];
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -53,6 +49,11 @@ class DeliveryDashboard extends StatelessWidget {
           context.pushNamed(RouteConstants.profile);
         },
         profileIcon: false,
+        walletIcon: true,
+        walletTap: () {
+          print('-----------wallet tap----------------');
+          context.pushNamed(RouteConstants.walletScreen);
+        },
         showLocationIcon: false,
         title: 'Abdullah Noor',
         textColor: AppColor.white,
@@ -64,36 +65,36 @@ class DeliveryDashboard extends StatelessWidget {
           Positioned.fill(
             child: SvgPicture.asset(
               AppSvg.dDashboardBg,
-              height: mq.height * 0.46137,
-              width: mq.width * 0.8000,
+              height: sizer.h(430),
+              width: sizer.w(344),
               fit: BoxFit.fill,
             ),
           ),
 
           Positioned.fill(
-            top: mq.height * 0.11,
+            top: sizer.h(102),
             child: SingleChildScrollView(
-              padding: EdgeInsets.symmetric(horizontal: mq.width * .04),
+              padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: mq.height * .03),
+                  SizedBox(height: sizer.h(28)),
                   Row(
                     children: [
                       MyMontserratText(
-                        text: 'Book Your',
-                        fontSize: mq.width * .04,
+                        text: L10n.tr.bookYour,
+                        fontSize: sizer.w(17),
                         color: AppColor.bgColor,
                       ),
-                      SizedBox(width: mq.width * .02),
+                      SizedBox(width: sizer.w(8)),
                       MyMontserratText(
-                        text: 'Delivery',
-                        fontSize: mq.width * .04,
+                        text: L10n.tr.delivery,
+                        fontSize: sizer.w(17),
                         color: AppColor.texthighlight,
                       ),
                     ],
                   ),
-                  SizedBox(height: mq.height * .01),
+                  SizedBox(height: sizer.h(9)),
                   Card(
                     elevation: .3,
                     shape: RoundedRectangleBorder(
@@ -101,7 +102,7 @@ class DeliveryDashboard extends StatelessWidget {
                     ),
                     color: AppColor.bgColor,
                     child: Padding(
-                      padding: EdgeInsets.all(mq.width * .04),
+                      padding: EdgeInsets.all(sizer.w(17)),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -109,7 +110,7 @@ class DeliveryDashboard extends StatelessWidget {
                             return Column(
                               children: [
                                 PickupDetailCard(
-                                  label: 'Pickup',
+                                  label: L10n.tr.pickUp,
                                   pickupDetails: null,
                                   onTap:
                                       () =>
@@ -117,24 +118,28 @@ class DeliveryDashboard extends StatelessWidget {
                                             context,
                                           ),
                                 ),
-                                SizedBox(height: mq.height * .008),
+                                SizedBox(height: sizer.h(7)),
                                 PickupDetailCard(
-                                  label: 'Drop-Off',
+                                  label: L10n.tr.dropOff,
+
                                   pickupDetails: null,
                                   onTap:
                                       () =>
                                           HomeBottomSheets.showPickupBottomSheet(
                                             context,
+                                            isDropOff: true,
                                           ),
                                 ),
+                                SizedBox(height: sizer.h(7)),
                                 ...deliveryController.dropOffList.map((index) {
                                   return PickupDetailCard(
-                                    label: 'Drop-Off',
+                                    label: L10n.tr.dropOff,
                                     pickupDetails: null,
                                     onTap:
                                         () =>
                                             HomeBottomSheets.showPickupBottomSheet(
                                               context,
+                                              isDropOff: true,
                                             ),
                                     showRemoveIcon: true,
                                     onRemove: () {
@@ -146,16 +151,13 @@ class DeliveryDashboard extends StatelessWidget {
                             );
                           }),
 
-                          SizedBox(height: mq.height * .02),
+                          SizedBox(height: sizer.h(18)),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Obx(() {
                                 final isVehicleSelected =
-                                    deliveryController
-                                        .selectedMainVehicleIndex
-                                        .value !=
-                                    -1;
+                                    deliveryController.isVehicleConfirmed.value;
                                 return ReusableButton2(
                                   isEnable: isVehicleSelected,
                                   onTap: () {
@@ -163,37 +165,31 @@ class DeliveryDashboard extends StatelessWidget {
                                       RouteConstants.homeReviewBooking,
                                     );
                                   },
-                                  height: mq.height * .05,
-                                  width: mq.width * .40,
-                                  text: 'Confirm',
+                                  height: sizer.h(46),
+                                  width: sizer.w(172),
+                                  text: L10n.tr.confirm,
                                   textColor: AppColor.bgColor,
                                   borderRadius: 10,
                                 );
                               }),
 
                               Obx(
-                                () =>
-                                    deliveryController.dropOffList.isEmpty
-                                        ? ReusableButton(
-                                          iconData: Icons.add_circle_outlined,
-                                          onTap: deliveryController.addDropOff,
-                                          height: mq.height * .05,
-                                          width: mq.width * .35,
-                                          text: 'Add Stop',
-                                          textColor: AppColor.greenText,
-                                          borderRadius: 10,
-                                          backgroundColor: Colors.transparent,
-                                        )
-                                        : ReusableButton(
-                                          iconData: Icons.add_circle_outlined,
-                                          onTap: deliveryController.addDropOff,
-                                          height: mq.height * .05,
-                                          width: mq.width * .35,
-                                          text: 'Add Stop',
-                                          textColor: AppColor.textfieldColor,
-                                          borderRadius: 10,
-                                          backgroundColor: Colors.transparent,
-                                        ),
+                                () => ReusableButton(
+                                  iconData: Icons.add_circle_outlined,
+                                  onTap: deliveryController.addDropOff,
+                                  height: sizer.h(46),
+                                  width: sizer.w(150),
+                                  text: L10n.tr.addStop,
+                                  textColor:
+                                      deliveryController.dropOffList.isEmpty
+                                          ? AppColor.textColor
+                                          : AppColor.textfieldColor,
+                                  iconColor:
+                                      deliveryController.dropOffList.isEmpty
+                                          ? AppColor.greenText
+                                          : AppColor.textfieldColor,
+                                  backgroundColor: Colors.transparent,
+                                ),
                               ),
                             ],
                           ),
@@ -201,60 +197,95 @@ class DeliveryDashboard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  SizedBox(height: mq.height * .02),
-                  MyMontserratText(
-                    text: 'Available Vehicle',
-                    fontSize: mq.width * .035,
-                    color: AppColor.textColor,
-                  ),
-                  SizedBox(height: mq.height * .01),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: List.generate(vehicleList.length, (index) {
-                        return Obx(() {
-                          final isSelected =
-                              deliveryController
-                                  .selectedMainVehicleIndex
-                                  .value ==
-                              index;
-
-                          return GestureDetector(
-                            onTap: () {
-                              deliveryController
-                                  .selectedMainVehicleIndex
-                                  .value = index;
-                              showSelectVehicleBottomSheet(context);
-                            },
-                            child: SizedBox(
-                              width: mq.width * 0.50,
-                              child: VehicleContainer(
-                                index: index,
-                                title: vehicleList[index]['title']!,
-                                image: vehicleList[index]['image']!,
-                                isSelected: isSelected,
-                              ),
+                  SizedBox(height: sizer.h(18)),
+                  Obx(() {
+                    return Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        MyMontserratText(
+                          text: L10n.tr.availableVehicle,
+                          fontSize: sizer.w(14),
+                          color: AppColor.textColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        if (deliveryController.isVehicleConfirmed.value)
+                          GestureDetector(
+                            onTap: deliveryController.changeVehicle,
+                            child: MyMontserratText(
+                              text: L10n.tr.change,
+                              fontSize: sizer.w(15),
+                              color: AppColor.greenText,
+                              fontWeight: FontWeight.w600,
+                              textDecoration: TextDecoration.underline,
                             ),
-                          );
-                        });
-                      }),
+                          ),
+                      ],
+                    );
+                  }),
+
+                  SizedBox(height: sizer.h(9)),
+                  Obx(() {
+                    if (deliveryController.isVehicleConfirmed.value) {
+                      final mainIndex =
+                          deliveryController.selectedSubVehicleIndex.value;
+
+                      return SelectedVehicleContainer(
+                        deliveryController: deliveryController,
+                        mainIndex: mainIndex,
+                      );
+                    }
+                    return SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: List.generate(
+                          deliveryController.vehicleList.length,
+                          (index) {
+                            final isSelected =
+                                deliveryController
+                                    .selectedMainVehicleIndex
+                                    .value ==
+                                index;
+
+                            return GestureDetector(
+                              onTap: () {
+                                deliveryController.selectMainVehicle(index);
+                                showSelectVehicleBottomSheet(context);
+                              },
+                              child: SizedBox(
+                                width: sizer.w(215),
+                                child: VehicleContainer(
+                                  index: index,
+                                  title:
+                                      deliveryController
+                                          .vehicleList[index]['title']!,
+                                  image:
+                                      deliveryController
+                                          .vehicleList[index]['image']!,
+                                  isSelected: isSelected,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
+                      ),
+                    );
+                  }),
+
+                  SizedBox(height: sizer.h(18)),
+                  Align(
+                    alignment: Alignment.bottomCenter,
+                    child: Padding(
+                      padding: EdgeInsets.only(bottom: sizer.h(9)),
+                      child: SvgPicture.asset(
+                        AppSvg.transparentBg,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
           ),
-          Align(
-            alignment: Alignment.bottomCenter,
-            child: Padding(
-              padding: EdgeInsets.only(bottom: mq.height * .01),
-              child: SvgPicture.asset(
-                AppSvg.transparentBg,
-                fit: BoxFit.contain,
-              ),
-            ),
-          ),
-          SizedBox(height: mq.height * .03),
         ],
       ),
     );

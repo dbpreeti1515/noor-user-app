@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class KeyPoints extends StatelessWidget {
   final String? keyPoint;
@@ -8,13 +9,13 @@ class KeyPoints extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         MyMontserratText(
           text: '• ',
-          fontSize: mq.width * .032,
+          fontSize: sizer.w(14),
           color: AppColor.textColor,
           fontWeight: FontWeight.bold,
           maxLines: 4,
@@ -22,9 +23,9 @@ class KeyPoints extends StatelessWidget {
         Expanded(
           child: MyMontserratText(
             text: keyPoint.toString(),
-            fontSize: mq.width * .032,
+            fontSize: sizer.w(14),
             color: AppColor.textColor,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w500,
             textAlign: TextAlign.start,
             maxLines: 4,
           ),

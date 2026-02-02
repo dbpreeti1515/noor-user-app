@@ -7,7 +7,9 @@ import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.da
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketBottomBar extends StatelessWidget {
@@ -23,60 +25,100 @@ class MarketBottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-
+    final AppSizer appSizer = AppSizer(context);
     return Obx(
       () => Scaffold(
         body:
             controller.selectedIndex.value >= 1 &&
                     controller.selectedIndex.value <= pages.length
                 ? pages[controller.selectedIndex.value - 1]
-                : Center(child: Text("Invalid tab index")),
+                : Center(child: Text(L10n.tr.invalidTabIndex)),
 
-        bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: AppColor.greenText,
-          unselectedItemColor: Colors.grey,
-          currentIndex: controller.selectedIndex.value,
-          onTap: (index) {
-            if (index == 0) {
-              context.go(AppRoutes.homescreen);
-              controller.changeIndex(1);
-            } else {
-              controller.changeIndex(index);
-            }
-          },
-          items: [
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(AppSvg.bottomIcon, height: mq.width * .11),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 1
-                    ? AppSvg.greenHome
-                    : AppSvg.blackHome,
+        bottomNavigationBar: Container(
+          decoration: BoxDecoration(
+            color: Colors.white,
+            borderRadius: BorderRadius.circular(24),
+            border: Border.all(color: Colors.grey.shade300, width: 1),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.08),
+                blurRadius: 10,
+                offset: Offset(0, 4),
               ),
-              label: 'Home',
+            ],
+          ),
+          child: ClipRRect(
+            borderRadius: BorderRadius.only(
+              topLeft: Radius.circular(appSizer.w(24)),
+              topRight: Radius.circular(appSizer.w(24)),
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 2
-                    ? AppSvg.greenCategory
-                    : AppSvg.blackCategory,
-              ),
-              label: 'Categories',
+            child: BottomNavigationBar(
+              type: BottomNavigationBarType.fixed,
+
+              backgroundColor: Colors.white,
+              selectedItemColor: AppColor.greenText,
+              unselectedItemColor: Colors.grey,
+              currentIndex: controller.selectedIndex.value,
+
+              onTap: (index) {
+                if (index == 0) {
+                  context.go(AppRoutes.homescreen);
+                  controller.changeIndex(1);
+                } else {
+                  controller.changeIndex(index);
+                }
+              },
+              items: [
+                BottomNavigationBarItem(
+                  icon: Padding(
+                    padding: EdgeInsets.only(
+                      top: appSizer.h(10),
+                      left: appSizer.w(10),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SvgPicture.asset(
+                          AppSvg.bottomIcon,
+                          height: appSizer.w(20),
+                        ),
+                        SizedBox(height: appSizer.h(4)),
+                        SvgPicture.asset(
+                          AppSvg.appLogo,
+                          height: appSizer.w(18),
+                        ),
+                      ],
+                    ),
+                  ),
+                  label: '',
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    controller.selectedIndex.value == 1
+                        ? AppSvg.greenHome
+                        : AppSvg.blackHome,
+                  ),
+                  label: L10n.tr.home,
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    controller.selectedIndex.value == 2
+                        ? AppSvg.greenCategory
+                        : AppSvg.blackCategory,
+                  ),
+                  label: L10n.tr.categories,
+                ),
+                BottomNavigationBarItem(
+                  icon: SvgPicture.asset(
+                    controller.selectedIndex.value == 3
+                        ? AppSvg.greenChat
+                        : AppSvg.blackChat,
+                  ),
+                  label: L10n.tr.chatting,
+                ),
+              ],
             ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 3
-                    ? AppSvg.greenChat
-                    : AppSvg.blackChat,
-              ),
-              label: 'Chatting',
-            ),
-          ],
+          ),
         ),
       ),
     );

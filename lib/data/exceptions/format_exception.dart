@@ -1,12 +1,14 @@
+import 'package:seer_app/core/l10n/l10n_service.dart';
+
 /// Custom exception class to handle various format-related errors.
 class FormatExceptionHandler implements Exception {
   /// The associated error message.
   final String message;
 
   /// Default constructor with a generic error message.
-  const FormatExceptionHandler(
-      [this.message =
-          'An unexpected format error occurred. Please check your input.']);
+  const FormatExceptionHandler([this.message = ""]);
+
+  String get defaultMessage => L10n.tr.errUnexpectedFormat;
 
   /// Create a format exception from a specific error message.
   factory FormatExceptionHandler.fromMessage(String message) {
@@ -20,26 +22,23 @@ class FormatExceptionHandler implements Exception {
   factory FormatExceptionHandler.fromCode(String code) {
     switch (code) {
       case 'invalid-email-format':
-        return const FormatExceptionHandler(
-            'The email address format is invalid. Please enter a valid email.');
+        return FormatExceptionHandler(L10n.tr.errInvalidEmail);
       case 'invalid-phone-number-format':
-        return const FormatExceptionHandler(
-            'The provided phone number format is invalid. Please enter a valid number.');
+        return FormatExceptionHandler(L10n.tr.vtrInvalidContact);
       case 'invalid-date-format':
-        return const FormatExceptionHandler(
-            'The date format is invalid. Please enter a valid date.');
+        return FormatExceptionHandler(L10n.tr.errInvalidDateFormat);
       case 'invalid-url-format':
-        return const FormatExceptionHandler(
-            'The URL format is invalid. Please enter a valid URL.');
+        return FormatExceptionHandler(L10n.tr.errInvalidUrlFormat);
       case 'invalid-credit-card-format':
-        return const FormatExceptionHandler(
-            'The credit card format is invalid. Please enter a valid credit card number.');
+        return FormatExceptionHandler(L10n.tr.errInvalidCreditCardFormat);
       case 'invalid-numeric-format':
-        return const FormatExceptionHandler(
-            'The input should be a valid numeric format.');
+        return FormatExceptionHandler(L10n.tr.errInvalidNumericFormat);
       // Add more cases as needed...
       default:
-        return const FormatExceptionHandler();
+        return FormatExceptionHandler(L10n.tr.errUnexpectedFormat);
     }
   }
+
+  @override
+  String toString() => message.isEmpty ? defaultMessage : message;
 }

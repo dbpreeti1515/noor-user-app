@@ -6,11 +6,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -33,46 +35,45 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+    final sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: SimpleAppbar(
-        title: 'Seller registration',
-        leadingIcon: const Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 2),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
-                text: "Identity Verification",
-                fontWeight: FontWeight.w700,
+                text: L10n.tr.identityVerification,
                 color: AppColor.textBlackColor,
-                fontSize: width * 0.05,
+                fontSize: sizer.w(20),
+                fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(28)),
 
               /// National ID Field
               CustomTextField(
-                labalText: 'National ID',
-                hintText: "Enter Business/Shop Name",
+                labalText: L10n.tr.nationalId,
+                hintText:
+                    L10n
+                        .tr
+                        .enterYourName, // Or L10n.tr.enterNationalId if added
                 fillColor: Colors.white,
                 keyboardType: TextInputType.text,
               ),
 
-              SizedBox(height: height * 0.03),
+              SizedBox(height: sizer.h(28)),
 
               /// Upload Image label
               MyMontserratText(
-                text: "Upload Image",
+                text: L10n.tr.uploadImage,
                 fontWeight: FontWeight.w600,
                 color: AppColor.black,
-                fontSize: width * 0.040,
+                fontSize: sizer.w(17),
               ),
               const SizedBox(height: 10),
 
@@ -83,14 +84,14 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                         ? GestureDetector(
                           onTap: pickImage,
                           child: Container(
-                            width: width * 0.23,
-                            height: width * 0.23,
+                            width: sizer.w(99),
+                            height: sizer.w(99),
                             decoration: BoxDecoration(
                               color: AppColor.white,
                               border: Border.all(
                                 color: AppColor.textfieldColor,
                               ),
-                              borderRadius: BorderRadius.circular(width * .04),
+                              borderRadius: BorderRadius.circular(sizer.w(17)),
                             ),
                             child: SvgPicture.asset(
                               AppSvg.addIcon,
@@ -107,18 +108,18 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                               children: [
                                 ClipRRect(
                                   borderRadius: BorderRadius.circular(
-                                    width * .04,
+                                    sizer.w(17),
                                   ),
                                   child: Image.file(
                                     images[index],
-                                    width: width * 0.25,
-                                    height: width * 0.25,
+                                    width: sizer.w(107),
+                                    height: sizer.w(107),
                                     fit: BoxFit.cover,
                                   ),
                                 ),
                                 Positioned(
-                                  top: width * .001,
-                                  right: width * .001,
+                                  top: sizer.w(1),
+                                  right: sizer.w(1),
                                   child: GestureDetector(
                                     onTap: () => removeImage(index),
                                     child: Container(
@@ -131,7 +132,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                                       padding: const EdgeInsets.all(4),
                                       child: Icon(
                                         Icons.close,
-                                        size: width * .05,
+                                        size: sizer.w(21),
                                         color: AppColor.white,
                                       ),
                                     ),
@@ -143,8 +144,8 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                             GestureDetector(
                               onTap: pickImage,
                               child: Container(
-                                width: width * 0.25,
-                                height: width * 0.25,
+                                width: sizer.w(107),
+                                height: sizer.w(107),
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   border: Border.all(
@@ -161,16 +162,14 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                           ),
                         ),
               ),
-              SizedBox(height: height * 0.05),
+              SizedBox(height: sizer.h(46)),
 
               ReusableButton(
-                borderRadius: 6,
                 onTap: () {
                   context.pushNamed(RouteConstants.sellerregistration4);
                 },
-                height: height * 0.06,
-                width: width * .9,
-                text: "Next",
+              
+                text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
               ),

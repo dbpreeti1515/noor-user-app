@@ -1,0 +1,128 @@
+import 'package:flutter/widgets.dart';
+import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
+
+class DeliveryDataFormatter extends StatelessWidget {
+  final DeliveryDetailItemData data;
+
+  const DeliveryDataFormatter({super.key, required this.data});
+
+  @override
+  Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Expanded(
+              child: _buildDataBlock(
+                sizer,
+                data.isPickUp ? 'Sender Name' : 'Receiver Name',
+                (data.isPickUp ? data.senderName : data.receiverName) ?? '',
+              ),
+            ),
+            SizedBox(width: sizer.w(15)),
+            Expanded(
+              child: _buildDataBlock(
+                sizer,
+                'Phone Number',
+                (data.isPickUp ? data.phoneNumber : data.receiverNumber) ?? '',
+              ),
+            ),
+          ],
+        ),
+        if (data.pickupDate != null || data.pickupTime != null) ...[
+          SizedBox(height: sizer.h(15)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _buildDataBlock(
+                  sizer,
+                  data.isPickUp ? 'Pick-Up Date' : 'Drop-Off Date',
+                  data.pickupDate ?? '',
+                ),
+              ),
+              SizedBox(width: sizer.w(15)),
+              Expanded(
+                child: _buildDataBlock(
+                  sizer,
+                  data.isPickUp ? 'Pick-Up Time' : 'Drop-Off Time',
+                  data.pickupTime ?? '',
+                ),
+              ),
+            ],
+          ),
+        ],
+        if (!data.isPickUp &&
+            (data.orderType != null || data.approximateWeight != null)) ...[
+          SizedBox(height: sizer.h(15)),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _buildDataBlock(
+                  sizer,
+                  'Order Type',
+                  data.orderType ?? '',
+                ),
+              ),
+              SizedBox(width: sizer.w(15)),
+              Expanded(
+                child: _buildDataBlock(
+                  sizer,
+                  'Approximate Weight',
+                  data.approximateWeight ?? '',
+                ),
+              ),
+            ],
+          ),
+        ],
+        if (!data.isPickUp && data.dimensions != null) ...[
+          SizedBox(height: sizer.h(15)),
+          _buildDataBlock(
+            sizer,
+            'Length X Width X Height',
+            data.dimensions ?? '',
+          ),
+        ],
+        if (!data.isPickUp && data.description != null) ...[
+          SizedBox(height: sizer.h(15)),
+          _buildDataBlock(
+            sizer,
+            'Delivery Product Description',
+            data.description ?? '',
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildDataBlock(AppSizer sizer, String title, String value) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        MyMontserratText(
+          text: title,
+          color: AppColor.textColor,
+          fontWeight: FontWeight.w500,
+          fontSize: sizer.w(14),
+        ),
+        SizedBox(height: sizer.w(4)),
+        MyMontserratText(
+          text: value,
+          color: AppColor.textGrey,
+          fontWeight: FontWeight.normal,
+          fontSize: sizer.w(12),
+        ),
+      ],
+    );
+  }
+}

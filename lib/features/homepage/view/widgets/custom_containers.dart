@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CustomContainer extends StatelessWidget {
   final String? title;
@@ -17,19 +18,16 @@ class CustomContainer extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.sizeOf(context);
+    final sizer = AppSizer(context);
 
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        padding: EdgeInsets.symmetric(horizontal: mq.width * 0.05),
-        height: height ?? mq.width * .15,
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+        height: height ?? sizer.w(65),
         decoration: BoxDecoration(
-          border: Border.all(
-            width: mq.width * 0.004,
-            color: AppColor.textfieldColor,
-          ),
-          borderRadius: BorderRadius.circular(mq.width * 0.023),
+          border: Border.all(width: sizer.w(2), color: AppColor.textfieldColor),
+          borderRadius: BorderRadius.circular(sizer.w(10)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -37,7 +35,7 @@ class CustomContainer extends StatelessWidget {
             RichText(
               text: TextSpan(
                 style: GoogleFonts.montserrat(
-                  fontSize: mq.width * .041,
+                  fontSize: sizer.w(18),
                   fontWeight: FontWeight.w700,
                 ),
                 children: [
@@ -53,8 +51,8 @@ class CustomContainer extends StatelessWidget {
               ),
             ),
             Container(
-              height: mq.height * .1,
-              width: mq.width * .1,
+              height: sizer.h(93),
+              width: sizer.w(43),
               alignment: Alignment.center,
               decoration: BoxDecoration(
                 color: AppColor.bgIcon,
@@ -63,7 +61,7 @@ class CustomContainer extends StatelessWidget {
               child: Icon(
                 Icons.arrow_forward,
                 color: AppColor.textColor,
-                size: mq.width * .05,
+                size: sizer.w(21),
               ),
             ),
           ],

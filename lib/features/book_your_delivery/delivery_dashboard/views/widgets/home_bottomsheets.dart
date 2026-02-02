@@ -1,42 +1,48 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/add_product_bottomsheet.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/dashed_border/dashed_border.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
-import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/time_formatter/time_input_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class HomeBottomSheets {
-  static void showPickupBottomSheet(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-    final DateInputController dateController = Get.put(DateInputController());
-    final timeController = TextEditingController();
+  static void showPickupBottomSheet(
+    BuildContext context, {
+    bool isDropOff = false,
+  }) {
+    final sizer = AppSizer(context);
+    final DeliveryDashboardController controller =
+        Get.find<DeliveryDashboardController>();
 
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(
-          top: Radius.circular(mq.width * .06),
-        ),
+        borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(26))),
       ),
       builder: (context) {
+        final sizer = AppSizer(context);
         return Padding(
           padding: MediaQuery.of(context).viewInsets,
           child: StatefulBuilder(
             builder: (context, setState) {
               return Padding(
                 padding: EdgeInsets.symmetric(
-                  horizontal: mq.width * .05,
-                  vertical: mq.height * .02,
+                  horizontal: sizer.w(21),
+                  vertical: sizer.h(19),
                 ),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SizedBox(height: mq.height * .02),
+                    SizedBox(height: sizer.h(19)),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       crossAxisAlignment: CrossAxisAlignment.start,
@@ -44,19 +50,19 @@ class HomeBottomSheets {
                         Row(
                           children: [
                             Icon(Icons.location_on_outlined, size: 30),
-                            SizedBox(width: mq.width * .01),
+                            SizedBox(width: sizer.w(4)),
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 MyMontserratText(
-                                  text: 'Add Location',
+                                  text: L10n.tr.addLocation,
                                   color: AppColor.textColor,
-
-                                  fontSize: mq.width * .04,
+                                  fontWeight: FontWeight.w600,
+                                  fontSize: sizer.w(17),
                                 ),
                                 MyMontserratText(
-                                  text: 'Sender Location',
-                                  fontSize: mq.width * .03,
+                                  text: L10n.tr.senderLocation,
+                                  fontSize: sizer.w(13),
                                   color: AppColor.textGreyColor,
                                   fontWeight: FontWeight.normal,
                                 ),
@@ -78,71 +84,105 @@ class HomeBottomSheets {
                               ),
                             ),
                             child: MyMontserratText(
-                              text: 'Select',
+                              text: L10n.tr.select,
                               color: AppColor.greenText,
                               fontWeight: FontWeight.normal,
-                              fontSize: mq.width * .032,
+                              fontSize: sizer.w(14),
                             ),
                           ),
                         ),
                       ],
                     ),
-                    SizedBox(height: mq.height * .02),
+                    SizedBox(height: sizer.h(19)),
 
                     CustomTextField(
-                      hintText: "Enter Sender's full name",
-                      labalText: "Sender's name",
+                      controller: controller.senderNameController,
+                      hintText: L10n.tr.enterSenderFullName,
+                      labalText: L10n.tr.sendersName,
                       hintTextColor: AppColor.textGrey,
-                      labalSize: mq.width * .032,
+                      labalSize: sizer.w(14),
                     ),
-                    SizedBox(height: mq.height * .01),
+                    SizedBox(height: sizer.h(9)),
 
                     CustomTextField(
-                      hintText: "Enter Sender's Phone number",
-                      labalText: "Sender's Phone number",
+                      controller: controller.senderPhoneController,
+                      hintText: L10n.tr.enterSenderPhone,
+                      labalText: L10n.tr.sendersPhone,
                       hintTextColor: AppColor.textGrey,
-                      labalSize: mq.width * .032,
+                      labalSize: sizer.w(14),
                     ),
-                    SizedBox(height: mq.height * .01),
+                    SizedBox(height: sizer.h(9)),
 
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(
-                          width: mq.width * 0.42,
-                          child: DateInputField(
-                            controller: dateController,
-                            hintText: 'DD/MM/YYYY',
-                            title: 'Date',
+                    isDropOff
+                        ? CustomPaint(
+                          painter: DashedBorderPainter(
+                            color: AppColor.greenText.withValues(alpha: .5),
+                            strokeWidth: sizer.w(2),
+                            dashWidth: sizer.w(4),
+                            dashSpace: sizer.w(4),
+                            radius: sizer.w(6),
                           ),
-                        ),
-                        SizedBox(width: mq.width * 0.02),
-                        SizedBox(
-                          width: mq.width * 0.42,
-                          child: TimeInputField(
-                            title: 'Time',
-                            controller: timeController,
+                          child: InkWell(
+                            onTap: () {
+                              AddProductBottomsheet.addProductDetailsBottomSheet(
+                                context,
+                              );
+                            },
+                            splashColor: Colors.transparent,
+                            highlightColor: Colors.transparent,
+                            child: Container(
+                              height: sizer.h(50),
+                              width: sizer.w(392),
+                              alignment: Alignment.center,
+                              decoration: BoxDecoration(
+                                color: AppColor.disableGreen.withValues(
+                                  alpha: .1,
+                                ),
+                                borderRadius: BorderRadius.circular(sizer.w(6)),
+                              ),
+                              child: MyMontserratText(
+                                text: L10n.tr.addProductDetails,
+                                color: AppColor.greenText,
+                                fontWeight: FontWeight.w500,
+                                fontSize: sizer.w(14),
+                              ),
+                            ),
                           ),
+                        )
+                        : Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            SizedBox(
+                              width: sizer.w(181),
+                              child: DateInputField(
+                                controller: controller.pickupDateController,
+                                hintText: L10n.tr.enterDate,
+                                title: L10n.tr.date,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(9)),
+                            SizedBox(
+                              width: sizer.w(181),
+                              child: TimeInputField(
+                                title: L10n.tr.time,
+                                controller: controller.pickupTimeController,
+                              ),
+                            ),
+                          ],
                         ),
-                      ],
-                    ),
 
-                    SizedBox(height: mq.height * .02),
+                    SizedBox(height: sizer.h(19)),
                     ReusableButton(
                       onTap: () {
-                        dateController.textEditingController.clear();
-                        timeController.clear();
+                        controller.clearControllers();
                         context.pop();
                       },
-                      height: mq.height * .05,
-                      borderRadius: 10,
-                      width: mq.width * .9,
-                      text: 'Confirm and Proceed',
+                      text: L10n.tr.confirmAndProceed,
                       backgroundColor: AppColor.greenText,
                       textColor: AppColor.bgColor,
                     ),
-                    SizedBox(height: mq.height * .01),
+                    SizedBox(height: sizer.h(37)),
                   ],
                 ),
               );
@@ -155,8 +195,8 @@ class HomeBottomSheets {
 
   //location bottom sheet
   static void showLocationbottomSheet(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
-    final searchCtrl = TextEditingController();
+    final DeliveryDashboardController controller =
+        Get.find<DeliveryDashboardController>();
 
     showModalBottomSheet(
       context: context,
@@ -165,39 +205,37 @@ class HomeBottomSheets {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (context) {
+        final sizer = AppSizer(context);
         return Padding(
           padding: MediaQuery.of(context).viewInsets,
           child: StatefulBuilder(
             builder: (context, setState) {
               return SingleChildScrollView(
                 child: Padding(
-                  padding: EdgeInsets.all(mq.width * .05),
+                  padding: EdgeInsets.all(sizer.w(21)),
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      SizedBox(height: mq.height * .025),
+                      SizedBox(height: sizer.h(23)),
                       CustomTextField(
                         labalFontWeight: FontWeight.w700,
-                        labalText: 'Add Location',
-                        hintText: 'Pick Up location',
-                        controller: searchCtrl,
+                        labalText: L10n.tr.addLocation,
+                        hintText: L10n.tr.pickUpLocation,
+                        controller: controller.pickupLocationController,
                         prefixIcon: Icon(Icons.location_on_outlined),
                       ),
-                      SizedBox(height: mq.height * .65),
+                      SizedBox(height: sizer.h(605)),
                       ReusableButton(
                         onTap: () {
                           context.pop();
                         },
-                        height: mq.height * .06,
-                        borderRadius: 10,
-                        width: mq.width * 1,
-                        text: 'Confirm And Proceed',
+                        text: L10n.tr.confirmAndProceed,
                         backgroundColor: AppColor.greenText,
                         textColor: AppColor.bgColor,
                       ),
-                      SizedBox(height: mq.height * .03),
+                      SizedBox(height: sizer.h(28)),
                     ],
                   ),
                 ),

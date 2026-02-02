@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg4_controller.dart';
-import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
-import 'package:seer_app/utils/components/buttons/textbutton.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/customeTextField.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -18,38 +19,34 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final height = MediaQuery.of(context).size.height;
-    final width = MediaQuery.of(context).size.width;
+    final sizer = AppSizer(context);
     return Scaffold(
-      appBar: SimpleAppbar(
-        title: 'Seller registration',
-        leadingIcon: Icon(Icons.arrow_back),
-      ),
+      appBar: const SellerRegistrationAppbar(currentIndex: 3),
       body: SafeArea(
         child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: width * 0.05),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 textAlign: TextAlign.center,
-                text: "Tax & Compliances",
+                text: L10n.tr.taxAndCompliances,
                 fontWeight: FontWeight.w600,
                 color: AppColor.black,
-                fontSize: width * 0.046,
+                fontSize: sizer.w(20),
               ),
-              SizedBox(height: width * 0.07),
+              SizedBox(height: sizer.w(30)),
 
               CustomTextField(
-                labalheight: width * .05,
+                labalheight: sizer.w(21),
                 labalFontWeight: FontWeight.w600,
-                labalText: "Tax Identification Number",
-                hintText: "Enter Business/Shop Name",
+                labalText: L10n.tr.taxIdentificationNumber,
+                hintText: L10n.tr.enterTaxIdentificationNumber,
                 keyboardType: TextInputType.name,
                 fillColor: AppColor.white,
               ),
-              SizedBox(height: height * 0.02),
+              SizedBox(height: sizer.h(18)),
               Row(
                 children: [
                   Obx(() {
@@ -59,37 +56,35 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
                         controller.isChecked.value
                             ? AppSvg.checkboxclick
                             : AppSvg.checkboxempty,
-                        height: height * 0.03,
-                        width: height * 0.03,
+                        height: sizer.h(28),
+                        width: sizer.h(28),
                       ),
                     );
                   }),
-                  SizedBox(width: width * .02),
+                  SizedBox(width: sizer.w(9)),
                   MyMontserratText(
-                    text: AppStrings.agreeWith,
+                    text: L10n.tr.agreeWith,
                     color: AppColor.textGreyColor,
-                    fontSize: width * 0.035,
+                    fontSize: sizer.w(15),
                     fontWeight: FontWeight.w500,
                   ),
-                  SizedBox(width: width * .01),
+                  SizedBox(width: sizer.w(4)),
                   MyMontserratText(
-                    text: AppStrings.termsAndConditions,
+                    text: L10n.tr.termsAndConditions,
                     color: AppColor.textColor,
-                    fontSize: width * 0.035,
+                    fontSize: sizer.w(15),
                     fontWeight: FontWeight.w500,
                     textDecoration: TextDecoration.underline,
                   ),
                 ],
               ),
-              SizedBox(height: width * 0.05),
+              SizedBox(height: sizer.w(21)),
               ReusableButton(
-                borderRadius: 6,
                 onTap: () {
                   context.pushNamed(RouteConstants.sellerBottomBar);
                 },
-                height: height * 0.06,
-                width: width * .9,
-                text: "Next",
+              
+                text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
               ),

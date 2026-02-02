@@ -1,5 +1,7 @@
 import 'package:get_storage/get_storage.dart';
 
+//managing local storage using the GetStorage package in Flutter.
+
 class AppLocalStorage {
   late final GetStorage _storage;
 
@@ -54,6 +56,3 @@ class AppLocalStorage {
     await _storage.erase();
   }
 }
-
-
-

@@ -2,70 +2,53 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class SelectVehicleBottomSheet extends StatelessWidget {
   const SelectVehicleBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     final controller = Get.put(DeliveryDashboardController());
-
-    final subVehicles = [
-      {
-        'title': 'Light Truck',
-        'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.truck,
-      },
-      {
-        'title': 'Light Truck',
-        'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.truck,
-      },
-      {
-        'title': 'Light Truck',
-        'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-        'image': AppSvg.truck,
-      },
-    ];
 
     return Padding(
       padding: EdgeInsets.only(
-        left: mq.width * 0.05,
-        right: mq.width * 0.05,
-        top: mq.height * 0.02,
-        bottom: mq.height * 0.04,
+        left: sizer.w(21),
+        right: sizer.w(21),
+        top: sizer.h(18),
+        bottom: sizer.h(37),
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: mq.width * 0.2,
-            height: mq.height * 0.005,
+            width: sizer.w(86),
+            height: sizer.h(4),
             decoration: BoxDecoration(
               color: AppColor.textGreyColor.withAlpha((.3 * 255).round()),
               borderRadius: BorderRadius.circular(10),
             ),
           ),
-          SizedBox(height: mq.width * .05),
+          SizedBox(height: sizer.w(21)),
           Align(
             alignment: Alignment.centerLeft,
             child: MyMontserratText(
-              text: "Select Vehicle",
-              fontSize: mq.width * 0.045,
+              text: L10n.tr.selectVehicle,
+              fontSize: sizer.w(19),
               fontWeight: FontWeight.w600,
               color: AppColor.textBlackColor,
             ),
           ),
-          SizedBox(height: mq.height * 0.015),
-          ...List.generate(subVehicles.length, (index) {
-            final item = subVehicles[index];
+          SizedBox(height: sizer.h(14)),
+          ...List.generate(controller.subVehicles.length, (index) {
+            final item = controller.subVehicles[index];
             return Padding(
-              padding: EdgeInsets.symmetric(vertical: mq.height * .01),
+              padding: EdgeInsets.symmetric(vertical: sizer.h(9)),
               child: VehicleOptionCard(
                 index: index,
                 title: item['title'] ?? '',
@@ -74,18 +57,20 @@ class SelectVehicleBottomSheet extends StatelessWidget {
               ),
             );
           }),
-          SizedBox(height: mq.height * 0.025),
+          SizedBox(height: sizer.h(23)),
           Obx(() {
             final isSelected = controller.selectedSubVehicleIndex.value != -1;
             return ElevatedButton(
               onPressed:
                   isSelected
                       ? () {
+                        controller.confirmVehicle();
                         context.pop();
                       }
                       : null,
               style: ElevatedButton.styleFrom(
-                minimumSize: Size(double.infinity, mq.height * 0.06),
+                minimumSize: Size(double.infinity, sizer.h(56)),
+                disabledBackgroundColor: Colors.grey[400],
                 backgroundColor:
                     isSelected ? AppColor.primaryColor2 : Colors.grey[400],
                 shape: RoundedRectangleBorder(
@@ -93,8 +78,8 @@ class SelectVehicleBottomSheet extends StatelessWidget {
                 ),
               ),
               child: MyMontserratText(
-                text: "Confirm",
-                fontSize: mq.width * 0.04,
+                text: L10n.tr.confirm,
+                fontSize: sizer.w(17),
                 color: Colors.white,
                 fontWeight: FontWeight.w600,
               ),
@@ -122,7 +107,7 @@ class VehicleOptionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     final controller = Get.find<DeliveryDashboardController>();
     return Obx(() {
       final isSelected = controller.selectedSubVehicleIndex.value == index;
@@ -141,38 +126,38 @@ class VehicleOptionCard extends StatelessWidget {
               width: isSelected ? 2 : 1,
             ),
           ),
-          padding: EdgeInsets.all(mq.width * 0.035),
+          padding: EdgeInsets.all(sizer.w(15)),
           child: Row(
             children: [
               Container(
-                height: mq.height * .1,
-                width: mq.width * .3,
-                padding: EdgeInsets.all(mq.width * .07),
+                height: sizer.h(93),
+                width: sizer.w(129),
+                padding: EdgeInsets.all(sizer.w(30)),
                 decoration: BoxDecoration(
                   color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: SvgPicture.asset(
                   imagePath,
-                  height: mq.height * .05,
-                  width: mq.width * .05,
+                  height: sizer.h(46),
+                  width: sizer.w(21),
                 ),
               ),
-              SizedBox(width: mq.width * 0.04),
+              SizedBox(width: sizer.w(17)),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     MyMontserratText(
                       text: title,
-                      fontSize: mq.width * 0.037,
+                      fontSize: sizer.w(16),
                       fontWeight: FontWeight.w600,
                       color: AppColor.textBlackColor,
                     ),
-                    SizedBox(height: mq.height * .005),
+                    SizedBox(height: sizer.h(4)),
                     MyMontserratText(
                       text: description,
-                      fontSize: mq.width * 0.027,
+                      fontSize: sizer.w(12),
                       color: AppColor.textGreyColor,
                       fontWeight: FontWeight.w400,
                       maxLines: 2,

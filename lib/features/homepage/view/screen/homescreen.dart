@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
-import 'package:seer_app/utils/components/appbar/transparent_appbar.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
+import '../../../../utils/components/appbar/transparent_app_bar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_images.dart';
-import 'package:seer_app/utils/constants/app_strings.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class Homescreen extends StatelessWidget {
@@ -13,12 +15,12 @@ class Homescreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: TransparentAppBar(
-        currentLocation: 'Location Not Found',
+        currentLocation: L10n.tr.locationNotFound,
         profileTap: () {
           context.pushNamed(RouteConstants.profile);
         },
@@ -28,8 +30,8 @@ class Homescreen extends StatelessWidget {
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(
-          horizontal: mq.width * 0.05,
-          vertical: mq.height * 0.03,
+          horizontal: sizer.w(21),
+          vertical: sizer.h(28),
         ),
         child: Container(
           decoration: BoxDecoration(
@@ -45,44 +47,41 @@ class Homescreen extends StatelessWidget {
                 onTap: () {
                   context.go(AppRoutes.bottomBar);
                 },
-                title: AppStrings.bookYour,
-                title2: AppStrings.delivery,
+                title: L10n.tr.bookYour,
+                title2: L10n.tr.delivery,
               ),
 
               CustomContainer(
                 onTap: () {
                   context.go(AppRoutes.marketBottomBar);
-                  // Get.find<BottomBarController>().changeSection(
-                  //   1,
-                  // ); // Marketplace
-                  // GoRouter.of(context).go(RouteConstants.bottomBar);
                 },
-                title: AppStrings.explore,
-                title2: AppStrings.marketPlace,
+                title: L10n.tr.explore,
+                title2: L10n.tr.marketPlace,
               ),
               CustomContainer(
                 onTap: () {
-                  // context.go(AppRoutes.sellerBottomBar);
                   context.go(AppRoutes.sellerScreen);
                 },
-                title: AppStrings.join,
-                title2: AppStrings.asASeller,
+                title: L10n.tr.joinAsA,
+                title2: L10n.tr.seller,
               ),
               Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(mq.width * 0.023),
+                  borderRadius: BorderRadius.circular(sizer.w(10)),
                   color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
                 ),
                 alignment: Alignment.center,
-                height: mq.height * 0.050,
+                height: sizer.h(46),
                 child: MyMontserratText(
-                  text: AppStrings.startSellingToday,
+                  text: L10n.tr.joinSellerTitle,
                   maxLines: 1,
                   color: AppColor.textGrey,
-                  fontSize: mq.width * .028,
+                  fontSize: sizer.w(12),
                   fontWeight: FontWeight.w600,
                 ),
               ),
+              SizedBox(height: sizer.h(19)),
+              SizedBox(height: sizer.h(205), child: ImageSliding()),
             ],
           ),
         ),

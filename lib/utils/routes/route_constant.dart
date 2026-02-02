@@ -1,7 +1,9 @@
 class RouteConstants {
   //-----------------------------------------reuben ----------------------------------------
   static const String initialRoute = 'splash_screen';
+  static const String animationOnboarding = 'animation_onboarding';
   static const String onboarding = 'onboarding_screen';
+  static const String accountVerification = 'account_verification_screen';
 
   // Prashant
   static const String homescreen = 'homescreen';
@@ -29,7 +31,7 @@ class RouteConstants {
   //-----------------------------------------market side -----------------------
   static const String marketBottomBar = 'market_bottom_bar';
   static const String marketDashboard = 'market_dashboard';
-  static const String productDetail = 'market_product_detail';
+  static const String marketproductDetail = 'market_product_detail';
   static const String marketCategory = 'market_category_screen';
   static const String marketChatting = 'market_chatting_screen';
 
@@ -49,12 +51,20 @@ class RouteConstants {
 
   //-----------------------------------------empty notification -----------------------
   static const String emptyNotifications = 'notifications';
+
+  //-----------------------------------------profile -----------------------
+  static const String changeLanguage = 'change_language';
+  static const String walletScreen = 'wallet_screen';
+  static const String addMoney = 'add_money_screen';
+  static const String seeAllTransactions = 'see_all_transactions_screen';
 }
 
 class AppRoutes {
   //------------------------------------------ delivery side ---------------------------
   static const String initialRoute = '/';
+  static const String animationOnboarding = '/animation_onboarding';
   static const String onboarding = '/onboarding';
+  static const String accountVerification = '/account_verification';
 
   // Prashant
   static const String homescreen = '/homescreen';
@@ -82,7 +92,7 @@ class AppRoutes {
   //-------------------------market side------------------------
   static const String marketBottomBar = '/market_bottom_bar';
   static const String marketDashboard = '/market_dashboard';
-  static const String productDetail = '/market_product_detail';
+  static const String marketproductDetail = '/market_product_detail';
   static const String marketCategory = '/market_category_screen';
   static const String marketChatting = '/market_chatting_screen';
 
@@ -100,4 +110,10 @@ class AppRoutes {
   static const String sellerBottomBar = '/seller_bottom_bar';
   static const String addProduct = '/add_product';
   static const String emptyNotifications = '/notifications';
+
+  //-------------------------profile -----------------------
+  static const String changeLanguage = '/change_language';
+  static const String walletScreen = '/wallet_screen';
+  static const String addMoney = '/add_money';
+  static const String seeAllTransactions = '/see_all_transactions';
 }

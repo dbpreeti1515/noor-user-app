@@ -1,17 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
-import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
+import 'package:get_storage/get_storage.dart';
+import 'package:seer_app/features/profile/controller/language_controller.dart';
+import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/routes/app_routes.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await GetStorage.init();
+  Get.put(LanguageController());
 
-  // Register controller
-  Get.put(BottomBarController());
-
-  // Show status bar with black icons on transparent background
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,
     overlays: [SystemUiOverlay.top, SystemUiOverlay.bottom],
@@ -20,12 +21,11 @@ void main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.dark, // black icons
-      statusBarBrightness: Brightness.light, // iOS support
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
     ),
   );
 
-  // Lock orientation
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
     DeviceOrientation.portraitDown,
@@ -39,15 +39,26 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
-      title: "Seer-app",
-      debugShowCheckedModeBanner: false,
-      routerConfig: AppRouter.router,
-      theme: ThemeData(
-        scaffoldBackgroundColor: AppColor.primaryColor1,
-        colorScheme: const ColorScheme.light(
-          primary: AppColor.primaryColor1,
-          onPrimary: Colors.white,
+    final languageController = Get.find<LanguageController>();
+    return Obx(
+      () => MaterialApp.router(
+        title: "Seer-app",
+        debugShowCheckedModeBanner: false,
+        routerConfig: AppRouter.router,
+        locale: languageController.appLocale.value,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+        ],
+        supportedLocales: const [Locale('en'), Locale('ar'), Locale('ur')],
+        theme: ThemeData(
+          scaffoldBackgroundColor: AppColor.primaryColor1,
+          colorScheme: const ColorScheme.light(
+            primary: AppColor.primaryColor1,
+            onPrimary: Colors.white,
+          ),
         ),
       ),
     );

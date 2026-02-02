@@ -1,169 +1,151 @@
+import 'dart:developer';
+import 'package:flutter/services.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
+
 import 'storage_utility.dart';
+
 class UserPreferences {
+  // Secure storage for tokens
+  static const _secureStorage = FlutterSecureStorage();
+
+  // Local storage for non-sensitive data
   final AppLocalStorage _storage = AppLocalStorage.instance();
 
-  // -- Set isFirstTime
-  Future<void> setIsFirstTime(bool isFirstTime) async {
-    await _storage.writeData('isFirstTime', isFirstTime);
+  // --------------------------
+  // FIRST TIME APP OPEN (UI ONLY)
+  // --------------------------
+
+  Future<void> setIsFirstTime(bool value) async {
+    await _storage.writeData('isFirstTime', value);
   }
 
-  // -- isFirstTime if Null
   Future<void> setIsFirstTimeIfNull() async {
     await _storage.writeDataIfNull('isFirstTime', true);
   }
 
-  // -- Get isFirstTime
   Future<bool> getIsFirstTime() async {
     return _storage.readData<bool>('isFirstTime') ?? true;
   }
 
-  // -- Set token (auth token)
-  Future<void> setToken(String authToken) async {
-    await _storage.writeData('x-auth-token', authToken);
-    print("Token Saved --> $authToken");
+  // --------------------------
+  // AUTH TOKENS (SECURE STORAGE)
+  // --------------------------
+
+  Future<void> saveTokens(TokenModel token) async {
+    await _secureStorage.write(key: "accessToken", value: token.accessToken);
+    //   await _secureStorage.write(key: "refreshToken", value: token.refreshToken);
+
+    log("🔐 Access Token Saved --> ${token.accessToken}");
+    //   log("🔐 Refresh Token Saved --> ${token.refreshToken}");
   }
 
-  // -- Get token (auth token)
-  Future<String?> getToken() async {
-    return _storage.readData<String>('x-auth-token');
-  }
-
-  // -- Remove token (auth token)
-  Future<void> removeToken() async {
-    await _storage.removeData('x-auth-token');
-  }
-
-  // -- Print token (auth token)
-  Future<void> printToken() async {
-    final token = await getToken();
-    if (token != null) {
-      print("Token: $token");
+  Future<String?> getAccessToken() async {
+    try {
+      return await _secureStorage.read(key: "accessToken");
+    } on PlatformException catch (e) {
+      log("Error reading access token: $e");
+      await removeTokens();
+      return null;
+    } catch (e) {
+      log("Unexpected error reading access token: $e");
+      return null;
     }
   }
 
-  // -- Set user-id
-  Future<void> setUserId(String id) async {
-    await _storage.writeData("user_id", id);
+  Future<String?> getRefreshToken() async {
+    try {
+      return await _secureStorage.read(key: "refreshToken");
+    } on PlatformException catch (e) {
+      log("Error reading refresh token: $e");
+      await removeTokens();
+      return null;
+    } catch (e) {
+      log("Unexpected error reading refresh token: $e");
+      return null;
+    }
   }
 
-  // -- Get user-id
-  Future<String> getUserId() async {
-    return _storage.readData<String>("user_id") ?? "";
+  Future<void> removeTokens() async {
+    await _secureStorage.delete(key: "accessToken");
+    await _secureStorage.delete(key: "refreshToken");
   }
 
-  // -- Set device token
-  Future<void> setDeviceToken(String deviceToken) async {
-    await _storage.writeData('device_token', deviceToken);
-    print("Device Token Saved --> $deviceToken");
+  // --------------------------
+  // DEVICE TOKENS (NOT SENSITIVE)
+  // --------------------------
+
+  Future<void> setDeviceToken(List<String> tokens) async {
+    await _storage.writeData('device_token', tokens);
+    log("📱 Device Token Saved --> $tokens");
   }
 
-  // -- Get device token
-  Future<String?> getDeviceToken() async {
-    return _storage.readData<String>('device_token');
+  Future<List<String>?> getDeviceToken() async {
+    return _storage.readData<List<dynamic>>('device_token')?.cast<String>();
   }
 
-  // -- Remove device token
   Future<void> removeDeviceToken() async {
     await _storage.removeData('device_token');
   }
 
-  // -- Print device token
-  Future<void> printDeviceToken() async {
-    final deviceToken = await getDeviceToken();
-    if (deviceToken != null) {
-      print("Device Token: $deviceToken");
-    }
-  }
+  // --------------------------
+  // HEADERS FOR API
+  // --------------------------
 
-  // -- Get header
   Future<Map<String, String>> getHeader() async {
-    final String? token = await getToken();
-    if (token == null) return <String, String>{};
+    final token = await getAccessToken();
     return {
-      'Authorization': 'Bearer $token',
-      // 'Accept': 'application/json',
+      if (token != null) "Authorization": "Bearer $token",
+      "Content-Type": "application/json",
+      "Accept": "application/json",
     };
   }
 
-  // -- Clear all data
+  // --------------------------
+  // LEGACY STORAGE: ROLE, SHELTER
+  // --------------------------
+
+  Future<void> setUserRole(String role) async {
+    await _storage.writeData('role', role);
+  }
+
+  Future<String?> getUserRole() async {
+    return _storage.readData<String>('role');
+  }
+
+  Future<void> setDriverId(String id) async {
+    await _storage.writeData('driver_id', id);
+  }
+
+  Future<String?> getDriverId() async {
+    return _storage.readData<String>('driver_id');
+  }
+
+  Future<void> setDriverName(String name) async {
+    await _storage.writeData('driver_name', name);
+  }
+
+  Future<String?> getDriverName() async {
+    return _storage.readData<String>('driver_name');
+  }
+
+  Future<void> clearSelectedDriver() async {
+    await _storage.removeData("driver_name");
+    await _storage.removeData("driver_id");
+  }
+
+  // --------------------------
+  // CLEAR ALL USER DATA
+  // --------------------------
+
   Future<void> clearAll() async {
-    final bool isFirstTime = await getIsFirstTime();
+    final isFirst = await getIsFirstTime();
+
     await _storage.clearAll();
-    setIsFirstTime(isFirstTime);
+    await removeTokens();
+    await removeDeviceToken();
+
+    // Keep onboarding state
+    await setIsFirstTime(isFirst);
   }
 }
-
-// class UserPreferences {
-//   final AppLocalStorage _storage = AppLocalStorage.instance();
-//
-//   // -- Set isFirstTime
-//   Future<void> setIsFirstTime(bool isFirstTime) async {
-//     await _storage.writeData('isFirstTime', isFirstTime);
-//   }
-//
-//   // -- isFirstTime if Null
-//   Future<void> setIsFirstTimeIfNull() async {
-//     await _storage.writeDataIfNull('isFirstTime', true);
-//   }
-//
-//   // -- Get isFirstTime
-//   Future<bool> getIsFirstTime() async {
-//     return _storage.readData<bool>('isFirstTime') ?? true;
-//   }
-//
-//   // -- Set token
-//   Future<void> setToken(String authToken) async {
-//     await _storage.writeData('x-auth-token', authToken);
-//     ("Token Saved --> $authToken").log("Utils Saved Token");
-//   }
-//
-//   // -- Get token
-//   Future<String?> getToken() async {
-//     return _storage.readData<String>('x-auth-token');
-//   }
-//
-//   // -- Remove token
-//   Future<void> removeToken() async {
-//     await _storage.removeData('x-auth-token');
-//   }
-//
-//   // -- Print token
-//   Future<void> printToken() async {
-//     final token = await getToken();
-//     if (token != null) {
-//       (token).log("Token");
-//     }
-//   }
-//
-//   // -- Set user-id
-//   Future<void> setUserId(String id) async {
-//     await _storage.writeData("user_id", id);
-//   }
-//
-//   // -- Get user-id
-//   Future<String> getUserId() async {
-//     return _storage.readData<String>("user_id") ?? "";
-//   }
-//
-//   // -- Set user
-//   // Future<void> setUser(UserModel user, BuildContext context) async {
-//   //   AuthController.instance.setUser(user);
-//   // }
-//
-//   // -- Get header
-//   Future<Map<String, String>> getHeader() async {
-//     final String? token = await getToken();
-//     if (token == null) return <String, String>{};
-//     return {
-//       'Authorization': 'Bearer $token',
-//       // 'Accept': 'application/json',
-//     };
-//   }
-//
-//   // -- Clear all data
-//   Future<void> clearAll() async {
-//     final bool isFirstTime = await getIsFirstTime();
-//     await _storage.clearAll();
-//     setIsFirstTime(isFirstTime);
-//   }
-// }

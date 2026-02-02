@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class SellerCard extends StatelessWidget {
   final String subtitle;
@@ -17,13 +18,13 @@ class SellerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Row(
       children: [
         Container(
           alignment: Alignment.center,
-          height: mq.width * 0.15,
-          width: mq.width * .15,
+          height: sizer.h(64),
+          width: sizer.w(64),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             color: AppColor.containerColor2.withAlpha((.1 * 255).round()),
@@ -34,26 +35,26 @@ class SellerCard extends StatelessWidget {
                   ? Image.network(
                     imageUrl.toString(),
                     fit: BoxFit.cover,
-                    height: mq.width * 0.15,
+                    height: sizer.w(65),
                   )
-                  : Icon(Icons.person, size: mq.width * .1),
+                  : Icon(Icons.person, size: sizer.w(43)),
         ),
-        SizedBox(width: mq.width * .02),
+        SizedBox(width: sizer.w(9)),
         Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             MyMontserratText(
               text: name.toString(),
               color: AppColor.textColor,
-              fontSize: mq.width * .032,
+              fontSize: sizer.w(14),
               fontWeight: FontWeight.w500,
             ),
 
-            SizedBox(height: mq.height * .005),
+            SizedBox(height: sizer.h(5)),
             MyMontserratText(
               text: subtitle.toString(),
               color: AppColor.textGrey,
-              fontSize: mq.width * .030,
+              fontSize: sizer.w(13),
               fontWeight: FontWeight.w500,
             ),
           ],

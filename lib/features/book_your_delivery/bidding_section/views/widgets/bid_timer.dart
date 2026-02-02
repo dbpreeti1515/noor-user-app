@@ -2,37 +2,58 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bid_timer_controller.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class BidTimerWidget extends StatelessWidget {
-  const BidTimerWidget({super.key});
+  const BidTimerWidget({
+    super.key,
+    required this.amount,
+    required this.minutes,
+    required this.seconds,
+  });
+  final RxInt minutes;
+  final RxInt seconds;
+  final double amount;
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(BidTimerController(context));
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
+    final controller = Get.find<BiddingController>();
 
     return Container(
-      height: mq.height * .08,
-      width: mq.width * 0.9,
-      padding: EdgeInsets.symmetric(horizontal: mq.width * .05),
+      height: sizer.h(75),
+      width: sizer.w(387),
+      padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
       decoration: BoxDecoration(
         color: AppColor.greenText.withAlpha((.1 * 255).round()),
-        borderRadius: BorderRadius.circular(mq.width * .02),
+        borderRadius: BorderRadius.circular(sizer.w(9)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          MyMontserratText(
-            text: 'Bid Close',
-            fontSize: mq.width * .045,
-            color: AppColor.textColor,
-            fontWeight: FontWeight.w600,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              MyMontserratText(
+                text: L10n.tr.bidClose,
+                fontSize: sizer.w(20),
+                color: AppColor.textColor,
+                fontWeight: FontWeight.w600,
+              ),
+              MyMontserratText(
+                text: '${L10n.tr.bidAmount} : $amount',
+                fontSize: sizer.w(16),
+                color: AppColor.greenText,
+                fontWeight: FontWeight.w600,
+              ),
+            ],
           ),
 
           Row(
@@ -44,11 +65,11 @@ class BidTimerWidget extends StatelessWidget {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.symmetric(horizontal: mq.width * .01),
+                padding: EdgeInsets.symmetric(horizontal: sizer.w(4)),
                 child: MyMontserratText(
                   text: ':',
                   color: AppColor.black,
-                  fontSize: mq.width * .075,
+                  fontSize: sizer.w(32),
                   fontWeight: FontWeight.w500,
                 ),
               ),
@@ -74,13 +95,13 @@ class _AnimatedTimeBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return Container(
-      width: mq.width * .131,
-      height: mq.height * .05,
+      width: sizer.w(56),
+      height: sizer.h(47),
       decoration: BoxDecoration(
         color: color,
-        borderRadius: BorderRadius.circular(mq.width * .02),
+        borderRadius: BorderRadius.circular(sizer.w(9)),
       ),
       alignment: Alignment.center,
       child: AnimatedSwitcher(
@@ -106,7 +127,7 @@ class _AnimatedTimeBox extends StatelessWidget {
         child: MyMontserratText(
           text: value.toString().padLeft(2, '0'),
           key: ValueKey(value),
-          fontSize: mq.width * .074,
+          fontSize: sizer.w(32),
           fontWeight: FontWeight.w700,
           color: AppColor.white,
         ),
@@ -116,18 +137,17 @@ class _AnimatedTimeBox extends StatelessWidget {
 }
 
 void showTimerEndedBottomSheet(BuildContext context) {
-  var mq = MediaQuery.of(context).size;
+  final sizer = AppSizer(context);
 
   showModalBottomSheet(
     context: context,
     isScrollControlled: true,
     backgroundColor: Colors.white,
     shape: RoundedRectangleBorder(
-      borderRadius: BorderRadius.vertical(
-        top: Radius.circular(mq.width * .075),
-      ),
+      borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(32))),
     ),
     builder: (context) {
+      final sizer = AppSizer(context);
       return SafeArea(
         child: Padding(
           padding: EdgeInsets.only(
@@ -136,8 +156,8 @@ void showTimerEndedBottomSheet(BuildContext context) {
           child: SingleChildScrollView(
             child: Padding(
               padding: EdgeInsets.symmetric(
-                horizontal: mq.width * .05,
-                vertical: mq.height * .03,
+                horizontal: sizer.w(21),
+                vertical: sizer.h(28),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
@@ -145,34 +165,33 @@ void showTimerEndedBottomSheet(BuildContext context) {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   MyMontserratText(
-                    text: 'Bid Close',
-                    fontSize: mq.width * .055,
+                    text: L10n.tr.bidClose,
+                    fontSize: sizer.w(24),
                     color: AppColor.textColor,
                     fontWeight: FontWeight.w700,
                   ),
-                  SizedBox(height: mq.height * .02),
+                  SizedBox(height: sizer.h(19)),
 
-                  SvgPicture.asset(AppSvg.alertNotify, height: mq.width * .18),
-                  SizedBox(height: mq.height * .02),
+                  SvgPicture.asset(AppSvg.alertNotify, height: sizer.w(77)),
+                  SizedBox(height: sizer.h(19)),
                   MyMontserratText(
-                    text:
-                        'Bidding timer is over. Please create a new delivery to proceed',
-                    fontSize: mq.width * .032,
+                    text: L10n.tr.bidCloseDescription,
+                    fontSize: sizer.w(14),
                     color: AppColor.mainBlack,
                     fontWeight: FontWeight.w300,
                     maxLines: 2,
                     textAlign: TextAlign.center,
                   ),
-                  SizedBox(height: mq.height * .02),
+                  SizedBox(height: sizer.h(19)),
                   ReusableButton2(
                     onTap: () {
                       final controller = Get.find<BiddingController>();
                       controller.setBiddingAvailable();
                       context.pop();
                     },
-                    height: mq.height * .06,
-                    width: mq.width,
-                    text: 'Create New Delivery',
+                    height: sizer.h(56),
+                    width: sizer.w(430),
+                    text: L10n.tr.createNewDelivery,
                     isEnable: true,
                     textColor: AppColor.bgColor,
                     borderRadius: 10,

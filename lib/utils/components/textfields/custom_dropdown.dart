@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CustomExpandedDropdown extends StatefulWidget {
   final ExpandedDropdownController controller;
@@ -11,6 +12,7 @@ class CustomExpandedDropdown extends StatefulWidget {
   final double buttonHeight;
   final List<String> listOfItems;
   final FormFieldValidator<String>? validator;
+  final double? maxHeight;
 
   const CustomExpandedDropdown({
     super.key,
@@ -21,6 +23,7 @@ class CustomExpandedDropdown extends StatefulWidget {
     required this.listOfItems,
     this.title,
     this.validator,
+    this.maxHeight,
   });
 
   @override
@@ -30,7 +33,7 @@ class CustomExpandedDropdown extends StatefulWidget {
 class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
   @override
   Widget build(BuildContext context) {
-    var mq = MediaQuery.of(context).size;
+    final sizer = AppSizer(context);
     return FormField<String>(
       validator: widget.validator,
       builder: (FormFieldState<String> field) {
@@ -42,116 +45,115 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                   text: widget.title.toString(),
                   fontWeight: FontWeight.w600,
                   color: AppColor.black,
-                  fontSize: mq.width * 0.040,
+                  fontSize: sizer.w(14),
                 )
                 : SizedBox.shrink(),
-            SizedBox(height: mq.width * .025),
-            GestureDetector(
+            SizedBox(height: sizer.w(11)),
+            InkWell(
+              splashColor: Colors.transparent,
+              highlightColor: Colors.transparent,
               onTap: widget.controller.toggleDropdown,
               child: Obx(
-                () => Container(
-                  width: widget.buttonWidth,
-                  padding: EdgeInsets.symmetric(
-                    vertical: mq.width * .035,
-                    horizontal: mq.width * .05,
-                  ),
+                () => AnimatedContainer(
+                  duration: const Duration(milliseconds: 250),
+                  curve: Curves.easeInOut,
                   decoration: BoxDecoration(
                     color: AppColor.white,
-                    borderRadius: BorderRadius.circular(mq.width * .04),
+                    borderRadius: BorderRadius.circular(sizer.w(10)),
                     border: Border.all(
-                      color: AppColor.textfieldColor,
-                      width: 1.4,
+                      color: field.hasError ? AppColor.redIcon : AppColor.grey,
                     ),
                   ),
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
-                      MyMontserratText(
-                        text:
-                            widget.controller.valueSelected.value.isEmpty
-                                ? widget.hintText
-                                : widget.controller.valueSelected.value,
-                        color: AppColor.sheltenGrey,
-                        fontSize: mq.width * .04,
-                        fontWeight: FontWeight.w500,
+                      Container(
+                        padding: EdgeInsets.symmetric(
+                          vertical: sizer.w(13),
+                          horizontal: sizer.w(15),
+                        ),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            MyMontserratText(
+                              text:
+                                  widget.controller.valueSelected.value.isEmpty
+                                      ? widget.hintText
+                                      : widget.controller.valueSelected.value,
+                              color: AppColor.sheltenGrey,
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w500,
+                            ),
+                            Icon(
+                              widget.controller.isOpen.value
+                                  ? Icons.keyboard_arrow_up_rounded
+                                  : Icons.keyboard_arrow_down_rounded,
+                              color: Colors.black54,
+                            ),
+                          ],
+                        ),
                       ),
-                      Icon(
-                        widget.controller.isOpen.value
-                            ? Icons.keyboard_arrow_up_rounded
-                            : Icons.keyboard_arrow_down_rounded,
-                        color: Colors.black54,
-                      ),
+                      if (field.hasError)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(
+                            field.errorText ?? '',
+                            style: TextStyle(color: Colors.red, fontSize: 12),
+                          ),
+                        ),
+                      if (widget.controller.isOpen.value)
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: widget.maxHeight ?? sizer.h(120),
+                          ),
+                          child:
+                              widget.controller.isOpen.value
+                                  ? ListView.builder(
+                                    itemCount: widget.listOfItems.length,
+                                    itemBuilder: (context, index) {
+                                      final option = widget.listOfItems[index];
+                                      return InkWell(
+                                        onTap: () {
+                                          widget.controller.selectOption(
+                                            option,
+                                          );
+                                          widget.controller.toggleDropdown();
+                                          field.didChange(option);
+                                        },
+                                        child: Obx(() {
+                                          widget.controller.isSelected(option);
+                                          return Container(
+                                            width: widget.buttonWidth,
+                                            height: widget.buttonHeight,
+                                            decoration: BoxDecoration(
+                                              border: Border(
+                                                top: BorderSide(
+                                                  color:
+                                                      AppColor.textfieldColor,
+                                                ),
+                                              ),
+                                            ),
+                                            alignment: Alignment.centerLeft,
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: sizer.w(2),
+                                              horizontal: sizer.h(14),
+                                            ),
+                                            child: MyMontserratText(
+                                              text: option,
+                                              color: AppColor.shelterBlack,
+                                              fontSize: sizer.w(14),
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          );
+                                        }),
+                                      );
+                                    },
+                                  )
+                                  : const SizedBox.shrink(),
+                        ),
                     ],
                   ),
                 ),
-              ),
-            ),
-            if (field.hasError)
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  field.errorText ?? '',
-                  style: TextStyle(color: Colors.red, fontSize: 12),
-                ),
-              ),
-            Obx(
-              () => AnimatedContainer(
-                duration: const Duration(milliseconds: 250),
-                curve: Curves.easeInOut,
-                height: widget.controller.isOpen.value ? mq.height * .19 : 0,
-                child:
-                    widget.controller.isOpen.value
-                        ? Container(
-                          decoration: BoxDecoration(
-                            color: AppColor.white,
-                            borderRadius: BorderRadius.only(
-                              bottomLeft: Radius.circular(mq.width * .04),
-                              bottomRight: Radius.circular(mq.width * .04),
-                            ),
-                            border: Border.all(color: AppColor.textfieldColor),
-                          ),
-                          child: Scrollbar(
-                            child: ListView.builder(
-                              itemCount: widget.listOfItems.length,
-                              itemBuilder: (context, index) {
-                                final option = widget.listOfItems[index];
-                                return InkWell(
-                                  onTap: () {
-                                    widget.controller.selectOption(option);
-                                    widget.controller.toggleDropdown();
-                                    field.didChange(option);
-                                  },
-                                  child: Obx(() {
-                                    widget.controller.isSelected(option);
-                                    return Container(
-                                      width: widget.buttonWidth,
-                                      height: widget.buttonHeight,
-                                      decoration: BoxDecoration(
-                                        border: Border(
-                                          top: BorderSide(
-                                            color: AppColor.textfieldColor,
-                                          ),
-                                        ),
-                                      ),
-                                      alignment: Alignment.centerLeft,
-                                      padding: EdgeInsets.symmetric(
-                                        vertical: mq.width * .01,
-                                        horizontal: mq.height * .015,
-                                      ),
-                                      child: MyMontserratText(
-                                        text: option,
-                                        color: AppColor.sheltenGrey,
-                                        fontSize: mq.width * .04,
-                                        fontWeight: FontWeight.w500,
-                                      ),
-                                    );
-                                  }),
-                                );
-                              },
-                            ),
-                          ),
-                        )
-                        : const SizedBox.shrink(),
               ),
             ),
           ],

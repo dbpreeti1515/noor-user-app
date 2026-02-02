@@ -1,47 +1,13 @@
 import 'package:flutter/widgets.dart';
+import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class DeliveryDataFormatter extends StatelessWidget {
-  final String? name;
-  final String? dateTitle;
-  final String? date;
-  final String? phoneTitle;
-  final String? phoneNumber;
-  final String? timeTitle;
-  final String? nameTitle;
-  final String? time;
+  final DeliveryDetailItemData data;
 
-  // New fields for Drop-Off
-  final String? orderTypeTitle;
-  final String? orderType;
-  final String? weightTitle;
-  final String? weight;
-  final String? dimensionsTitle;
-  final String? dimensions;
-  final String? descriptionTitle;
-  final String? description;
-
-  const DeliveryDataFormatter({
-    super.key,
-    this.nameTitle,
-    this.name,
-    this.dateTitle,
-    this.date,
-    this.phoneTitle,
-    this.phoneNumber,
-    this.timeTitle,
-    this.time,
-    this.orderTypeTitle,
-    this.orderType,
-    this.weightTitle,
-    this.weight,
-    this.dimensionsTitle,
-    this.dimensions,
-    this.descriptionTitle,
-    this.description,
-  });
+  const DeliveryDataFormatter({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -54,35 +20,23 @@ class DeliveryDataFormatter extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded(
-              child: _buildDataBlock(sizer, nameTitle ?? '', name ?? ''),
+              child: _buildDataBlock(
+                sizer,
+                data.isPickUp ? 'Sender Name' : 'Receiver Name',
+                (data.isPickUp ? data.senderName : data.receiverName) ?? '',
+              ),
             ),
             SizedBox(width: sizer.w(15)),
             Expanded(
               child: _buildDataBlock(
                 sizer,
-                phoneTitle ?? '',
-                phoneNumber ?? '',
+                'Phone Number',
+                (data.isPickUp ? data.phoneNumber : data.receiverNumber) ?? '',
               ),
             ),
           ],
         ),
-        if (date != null || time != null) ...[
-          SizedBox(height: sizer.h(15)),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: _buildDataBlock(sizer, dateTitle ?? '', date ?? ''),
-              ),
-              SizedBox(width: sizer.w(15)),
-              Expanded(
-                child: _buildDataBlock(sizer, timeTitle ?? '', time ?? ''),
-              ),
-            ],
-          ),
-        ],
-        if (orderType != null || weight != null) ...[
+        if (data.pickupDate != null || data.pickupTime != null) ...[
           SizedBox(height: sizer.h(15)),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -91,31 +45,60 @@ class DeliveryDataFormatter extends StatelessWidget {
               Expanded(
                 child: _buildDataBlock(
                   sizer,
-                  orderTypeTitle ?? '',
-                  orderType ?? '',
+                  data.isPickUp ? 'Pick-Up Date' : 'Drop-Off Date',
+                  data.pickupDate ?? '',
                 ),
               ),
               SizedBox(width: sizer.w(15)),
               Expanded(
-                child: _buildDataBlock(sizer, weightTitle ?? '', weight ?? ''),
+                child: _buildDataBlock(
+                  sizer,
+                  data.isPickUp ? 'Pick-Up Time' : 'Drop-Off Time',
+                  data.pickupTime ?? '',
+                ),
               ),
             ],
           ),
         ],
-        if (dimensions != null) ...[
+        if (!data.isPickUp &&
+            (data.orderType != null || data.approximateWeight != null)) ...[
           SizedBox(height: sizer.h(15)),
-          _buildDataBlock(
-            sizer,
-            dimensionsTitle ?? 'Length X Width X Height',
-            dimensions ?? '',
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Expanded(
+                child: _buildDataBlock(
+                  sizer,
+                  'Order Type',
+                  data.orderType ?? '',
+                ),
+              ),
+              SizedBox(width: sizer.w(15)),
+              Expanded(
+                child: _buildDataBlock(
+                  sizer,
+                  'Approximate Weight',
+                  data.approximateWeight ?? '',
+                ),
+              ),
+            ],
           ),
         ],
-        if (description != null) ...[
+        if (!data.isPickUp && data.dimensions != null) ...[
           SizedBox(height: sizer.h(15)),
           _buildDataBlock(
             sizer,
-            descriptionTitle ?? 'Delivery Product Description',
-            description ?? '',
+            'Length X Width X Height',
+            data.dimensions ?? '',
+          ),
+        ],
+        if (!data.isPickUp && data.description != null) ...[
+          SizedBox(height: sizer.h(15)),
+          _buildDataBlock(
+            sizer,
+            'Delivery Product Description',
+            data.description ?? '',
           ),
         ],
       ],

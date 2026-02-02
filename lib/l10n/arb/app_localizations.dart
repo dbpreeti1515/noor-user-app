@@ -1804,6 +1804,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Price'**
   String get totalPrice;
+
+  /// No description provided for @errUnexpectedFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Unexpected format. Please try again.'**
+  String get errUnexpectedFormat;
+
+  /// No description provided for @errInvalidDateFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid date format.'**
+  String get errInvalidDateFormat;
+
+  /// No description provided for @errInvalidUrlFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid URL format.'**
+  String get errInvalidUrlFormat;
+
+  /// No description provided for @errInvalidCreditCardFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid credit card format.'**
+  String get errInvalidCreditCardFormat;
+
+  /// No description provided for @errInvalidNumericFormat.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid numeric format.'**
+  String get errInvalidNumericFormat;
+
+  /// No description provided for @errPlatformInvalidArgument.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid argument provided.'**
+  String get errPlatformInvalidArgument;
+
+  /// No description provided for @errPlatformOperationNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Operation not allowed.'**
+  String get errPlatformOperationNotAllowed;
+
+  /// No description provided for @errPlatformSessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Session expired. Please login again.'**
+  String get errPlatformSessionExpired;
+
+  /// No description provided for @errPlatformUidExists.
+  ///
+  /// In en, this message translates to:
+  /// **'User ID already exists.'**
+  String get errPlatformUidExists;
 }
 
 class _AppLocalizationsDelegate

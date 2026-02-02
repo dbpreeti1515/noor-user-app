@@ -282,5 +282,14 @@
   "createNewDelivery": "نئی ڈیلیوری بنائیں",
   "seeDetail": "تفصیلات دیکھیں",
   "search": "بحث",
-  "totalPrice": "ٹولر کی پیس"
+  "totalPrice": "ٹولر کی پیس",
+  "errUnexpectedFormat": "غیر متوقع فارمیٹ۔ براہ کرم دوبارہ کوشش کریں۔",
+  "errInvalidDateFormat": "غلط تاریخ کی شکل۔",
+  "errInvalidUrlFormat": "غلط URL فارمیٹ۔",
+  "errInvalidCreditCardFormat": "غلط کریڈٹ کارڈ فارمیٹ۔",
+  "errInvalidNumericFormat": "غیر درست عددی فارمیٹ۔",
+  "errPlatformInvalidArgument": "غلط دلیل فراہم کی گئی۔",
+  "errPlatformOperationNotAllowed": "آپریشن کی اجازت نہیں ہے۔",
+  "errPlatformSessionExpired": "سیشن کی میعاد ختم ہوگئی۔ براہ کرم دوبارہ لاگ ان کریں۔",
+  "errPlatformUidExists": "صارف کی شناخت پہلے سے موجود ہے۔"
 }

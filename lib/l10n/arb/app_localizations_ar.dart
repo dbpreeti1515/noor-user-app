@@ -898,4 +898,32 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get totalPrice => 'السعر الكلي';
+
+  @override
+  String get errUnexpectedFormat => 'تنسيق غير متوقع. يرجى المحاولة مرة أخرى.';
+
+  @override
+  String get errInvalidDateFormat => 'تنسيق تاريخ غير صالح.';
+
+  @override
+  String get errInvalidUrlFormat => 'تنسيق URL غير صالح.';
+
+  @override
+  String get errInvalidCreditCardFormat => 'تنسيق بطاقة ائتمان غير صالح.';
+
+  @override
+  String get errInvalidNumericFormat => 'تنسيق رقمي غير صالح.';
+
+  @override
+  String get errPlatformInvalidArgument => 'وسيط غير صالح مقدم.';
+
+  @override
+  String get errPlatformOperationNotAllowed => 'العملية غير مسموح بها.';
+
+  @override
+  String get errPlatformSessionExpired =>
+      'انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.';
+
+  @override
+  String get errPlatformUidExists => 'معرف المستخدم موجود بالفعل.';
 }

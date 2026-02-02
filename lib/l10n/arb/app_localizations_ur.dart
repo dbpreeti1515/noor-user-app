@@ -887,4 +887,33 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get totalPrice => 'ٹولر کی پیس';
+
+  @override
+  String get errUnexpectedFormat =>
+      'غیر متوقع فارمیٹ۔ براہ کرم دوبارہ کوشش کریں۔';
+
+  @override
+  String get errInvalidDateFormat => 'غلط تاریخ کی شکل۔';
+
+  @override
+  String get errInvalidUrlFormat => 'غلط URL فارمیٹ۔';
+
+  @override
+  String get errInvalidCreditCardFormat => 'غلط کریڈٹ کارڈ فارمیٹ۔';
+
+  @override
+  String get errInvalidNumericFormat => 'غیر درست عددی فارمیٹ۔';
+
+  @override
+  String get errPlatformInvalidArgument => 'غلط دلیل فراہم کی گئی۔';
+
+  @override
+  String get errPlatformOperationNotAllowed => 'آپریشن کی اجازت نہیں ہے۔';
+
+  @override
+  String get errPlatformSessionExpired =>
+      'سیشن کی میعاد ختم ہوگئی۔ براہ کرم دوبارہ لاگ ان کریں۔';
+
+  @override
+  String get errPlatformUidExists => 'صارف کی شناخت پہلے سے موجود ہے۔';
 }

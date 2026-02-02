@@ -143,6 +143,7 @@ class ReviewBookingScreen extends StatelessWidget {
                         Expanded(
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
+
                             children: [
                               Row(
                                 mainAxisAlignment:
@@ -177,20 +178,17 @@ class ReviewBookingScreen extends StatelessWidget {
                                 fontSize: sizer.w(12),
                               ),
                               SizedBox(height: sizer.h(1)),
-                              SizedBox(
-                                width: sizer.w(267),
-                                child: DeliveryDataFormatter(
-                                  data: DeliveryDetailItemData(
-                                    title: 'Pick-Up',
-                                    address:
-                                        '2972 Westheimer Rd. Santa Ana, Illinois 85486',
-                                    iconPath: AppSvg.pickUp,
-                                    isPickUp: true,
-                                    senderName: 'Abdulla Noor',
-                                    phoneNumber: '123 123 1234',
-                                    pickupDate: '25/08/2025',
-                                    pickupTime: '10:00pm',
-                                  ),
+                              DeliveryDataFormatter(
+                                data: DeliveryDetailItemData(
+                                  title: 'Pick-Up',
+                                  address:
+                                      '2972 Westheimer Rd. Santa Ana, Illinois 85486',
+                                  iconPath: AppSvg.pickUp,
+                                  isPickUp: true,
+                                  senderName: 'Abdulla Noor',
+                                  phoneNumber: '123 123 1234',
+                                  pickupDate: '25/08/2025',
+                                  pickupTime: '10:00pm',
                                 ),
                               ),
                             ],
@@ -243,25 +241,22 @@ class ReviewBookingScreen extends StatelessWidget {
                                 maxLines: 1,
                                 fontSize: sizer.w(12),
                               ),
-                              SizedBox(
-                                width: sizer.w(267),
-                                child: DeliveryDataFormatter(
-                                  data: DeliveryDetailItemData(
-                                    title: 'Drop-Off',
-                                    address:
-                                        '1901 Thornridge Cir. Shiloh, Hawaii 81063',
-                                    iconPath: AppSvg.dropOff,
-                                    isPickUp: false,
-                                    receiverName: 'Prashant Kushwaha',
-                                    receiverNumber: '999 399 9257',
-                                    pickupDate: '26/08/2025',
-                                    pickupTime: '10:00pm',
-                                    orderType: 'Liquid Product',
-                                    approximateWeight: '40 Kg',
-                                    dimensions: '30 X 20 X 10 cm',
-                                    description:
-                                        'A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.',
-                                  ),
+                              DeliveryDataFormatter(
+                                data: DeliveryDetailItemData(
+                                  title: 'Drop-Off',
+                                  address:
+                                      '1901 Thornridge Cir. Shiloh, Hawaii 81063',
+                                  iconPath: AppSvg.dropOff,
+                                  isPickUp: false,
+                                  receiverName: 'Prashant Kushwaha',
+                                  receiverNumber: '999 399 9257',
+                                  pickupDate: '26/08/2025',
+                                  pickupTime: '10:00pm',
+                                  orderType: 'Liquid Product',
+                                  approximateWeight: '40 Kg',
+                                  dimensions: '30 X 20 X 10 cm',
+                                  description:
+                                      'A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.',
                                 ),
                               ),
                             ],

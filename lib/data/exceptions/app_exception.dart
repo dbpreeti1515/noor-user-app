@@ -1,7 +1,6 @@
+import 'package:seer_app/core/l10n/l10n_service.dart';
 
 // ignore_for_file: prefer_typing_uninitialized_variables
-
-import 'package:seer_app/core/l10n/l10n_service.dart';
 
 class AppException implements Exception {
   final _message;

@@ -284,5 +284,14 @@
   "seeDetail": "عرض التفاصيل",
   "search": "بحث",
   "height": "الارتفاع",
-  "totalPrice": "السعر الكلي"
+  "totalPrice": "السعر الكلي",
+  "errUnexpectedFormat": "تنسيق غير متوقع. يرجى المحاولة مرة أخرى.",
+  "errInvalidDateFormat": "تنسيق تاريخ غير صالح.",
+  "errInvalidUrlFormat": "تنسيق URL غير صالح.",
+  "errInvalidCreditCardFormat": "تنسيق بطاقة ائتمان غير صالح.",
+  "errInvalidNumericFormat": "تنسيق رقمي غير صالح.",
+  "errPlatformInvalidArgument": "وسيط غير صالح مقدم.",
+  "errPlatformOperationNotAllowed": "العملية غير مسموح بها.",
+  "errPlatformSessionExpired": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.",
+  "errPlatformUidExists": "معرف المستخدم موجود بالفعل."
 }

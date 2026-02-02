@@ -899,4 +899,32 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalPrice => 'Total Price';
+
+  @override
+  String get errUnexpectedFormat => 'Unexpected format. Please try again.';
+
+  @override
+  String get errInvalidDateFormat => 'Invalid date format.';
+
+  @override
+  String get errInvalidUrlFormat => 'Invalid URL format.';
+
+  @override
+  String get errInvalidCreditCardFormat => 'Invalid credit card format.';
+
+  @override
+  String get errInvalidNumericFormat => 'Invalid numeric format.';
+
+  @override
+  String get errPlatformInvalidArgument => 'Invalid argument provided.';
+
+  @override
+  String get errPlatformOperationNotAllowed => 'Operation not allowed.';
+
+  @override
+  String get errPlatformSessionExpired =>
+      'Session expired. Please login again.';
+
+  @override
+  String get errPlatformUidExists => 'User ID already exists.';
 }

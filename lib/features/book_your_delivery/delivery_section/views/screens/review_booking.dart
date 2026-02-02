@@ -9,7 +9,7 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/widgets/delivery_data_foramtter.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/delivery_data_formatter.dart';
 import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
@@ -34,11 +34,10 @@ class ReviewBookingScreen extends StatelessWidget {
         leadingWidth: sizer.w(21),
         leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: sizer.w(24)),
       ),
-      body: Column(
-        children: [
-          SizedBox(
-            height: sizer.h(596),
-            child: Card(
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            Card(
               elevation: sizer.w(0.04),
               child: Padding(
                 padding: EdgeInsets.symmetric(
@@ -179,7 +178,7 @@ class ReviewBookingScreen extends StatelessWidget {
                               SizedBox(height: sizer.h(1)),
                               SizedBox(
                                 width: sizer.w(267),
-                                child: DeliveryDataForamtter(
+                                child: DeliveryDataFormatter(
                                   nameTitle: 'Sender Name',
                                   name: 'Abdulla Noor',
                                   dateTitle: 'Pick-Up Date',
@@ -243,15 +242,25 @@ class ReviewBookingScreen extends StatelessWidget {
                               // SizedBox(height: mq.height * .01),
                               SizedBox(
                                 width: sizer.w(267),
-                                child: DeliveryDataForamtter(
+                                child: DeliveryDataFormatter(
                                   nameTitle: 'Receiver Name',
                                   name: 'Prashant Kushwaha',
+                                  phoneTitle: 'Phone Number',
+                                  phoneNumber: '999 399 9257',
                                   dateTitle: 'Drop-Off Date',
                                   date: '26/08/2025',
-                                  phoneTitle: 'Phone Number',
-                                  phoneNumber: '123 123 1234',
                                   timeTitle: "Drop-Off Time",
                                   time: '10:00pm',
+                                  orderTypeTitle: 'Order Type',
+                                  orderType: 'Liquid Product',
+                                  weightTitle: 'Approximate Weight',
+                                  weight: '40 Kg',
+                                  dimensionsTitle: 'Length X Width X Height',
+                                  dimensions: '30 X 20 X 10 cm',
+                                  descriptionTitle:
+                                      'Delivery Product Description',
+                                  description:
+                                      'A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.',
                                 ),
                               ),
                             ],
@@ -259,64 +268,44 @@ class ReviewBookingScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-
-                    SizedBox(height: sizer.h(9)),
-
-                    // Product Description
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: MyMontserratText(
-                        text: "Delivery Product Description",
-                        color: AppColor.textColor,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    MyMontserratText(
-                      text:
-                          "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
-                      fontSize: sizer.w(14),
-                      color: AppColor.textGrey,
-                      fontWeight: FontWeight.normal,
-                    ),
                   ],
                 ),
               ),
             ),
-          ),
 
-          SizedBox(height: sizer.w(21)),
-          Obx(() {
-            return controller.shouldShowFeedbackButton()
-                ? InkWell(
-                  onTap: () {
-                    showFeedbackBottomSheet(context);
-                  },
-                  child: MyMontserratText(
-                    text: "Give Feedback",
-                    fontSize: sizer.w(16),
-                    color: AppColor.greenText,
-                    fontWeight: FontWeight.bold,
-                    textDecoration: TextDecoration.underline,
-                  ),
-                )
-                : SizedBox.shrink();
-          }),
-          // Spacer(),
-          SizedBox(height: sizer.w(21)),
-          Padding(
-            padding: EdgeInsets.all(sizer.w(21)),
-            child: ReusableButton2(
-              onTap: () {},
-              height: sizer.h(56),
-              width: sizer.w(430),
-              text: 'Pay 110 ﷼',
-              isEnable: controller.shouldShowFeedbackButton(),
-              textColor: AppColor.bgColor,
-              borderRadius: 10,
+            SizedBox(height: sizer.w(21)),
+            Obx(() {
+              return controller.shouldShowFeedbackButton()
+                  ? InkWell(
+                    onTap: () {
+                      showFeedbackBottomSheet(context);
+                    },
+                    child: MyMontserratText(
+                      text: "Give Feedback",
+                      fontSize: sizer.w(16),
+                      color: AppColor.greenText,
+                      fontWeight: FontWeight.bold,
+                      textDecoration: TextDecoration.underline,
+                    ),
+                  )
+                  : SizedBox.shrink();
+            }),
+            // Spacer(),
+            SizedBox(height: sizer.w(21)),
+            Padding(
+              padding: EdgeInsets.all(sizer.w(21)),
+              child: ReusableButton2(
+                onTap: () {},
+                height: sizer.h(56),
+                width: sizer.w(430),
+                text: 'Pay 110 ﷼',
+                isEnable: controller.shouldShowFeedbackButton(),
+                textColor: AppColor.bgColor,
+                borderRadius: 10,
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

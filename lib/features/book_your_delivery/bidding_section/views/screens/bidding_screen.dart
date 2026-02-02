@@ -7,6 +7,7 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_bids_tile.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_detail_bottomsheet.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
+import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';

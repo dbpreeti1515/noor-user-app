@@ -12,6 +12,9 @@ class _Key {
   final String otp = "otp";
   final String phoneNumber = "phoneNumber";
   final String passwordConfirmation = "password_confirmation";
+  final String fullName = "fullName";
+  final String role = "role";
+  final String termsAndConditions = "termsAndConditions";
 }
 
 class ApiHeaders {

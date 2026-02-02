@@ -17,7 +17,6 @@ class ForgotPassScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final formKey = GlobalKey<FormState>();
     final ForgotPasswordController controller = Get.put(
       ForgotPasswordController(),
     );
@@ -33,11 +32,11 @@ class ForgotPassScreen extends StatelessWidget {
         body: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: sizer.w(21),
-            vertical: sizer.h(9),
+            vertical: sizer.h(2),
           ),
           child: SingleChildScrollView(
             child: Form(
-              key: formKey,
+              key: controller.formKey,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -90,18 +89,18 @@ class ForgotPassScreen extends StatelessWidget {
                   SizedBox(height: sizer.h(419)),
 
                   ReusableButton(
-                    onTap: () {
-                      if (formKey.currentState!.validate()) {
+                    onTap: () async {
+                      bool success = await controller.sendOtp(context);
+                      if (success) {
                         context.pushNamed(
                           RouteConstants.forgetOtpVerification,
                           extra: {
                             'number':
-                                "${controller.phoneController.value.nsn}${controller.phoneController.value.nsn}",
+                                controller.phoneController.value.international,
                           },
                         );
                         controller.clearController();
                       }
-                      // context.pushNamed(RouteConstants.forgetOtpVerification);
                     },
                     text: L10n.tr.getOTP,
                     backgroundColor: AppColor.primaryColor2,

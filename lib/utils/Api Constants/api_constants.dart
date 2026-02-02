@@ -13,8 +13,8 @@ class ApiEndPoints {
   const ApiEndPoints();
   final String loginEndpoint = "users/auth/login";
   final String registerEndpoint = "users/auth/register";
-  final String forgotPasswordEndpoint = "users/auth/forgot-password";
   final String verifyOtpEndpoint = "users/auth/verify-otp";
-  final String resetPasswordEndpoint = "users/auth/reset-password";
   final String resendOtp = "users/auth/send-otp";
+  final String forgotPasswordEndpoint = "users/auth/forgot-password";
+  final String resetPasswordEndpoint = "users/auth/reset-password";
 }

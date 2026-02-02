@@ -175,6 +175,7 @@ class LoginScreen extends StatelessWidget {
                     ],
                   ),
                 ),
+                SizedBox(height: sizer.h(50)),
               ],
             ),
           ),

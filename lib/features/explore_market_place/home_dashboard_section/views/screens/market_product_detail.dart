@@ -206,54 +206,52 @@ class MarketProductDetail extends StatelessWidget {
           ),
         ),
       ),
-      bottomNavigationBar: SafeArea(
-        child: Container(
-          alignment: Alignment.center,
-          height: sizer.h(100),
-          decoration: BoxDecoration(
-            color: AppColor.white,
-            border: Border.all(width: 0.5, color: AppColor.borderColor),
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(sizer.w(21)),
-              topRight: Radius.circular(sizer.w(21)),
-            ),
-          ),
+      bottomNavigationBar: Container(
+        alignment: Alignment.center,
+        height: sizer.h(100),
 
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  MyMontserratText(
-                    text: L10n.tr.totalPrice,
-                    fontSize: sizer.w(16),
-                    maxLines: 1,
-                    color: AppColor.dateGrey,
-                    fontWeight: FontWeight.w600,
-                  ),
-                  MyMontserratText(
-                    text: '\$120.00',
-                    fontSize: sizer.w(20),
-                    maxLines: 1,
-                    color: AppColor.textColor,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ],
-              ),
-              ReusableButton(
-                onTap: () {
-                  context.push(AppRoutes.chatDetails);
-                },
-                height: sizer.w(51),
-                width: sizer.w(241),
-                text: L10n.tr.buyNow,
-                backgroundColor: AppColor.greenText,
-                textColor: AppColor.white,
-              ),
-            ],
+        decoration: BoxDecoration(
+          color: AppColor.white,
+          border: Border.all(width: 0.5, color: AppColor.borderColor),
+          borderRadius: BorderRadius.only(
+            topLeft: Radius.circular(sizer.w(21)),
+            topRight: Radius.circular(sizer.w(21)),
           ),
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                MyMontserratText(
+                  text: L10n.tr.totalPrice,
+                  fontSize: sizer.w(16),
+                  maxLines: 1,
+                  color: AppColor.dateGrey,
+                  fontWeight: FontWeight.w600,
+                ),
+                MyMontserratText(
+                  text: '\$120.00',
+                  fontSize: sizer.w(20),
+                  maxLines: 1,
+                  color: AppColor.textColor,
+                  fontWeight: FontWeight.w600,
+                ),
+              ],
+            ),
+            ReusableButton(
+              onTap: () {
+                context.push(AppRoutes.chatDetails);
+              },
+              height: sizer.w(51),
+              width: sizer.w(241),
+              text: L10n.tr.buyNow,
+              backgroundColor: AppColor.greenText,
+              textColor: AppColor.white,
+            ),
+          ],
         ),
       ),
     );

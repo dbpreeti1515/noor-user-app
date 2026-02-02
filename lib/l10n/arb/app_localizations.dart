@@ -1858,6 +1858,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User ID already exists.'**
   String get errPlatformUidExists;
+
+  /// No description provided for @finalizeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalize Amount'**
+  String get finalizeAmount;
+
+  /// No description provided for @pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get pay;
+
+  /// No description provided for @giveFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Feedback'**
+  String get giveFeedback;
 }
 
 class _AppLocalizationsDelegate

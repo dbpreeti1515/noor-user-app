@@ -281,7 +281,6 @@
   "bidCloseDescription": "Bidding timer is over. Please create a new delivery to proceed",
   "createNewDelivery": "Create New Delivery",
   "seeDetail": "See Detail",
-  "search": "Search"
-  "addProductDetails": "Add Product Details",
+  "search": "Search",
   "totalPrice": "Total Price"
 }

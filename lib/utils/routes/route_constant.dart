@@ -31,7 +31,7 @@ class RouteConstants {
   //-----------------------------------------market side -----------------------
   static const String marketBottomBar = 'market_bottom_bar';
   static const String marketDashboard = 'market_dashboard';
-  static const String productDetail = 'market_product_detail';
+  static const String marketproductDetail = 'market_product_detail';
   static const String marketCategory = 'market_category_screen';
   static const String marketChatting = 'market_chatting_screen';
 
@@ -54,6 +54,9 @@ class RouteConstants {
 
   //-----------------------------------------profile -----------------------
   static const String changeLanguage = 'change_language';
+  static const String walletScreen = 'wallet_screen';
+  static const String addMoney = 'add_money_screen';
+  static const String seeAllTransactions = 'see_all_transactions_screen';
 }
 
 class AppRoutes {
@@ -89,7 +92,7 @@ class AppRoutes {
   //-------------------------market side------------------------
   static const String marketBottomBar = '/market_bottom_bar';
   static const String marketDashboard = '/market_dashboard';
-  static const String productDetail = '/market_product_detail';
+  static const String marketproductDetail = '/market_product_detail';
   static const String marketCategory = '/market_category_screen';
   static const String marketChatting = '/market_chatting_screen';
 
@@ -110,4 +113,7 @@ class AppRoutes {
 
   //-------------------------profile -----------------------
   static const String changeLanguage = '/change_language';
+  static const String walletScreen = '/wallet_screen';
+  static const String addMoney = '/add_money';
+  static const String seeAllTransactions = '/see_all_transactions';
 }

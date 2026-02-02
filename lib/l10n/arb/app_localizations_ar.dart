@@ -895,4 +895,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get search => 'بحث';
+
+  @override
+  String get totalPrice => 'السعر الكلي';
 }

@@ -24,7 +24,7 @@ class MarketDashboard extends StatelessWidget {
     final productController = Get.put(MarketDashboardController());
     final sizer = AppSizer(context);
     return Scaffold(
-      backgroundColor: AppColor.white,
+      backgroundColor: AppColor.containerColor2.withAlpha((.001 * 255).round()),
       appBar: TransparentAppBar(
         currentLocation: 'Location Not Found',
         iconColor: AppColor.greenText,
@@ -59,7 +59,7 @@ class MarketDashboard extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                 ),
               ),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(20)),
               MyMontserratText(
                 text: L10n.tr.categories,
                 fontSize: sizer.w(16),
@@ -68,36 +68,33 @@ class MarketDashboard extends StatelessWidget {
               ),
               CategoryListView(),
               SizedBox(height: sizer.h(205), child: ImageSliding()),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(10)),
               MyMontserratText(
                 text: L10n.tr.allProducts,
                 fontSize: sizer.w(16),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(10)),
               SizedBox(
-                height: sizer.w(224),
+                height: sizer.h(227),
                 child: Obx(
-                  () => SizedBox(
-                    height: sizer.w(224),
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
-                      itemCount: productController.productList.length,
-                      itemBuilder: (context, index) {
-                        final product = productController.productList[index];
-                        return ProductCard(
-                          onTap: () {
-                            context.push(AppRoutes.productDetail);
-                          },
-                          imageUrl: product['imageUrl'] ?? '',
-                          productQuantity: product['productQuantity'] ?? '',
-                          productName: product['productName'] ?? '',
-                          price: product['price'] ?? '',
-                        );
-                      },
-                    ),
+                  () => ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
+                    itemCount: productController.productList.length,
+                    itemBuilder: (context, index) {
+                      final product = productController.productList[index];
+                      return ProductCard(
+                        onTap: () {
+                          context.push(AppRoutes.marketproductDetail);
+                        },
+                        imageUrl: product['imageUrl'] ?? '',
+                        productQuantity: product['productQuantity'] ?? '',
+                        productName: product['productName'] ?? '',
+                        price: product['price'] ?? '',
+                      );
+                    },
                   ),
                 ),
               ),

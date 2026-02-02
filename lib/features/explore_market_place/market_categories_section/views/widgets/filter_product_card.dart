@@ -26,6 +26,14 @@ class FilterProductCard extends StatelessWidget {
         width: sizer.w(138),
         padding: EdgeInsets.all(sizer.w(17)),
         decoration: BoxDecoration(
+          color: AppColor.white,
+          boxShadow: [
+            BoxShadow(
+              color: AppColor.black.withOpacity(0.1),
+              offset: const Offset(0, 2),
+              blurRadius: 5,
+            ),
+          ],
           borderRadius: BorderRadius.circular(sizer.w(21)),
           border: Border.all(width: 1, color: AppColor.border2),
         ),

@@ -25,7 +25,7 @@ class KeyPoints extends StatelessWidget {
             text: keyPoint.toString(),
             fontSize: sizer.w(14),
             color: AppColor.textColor,
-            fontWeight: FontWeight.w400,
+            fontWeight: FontWeight.w500,
             textAlign: TextAlign.start,
             maxLines: 4,
           ),

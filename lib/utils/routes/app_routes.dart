@@ -9,6 +9,9 @@ import 'package:seer_app/features/authentication/views/screens/otp_verification_
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/add_money_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/transaction_history_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/wallet_screen.dart';
 import 'package:seer_app/features/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/seller_bottom_bar.dart';
@@ -262,8 +265,8 @@ class AppRouter {
                 _buildTransitionPage(context, state, MarketDashboard()),
       ),
       GoRoute(
-        name: RouteConstants.productDetail,
-        path: AppRoutes.productDetail,
+        name: RouteConstants.marketproductDetail,
+        path: AppRoutes.marketproductDetail,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, MarketProductDetail()),
@@ -367,6 +370,30 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, ChangeLanguageScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.walletScreen,
+        path: AppRoutes.walletScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, WalletScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.addMoney,
+        path: AppRoutes.addMoney,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, AddMoneyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.seeAllTransactions,
+        path: AppRoutes.seeAllTransactions,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              TransactionHistoryScreen(),
+            ),
       ),
     ],
   );

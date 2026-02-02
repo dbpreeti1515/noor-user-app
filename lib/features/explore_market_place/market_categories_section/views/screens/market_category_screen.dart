@@ -20,7 +20,7 @@ class MarketCategoryScreen extends StatelessWidget {
     var controller = MarketCategoryController();
     final sizer = AppSizer(context);
     return Scaffold(
-      backgroundColor: AppColor.white,
+      backgroundColor: AppColor.containerColor2.withAlpha((.001 * 255).round()),
       appBar: TransparentAppBar(
         currentLocation: 'Location Not Found',
         iconColor: AppColor.greenText,
@@ -67,21 +67,21 @@ class MarketCategoryScreen extends StatelessWidget {
                   fit: BoxFit.scaleDown,
                 ),
               ),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: L10n.tr.categories,
                 fontSize: sizer.w(20),
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(5)),
               MyMontserratText(
                 text: L10n.tr.householdEssentials,
-                fontSize: sizer.w(17),
+                fontSize: sizer.w(14),
                 color: AppColor.black,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(18)),
               GridView.count(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
@@ -99,14 +99,14 @@ class MarketCategoryScreen extends StatelessWidget {
                         )
                         .toList(),
               ),
-              SizedBox(height: sizer.h(14)),
+              SizedBox(height: sizer.h(18)),
               MyMontserratText(
                 text: L10n.tr.electronics,
-                fontSize: sizer.w(17),
+                fontSize: sizer.w(14),
                 color: AppColor.black,
                 fontWeight: FontWeight.w600,
               ),
-              SizedBox(height: sizer.h(9)),
+              SizedBox(height: sizer.h(18)),
               GridView.count(
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),

@@ -282,4 +282,6 @@
   "createNewDelivery": "Create New Delivery",
   "seeDetail": "See Detail",
   "search": "Search"
+  "addProductDetails": "Add Product Details",
+  "totalPrice": "Total Price"
 }

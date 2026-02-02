@@ -1,0 +1,235 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/wallet_controller.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
+
+class WalletScreen extends StatelessWidget {
+  const WalletScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final sizer = AppSizer(context);
+    final walletController = Get.put(WalletController());
+
+    return Scaffold(
+      backgroundColor: AppColor.white,
+      appBar: SimpleAppbar(
+        title: 'Wallet',
+        leadingIcon: Icon(
+          Icons.arrow_back,
+          color: AppColor.black,
+          size: sizer.w(24),
+        ),
+      ),
+      body: RefreshIndicator(
+        color: AppColor.primaryColor2,
+        onRefresh: walletController.refreshWallet,
+        child: SingleChildScrollView(
+          physics: AlwaysScrollableScrollPhysics(),
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: sizer.h(20)),
+              _buildBalanceCard(sizer, walletController),
+              SizedBox(height: sizer.h(20)),
+              Row(
+                children: [
+                  Expanded(
+                    child: ReusableButton2(
+                      onTap: () {},
+                      text: 'Withdraw',
+                      textColor: AppColor.greenText,
+                      buttonColor: Color(0xFFE8F5E9),
+                      borderRadius: 10,
+                      height: sizer.h(46),
+                    ),
+                  ),
+                  SizedBox(width: sizer.w(15)),
+                  Expanded(
+                    child: ReusableButton2(
+                      onTap: () {
+                        context.pushNamed(RouteConstants.addMoney);
+                      },
+                      text: 'Add money',
+                      textColor: AppColor.white,
+                      buttonColor: AppColor.greenText,
+                      borderRadius: 10,
+                      height: sizer.h(46),
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: sizer.h(30)),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  MyMontserratText(
+                    text: 'Transaction',
+                    fontSize: sizer.w(16),
+                    fontWeight: FontWeight.w600,
+                    color: AppColor.black,
+                  ),
+                  GestureDetector(
+                    onTap: () {
+                      context.pushNamed(RouteConstants.seeAllTransactions);
+                    },
+                    child: MyMontserratText(
+                      text: 'See All',
+                      fontSize: sizer.w(14),
+                      fontWeight: FontWeight.w500,
+                      color: AppColor.greenText,
+                    ),
+                  ),
+                ],
+              ),
+              SizedBox(height: sizer.h(15)),
+              Obx(
+                () => ListView.separated(
+                  shrinkWrap: true,
+                  physics: NeverScrollableScrollPhysics(),
+                  itemCount: walletController.transactions.length,
+                  separatorBuilder:
+                      (context, index) =>
+                          Divider(color: AppColor.borderColor.withOpacity(0.2)),
+                  itemBuilder: (context, index) {
+                    final tx = walletController.transactions[index];
+                    return _buildTransactionItem(sizer, tx);
+                  },
+                ),
+              ),
+              SizedBox(height: sizer.h(20)),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildBalanceCard(AppSizer sizer, WalletController controller) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.symmetric(vertical: sizer.h(20)),
+      decoration: BoxDecoration(
+        color: AppColor.containerColor2.withOpacity(0.04),
+        borderRadius: BorderRadius.circular(15),
+        border: Border.all(color: AppColor.borderColor.withOpacity(0.4)),
+      ),
+      child: Column(
+        children: [
+          Icon(
+            Icons.account_balance_wallet,
+            color: AppColor.greenText,
+            size: sizer.w(30),
+          ),
+          SizedBox(height: sizer.h(4)),
+          MyMontserratText(
+            text: 'My Available Blance',
+            fontSize: sizer.w(14),
+            color: AppColor.greenText,
+            fontWeight: FontWeight.w600,
+          ),
+          SizedBox(height: sizer.h(2)),
+          Obx(
+            () => Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                MyMontserratText(
+                  text: controller.balance.value.toStringAsFixed(2),
+                  fontSize: sizer.w(32),
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.black,
+                ),
+                SizedBox(width: sizer.w(4)),
+                MyMontserratText(
+                  text: '﷼',
+                  fontSize: sizer.w(32),
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.black,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildTransactionItem(AppSizer sizer, TransactionModel tx) {
+    IconData iconData;
+    Color iconColor;
+    Color amountColor;
+    String sign;
+
+    switch (tx.type) {
+      case TransactionType.withdraw:
+        iconData = Icons.arrow_outward;
+        iconColor = Colors.orange;
+        amountColor = AppColor.black;
+        sign = '+';
+        break;
+      case TransactionType.penalty:
+        iconData = Icons.call_made;
+        iconColor = Colors.red;
+        amountColor = Colors.red;
+        sign = '-';
+        break;
+      default:
+        iconData = Icons.call_received;
+        iconColor = AppColor.greenText;
+        amountColor = AppColor.greenText;
+        sign = '-';
+    }
+
+    return Padding(
+      padding: EdgeInsets.symmetric(vertical: sizer.h(8)),
+      child: Row(
+        children: [
+          Icon(iconData, color: iconColor, size: sizer.w(20)),
+          SizedBox(width: sizer.w(15)),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                MyMontserratText(
+                  text: tx.title,
+                  fontSize: sizer.w(14),
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.textGrey,
+                ),
+                MyMontserratText(
+                  text: tx.date,
+                  fontSize: sizer.w(12),
+                  color: AppColor.textGrey.withOpacity(0.6),
+                ),
+              ],
+            ),
+          ),
+          Row(
+            children: [
+              MyMontserratText(
+                text: sign + tx.amount.abs().toStringAsFixed(2),
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w600,
+                color: amountColor,
+              ),
+              SizedBox(width: sizer.w(2)),
+              MyMontserratText(
+                text: '﷼',
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w600,
+                color: amountColor,
+              ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

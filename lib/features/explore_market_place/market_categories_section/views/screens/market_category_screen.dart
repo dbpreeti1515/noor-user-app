@@ -21,14 +21,17 @@ class MarketCategoryScreen extends StatelessWidget {
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.containerColor2.withAlpha((.001 * 255).round()),
-      appBar: TransparentAppBar(
-        currentLocation: 'Location Not Found',
-        iconColor: AppColor.greenText,
-        profileColor: AppColor.greenText,
-        notificationIcon: false,
-        profileTap: () {
-          context.push(AppRoutes.profile);
-        },
+      appBar: PreferredSize(
+        preferredSize: Size.fromHeight(kToolbarHeight),
+        child: TransparentAppBar(
+          currentLocation: 'Location Not Found',
+          iconColor: AppColor.greenText,
+          profileColor: AppColor.greenText,
+          notificationIcon: false,
+          profileTap: () {
+            context.push(AppRoutes.profile);
+          },
+        ),
       ),
       // appBar: AppBar(toolbarHeight: sizer.w(13)),
       // appBar: TransparentAppBar(

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -16,17 +18,20 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-
+    Get.put(CurrentUserController());
     return Scaffold(
       backgroundColor: AppColor.bgColor,
-      appBar: TransparentAppBar(
-        currentLocation: L10n.tr.locationNotFound,
-        profileTap: () {
-          context.pushNamed(RouteConstants.profile);
-        },
-        notificationTap: () {
-          context.pushNamed(RouteConstants.emptyNotifications);
-        },
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: TransparentAppBar(
+          currentLocation: L10n.tr.locationNotFound,
+          profileTap: () {
+            context.pushNamed(RouteConstants.profile);
+          },
+          notificationTap: () {
+            context.pushNamed(RouteConstants.emptyNotifications);
+          },
+        ),
       ),
       body: Padding(
         padding: EdgeInsets.symmetric(

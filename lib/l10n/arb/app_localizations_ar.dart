@@ -928,11 +928,19 @@ class AppLocalizationsAr extends AppLocalizations {
   String get errPlatformUidExists => 'معرف المستخدم موجود بالفعل.';
 
   @override
-  String get finalizeAmount => 'Finalize Amount';
+  String get finalizeAmount => 'المبلغ النهائي';
 
   @override
-  String get pay => 'Pay';
+  String get pay => 'ادفع';
 
   @override
-  String get giveFeedback => 'Give Feedback';
+  String get giveFeedback => 'قدّم ملاحظاتك';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'الإشعارات معطّلة. يرجى تمكين إذن الإشعارات لتلقي التنبيهات.';
+
+  @override
+  String get enableNotifications => 'تمكين الإشعارات';
 }

@@ -918,11 +918,19 @@ class AppLocalizationsUr extends AppLocalizations {
   String get errPlatformUidExists => 'صارف کی شناخت پہلے سے موجود ہے۔';
 
   @override
-  String get finalizeAmount => 'Finalize Amount';
+  String get finalizeAmount => 'حتمی رقم';
 
   @override
-  String get pay => 'Pay';
+  String get pay => 'ادائیگی کریں';
 
   @override
-  String get giveFeedback => 'Give Feedback';
+  String get giveFeedback => 'رائے دیں';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'نوٹیفکیشنز غیر فعال ہیں۔ الرٹس وصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔';
+
+  @override
+  String get enableNotifications => 'نوٹیفکیشنز فعال کریں';
 }

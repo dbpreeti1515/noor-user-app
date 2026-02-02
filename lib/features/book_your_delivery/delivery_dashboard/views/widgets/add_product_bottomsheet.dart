@@ -44,27 +44,30 @@ class AddProductBottomsheet {
                         controller: dropdownController,
                         buttonWidth: sizer.w(392),
                         buttonHeight: sizer.h(56),
-                        listOfItems: ["Liquid Product", "Physics Product"],
-                        title: "Order Type",
+                        listOfItems: [
+                          L10n.tr.liquidProduct,
+                          L10n.tr.physicsProduct,
+                        ],
+                        title: L10n.tr.orderType,
                       ),
                       SizedBox(height: sizer.h(16)),
                       CustomUnitTextField(
                         controller: controller.weightController,
-                        hintText: "Enter the weight of package in Kgs",
-                        unit: "KG",
-                        labalText: "Approximate Weight",
+                        hintText: L10n.tr.enterWeightOfPackageInKgs,
+                        unit: L10n.tr.kg,
+                        labalText: L10n.tr.approximateWeight,
                       ),
                       SizedBox(height: sizer.h(8)),
 
                       MyMontserratText(
-                        text: "Note: The Minimum weight is 0.50 kg",
+                        text: L10n.tr.minWeightNote,
                         fontSize: sizer.w(14),
                         fontWeight: FontWeight.w500,
                         color: AppColor.textGrey,
                       ),
                       SizedBox(height: sizer.h(16)),
                       MyMontserratText(
-                        text: "Package Dimensions",
+                        text: L10n.tr.packageDimensions,
                         fontSize: sizer.w(14),
                         fontWeight: FontWeight.w600,
                         color: AppColor.shelterBlack,
@@ -78,9 +81,9 @@ class AddProductBottomsheet {
                             Expanded(
                               child: CustomUnitTextField(
                                 controller: controller.lengthController,
-                                hintText: "L",
-                                unit: "CM",
-                                labalText: "Length",
+                                hintText: L10n.tr.l,
+                                unit: L10n.tr.cm,
+                                labalText: L10n.tr.length,
                               ),
                             ),
 
@@ -88,9 +91,9 @@ class AddProductBottomsheet {
                             Expanded(
                               child: CustomUnitTextField(
                                 controller: controller.widthController,
-                                hintText: "W",
-                                unit: "CM",
-                                labalText: "Width",
+                                hintText: L10n.tr.w,
+                                unit: L10n.tr.cm,
+                                labalText: L10n.tr.width,
                               ),
                             ),
 
@@ -99,9 +102,9 @@ class AddProductBottomsheet {
                             Expanded(
                               child: CustomUnitTextField(
                                 controller: controller.heightController,
-                                hintText: "H",
-                                unit: "CM",
-                                labalText: "Height",
+                                hintText: L10n.tr.h,
+                                unit: L10n.tr.cm,
+                                labalText: L10n.tr.height,
                               ),
                             ),
                           ],
@@ -111,8 +114,8 @@ class AddProductBottomsheet {
 
                       CustomTextField(
                         controller: controller.descriptionController,
-                        labalText: "Delivery product Description",
-                        hintText: "Enter product description",
+                        labalText: L10n.tr.deliveryProductDescription,
+                        hintText: L10n.tr.enterProductDescription,
                         maxLines: 4,
                         isNotesField: true,
                       ),

@@ -11,10 +11,11 @@ class ReusableButton extends StatelessWidget {
   final String text;
   final Color backgroundColor;
   final Color textColor;
-  final double borderRadius;
+  final double? borderRadius;
   final TextStyle? textStyle;
   final BorderSide? borderSide;
   final IconData? iconData;
+  final Widget? image;
   final Color? iconColor;
 
   const ReusableButton({
@@ -25,11 +26,12 @@ class ReusableButton extends StatelessWidget {
     required this.text,
     required this.backgroundColor,
     required this.textColor,
-    this.borderRadius = 50.0,
+    this.borderRadius,
     this.textStyle,
     this.borderSide,
     this.iconData,
     this.iconColor,
+    this.image,
   });
 
   @override
@@ -47,7 +49,7 @@ class ReusableButton extends StatelessWidget {
               borderSide != null
                   ? Border.fromBorderSide(borderSide!)
                   : Border.all(color: backgroundColor, width: 1),
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -67,7 +69,7 @@ class ReusableButton extends StatelessWidget {
                   GoogleFonts.montserrat(
                     color: textColor,
                     fontWeight: FontWeight.w600,
-                    fontSize: 16.0,
+                    fontSize: sizer.w(16),
                   ),
               textAlign: TextAlign.center,
             ),
@@ -84,7 +86,7 @@ class ReusableButton2 extends StatelessWidget {
   final double? width;
   final String text;
   final Color textColor;
-  final double borderRadius;
+  final double? borderRadius;
   final TextStyle? textStyle;
   final bool isEnable;
   final Widget? iconImage;
@@ -101,7 +103,7 @@ class ReusableButton2 extends StatelessWidget {
     this.width,
     required this.text,
     required this.textColor,
-    this.borderRadius = 50.0,
+    this.borderRadius,
     this.textStyle,
     this.isEnable = true,
     this.iconImage,
@@ -126,7 +128,7 @@ class ReusableButton2 extends StatelessWidget {
               (isEnable && !isLoading)
                   ? buttonColor ?? AppColor.greenText
                   : AppColor.textfieldColor,
-          borderRadius: BorderRadius.circular(borderRadius),
+          borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
 
           border: Border.all(
             color: borderColor ?? Colors.transparent,
@@ -149,7 +151,9 @@ class ReusableButton2 extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     iconImage ?? SizedBox(),
-
+                    iconImage != null
+                        ? SizedBox(width: sizer.w(8))
+                        : SizedBox.shrink(),
                     MyMontserratText(
                       text: text,
                       fontSize: fontSize ?? sizer.w(16),

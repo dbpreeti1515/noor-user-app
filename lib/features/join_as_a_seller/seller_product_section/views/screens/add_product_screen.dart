@@ -176,12 +176,10 @@ class AddProductScreen extends StatelessWidget {
                   controller.productNameController.clear();
                   context.pop(productData);
                 },
-                height: sizer.w(47),
-                width: sizer.w(387),
+
                 text: L10n.tr.save,
                 backgroundColor: AppColor.greenText,
                 textColor: AppColor.white,
-                borderRadius: sizer.w(11),
               ),
             ],
           ),

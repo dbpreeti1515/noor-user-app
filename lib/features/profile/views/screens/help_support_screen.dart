@@ -77,7 +77,6 @@ class HelpSupportScreen extends StatelessWidget {
                   SizedBox(height: sizer.h(18)),
 
                   ReusableButton(
-                    borderRadius: 5,
                     onTap: () {},
                     height: sizer.h(56),
                     width: double.infinity,

@@ -3,6 +3,7 @@ class RouteConstants {
   static const String initialRoute = 'splash_screen';
   static const String animationOnboarding = 'animation_onboarding';
   static const String onboarding = 'onboarding_screen';
+  static const String accountVerification = 'account_verification_screen';
 
   // Prashant
   static const String homescreen = 'homescreen';
@@ -63,6 +64,7 @@ class AppRoutes {
   static const String initialRoute = '/';
   static const String animationOnboarding = '/animation_onboarding';
   static const String onboarding = '/onboarding';
+  static const String accountVerification = '/account_verification';
 
   // Prashant
   static const String homescreen = '/homescreen';

@@ -510,7 +510,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get otpVerificationDescription =>
-      'اپنے فون نمبر پر بھیجا گیا 6 ہندسوں کا کوڈ درج کریں';
+      'آپ کے فون نمبر پر بھیجا گیا 4 ہندسوں کا کوڈ درج کریں جس کے اختتام پر ہے۔';
 
   @override
   String get createPasswordDescription =>
@@ -794,6 +794,96 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get addProductDetails => 'پروڈکٹ کی تفصیلات شامل کریں';
+
+  @override
+  String get minWeightNote => 'نوٹ: کم از کم وزن 0.50 کلوگرام ہے';
+
+  @override
+  String get packageDimensions => 'پیکیج کے طول و عرض';
+
+  @override
+  String get length => 'لمبائی';
+
+  @override
+  String get width => 'چوڑائی';
+
+  @override
+  String get height => 'اونچائی';
+
+  @override
+  String get verifyViaAbsher => 'ابشر کے ذریعے تصدیق کریں';
+
+  @override
+  String get abshirAccountVerification => 'ابشر اکاؤنٹ کی تصدیق';
+
+  @override
+  String
+  get yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates =>
+      'آپ کا اکاؤنٹ فی الحال ہماری ٹیم کے زیرِ تصدیق ہے۔ عمل مکمل ہونے پر آپ کو ایک نوٹیفیکیشن موصول ہوگا۔ براہ کرم اپ ڈیٹس کے لیے بعد میں چیک کریں۔';
+
+  @override
+  String get approximateWeight => 'تخمینی وزن';
+
+  @override
+  String get cm => 'سم';
+
+  @override
+  String get enterNationalId => 'قومی شناختی کارڈ نمبر درج کریں';
+
+  @override
+  String get enterProductDescription => 'پروڈکٹ کی تفصیل درج کریں';
+
+  @override
+  String get enterWeightOfPackageInKgs => 'پیکیج کا وزن کلوگرام میں درج کریں';
+
+  @override
+  String get h => 'اونچائی';
+
+  @override
+  String get kg => 'کلوگرام';
+
+  @override
+  String get l => 'لمبائی';
+
+  @override
+  String get liquidProduct => 'مائع مصنوعات';
+
+  @override
+  String get orderType => 'آرڈر کی قسم';
+
+  @override
+  String get physicsProduct => 'طبعی مصنوعات';
+
+  @override
+  String get w => 'چوڑائی';
+
+  @override
+  String get addBidAmount => 'بولی کی رقم شامل کریں';
+
+  @override
+  String get enterBidAmmount => 'بولی کی رقم درج کریں';
+
+  @override
+  String get bidClose => 'بھولی کی بھولی';
+
+  @override
+  String get bidAmount => 'بولی کی رقم';
+
+  @override
+  String get bidPlacedOn => 'بھولی کی بھولی';
+
+  @override
+  String get bidCloseDescription =>
+      'بولی لگانے کا وقت ختم ہو گیا ہے۔ براہِ کرم آگے بڑھنے کے لیے نئی ڈیلیوری بنائیں';
+
+  @override
+  String get createNewDelivery => 'نئی ڈیلیوری بنائیں';
+
+  @override
+  String get seeDetail => 'تفصیلات دیکھیں';
+
+  @override
+  String get search => 'بحث';
 
   @override
   String get totalPrice => 'ٹولر کی پیس';

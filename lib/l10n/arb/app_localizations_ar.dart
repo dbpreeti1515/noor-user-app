@@ -506,7 +506,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get otpVerificationDescription =>
-      'أدخل الرمز المكون من 6 أرقام المرسل إلى رقم هاتفك الذي ينتهي بـ *****1223';
+      'أدخل الرمز المكون من 4 أرقام الذي تم إرساله إلى رقم هاتفك وينتهي بـ';
 
   @override
   String get createPasswordDescription =>
@@ -805,6 +805,96 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addProductDetails => 'إضافة تفاصيل المنتج';
+
+  @override
+  String get minWeightNote => 'ملاحظة: الحد الأدنى للوزن هو 0.50 كجم';
+
+  @override
+  String get packageDimensions => 'أبعاد الطرد';
+
+  @override
+  String get length => 'الطول';
+
+  @override
+  String get width => 'العرض';
+
+  @override
+  String get height => 'الارتفاع';
+
+  @override
+  String get verifyViaAbsher => 'التحقق عبر أبشر';
+
+  @override
+  String get abshirAccountVerification => 'التحقق من حساب أبشر';
+
+  @override
+  String
+  get yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates =>
+      'حسابك قيد التحقق حاليًا من قبل فريقنا. ستتلقى إشعارًا بمجرد اكتمال العملية. يرجى التحقق مرة أخرى لاحقًا للحصول على التحديثات.';
+
+  @override
+  String get approximateWeight => 'الوزن التقريبي';
+
+  @override
+  String get cm => 'سم';
+
+  @override
+  String get enterNationalId => 'أدخل الهوية الوطنية';
+
+  @override
+  String get enterProductDescription => 'أدخل وصف المنتج';
+
+  @override
+  String get enterWeightOfPackageInKgs => 'أدخل وزن الطرد بالكيلوجرام';
+
+  @override
+  String get h => 'ارتفاع';
+
+  @override
+  String get kg => 'كجم';
+
+  @override
+  String get l => 'طول';
+
+  @override
+  String get liquidProduct => 'منتج سائل';
+
+  @override
+  String get orderType => 'نوع الطلب';
+
+  @override
+  String get physicsProduct => 'منتج فيزيائي';
+
+  @override
+  String get w => 'عرض';
+
+  @override
+  String get addBidAmount => 'إضافة مبلغ العرض';
+
+  @override
+  String get enterBidAmmount => 'أدخل مبلغ العرض';
+
+  @override
+  String get bidClose => 'إغلاق العرض';
+
+  @override
+  String get bidAmount => 'مبلغ العرض';
+
+  @override
+  String get bidPlacedOn => 'تاريخ العرض';
+
+  @override
+  String get bidCloseDescription =>
+      'انتهى مؤقت المزايدة. يرجى إنشاء عملية توصيل جديدة للمتابعة';
+
+  @override
+  String get createNewDelivery => 'إنشاء توصيل جديد';
+
+  @override
+  String get seeDetail => 'عرض التفاصيل';
+
+  @override
+  String get search => 'بحث';
 
   @override
   String get totalPrice => 'السعر الكلي';

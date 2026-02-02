@@ -99,4 +99,7 @@ class AppSvg {
 
   static const String languageIcon = 'assets/svgs/language.svg';
   static const String walletIconn = 'assets/svgs/wallet_icon.svg';
+
+  static const String absherVerification = 'assets/svgs/absher.svg';
+  static const String verifyIcon = 'assets/svgs/verify_icon.svg';
 }

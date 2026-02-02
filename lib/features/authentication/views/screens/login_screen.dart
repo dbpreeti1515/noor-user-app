@@ -8,6 +8,7 @@ import 'package:seer_app/features/authentication/controller/login_controller.dar
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
+import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -66,6 +67,9 @@ class LoginScreen extends StatelessWidget {
                 SizedBox(height: sizer.h(28)),
 
                 // --------- Password Input ---------
+                SizedBox(height: sizer.h(9)),
+
+                // --------- Password Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: L10n.tr.contactPhoneNumber,
@@ -73,30 +77,17 @@ class LoginScreen extends StatelessWidget {
                   color: AppColor.textBlackColor,
                   fontSize: sizer.w(16),
                 ),
-                CustomTextField(
+                SizedBox(height: sizer.h(9)),
+                PhoneInputField(
                   controller: controller.phoneController,
                   hintText: L10n.tr.enterContactPhoneNumber,
-                  keyboardType: TextInputType.phone,
-                  borderRadius: sizer.w(13),
-                  prefixIcon: SvgPicture.asset(
-                    AppSvg.call,
-                    fit: BoxFit.scaleDown,
-                  ),
-                  fillColor: Colors.white,
-                  validator: Validator.validateContactNo,
                 ),
-                SizedBox(height: sizer.h(9)),
 
-                MyMontserratText(
-                  textAlign: TextAlign.center,
-                  text: L10n.tr.password,
-                  fontWeight: FontWeight.w600,
-                  color: AppColor.textBlackColor,
-                  fontSize: sizer.w(16),
-                ),
+                SizedBox(height: sizer.h(9)),
 
                 Obx(
                   () => CustomTextField(
+                    labalText: L10n.tr.password,
                     controller: controller.passwordController,
                     hintText: L10n.tr.enterYourPassword,
                     keyboardType: TextInputType.visiblePassword,
@@ -141,15 +132,19 @@ class LoginScreen extends StatelessWidget {
 
                 // --------- Login Button ---------
                 ReusableButton(
-                  borderRadius: 10.0,
                   onTap: () {
                     // if (formKey.currentState!.validate()) {
                     //   context.pushNamed(RouteConstants.otpVerification);
                     // }
-                    context.pushNamed(RouteConstants.otpVerification);
+                    context.pushNamed(
+                      RouteConstants.otpVerification,
+                      extra: {
+                        'number':
+                            "+${controller.phoneController.value.countryCode}${controller.phoneController.value.nsn}",
+                      },
+                    );
+                    controller.clearControllers();
                   },
-                  height: sizer.h(46),
-                  width: double.infinity,
                   text: L10n.tr.login,
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,

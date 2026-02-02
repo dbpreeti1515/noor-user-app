@@ -150,13 +150,11 @@ class SellerRegistration1Screen extends StatelessWidget {
             vertical: sizer.h(18),
           ),
           child: ReusableButton(
-            borderRadius: 6,
             onTap: () {
               controller.dateController.textEditingController.clear();
               context.pushNamed(RouteConstants.sellerregistration2);
             },
-            height: sizer.h(56),
-            width: AppSizer.width,
+        
             text: L10n.tr.next,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

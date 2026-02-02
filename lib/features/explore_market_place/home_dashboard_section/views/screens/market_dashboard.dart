@@ -14,7 +14,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-import '../../../../../utils/components/appbar/transparent_appBar.dart';
+import '../../../../../utils/components/appbar/transparent_app_bar.dart';
 
 class MarketDashboard extends StatelessWidget {
   const MarketDashboard({super.key});

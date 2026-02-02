@@ -18,7 +18,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-import '../../../../../utils/components/appbar/transparent_appBar.dart';
+import '../../../../../utils/components/appbar/transparent_app_bar.dart';
 
 class DeliveryDashboard extends StatelessWidget {
   const DeliveryDashboard({super.key});
@@ -39,13 +39,6 @@ class DeliveryDashboard extends StatelessWidget {
     final DeliveryDashboardController deliveryController = Get.put(
       DeliveryDashboardController(),
     );
-
-    final List<Map<String, String>> vehicleList = [
-      {'title': 'Tanker Truck', 'image': AppSvg.truck},
-      {'title': 'Refrigerated Van', 'image': AppSvg.van},
-      {'title': 'FlatBed Truck', 'image': AppSvg.truck},
-      {'title': 'Box Truck', 'image': AppSvg.van},
-    ];
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -195,7 +188,6 @@ class DeliveryDashboard extends StatelessWidget {
                                       deliveryController.dropOffList.isEmpty
                                           ? AppColor.greenText
                                           : AppColor.textfieldColor,
-                                  borderRadius: 10,
                                   backgroundColor: Colors.transparent,
                                 ),
                               ),
@@ -212,8 +204,9 @@ class DeliveryDashboard extends StatelessWidget {
                       children: [
                         MyMontserratText(
                           text: L10n.tr.availableVehicle,
-                          fontSize: sizer.w(15),
+                          fontSize: sizer.w(14),
                           color: AppColor.textColor,
+                          fontWeight: FontWeight.w600,
                         ),
                         if (deliveryController.isVehicleConfirmed.value)
                           GestureDetector(
@@ -229,95 +222,55 @@ class DeliveryDashboard extends StatelessWidget {
                       ],
                     );
                   }),
+
                   SizedBox(height: sizer.h(9)),
                   Obx(() {
                     if (deliveryController.isVehicleConfirmed.value) {
                       final mainIndex =
-                          deliveryController.selectedMainVehicleIndex.value;
+                          deliveryController.selectedSubVehicleIndex.value;
 
-                      return Container(
-                        padding: EdgeInsets.all(sizer.w(17)),
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(15),
-                          border: Border.all(color: Colors.grey.shade200),
-                        ),
-                        child: Row(
-                          children: [
-                            Container(
-                              height: sizer.h(93),
-                              width: sizer.w(129),
-                              padding: EdgeInsets.all(sizer.w(8)),
-                              decoration: BoxDecoration(
-                                color: AppColor.textGreyColor.withAlpha(
-                                  (.1 * 255).round(),
-                                ),
-                                borderRadius: BorderRadius.circular(10),
-                              ),
-                              child: SvgPicture.asset(
-                                vehicleList[mainIndex]['image']!,
-                                fit: BoxFit.contain,
-                              ),
-                            ),
-                            SizedBox(width: sizer.w(17)),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                MyMontserratText(
-                                  text: "Short Trailer",
-                                  fontSize: sizer.w(14),
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColor.textColor,
-                                ),
-                                SizedBox(height: 4),
-                                MyMontserratText(
-                                  text: "Capacity : 25 Ton",
-                                  fontSize: sizer.w(12),
-                                  color: AppColor.textGreyColor,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                                MyMontserratText(
-                                  text: "Size: 12m-12.5",
-                                  fontSize: sizer.w(11),
-                                  color: AppColor.textGreyColor,
-                                  fontWeight: FontWeight.w500,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
+                      return SelectedVehicleContainer(
+                        deliveryController: deliveryController,
+                        mainIndex: mainIndex,
                       );
                     }
-
                     return SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
-                        children: List.generate(vehicleList.length, (index) {
-                          final isSelected =
-                              deliveryController
-                                  .selectedMainVehicleIndex
-                                  .value ==
-                              index;
+                        children: List.generate(
+                          deliveryController.vehicleList.length,
+                          (index) {
+                            final isSelected =
+                                deliveryController
+                                    .selectedMainVehicleIndex
+                                    .value ==
+                                index;
 
-                          return GestureDetector(
-                            onTap: () {
-                              deliveryController.selectMainVehicle(index);
-                              showSelectVehicleBottomSheet(context);
-                            },
-                            child: SizedBox(
-                              width: sizer.w(215),
-                              child: VehicleContainer(
-                                index: index,
-                                title: vehicleList[index]['title']!,
-                                image: vehicleList[index]['image']!,
-                                isSelected: isSelected,
+                            return GestureDetector(
+                              onTap: () {
+                                deliveryController.selectMainVehicle(index);
+                                showSelectVehicleBottomSheet(context);
+                              },
+                              child: SizedBox(
+                                width: sizer.w(215),
+                                child: VehicleContainer(
+                                  index: index,
+                                  title:
+                                      deliveryController
+                                          .vehicleList[index]['title']!,
+                                  image:
+                                      deliveryController
+                                          .vehicleList[index]['image']!,
+                                  isSelected: isSelected,
+                                ),
                               ),
-                            ),
-                          );
-                        }),
+                            );
+                          },
+                        ),
                       ),
                     );
                   }),
+
                   SizedBox(height: sizer.h(18)),
                   Align(
                     alignment: Alignment.bottomCenter,

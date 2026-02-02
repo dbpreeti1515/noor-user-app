@@ -1,6 +1,6 @@
 class DeliveryDetailItemData {
-  final String title;
-  final String address;
+  final String? title;
+  final String? address;
   final String iconPath;
   final bool isPickUp;
 
@@ -20,8 +20,8 @@ class DeliveryDetailItemData {
   final bool initiallyExpanded;
 
   DeliveryDetailItemData({
-    required this.title,
-    required this.address,
+    this.title,
+    this.address,
     required this.iconPath,
     required this.isPickUp,
     this.senderName,

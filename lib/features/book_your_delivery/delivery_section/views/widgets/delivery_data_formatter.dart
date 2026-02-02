@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -22,7 +23,7 @@ class DeliveryDataFormatter extends StatelessWidget {
             Expanded(
               child: _buildDataBlock(
                 sizer,
-                data.isPickUp ? 'Sender Name' : 'Receiver Name',
+                data.isPickUp ? L10n.tr.senderName : L10n.tr.receiverName,
                 (data.isPickUp ? data.senderName : data.receiverName) ?? '',
               ),
             ),
@@ -30,35 +31,37 @@ class DeliveryDataFormatter extends StatelessWidget {
             Expanded(
               child: _buildDataBlock(
                 sizer,
-                'Phone Number',
+                L10n.tr.phoneNumber,
                 (data.isPickUp ? data.phoneNumber : data.receiverNumber) ?? '',
               ),
             ),
           ],
         ),
         if (data.pickupDate != null || data.pickupTime != null) ...[
-          SizedBox(height: sizer.h(15)),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(
-                child: _buildDataBlock(
-                  sizer,
-                  data.isPickUp ? 'Pick-Up Date' : 'Drop-Off Date',
-                  data.pickupDate ?? '',
-                ),
-              ),
-              SizedBox(width: sizer.w(15)),
-              Expanded(
-                child: _buildDataBlock(
-                  sizer,
-                  data.isPickUp ? 'Pick-Up Time' : 'Drop-Off Time',
-                  data.pickupTime ?? '',
-                ),
-              ),
-            ],
-          ),
+          data.isPickUp ? SizedBox(height: sizer.h(15)) : SizedBox.shrink(),
+          data.isPickUp
+              ? Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: _buildDataBlock(
+                      sizer,
+                      L10n.tr.pickUpDate,
+                      data.pickupDate ?? '',
+                    ),
+                  ),
+                  SizedBox(width: sizer.w(15)),
+                  Expanded(
+                    child: _buildDataBlock(
+                      sizer,
+                      L10n.tr.pickUpTime,
+                      data.pickupTime ?? '',
+                    ),
+                  ),
+                ],
+              )
+              : SizedBox.shrink(),
         ],
         if (!data.isPickUp &&
             (data.orderType != null || data.approximateWeight != null)) ...[
@@ -70,7 +73,7 @@ class DeliveryDataFormatter extends StatelessWidget {
               Expanded(
                 child: _buildDataBlock(
                   sizer,
-                  'Order Type',
+                  L10n.tr.orderType,
                   data.orderType ?? '',
                 ),
               ),
@@ -78,7 +81,7 @@ class DeliveryDataFormatter extends StatelessWidget {
               Expanded(
                 child: _buildDataBlock(
                   sizer,
-                  'Approximate Weight',
+                  L10n.tr.approximateWeight,
                   data.approximateWeight ?? '',
                 ),
               ),
@@ -89,7 +92,7 @@ class DeliveryDataFormatter extends StatelessWidget {
           SizedBox(height: sizer.h(15)),
           _buildDataBlock(
             sizer,
-            'Length X Width X Height',
+            '${L10n.tr.length} X ${L10n.tr.width} X ${L10n.tr.height}',
             data.dimensions ?? '',
           ),
         ],
@@ -97,7 +100,7 @@ class DeliveryDataFormatter extends StatelessWidget {
           SizedBox(height: sizer.h(15)),
           _buildDataBlock(
             sizer,
-            'Delivery Product Description',
+            L10n.tr.deliveryProductDescription,
             data.description ?? '',
           ),
         ],

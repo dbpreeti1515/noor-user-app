@@ -56,9 +56,9 @@ class BottomBarScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(20)),
+                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(18)),
                     SizedBox(height: appSizer.h(4)),
-                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(18)),
+                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(11)),
                   ],
                 ),
               ),

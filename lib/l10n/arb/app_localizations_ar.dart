@@ -926,4 +926,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errPlatformUidExists => 'معرف المستخدم موجود بالفعل.';
+
+  @override
+  String get finalizeAmount => 'Finalize Amount';
+
+  @override
+  String get pay => 'Pay';
+
+  @override
+  String get giveFeedback => 'Give Feedback';
 }

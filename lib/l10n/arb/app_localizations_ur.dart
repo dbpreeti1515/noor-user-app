@@ -916,4 +916,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get errPlatformUidExists => 'صارف کی شناخت پہلے سے موجود ہے۔';
+
+  @override
+  String get finalizeAmount => 'Finalize Amount';
+
+  @override
+  String get pay => 'Pay';
+
+  @override
+  String get giveFeedback => 'Give Feedback';
 }

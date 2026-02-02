@@ -927,4 +927,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get errPlatformUidExists => 'User ID already exists.';
+
+  @override
+  String get finalizeAmount => 'Finalize Amount';
+
+  @override
+  String get pay => 'Pay';
+
+  @override
+  String get giveFeedback => 'Give Feedback';
 }

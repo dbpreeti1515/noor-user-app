@@ -88,19 +88,24 @@ class ProfileScreen extends StatelessWidget {
                         },
                       ),
                     ),
-                    SizedBox(width: sizer.w(26)),
+                    SizedBox(width: sizer.w(10)),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              MyMontserratText(
-                                text: user?.fullName ?? "",
-                                fontSize: sizer.w(20),
-                                fontWeight: FontWeight.w600,
-                                color: AppColor.textColor,
+                              SizedBox(
+                                width: sizer.w(215),
+                                child: MyMontserratText(
+                                  text: user?.fullName ?? "",
+                                  fontSize: sizer.w(20),
+                                  fontWeight: FontWeight.w600,
+                                  color: AppColor.textColor,
+                                  maxLines: 2,
+                                ),
                               ),
                               SizedBox(width: sizer.w(21)),
                               GestureDetector(

@@ -5,7 +5,6 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
-import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/routes/app_routes.dart';
 import 'package:seer_app/data/datasources/local/storage_utility.dart';
 
@@ -67,6 +66,16 @@ class MyApp extends StatelessWidget {
             selectionHandleColor: Colors.green, // drag handles
           ),
         ),
+        // theme: ThemeData(
+        //   scaffoldBackgroundColor: AppColor.primaryColor1,
+        //   colorScheme: const ColorScheme.light(
+        //     primary: AppColor.primaryColor1,
+        //     onPrimary: Colors.white,
+        //   ),
+        //   bottomSheetTheme: const BottomSheetThemeData(
+        //     dragHandleColor: Colors.black,
+        //   ),
+        // ),
       ),
     );
   }

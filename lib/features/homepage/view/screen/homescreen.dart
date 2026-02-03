@@ -25,6 +25,7 @@ class Homescreen extends StatelessWidget {
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: TransparentAppBar(
           currentLocation: L10n.tr.locationNotFound,
+          iconColor: AppColor.shelterBlack,
           profileTap: () {
             context.pushNamed(RouteConstants.profile);
           },

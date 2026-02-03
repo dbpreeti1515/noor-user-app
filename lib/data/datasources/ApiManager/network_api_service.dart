@@ -8,6 +8,7 @@ import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
+import 'package:http_parser/http_parser.dart';
 import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
@@ -16,6 +17,7 @@ import '../local/user_prefrence.dart';
 import '../../exceptions/app_exception.dart';
 
 typedef MapSD = Map<String, dynamic>;
+typedef MapSS = Map<String, String>;
 
 class NetworkApiServices {
   static const Duration defaultTimeout = Duration(minutes: 1);
@@ -176,9 +178,16 @@ class NetworkApiServices {
     }
 
     for (final entry in files.entries) {
-      request.files.add(
-        await http.MultipartFile.fromPath(entry.key, entry.value.path),
-      );
+      if (entry.value != null) {
+        request.files.add(
+          await http.MultipartFile.fromPath(
+            entry.key,
+            entry.value.path,
+            filename: entry.value.path.split('/').last,
+            contentType: MediaType('image', 'jpeg'),
+          ),
+        );
+      }
     }
 
     if (includeHeaders) {

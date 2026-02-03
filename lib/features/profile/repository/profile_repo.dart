@@ -1,37 +1,42 @@
 import 'dart:developer';
-
+import 'package:image_picker/image_picker.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
-
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import '../../../utils/constants/enum.dart';
 
 class ProfileRepo {
   final NetworkApiServices _apiService = NetworkApiServices();
 
-  Future<ApiResponse> getCurrentUser() async {
-    final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.getCurrentUser,
-      method: HttpMethod.get,
-      includeHeaders: true,
-    );
-    log(response.toString());
-    return ApiResponse.fromJson(response, (d) => d);
+  Future<MapSD> getCurrentUser() async {
+    try {
+      return await _apiService.sendHttpRequest(
+        endpoints: ApiConstants.endPoints.getCurrentUser,
+        method: HttpMethod.get,
+        includeHeaders: true,
+      );
+    } catch (e) {
+      rethrow;
+    }
   }
 
   // ------------- Update Profile -------------
   Future<ApiResponse> updateProfile(
     Map<String, String> data, {
-    Map<String, dynamic>? files,
+    XFile? profilePicture,
   }) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getCurrentUser,
       method: HttpMethod.patch,
       body: data,
-      files: files,
+      files:
+          profilePicture != null
+              ? {ApiParams.key.profilePicture: profilePicture}
+              : null,
       includeHeaders: true,
     );
-    log(response.toString());
+
     return ApiResponse.fromJson(response, (d) => d);
   }
 
@@ -48,7 +53,7 @@ class ProfileRepo {
   }
 
   // ------------- Get Notification -------------
-  Future<ApiResponse> getNotificationSettings() async {
+  Future<ApiResponse> getNotifications() async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getNotificationSettings,
       method: HttpMethod.get,
@@ -63,6 +68,18 @@ class ProfileRepo {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getNotificationSettings,
       method: HttpMethod.patch,
+      body: data,
+      includeHeaders: true,
+    );
+    log(response.toString());
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  // ------------- Help Support -------------
+  Future<ApiResponse> helpSupport(MapSS data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.helpAndSupport,
+      method: HttpMethod.post,
       body: data,
       includeHeaders: true,
     );

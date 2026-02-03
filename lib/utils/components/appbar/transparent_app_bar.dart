@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:get/get.dart' show Get, Inst, Obx;
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/common/common_controllers/location_controller.dart';
+import 'package:seer_app/utils/components/loader/text_loading.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -51,9 +55,10 @@ class TransparentAppBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final controller = Get.put(LocationController());
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark, // Black icons
+      value: SystemUiOverlayStyle.dark,
       child: Container(
         color: Colors.transparent,
         padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
@@ -115,33 +120,61 @@ class TransparentAppBar extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Row(
-                          children: [
-                            MyMontserratText(
-                              text: title,
+                        InkWell(
+                          onTap:
+                              showLocationIcon
+                                  ? () {
+                                    controller.fetchLocation();
+                                  }
+                                  : null,
+                          child: Row(
+                            children: [
+                              MyMontserratText(
+                                text: title,
+                                color: textColor ?? AppColor.textColor,
+                                fontSize: sizer.w(14),
+                              ),
+                              SizedBox(width: sizer.w(4)),
+                              showLocationIcon
+                                  ? SvgPicture.asset(
+                                    AppSvg.arrowDown,
+                                    height: sizer.h(9),
+                                    width: sizer.w(4),
+                                    colorFilter: ColorFilter.mode(
+                                      iconColor ?? AppColor.white,
+                                      BlendMode.srcIn,
+                                    ),
+                                  )
+                                  : SizedBox.shrink(),
+                            ],
+                          ),
+                        ),
+                        Obx(() {
+                          if (controller.isLoading.value) {
+                            return LoadingDots();
+                          }
+
+                          if (controller.address.value.isEmpty) {
+                            return MyMontserratText(
+                              text: L10n.tr.locationNotFound,
                               color: textColor ?? AppColor.textColor,
                               fontSize: sizer.w(14),
-                            ),
-                            SizedBox(width: sizer.w(4)),
-                            showLocationIcon
-                                ? SvgPicture.asset(
-                                  AppSvg.arrowDown,
-                                  height: sizer.h(9),
-                                  width: sizer.w(4),
-                                  colorFilter: ColorFilter.mode(
-                                    iconColor ?? AppColor.white,
-                                    BlendMode.srcIn,
-                                  ),
-                                )
-                                : SizedBox.shrink(),
-                          ],
-                        ),
-                        MyMontserratText(
-                          text: currentLocation ?? 'Location Not Found',
-                          color: textColor ?? AppColor.borderColor,
-                          fontSize: sizer.w(13),
-                          fontWeight: FontWeight.w500,
-                        ),
+                              fontWeight: FontWeight.w500,
+                            );
+                          }
+
+                          return Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              MyMontserratText(
+                                text: controller.address.value,
+                                color: textColor ?? AppColor.textColor,
+                                fontSize: sizer.w(14),
+                                fontWeight: FontWeight.w500,
+                              ),
+                            ],
+                          );
+                        }),
                       ],
                     ),
                   ),

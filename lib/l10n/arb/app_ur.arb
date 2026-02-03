@@ -296,5 +296,11 @@
   "pay": "ادائیگی کریں",
   "giveFeedback": "رائے دیں",
   "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "نوٹیفکیشنز غیر فعال ہیں۔ الرٹس وصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔",
-  "enableNotifications": "نوٹیفکیشنز فعال کریں"
+  "enableNotifications": "نوٹیفکیشنز فعال کریں",
+  "vtrMsgRequired": "پیغام مطلوب ہے",
+  "vtrMin10Characters": "پیغام کم از کم 10 حروف کا ہونا چاہیے",
+  "locationServicesAreDisabled": "لوکیشن سروسز غیر فعال ہیں",
+  "locationPermissionDenied": "لوکیشن کی اجازت مسترد کر دی گئی",
+  "locationPermissionPermanentlyDenied": "لوکیشن کی اجازت مستقل طور پر مسترد کر دی گئی",
+  "loading": "لوڈنگ"
 }

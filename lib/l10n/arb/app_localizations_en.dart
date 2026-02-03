@@ -944,4 +944,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get enableNotifications => 'Enable Notifications';
+
+  @override
+  String get vtrMsgRequired => 'Message is required';
+
+  @override
+  String get vtrMin10Characters =>
+      'Message must be at least 10 characters long';
+
+  @override
+  String get locationServicesAreDisabled => 'Location services are disabled';
+
+  @override
+  String get locationPermissionDenied => 'Location permission denied';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'Location permission permanently denied';
+
+  @override
+  String get loading => 'Loading';
 }

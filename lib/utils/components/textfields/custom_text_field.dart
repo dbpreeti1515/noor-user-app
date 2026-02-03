@@ -39,6 +39,7 @@ class CustomTextField extends StatelessWidget {
   final double? contentPadding;
   final double? labalSize;
   final double? height;
+  final int? minLines;
 
   const CustomTextField({
     super.key,
@@ -49,6 +50,7 @@ class CustomTextField extends StatelessWidget {
     this.focusNode,
     this.onSubmit,
     this.maxLines,
+    this.minLines,
     this.hintTextColor,
     this.keyboardType,
     this.typingEnabled,
@@ -109,7 +111,7 @@ class CustomTextField extends StatelessWidget {
             cursorWidth: cursorWidth ?? 2.0,
             cursorColor: cursorColor ?? Colors.green,
             maxLines: isNotesField ? null : maxLines ?? 1,
-            minLines: isNotesField ? 3 : 1,
+            minLines: isNotesField ? minLines ?? 2 : 1,
             obscureText: isPassword ?? false,
             validator: validator,
             style:

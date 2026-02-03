@@ -1,6 +1,4 @@
 import 'dart:io';
-
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -60,16 +58,12 @@ class MyProfileScreen extends StatelessWidget {
                               ? (controller.profileImagePath.value.startsWith(
                                     'http',
                                   )
-                                  ? CachedNetworkImage(
-                                    imageUrl: controller.profileImagePath.value,
+                                  ? Image.network(
+                                    controller.profileImagePath.value,
                                     fit: BoxFit.cover,
-                                    placeholder:
-                                        (context, url) => const Center(
-                                          child: CircularProgressIndicator(),
-                                        ),
-                                    errorWidget:
-                                        (context, url, error) =>
-                                            const Icon(Icons.error),
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Icon(Icons.error);
+                                    },
                                   )
                                   : Image.file(
                                     File(controller.profileImagePath.value),
@@ -113,15 +107,9 @@ class MyProfileScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       SizedBox(height: sizer.h(28)),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: L10n.tr.fullname,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: sizer.w(17),
-                      ),
 
                       CustomTextField(
+                        labalText: L10n.tr.fullname,
                         controller: controller.nameController,
                         hintText: L10n.tr.enterYourName,
                         keyboardType: TextInputType.visiblePassword,
@@ -133,28 +121,22 @@ class MyProfileScreen extends StatelessWidget {
                         fillColor: Colors.white,
                         validator: Validator.validateFullName,
                       ),
-                      SizedBox(height: sizer.h(9)),
 
-                      SizedBox(height: sizer.h(1)),
+                      SizedBox(height: sizer.h(12)),
                       MyMontserratText(
                         textAlign: TextAlign.center,
                         text: L10n.tr.contactPhoneNumber,
                         fontWeight: FontWeight.w600,
                         color: AppColor.black,
-                        fontSize: sizer.w(17),
+                        fontSize: sizer.w(16),
                       ),
+                      SizedBox(height: sizer.h(8)),
 
                       PhoneInputField(controller: controller.phoneController),
+                      SizedBox(height: sizer.h(12)),
 
-                      SizedBox(height: sizer.h(9)),
-                      MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: L10n.tr.email,
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.black,
-                        fontSize: sizer.w(17),
-                      ),
                       CustomTextField(
+                        labalText: L10n.tr.email,
                         controller: controller.emailController,
                         hintText: L10n.tr.enterYourEmail,
                         keyboardType: TextInputType.emailAddress,
@@ -165,10 +147,6 @@ class MyProfileScreen extends StatelessWidget {
                         fillColor: Colors.white,
                         validator: Validator.validateEmail,
                       ),
-
-                      // Obx(
-                      //   () =>
-                      // ),
                     ],
                   ),
                 ),

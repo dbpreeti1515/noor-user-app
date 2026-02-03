@@ -149,33 +149,43 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                   SizedBox(height: sizer.h(4)),
 
                   Center(
-                    child: GestureDetector(
-                      onTap:
-                          controller.countdown.value > 0
-                              ? null
-                              : () {
-                                controller.startTimer();
-                              },
-                      child: MyMontserratText(
-                        textAlign: TextAlign.center,
-                        text: L10n.tr.resendOtp,
-                        fontWeight: FontWeight.w600,
-                        color:
+                    child: Obx(() {
+                      return GestureDetector(
+                        onTap:
                             controller.countdown.value > 0
-                                ? AppColor.textGreyColor
-                                : AppColor.primaryColor2,
-                        fontSize: sizer.w(17),
-                      ),
-                    ),
+                                ? null
+                                : () {
+                                  controller.resendOtp(context, phoneNumber);
+                                },
+                        child: MyMontserratText(
+                          textAlign: TextAlign.center,
+                          text: L10n.tr.resendOtp,
+                          fontWeight: FontWeight.w600,
+                          color:
+                              controller.countdown.value > 0
+                                  ? AppColor.textGreyColor
+                                  : AppColor.primaryColor2,
+                          fontSize: sizer.w(17),
+                        ),
+                      );
+                    }),
                   ),
 
                   SizedBox(height: sizer.h(354)),
                   ReusableButton(
-                    onTap: () {
+                    onTap: () async {
                       if (formKey.currentState!.validate()) {
-                        context.goNamed(RouteConstants.createPassword);
+                        bool success = await controller.verifyOtp(
+                          context,
+                          phoneNumber,
+                        );
+                        if (success) {
+                          context.goNamed(
+                            RouteConstants.createPassword,
+                            extra: {'number': phoneNumber},
+                          );
+                        }
                       }
-                      // context.pushNamed(RouteConstants.createPassword);
                     },
                     text: L10n.tr.verifyOtp,
                     backgroundColor: AppColor.primaryColor2,

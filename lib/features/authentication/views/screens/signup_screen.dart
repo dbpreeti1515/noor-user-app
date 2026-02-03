@@ -69,9 +69,9 @@ class SignupScreen extends StatelessWidget {
 
                 CustomTextField(
                   labalText: L10n.tr.fullname,
-                  controller: controller.emailController,
+                  controller: controller.fullNameController,
                   hintText: L10n.tr.enterUserFullName,
-                  keyboardType: TextInputType.emailAddress,
+                  keyboardType: TextInputType.name,
                   prefixIcon: SvgPicture.asset(
                     AppSvg.profileLogo,
                     fit: BoxFit.scaleDown,
@@ -79,6 +79,22 @@ class SignupScreen extends StatelessWidget {
                   fillColor: Colors.white,
                   borderRadius: sizer.w(13),
                   validator: Validator.validateFullName,
+                ),
+                SizedBox(height: sizer.h(9)),
+
+                // --------- Email Input ---------
+                CustomTextField(
+                  labalText: L10n.tr.email,
+                  controller: controller.emailController,
+                  hintText: L10n.tr.enterYourEmail,
+                  keyboardType: TextInputType.emailAddress,
+                  prefixIcon: const Icon(
+                    Icons.email_outlined,
+                    color: AppColor.textGreyColor,
+                  ),
+                  fillColor: Colors.white,
+                  borderRadius: sizer.w(13),
+                  validator: Validator.validateEmail,
                 ),
                 SizedBox(height: sizer.h(9)),
 
@@ -187,20 +203,26 @@ class SignupScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: sizer.h(140)),
+                SizedBox(height: sizer.h(60)),
                 // --------- Login Button ---------
                 ReusableButton(
-                  onTap: () {
+                  onTap: () async {
                     if (formKey.currentState!.validate()) {
                       if (controller.isChecked.value == true) {
-                        context.pushNamed(
-                          RouteConstants.otpVerification,
-                          extra: {
-                            'number':
-                                "+${controller.phoneController.value.countryCode}${controller.phoneController.value.nsn}",
-                          },
-                        );
-                        controller.clearControllers();
+                        bool success = await controller.signup(context);
+                        if (success) {
+                          context.pushNamed(
+                            RouteConstants.otpVerification,
+                            extra: {
+                              'number':
+                                  controller
+                                      .phoneController
+                                      .value
+                                      .international,
+                            },
+                          );
+                          controller.clearControllers();
+                        }
                       } else {
                         Fluttertoast.showToast(msg: L10n.tr.acceptTerms);
                       }
@@ -210,7 +232,7 @@ class SignupScreen extends StatelessWidget {
                   backgroundColor: AppColor.primaryColor2,
                   textColor: AppColor.primaryColor1,
                 ),
-                SizedBox(height: sizer.h(23)),
+                SizedBox(height: sizer.h(10)),
                 Center(
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,

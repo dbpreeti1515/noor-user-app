@@ -936,4 +936,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get giveFeedback => 'Give Feedback';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'Notifications are disabled. Enable notification permission to receive alerts';
+
+  @override
+  String get enableNotifications => 'Enable Notifications';
 }

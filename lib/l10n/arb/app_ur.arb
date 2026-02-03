@@ -292,7 +292,9 @@
   "errPlatformOperationNotAllowed": "آپریشن کی اجازت نہیں ہے۔",
   "errPlatformSessionExpired": "سیشن کی میعاد ختم ہوگئی۔ براہ کرم دوبارہ لاگ ان کریں۔",
   "errPlatformUidExists": "صارف کی شناخت پہلے سے موجود ہے۔",
-  "finalizeAmount": "Finalize Amount",
-  "pay": "Pay",
-  "giveFeedback": "Give Feedback"
+  "finalizeAmount": "حتمی رقم",
+  "pay": "ادائیگی کریں",
+  "giveFeedback": "رائے دیں",
+  "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "نوٹیفکیشنز غیر فعال ہیں۔ الرٹس وصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔",
+  "enableNotifications": "نوٹیفکیشنز فعال کریں"
 }

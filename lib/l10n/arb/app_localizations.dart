@@ -1876,6 +1876,19 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Give Feedback'**
   String get giveFeedback;
+
+  /// No description provided for @notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are disabled. Enable notification permission to receive alerts'**
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts;
+
+  /// No description provided for @enableNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Notifications'**
+  String get enableNotifications;
 }
 
 class _AppLocalizationsDelegate

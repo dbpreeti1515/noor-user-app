@@ -37,7 +37,7 @@ class LoginScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: sizer.w(21),
-          vertical: sizer.h(9),
+          vertical: sizer.h(2),
         ),
         child: SingleChildScrollView(
           child: Form(
@@ -132,18 +132,21 @@ class LoginScreen extends StatelessWidget {
 
                 // --------- Login Button ---------
                 ReusableButton(
-                  onTap: () {
-                    // if (formKey.currentState!.validate()) {
-                    //   context.pushNamed(RouteConstants.otpVerification);
-                    // }
-                    context.pushNamed(
-                      RouteConstants.otpVerification,
-                      extra: {
-                        'number':
-                            "+${controller.phoneController.value.countryCode}${controller.phoneController.value.nsn}",
-                      },
-                    );
-                    controller.clearControllers();
+                  onTap: () async {
+                    if (formKey.currentState!.validate()) {
+                      bool isLogin = await controller.login(context);
+                      if (isLogin) {
+                        context.pushReplacementNamed(RouteConstants.homescreen);
+                        // context.pushNamed(
+                        //   RouteConstants.otpVerification,
+                        //   extra: {
+                        //     'number':
+                        //         "+${controller.phoneController.value.countryCode}${controller.phoneController.value.nsn}",
+                        //   },
+                        // );
+                        controller.clearControllers();
+                      }
+                    }
                   },
                   text: L10n.tr.login,
                   backgroundColor: AppColor.primaryColor2,

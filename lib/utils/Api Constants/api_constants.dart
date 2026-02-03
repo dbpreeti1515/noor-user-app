@@ -19,7 +19,7 @@ class ApiEndPoints {
   final String resetPasswordEndpoint = "users/auth/reset-password";
 
   // Profile Section
-  final String getCurrentUser = "/users/me";
-  final String updatePassword = "/users/update-password";
-  final String getNotificationSettings = "/users/notifications";
+  final String getCurrentUser = "users/me";
+  final String updatePassword = "users/update-password";
+  final String getNotificationSettings = "users/notifications";
 }

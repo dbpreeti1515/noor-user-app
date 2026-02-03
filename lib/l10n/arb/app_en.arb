@@ -291,5 +291,10 @@
   "errPlatformInvalidArgument": "Invalid argument provided.",
   "errPlatformOperationNotAllowed": "Operation not allowed.",
   "errPlatformSessionExpired": "Session expired. Please login again.",
-  "errPlatformUidExists": "User ID already exists."
+  "errPlatformUidExists": "User ID already exists.",
+  "finalizeAmount": "Finalize Amount",
+  "pay": "Pay",
+  "giveFeedback": "Give Feedback",
+  "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Notifications are disabled. Enable notification permission to receive alerts",
+  "enableNotifications" : "Enable Notifications"
 }

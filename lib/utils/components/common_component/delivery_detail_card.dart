@@ -95,7 +95,7 @@ class _DeliveryDetailItemState extends State<DeliveryDetailItem> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         MyMontserratText(
-                          text: widget.data.title,
+                          text: widget.data.title ?? "",
                           fontSize: sizer.w(14),
                           fontWeight: FontWeight.w600,
                           color: AppColor.textColor,
@@ -111,7 +111,7 @@ class _DeliveryDetailItemState extends State<DeliveryDetailItem> {
                     ),
                     SizedBox(height: sizer.w(4)),
                     MyMontserratText(
-                      text: widget.data.address,
+                      text: widget.data.address ?? "",
                       color: AppColor.textGrey,
                       fontWeight: FontWeight.w500,
                       maxLines: 2,

@@ -1858,6 +1858,37 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'User ID already exists.'**
   String get errPlatformUidExists;
+
+  /// No description provided for @finalizeAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Finalize Amount'**
+  String get finalizeAmount;
+
+  /// No description provided for @pay.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay'**
+  String get pay;
+
+  /// No description provided for @giveFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Give Feedback'**
+  String get giveFeedback;
+
+  /// No description provided for @notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are disabled. Enable notification permission to receive alerts'**
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts;
+
+  /// No description provided for @enableNotifications.
+  ///
+  /// In en, this message translates to:
+  /// **'Enable Notifications'**
+  String get enableNotifications;
 }
 
 class _AppLocalizationsDelegate

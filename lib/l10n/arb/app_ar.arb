@@ -293,5 +293,10 @@
   "errPlatformInvalidArgument": "وسيط غير صالح مقدم.",
   "errPlatformOperationNotAllowed": "العملية غير مسموح بها.",
   "errPlatformSessionExpired": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مرة أخرى.",
-  "errPlatformUidExists": "معرف المستخدم موجود بالفعل."
+  "errPlatformUidExists": "معرف المستخدم موجود بالفعل.",
+  "finalizeAmount": "المبلغ النهائي",
+  "pay": "ادفع",
+  "giveFeedback": "قدّم ملاحظاتك",
+  "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "الإشعارات معطّلة. يرجى تمكين إذن الإشعارات لتلقي التنبيهات.",
+  "enableNotifications": "تمكين الإشعارات"
 }

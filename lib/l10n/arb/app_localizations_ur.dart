@@ -916,4 +916,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get errPlatformUidExists => 'صارف کی شناخت پہلے سے موجود ہے۔';
+
+  @override
+  String get finalizeAmount => 'حتمی رقم';
+
+  @override
+  String get pay => 'ادائیگی کریں';
+
+  @override
+  String get giveFeedback => 'رائے دیں';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'نوٹیفکیشنز غیر فعال ہیں۔ الرٹس وصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔';
+
+  @override
+  String get enableNotifications => 'نوٹیفکیشنز فعال کریں';
 }

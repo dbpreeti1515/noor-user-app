@@ -25,14 +25,17 @@ class MarketDashboard extends StatelessWidget {
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.containerColor2.withAlpha((.001 * 255).round()),
-      appBar: TransparentAppBar(
-        currentLocation: 'Location Not Found',
-        iconColor: AppColor.greenText,
-        profileColor: AppColor.greenText,
-        notificationIcon: false,
-        profileTap: () {
-          context.push(AppRoutes.profile);
-        },
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: TransparentAppBar(
+          currentLocation: 'Location Not Found',
+          iconColor: AppColor.greenText,
+          profileColor: AppColor.greenText,
+          notificationIcon: false,
+          profileTap: () {
+            context.push(AppRoutes.profile);
+          },
+        ),
       ),
       body: SingleChildScrollView(
         child: Padding(

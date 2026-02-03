@@ -14,6 +14,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final bool? automaticallyImplyLeading;
   final Function()? profileTap;
   final Function()? trailingTap;
+  final Function()? leadingTap;
 
   const SimpleAppbar({
     super.key,
@@ -26,6 +27,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.profileTap,
     this.trailingIcon,
     this.trailingTap,
+    this.leadingTap,
   });
 
   @override
@@ -41,9 +43,11 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
         children: [
           leadingIcon != null
               ? InkWell(
-                onTap: () {
-                  context.pop();
-                },
+                onTap:
+                    leadingTap ??
+                    () {
+                      context.pop();
+                    },
                 child: leadingIcon,
               )
               : SizedBox.shrink(),

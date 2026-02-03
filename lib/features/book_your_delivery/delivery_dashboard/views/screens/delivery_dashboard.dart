@@ -7,6 +7,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_bottmsheet.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
@@ -21,7 +22,10 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import '../../../../../utils/components/appbar/transparent_app_bar.dart';
 
 class DeliveryDashboard extends StatelessWidget {
-  const DeliveryDashboard({super.key});
+  DeliveryDashboard({super.key});
+
+  final CurrentUserController controller = Get.find<CurrentUserController>();
+
   void showSelectVehicleBottomSheet(BuildContext context) {
     showModalBottomSheet(
       context: context,
@@ -44,21 +48,31 @@ class DeliveryDashboard extends StatelessWidget {
       backgroundColor: AppColor.bgColor,
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
-      appBar: TransparentAppBar(
-        onTap: () {
-          context.pushNamed(RouteConstants.profile);
-        },
-        profileIcon: false,
-        walletIcon: true,
-        walletTap: () {
-          print('-----------wallet tap----------------');
-          context.pushNamed(RouteConstants.walletScreen);
-        },
-        showLocationIcon: false,
-        title: 'Abdullah Noor',
-        textColor: AppColor.white,
-        iconColor: AppColor.white,
-        containerColor: AppColor.primaryColor1.withAlpha((.5 * 255).round()),
+      appBar: PreferredSize(
+        preferredSize: const Size.fromHeight(kToolbarHeight),
+        child: Obx(() {
+          final user = controller.userModel.value;
+
+          return TransparentAppBar(
+            onTap: () {
+              context.pushNamed(RouteConstants.profile);
+            },
+            profilePic: user?.profilePicture ?? '',
+            walletIcon: true,
+            walletTap: () {
+              print('-----------wallet tap----------------');
+              context.pushNamed(RouteConstants.walletScreen);
+            },
+            showLocationIcon: false,
+            title: user?.fullName ?? '',
+            textColor: AppColor.white,
+            iconColor: AppColor.white,
+            containerColor: AppColor.primaryColor1.withAlpha(
+              (.5 * 255).round(),
+            ),
+            profileIcon: false,
+          );
+        }),
       ),
       body: Stack(
         children: [

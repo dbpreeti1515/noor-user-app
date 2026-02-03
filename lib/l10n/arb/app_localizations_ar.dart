@@ -926,4 +926,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get errPlatformUidExists => 'معرف المستخدم موجود بالفعل.';
+
+  @override
+  String get finalizeAmount => 'المبلغ النهائي';
+
+  @override
+  String get pay => 'ادفع';
+
+  @override
+  String get giveFeedback => 'قدّم ملاحظاتك';
+
+  @override
+  String
+  get notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts =>
+      'الإشعارات معطّلة. يرجى تمكين إذن الإشعارات لتلقي التنبيهات.';
+
+  @override
+  String get enableNotifications => 'تمكين الإشعارات';
 }

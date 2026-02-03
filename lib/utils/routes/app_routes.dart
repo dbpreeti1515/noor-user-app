@@ -42,11 +42,17 @@ import 'package:seer_app/features/join_as_a_seller/seller_registration_section/v
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/splash/splashScreen/views/splash_screen_view.dart';
+import 'package:seer_app/utils/components/back_button_handler/back_button_handler.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class AppRouter {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
+  //       // / Helper function to wrap widgets with BackButtonHandler for automatic back button handling
+
+  static Widget _wrapWithBackButtonHandler(Widget child) {
+    return BackButtonHandler(child: child);
+  }
 
   static Page _buildTransitionPage(
     BuildContext context,
@@ -55,10 +61,33 @@ class AppRouter {
   ) {
     return CustomTransitionPage(
       key: state.pageKey,
-      child: child,
+
+      child: _wrapWithBackButtonHandler(child),
+
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        return FadeTransition(opacity: animation, child: child);
+        // CURVE
+        final curvedAnimation = CurvedAnimation(
+          parent: animation,
+          curve: Curves.decelerate,
+        );
+
+        // FADE
+        final fade = FadeTransition(opacity: curvedAnimation, child: child);
+
+        // SLIDE (optional)
+        final slide = SlideTransition(
+          position: Tween<Offset>(
+            begin: const Offset(0.0, 0.0),
+            end: Offset.zero,
+          ).animate(curvedAnimation),
+          child: fade,
+        );
+
+        return slide;
       },
+      // transitionsBuilder: (context, animation, secondaryAnimation, child) {
+      //   return FadeTransition(opacity: animation, child: child);
+      // },
     );
   }
 
@@ -175,7 +204,6 @@ class AppRouter {
             context,
             state,
             CreatePasswordScreen(phoneNumber: phoneNumber),
-            
           );
         },
       ),

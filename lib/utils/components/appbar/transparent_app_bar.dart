@@ -169,7 +169,7 @@ class TransparentAppBar extends StatelessWidget {
                               MyMontserratText(
                                 text: controller.address.value,
                                 color: textColor ?? AppColor.textColor,
-                                fontSize: sizer.w(14),
+                                fontSize: sizer.w(12),
                                 fontWeight: FontWeight.w500,
                               ),
                             ],

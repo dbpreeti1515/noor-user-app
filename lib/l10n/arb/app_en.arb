@@ -302,5 +302,11 @@
   "locationServicesAreDisabled": "Location services are disabled",
   "locationPermissionDenied": "Location permission denied",
   "locationPermissionPermanentlyDenied": "Location permission permanently denied",
-  "loading": "Loading"
+  "loading": "Loading",
+  "areYouSureLogout": "Are you sure you want to logout?",
+  "wallet": "Wallet",
+  "withdraw": "Withdraw",
+  'myAvailableBalance': 'My Available Balance',
+  "transaction": "Transaction",
+  "addMoney": "Add Money",
 }

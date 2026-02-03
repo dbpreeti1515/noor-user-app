@@ -58,7 +58,7 @@ class SignupController extends GetxController {
         context: context,
         onSuccess: (message, response) async {
           debugPrint(
-            "data is -----------------signup----------------$response",
+            "data is -----------------signup----------------${response.data}",
           );
 
           if (response.data != null) {

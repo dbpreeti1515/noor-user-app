@@ -1,3 +1,4 @@
+import 'package:get/get.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -15,6 +16,7 @@ class CustomAlertPopup {
     String? onTapText,
     VoidCallback? onTap,
     bool isSingle = false,
+    RxBool? isLoading,
   }) {
     final sizer = AppSizer(context);
 
@@ -97,15 +99,18 @@ class CustomAlertPopup {
                         ),
                     SizedBox(width: sizer.w(12)),
                     Expanded(
-                      child: ReusableButton2(
-                        text: onTapText ?? L10n.tr.yes,
-                        buttonColor: AppColor.primaryColor2,
-                        textColor: AppColor.white,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w600,
-                        borderRadius: sizer.w(8),
-                        height: sizer.h(44),
-                        onTap: onTap,
+                      child: Obx(
+                        () => ReusableButton2(
+                          isLoading: isLoading?.value ?? false,
+                          text: onTapText ?? L10n.tr.yes,
+                          buttonColor: AppColor.primaryColor2,
+                          textColor: AppColor.white,
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w600,
+                          borderRadius: sizer.w(8),
+                          height: sizer.h(44),
+                          onTap: onTap,
+                        ),
                       ),
                     ),
                   ],

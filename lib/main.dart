@@ -7,10 +7,12 @@ import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/routes/app_routes.dart';
+import 'package:seer_app/data/datasources/local/storage_utility.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await GetStorage.init();
+  await AppLocalStorage.init('seer_app');
   Get.put(LanguageController());
 
   SystemChrome.setEnabledSystemUIMode(
@@ -58,6 +60,11 @@ class MyApp extends StatelessWidget {
           colorScheme: const ColorScheme.light(
             primary: AppColor.primaryColor1,
             onPrimary: Colors.white,
+          ),
+          textSelectionTheme: const TextSelectionThemeData(
+            cursorColor: Colors.green, // blinking line
+            selectionColor: Color(0x5532CD32), // highlight bg
+            selectionHandleColor: Colors.green, // drag handles
           ),
         ),
       ),

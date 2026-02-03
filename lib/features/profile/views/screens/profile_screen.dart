@@ -10,12 +10,15 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
+import 'package:seer_app/features/profile/controller/logout_controller.dart';
 
 class ProfileScreen extends StatelessWidget {
   const ProfileScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final LogoutController logoutController = Get.put(LogoutController());
     final CurrentUserController userController =
         Get.find<CurrentUserController>();
     final AppSizer sizer = AppSizer(context);
@@ -229,7 +232,13 @@ class ProfileScreen extends StatelessWidget {
                         title: L10n.tr.logout,
                         icon: AppSvg.logout,
                         onTap: () {
-                          context.pushNamed(RouteConstants.login);
+                          CustomAlertPopup.showCustomAlertPopup(
+                            context: context,
+                            title: L10n.tr.logout,
+                            description: "Are you sure you want to logout?",
+                            isLoading: logoutController.isLoading,
+                            onTap: () => logoutController.logout(context),
+                          );
                         },
                       ),
                     ],

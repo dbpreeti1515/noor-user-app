@@ -168,9 +168,16 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.createPassword,
         path: AppRoutes.createPassword,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, CreatePasswordScreen()),
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            CreatePasswordScreen(phoneNumber: phoneNumber),
+            
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.forgetOtpVerification,

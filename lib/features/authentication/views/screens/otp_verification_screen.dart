@@ -11,7 +11,6 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/utils/helper/helper_methods.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -78,7 +77,7 @@ class OtpVerificationScreen extends StatelessWidget {
                   SizedBox(height: sizer.h(9)),
                   MyMontserratText(
                     text:
-                        "${L10n.tr.otpVerificationDescription} ${maskPhoneNumberKeepPlus(phoneNumber ?? '+1234567890')}",
+                        "${L10n.tr.otpVerificationDescription} ${phoneNumber ?? ''}",
                     fontSize: sizer.w(15),
                     maxLines: 5,
                     fontWeight: FontWeight.w500,
@@ -164,16 +163,18 @@ class OtpVerificationScreen extends StatelessWidget {
                     child: Obx(() {
                       return GestureDetector(
                         onTap: () {
-                          controller.startTimer();
+                          if (controller.canResendCode.value) {
+                            controller.resendOtp(context, phoneNumber ?? '');
+                          }
                         },
                         child: MyMontserratText(
                           textAlign: TextAlign.center,
                           text: L10n.tr.resendOtp,
                           fontWeight: FontWeight.w600,
                           color:
-                              controller.countdown.value > 0
-                                  ? AppColor.textGreyColor
-                                  : AppColor.primaryColor2,
+                              controller.canResendCode.value
+                                  ? AppColor.primaryColor2
+                                  : AppColor.textGreyColor,
                           fontSize: sizer.w(17),
                         ),
                       );
@@ -182,12 +183,18 @@ class OtpVerificationScreen extends StatelessWidget {
 
                   SizedBox(height: sizer.h(354)),
                   ReusableButton(
-                    onTap: () {
-                      // if (formKey.currentState!.validate()) {
-                      //   context.goNamed(RouteConstants.accountVerification);
-                      // }
-                      context.goNamed(RouteConstants.accountVerification);
-                      controller.otpController.clear();
+                    onTap: () async {
+                      if (formKey.currentState!.validate()) {
+                        bool success = await controller.verifyOtp(
+                          context,
+                          phoneNumber ?? '',
+                        );
+                        if (success) {
+                          // context.goNamed(RouteConstants.accountVerification);
+                          context.goNamed(RouteConstants.login);
+                          controller.otpController.clear();
+                        }
+                      }
                     },
                     text: L10n.tr.verifyOtp,
                     backgroundColor: AppColor.primaryColor2,

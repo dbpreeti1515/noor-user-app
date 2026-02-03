@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/routes/app_routes.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 
@@ -8,6 +10,7 @@ class FullScreenLoader {
   /// Open a full-screen loading dialog
   static void show() {
     if (_isOpen) return;
+
 
     final context = L10n.navigatorKey.currentContext;
     if (context == null) return;

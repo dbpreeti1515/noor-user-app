@@ -9,7 +9,8 @@ import '../../../data/datasources/ApiManager/api_response_model.dart';
 class AuthRepository {
   final NetworkApiServices _apiService = NetworkApiServices();
 
-  Future<ApiResponse> login(Map<String, String> data) async {
+  //---------------------------------login repo--------------------------------
+  Future<ApiResponse> login(Map<String, dynamic> data) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.loginEndpoint,
       method: HttpMethod.post,
@@ -19,8 +20,9 @@ class AuthRepository {
     log(response.toString());
     return ApiResponse.fromJson(response, (d) => d);
   }
+  //---------------------------------signup repo--------------------------------
 
-  Future<ApiResponse> register(Map<String, String> data) async {
+  Future<ApiResponse> register(Map<String, dynamic> data) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.registerEndpoint,
       method: HttpMethod.post,
@@ -29,6 +31,30 @@ class AuthRepository {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+  //---------------------------------verify otp repo--------------------------------
+
+  Future<ApiResponse> verifyOtp(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.verifyOtpEndpoint,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  //---------------------------------resend otp repo--------------------------------
+  Future<ApiResponse> resendTOP(Map<String, String> data) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.resendOtp,
+      method: HttpMethod.post,
+      body: data,
+      includeHeaders: false,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  //---------------------------------forgot password repo--------------------------------
 
   Future<ApiResponse> forgotPassword(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(
@@ -40,25 +66,7 @@ class AuthRepository {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> resendTOP(Map<String, String> data) async {
-    final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.resendOtp,
-      method: HttpMethod.post,
-      body: data,
-      includeHeaders: false,
-    );
-    return ApiResponse.fromJson(response, (d) => d);
-  }
-
-  Future<ApiResponse> verifyOtp(Map<String, String> data) async {
-    final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.verifyOtpEndpoint,
-      method: HttpMethod.post,
-      body: data,
-      includeHeaders: false,
-    );
-    return ApiResponse.fromJson(response, (d) => d);
-  }
+  //---------------------------------reset password repo--------------------------------
 
   Future<ApiResponse> resetPassword(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(

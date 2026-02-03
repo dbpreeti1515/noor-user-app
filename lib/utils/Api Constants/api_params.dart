@@ -13,6 +13,11 @@ class _Key {
   final String phoneNumber = "phoneNumber";
   final String passwordConfirmation = "password_confirmation";
 
+  final String fullName = "fullName";
+  final String role = "role";
+  final String termsAndConditions = "termsAndConditions";
+
+
   // --------- Prashant--------
   final String fullName = "fullName";
   final String profilePicture = "profilePicture";

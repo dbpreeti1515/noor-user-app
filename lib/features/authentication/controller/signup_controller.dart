@@ -1,12 +1,22 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/features/authentication/models/user_model.dart';
+import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
 class SignupController extends GetxController {
-  //----------------variables/contr----------------
+  //--------------------------------------repo--------------------------------------
+  final AuthRepository _authRepository = AuthRepository();
+  final UserPreferences _userPreferences = UserPreferences();
+  //--------------------------------variables/contr----------------------------------
   final isChecked = false.obs;
   final isObscure = true.obs;
   final isConfirmObscure = true.obs;
+  final fullNameController = TextEditingController();
   final emailController = TextEditingController();
   final phoneController = PhoneController(
     initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
@@ -14,7 +24,7 @@ class SignupController extends GetxController {
   final passwordController = TextEditingController();
   final confirmPasswordController = TextEditingController();
 
-  //--------------------helper function-------------
+  //-----------------------------------------helper function----------------------------
   toggleCheckbox() {
     isChecked.value = !isChecked.value;
   }
@@ -27,7 +37,48 @@ class SignupController extends GetxController {
     isConfirmObscure.value = !isConfirmObscure.value;
   }
 
-  //-----------------------dispose------------------
+  //-------------------------------------------------api call for signup--------------------
+  Future<bool> signup(BuildContext context) async {
+    FullScreenLoader.show();
+    try {
+      final Map<String, dynamic> data = {
+        ApiParams.key.fullName: fullNameController.text.trim(),
+        ApiParams.key.email: emailController.text.trim(),
+        ApiParams.key.phoneNumber: phoneController.value.international.trim(),
+        ApiParams.key.password: passwordController.text.trim(),
+        ApiParams.key.role: "customer",
+        ApiParams.key.termsAndConditions: isChecked.value,
+      };
+      debugPrint(
+        "data is -----------------signuppppppppppppp----------------$data",
+      );
+      bool signupSuccess = false;
+      signupSuccess = ApiResponseHandler.handleResponse(
+        response: await _authRepository.register(data),
+        context: context,
+        onSuccess: (message, response) async {
+          debugPrint(
+            "data is -----------------signup----------------$response",
+          );
+
+          if (response.data != null) {
+            UserModel user = UserModel.fromJson(response.data);
+            _userPreferences.setDriverId(user.sId ?? '');
+            _userPreferences.setDriverName(user.fullName ?? '');
+            _userPreferences.saveTokens(response.token!);
+            // _userPreferences.setDeviceId(user.deviceId ?? '');.
+          }
+        },
+      );
+      return signupSuccess;
+    } catch (e) {
+      return false;
+    } finally {
+      FullScreenLoader.stopLoading();
+    }
+  }
+
+  //------------------------------------dispose--------------------------------
 
   clearControllers() {
     emailController.clear();

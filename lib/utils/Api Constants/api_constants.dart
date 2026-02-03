@@ -22,4 +22,5 @@ class ApiEndPoints {
   final String getCurrentUser = "users/me";
   final String updatePassword = "users/update-password";
   final String getNotificationSettings = "users/notifications";
+  final String helpAndSupport = "users/help-support";
 }

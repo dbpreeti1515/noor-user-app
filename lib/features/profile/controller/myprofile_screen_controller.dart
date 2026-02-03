@@ -1,6 +1,4 @@
 import 'dart:developer';
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -33,6 +31,7 @@ class MyProfileScreenController extends GetxController {
 
     if (pickedImage != null) {
       profileImagePath.value = pickedImage!.path;
+      log(pickedImage!.path.toString());
     }
   }
 
@@ -50,12 +49,10 @@ class MyProfileScreenController extends GetxController {
         ApiParams.key.phoneNumber: phoneController.value.international,
       };
 
-      Map<String, dynamic>? files;
-      if (profileImagePath.value.isNotEmpty &&
-          !profileImagePath.value.startsWith('http')) {
-        files = {ApiParams.key.profilePicture: File(profileImagePath.value)};
-      }
-      final response = await repo.updateProfile(data, files: files);
+      final response = await repo.updateProfile(
+        data,
+        profilePicture: pickedImage,
+      );
 
       if (context.mounted) {
         ApiResponseHandler.handleResponse(

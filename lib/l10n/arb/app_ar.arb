@@ -298,5 +298,11 @@
   "pay": "ادفع",
   "giveFeedback": "قدّم ملاحظاتك",
   "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "الإشعارات معطّلة. يرجى تمكين إذن الإشعارات لتلقي التنبيهات.",
-  "enableNotifications": "تمكين الإشعارات"
+  "enableNotifications": "تمكين الإشعارات",
+  "vtrMsgRequired": "الرسالة مطلوبة",
+  "vtrMin10Characters": "يجب أن تتكون الرسالة من 10 أحرف على الأقل",
+  "locationServicesAreDisabled": "خدمات الموقع معطلة",
+  "locationPermissionDenied": "تم رفض إذن الموقع",
+  "locationPermissionPermanentlyDenied": "تم رفض إذن الموقع بشكل دائم",
+  "loading": "تحميل"
 }

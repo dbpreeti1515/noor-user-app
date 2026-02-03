@@ -294,5 +294,7 @@
   "errPlatformUidExists": "User ID already exists.",
   "finalizeAmount": "Finalize Amount",
   "pay": "Pay",
-  "giveFeedback": "Give Feedback"
+  "giveFeedback": "Give Feedback",
+  "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Notifications are disabled. Enable notification permission to receive alerts",
+  "enableNotifications" : "Enable Notifications"
 }

@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/profile/views/widget/profile_menu.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -14,6 +16,8 @@ class ProfileScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final CurrentUserController userController =
+        Get.find<CurrentUserController>();
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
@@ -47,63 +51,90 @@ class ProfileScreen extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  CircleAvatar(
-                    radius: sizer.w(28),
-                    backgroundImage: AssetImage(AppImages.profileDummy),
-                  ),
-                  SizedBox(width: sizer.w(26)),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            MyMontserratText(
-                              text: 'Abdullah Noor',
-                              fontSize: sizer.w(20),
-                              fontWeight: FontWeight.w600,
-                              color: AppColor.textColor,
-                            ),
-                            SizedBox(width: sizer.w(21)),
-                            GestureDetector(
-                              onTap: () {
-                                context.pushNamed(RouteConstants.myProfile);
-                              },
-                              child: MyMontserratText(
-                                decorationColor: AppColor.primaryColor2,
-                                textDecoration: TextDecoration.underline,
-                                text: L10n.tr.editProfile,
-                                fontSize: sizer.w(15),
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.primaryColor2,
+              child: Obx(() {
+                final user = userController.userModel.value;
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      width: sizer.w(52),
+                      height: sizer.w(52),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          width: 1,
+                          color: AppColor.borderColor,
+                        ),
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: Image.network(
+                        user?.profilePicture ?? '',
+                        fit: BoxFit.cover,
+                        errorBuilder: (context, error, stackTrace) {
+                          return Padding(
+                            padding: EdgeInsets.all(sizer.w(8)),
+                            child: SvgPicture.asset(
+                              AppSvg.profileLogo,
+                              colorFilter: ColorFilter.mode(
+                                AppColor.borderColor,
+                                BlendMode.srcIn,
                               ),
                             ),
-                          ],
-                        ),
-                        SizedBox(height: sizer.h(5)),
-                        MyMontserratText(
-                          text: 'abdullahnoor@gmail.com',
-                          fontSize: sizer.w(17),
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.textGreyColor,
-                        ),
-                        SizedBox(height: sizer.h(5)),
-                        MyMontserratText(
-                          text: '9991239992',
-                          fontSize: sizer.w(17),
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.black,
-                        ),
-                      ],
+                          );
+                        },
+                      ),
                     ),
-                  ),
-                ],
-              ),
+                    SizedBox(width: sizer.w(26)),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              MyMontserratText(
+                                text: user?.fullName ?? "",
+                                fontSize: sizer.w(20),
+                                fontWeight: FontWeight.w600,
+                                color: AppColor.textColor,
+                              ),
+                              SizedBox(width: sizer.w(21)),
+                              GestureDetector(
+                                onTap: () {
+                                  context.pushNamed(RouteConstants.myProfile);
+                                },
+                                child: MyMontserratText(
+                                  decorationColor: AppColor.primaryColor2,
+                                  textDecoration: TextDecoration.underline,
+                                  text: L10n.tr.editProfile,
+                                  fontSize: sizer.w(15),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.primaryColor2,
+                                ),
+                              ),
+                            ],
+                          ),
+                          SizedBox(height: sizer.h(5)),
+                          MyMontserratText(
+                            text: user?.email ?? "",
+                            fontSize: sizer.w(17),
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.textGreyColor,
+                          ),
+                          SizedBox(height: sizer.h(5)),
+                          MyMontserratText(
+                            text: user?.phoneNumber ?? "",
+                            fontSize: sizer.w(17),
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.black,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                );
+              }),
             ),
             Padding(
               padding: EdgeInsets.symmetric(

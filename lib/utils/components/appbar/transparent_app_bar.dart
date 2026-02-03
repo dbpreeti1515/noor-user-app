@@ -8,7 +8,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
+class TransparentAppBar extends StatelessWidget {
   final String? currentLocation;
   final bool walletIcon;
   final VoidCallback? onBackTap;
@@ -25,6 +25,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
   final bool showLocationIcon;
   final Color? textColor;
   final void Function()? onTap;
+  final String? profilePic;
 
   const TransparentAppBar({
     super.key,
@@ -44,6 +45,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
     this.walletTap,
     this.profileColor,
     this.containerColor,
+    this.profilePic,
   });
 
   @override
@@ -72,14 +74,37 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                         BlendMode.srcIn,
                       ),
                     )
-                    : Container(
-                      width: sizer.w(52),
-                      height: sizer.w(52),
-                      decoration: const BoxDecoration(shape: BoxShape.circle),
-                      clipBehavior: Clip.antiAlias,
-                      child: Image.network(
-                        'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                        fit: BoxFit.cover,
+                    : GestureDetector(
+                      onTap: () {
+                        context.pushNamed(RouteConstants.profile);
+                      },
+                      child: Container(
+                        width: sizer.w(52),
+                        height: sizer.w(52),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            width: 1,
+                            color: AppColor.borderColor,
+                          ),
+                        ),
+                        clipBehavior: Clip.antiAlias,
+                        child: Image.network(
+                          profilePic ?? '',
+                          fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            return Padding(
+                              padding: EdgeInsets.all(sizer.w(8)),
+                              child: SvgPicture.asset(
+                                AppSvg.profileLogo,
+                                colorFilter: ColorFilter.mode(
+                                  profileColor ?? AppColor.borderColor,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            );
+                          },
+                        ),
                       ),
                     ),
                 SizedBox(width: sizer.w(9)),
@@ -98,15 +123,17 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                               fontSize: sizer.w(14),
                             ),
                             SizedBox(width: sizer.w(4)),
-                            SvgPicture.asset(
-                              AppSvg.arrowDown,
-                              height: sizer.h(9),
-                              width: sizer.w(4),
-                              colorFilter: ColorFilter.mode(
-                                iconColor ?? AppColor.white,
-                                BlendMode.srcIn,
-                              ),
-                            ),
+                            showLocationIcon
+                                ? SvgPicture.asset(
+                                  AppSvg.arrowDown,
+                                  height: sizer.h(9),
+                                  width: sizer.w(4),
+                                  colorFilter: ColorFilter.mode(
+                                    iconColor ?? AppColor.white,
+                                    BlendMode.srcIn,
+                                  ),
+                                )
+                                : SizedBox.shrink(),
                           ],
                         ),
                         MyMontserratText(
@@ -124,7 +151,7 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
                     if (walletIcon)
                       InkWell(
                         onTap: walletTap,
-                        child: Container(
+                        child: SizedBox(
                           height: sizer.h(44),
                           width: sizer.w(44),
                           child: SvgPicture.asset(
@@ -202,7 +229,4 @@ class TransparentAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
     );
   }
-
-  @override
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }

@@ -17,4 +17,9 @@ class ApiEndPoints {
   final String resendOtp = "users/auth/send-otp";
   final String forgotPasswordEndpoint = "users/auth/forgot-password";
   final String resetPasswordEndpoint = "users/auth/reset-password";
+
+  // Profile Section
+  final String getCurrentUser = "/users/me";
+  final String updatePassword = "/users/update-password";
+  final String getNotificationSettings = "/users/notifications";
 }

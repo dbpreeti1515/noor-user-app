@@ -81,4 +81,16 @@ class Validator {
     }
     return null;
   }
+
+  static String? helpSupport(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrMsgRequired;
+    }
+
+    if (value.trim().length < 10) {
+      return L10n.tr.vtrMin10Characters;
+    }
+
+    return null;
+  }
 }

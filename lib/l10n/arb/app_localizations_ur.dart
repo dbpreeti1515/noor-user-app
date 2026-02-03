@@ -933,4 +933,23 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get enableNotifications => 'نوٹیفکیشنز فعال کریں';
+
+  @override
+  String get vtrMsgRequired => 'پیغام مطلوب ہے';
+
+  @override
+  String get vtrMin10Characters => 'پیغام کم از کم 10 حروف کا ہونا چاہیے';
+
+  @override
+  String get locationServicesAreDisabled => 'لوکیشن سروسز غیر فعال ہیں';
+
+  @override
+  String get locationPermissionDenied => 'لوکیشن کی اجازت مسترد کر دی گئی';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'لوکیشن کی اجازت مستقل طور پر مسترد کر دی گئی';
+
+  @override
+  String get loading => 'لوڈنگ';
 }

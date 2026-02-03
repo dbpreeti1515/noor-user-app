@@ -943,4 +943,23 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get enableNotifications => 'تمكين الإشعارات';
+
+  @override
+  String get vtrMsgRequired => 'الرسالة مطلوبة';
+
+  @override
+  String get vtrMin10Characters => 'يجب أن تتكون الرسالة من 10 أحرف على الأقل';
+
+  @override
+  String get locationServicesAreDisabled => 'خدمات الموقع معطلة';
+
+  @override
+  String get locationPermissionDenied => 'تم رفض إذن الموقع';
+
+  @override
+  String get locationPermissionPermanentlyDenied =>
+      'تم رفض إذن الموقع بشكل دائم';
+
+  @override
+  String get loading => 'تحميل';
 }

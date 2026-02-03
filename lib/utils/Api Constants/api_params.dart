@@ -23,6 +23,7 @@ class _Key {
   final String newPassword = "newPassword";
   final String allNotification = "allNotification";
   final String chatNotification = "chatNotification";
+  final String message = "message";
 }
 
 class ApiHeaders {

@@ -1889,6 +1889,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Enable Notifications'**
   String get enableNotifications;
+
+  /// No description provided for @vtrMsgRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Message is required'**
+  String get vtrMsgRequired;
+
+  /// No description provided for @vtrMin10Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Message must be at least 10 characters long'**
+  String get vtrMin10Characters;
+
+  /// No description provided for @locationServicesAreDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'Location services are disabled'**
+  String get locationServicesAreDisabled;
+
+  /// No description provided for @locationPermissionDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission denied'**
+  String get locationPermissionDenied;
+
+  /// No description provided for @locationPermissionPermanentlyDenied.
+  ///
+  /// In en, this message translates to:
+  /// **'Location permission permanently denied'**
+  String get locationPermissionPermanentlyDenied;
+
+  /// No description provided for @loading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading'**
+  String get loading;
 }
 
 class _AppLocalizationsDelegate

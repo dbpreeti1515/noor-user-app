@@ -296,5 +296,11 @@
   "pay": "Pay",
   "giveFeedback": "Give Feedback",
   "notificationsAreDisabledEnableNotificationPermissionToReceiveAlerts": "Notifications are disabled. Enable notification permission to receive alerts",
-  "enableNotifications" : "Enable Notifications"
+  "enableNotifications" : "Enable Notifications",
+  "vtrMsgRequired": "Message is required",
+  "vtrMin10Characters": "Message must be at least 10 characters long",
+  "locationServicesAreDisabled": "Location services are disabled",
+  "locationPermissionDenied": "Location permission denied",
+  "locationPermissionPermanentlyDenied": "Location permission permanently denied",
+  "loading": "Loading"
 }

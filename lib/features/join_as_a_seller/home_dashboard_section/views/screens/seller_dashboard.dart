@@ -23,7 +23,7 @@ class SellerDashboard extends StatelessWidget {
         automaticallyImplyLeading: false,
         title: InkWell(
           onTap: () {
-            context.pushNamed(RouteConstants.profile);
+            context.pushNamed(RouteConstants.profile, extra: "seller");
           },
           child: Row(
             children: [
@@ -47,16 +47,18 @@ class SellerDashboard extends StatelessWidget {
             ],
           ),
         ),
-        actionsPadding: EdgeInsets.all(sizer.w(21)),
+        actionsPadding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
         actions: [
           InkWell(
             onTap: () {
               context.pushNamed(RouteConstants.emptyNotifications);
             },
             child: SizedBox(
-              // height: sizer.w(24),
-              // width: sizer.w(24),
-              child: SvgPicture.asset(AppSvg.notification, fit: BoxFit.contain),
+              child: SvgPicture.asset(
+                AppSvg.notification,
+                fit: BoxFit.contain,
+                height: sizer.h(24),
+              ),
             ),
           ),
         ],

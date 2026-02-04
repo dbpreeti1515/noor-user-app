@@ -48,7 +48,6 @@ class LanguageController extends GetxController {
 
     storage.write('language', selectedLangCode);
 
-    // ✅ User-triggered → always safe
     // Get.updateLocale(newLocale);
   }
 }

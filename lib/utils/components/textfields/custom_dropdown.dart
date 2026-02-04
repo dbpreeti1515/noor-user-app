@@ -43,9 +43,9 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
             widget.title != null
                 ? MyMontserratText(
                   text: widget.title.toString(),
-                  fontWeight: FontWeight.w600,
+                  fontWeight: FontWeight.w500,
                   color: AppColor.black,
-                  fontSize: sizer.w(14),
+                  fontSize: sizer.w(16),
                 )
                 : SizedBox.shrink(),
             SizedBox(height: sizer.w(11)),
@@ -61,7 +61,10 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                     color: AppColor.white,
                     borderRadius: BorderRadius.circular(sizer.w(10)),
                     border: Border.all(
-                      color: field.hasError ? AppColor.redIcon : AppColor.grey,
+                      color:
+                          field.hasError
+                              ? AppColor.redIcon
+                              : AppColor.textfieldColor,
                     ),
                   ),
                   child: Column(

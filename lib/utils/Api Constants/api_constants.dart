@@ -21,6 +21,9 @@ class ApiEndPoints {
   // Profile Section
   final String getCurrentUser = "users/me";
   final String updatePassword = "users/update-password";
-  final String getNotificationSettings = "users/notifications";
+  final String notificationSetting = "users/notifications";
   final String helpAndSupport = "users/help-support";
+
+  // ************************* Market Place *************************
+  final String getCategories = "customer/categories";
 }

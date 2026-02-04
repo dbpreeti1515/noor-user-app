@@ -3,8 +3,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/seller_reg4_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
+import 'package:seer_app/features/profile/controller/edit_business_info_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -14,12 +14,12 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerRegistration4TaxScreen extends StatelessWidget {
-  SellerRegistration4TaxScreen({super.key});
-  final SellerReg4Controller controller = Get.put(SellerReg4Controller());
+  const SellerRegistration4TaxScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final controller = Get.find<EditBusinessInfoController>();
     return Scaffold(
       appBar: const SellerRegistrationAppbar(currentIndex: 3),
       body: SafeArea(
@@ -39,6 +39,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
               SizedBox(height: sizer.w(30)),
 
               CustomTextField(
+                controller: controller.taxIdentificationNumberController,
                 labalheight: sizer.w(21),
                 labalFontWeight: FontWeight.w600,
                 labalText: L10n.tr.taxIdentificationNumber,
@@ -83,7 +84,7 @@ class SellerRegistration4TaxScreen extends StatelessWidget {
                 onTap: () {
                   context.pushNamed(RouteConstants.sellerBottomBar);
                 },
-              
+
                 text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,

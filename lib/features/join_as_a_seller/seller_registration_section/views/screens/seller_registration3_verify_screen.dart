@@ -1,13 +1,11 @@
 // ignore_for_file: must_be_immutable
-
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
+import 'package:seer_app/features/profile/controller/edit_business_info_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -17,26 +15,12 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerRegistration3VerifyScreen extends StatelessWidget {
-  SellerRegistration3VerifyScreen({super.key});
-
-  final images = <File>[].obs;
-
-  Future<void> pickImage() async {
-    final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      images.add(File(pickedFile.path));
-    }
-  }
-
-  void removeImage(int index) {
-    images.removeAt(index);
-  }
+  const SellerRegistration3VerifyScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-
+    final controller = Get.find<EditBusinessInfoController>();
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: const SellerRegistrationAppbar(currentIndex: 2),
@@ -57,6 +41,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
 
               /// National ID Field
               CustomTextField(
+                controller: controller.nationalIdController,
                 labalText: L10n.tr.nationalId,
                 hintText:
                     L10n
@@ -80,9 +65,9 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
               /// Image Picker / Preview
               Obx(
                 () =>
-                    images.isEmpty
+                    controller.images.isEmpty
                         ? GestureDetector(
-                          onTap: pickImage,
+                          onTap: controller.pickImage,
                           child: Container(
                             width: sizer.w(99),
                             height: sizer.w(99),
@@ -103,7 +88,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                           spacing: 10,
                           runSpacing: 10,
                           children: List.generate(
-                            images.length,
+                            controller.images.length,
                             (index) => Stack(
                               children: [
                                 ClipRRect(
@@ -111,7 +96,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                                     sizer.w(17),
                                   ),
                                   child: Image.file(
-                                    images[index],
+                                    controller.images[index],
                                     width: sizer.w(107),
                                     height: sizer.w(107),
                                     fit: BoxFit.cover,
@@ -121,7 +106,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                                   top: sizer.w(1),
                                   right: sizer.w(1),
                                   child: GestureDetector(
-                                    onTap: () => removeImage(index),
+                                    onTap: () => controller.removeImage(index),
                                     child: Container(
                                       decoration: BoxDecoration(
                                         color: AppColor.black.withAlpha(
@@ -142,7 +127,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                             ),
                           )..add(
                             GestureDetector(
-                              onTap: pickImage,
+                              onTap: controller.pickImage,
                               child: Container(
                                 width: sizer.w(107),
                                 height: sizer.w(107),
@@ -168,7 +153,7 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
                 onTap: () {
                   context.pushNamed(RouteConstants.sellerregistration4);
                 },
-              
+
                 text: L10n.tr.next,
                 backgroundColor: AppColor.primaryColor2,
                 textColor: AppColor.primaryColor1,
@@ -177,25 +162,6 @@ class SellerRegistration3VerifyScreen extends StatelessWidget {
           ),
         ),
       ),
-      // bottomNavigationBar: SafeArea(
-      //   child: Padding(
-      //     padding: EdgeInsets.symmetric(
-      //       horizontal: width * 0.05,
-      //       vertical: height * 0.02,
-      //     ),
-      //     child: ReusableButton(
-      //       borderRadius: 6,
-      //       onTap: () {
-      //         context.pushNamed(RouteConstants.sellerregistration4);
-      //       },
-      //       height: height * 0.06,
-      //       width: width,
-      //       text: "Next",
-      //       backgroundColor: AppColor.primaryColor2,
-      //       textColor: AppColor.primaryColor1,
-      //     ),
-      //   ),
-      // ),
     );
   }
 }

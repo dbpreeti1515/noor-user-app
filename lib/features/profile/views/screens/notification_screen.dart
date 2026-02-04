@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -71,30 +72,25 @@ class NotificationScreen extends StatelessWidget {
           Obx(
             () => _NotificationTile(
               title: L10n.tr.allNotification,
-              subtitle: '',
               value: controller.allNotification.value,
-              onChanged:
-                  controller.isNotificationPermissionGranted.value &&
-                          !controller.isUpdatingAllNotification.value
-                      ? controller.toggleAllNotification
-                      : null,
+              onChanged: (value) {
+                controller.toggleAllNotification(value);
+              },
               isLoading: controller.isUpdatingAllNotification.value,
               sizer: sizer,
             ),
           ),
 
-          SizedBox(height: sizer.h(16)),
+          SizedBox(height: sizer.h(20)),
 
           Obx(
             () => _NotificationTile(
               title: L10n.tr.chatNotifications,
               subtitle: L10n.tr.chatNotificationDescription,
               value: controller.chatNotification.value,
-              onChanged:
-                  controller.isNotificationPermissionGranted.value &&
-                          !controller.isUpdatingChatNotification.value
-                      ? controller.toggleChatNotification
-                      : null,
+              onChanged: (value) {
+                controller.toggleChatNotification(value);
+              },
               sizer: sizer,
             ),
           ),
@@ -106,15 +102,15 @@ class NotificationScreen extends StatelessWidget {
 
 class _NotificationTile extends StatelessWidget {
   final String title;
-  final String subtitle;
-  final void Function(bool)? onChanged;
+  final String? subtitle;
+  final void Function(bool) onChanged;
   final bool value;
   final bool? isLoading;
   final AppSizer sizer;
 
   const _NotificationTile({
     required this.title,
-    required this.subtitle,
+    this.subtitle,
     required this.onChanged,
     required this.sizer,
     required this.value,
@@ -124,7 +120,8 @@ class _NotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Expanded(
           child: Column(
@@ -132,26 +129,44 @@ class _NotificationTile extends StatelessWidget {
             children: [
               MyMontserratText(
                 text: title,
-                fontWeight: FontWeight.w700,
+                fontWeight: FontWeight.w500,
                 color: AppColor.black,
-                fontSize: sizer.w(14),
+                fontSize: sizer.w(18),
               ),
-              SizedBox(height: sizer.h(6)),
-              MyMontserratText(
-                text: subtitle,
-                color: AppColor.grey,
-                fontSize: sizer.w(12),
-                fontWeight: FontWeight.w400,
-              ),
+              subtitle != null
+                  ? SizedBox(height: sizer.h(6))
+                  : const SizedBox.shrink(),
+              subtitle != null
+                  ? MyMontserratText(
+                    text: subtitle!,
+                    color: AppColor.grey,
+                    fontSize: sizer.w(14),
+                    fontWeight: FontWeight.w400,
+                  )
+                  : const SizedBox.shrink(),
             ],
           ),
         ),
 
-        Switch(
+        FlutterSwitch(
+          padding: 1.5,
+          width: sizer.w(52),
+          height: sizer.w(30),
+          toggleSize: sizer.w(26),
           value: value,
-          onChanged: onChanged,
-          activeThumbColor: AppColor.primaryColor2,
+          borderRadius: sizer.w(21),
+          activeColor: AppColor.primaryColor2,
+          inactiveColor: AppColor.textfieldColor,
+          toggleColor: AppColor.white,
+          onToggle: onChanged,
+          showOnOff: false,
         ),
+        // Switch(
+        //   value: value,
+        //   onChanged: onChanged,
+        //   activeThumbColor: AppColor.primaryColor2,
+        //   padding: EdgeInsets.all(1.5),
+        // ),
       ],
     );
   }

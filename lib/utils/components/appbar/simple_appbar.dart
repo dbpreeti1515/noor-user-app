@@ -51,7 +51,9 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
                 child: leadingIcon,
               )
               : SizedBox.shrink(),
-          SizedBox(width: sizer.w(13)),
+          profileIcon != null
+              ? SizedBox(width: sizer.w(13))
+              : SizedBox.shrink(),
           profileIcon != null
               ? InkWell(onTap: profileTap, child: profileIcon)
               : SizedBox.shrink(),

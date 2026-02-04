@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/categories_items_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:shimmer/shimmer.dart';
 
 class CategoryListView extends StatelessWidget {
   CategoryListView({super.key});
@@ -16,24 +19,39 @@ class CategoryListView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+
     return SizedBox(
       height: sizer.h(144),
-      child: Obx(
-        () => ListView.separated(
+      child: Obx(() {
+        if (controller.isLoading.value) {
+          return buildCategoryShimmer(context);
+        }
+
+        if (controller.categories.isEmpty) {
+          return Center(
+            child: MyMontserratText(
+              text: L10n.tr.noCategoriesFound,
+              fontSize: sizer.w(16),
+              color: AppColor.black,
+              fontWeight: FontWeight.w500,
+            ),
+          );
+        }
+
+        return ListView.separated(
           scrollDirection: Axis.horizontal,
-          padding: EdgeInsets.symmetric(horizontal: sizer.w(7)),
           itemCount: controller.categories.length,
-          separatorBuilder: (_, __) => SizedBox(width: sizer.w(15)),
+          separatorBuilder: (_, __) => SizedBox(width: sizer.w(16)),
           itemBuilder: (context, index) {
             final item = controller.categories[index];
             return CategoryItem(
-              iconPath: item['icon']!,
-              label: item['label']!,
+              iconPath: item.icon ?? '',
+              label: item.name ?? '',
               onTap: () {},
             );
           },
-        ),
-      ),
+        );
+      }),
     );
   }
 }
@@ -57,37 +75,38 @@ class CategoryItem extends StatelessWidget {
       highlightColor: Colors.transparent,
       splashColor: Colors.transparent,
       onTap: onTap,
-      child: Container(
-        alignment: Alignment.center,
-        height: sizer.h(214),
-        width: sizer.w(69),
+      child: SizedBox(
+        width: sizer.w(70),
         child: Column(
+          mainAxisSize: MainAxisSize.min,
           children: [
             Container(
-              height: sizer.w(95),
-              width: sizer.w(95),
+              height: sizer.w(70),
+              width: sizer.w(70),
               padding: EdgeInsets.all(sizer.w(13)),
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColor.primaryColor2.withAlpha((.05 * 255).round()),
+                color: AppColor.primaryColor2.withValues(alpha: .05),
               ),
-              child: Padding(
-                padding: EdgeInsets.all(sizer.w(5)),
-                child: SvgPicture.asset(
-                  iconPath,
-                  colorFilter: ColorFilter.mode(
-                    AppColor.primaryColor2,
-                    BlendMode.srcIn,
-                  ),
-                  fit: BoxFit.scaleDown,
-                ),
+              child: Image.network(
+                iconPath,
+                fit: BoxFit.scaleDown,
+                height: sizer.h(40),
+                errorBuilder: (context, error, stackTrace) {
+                  return SvgPicture.asset(
+                    AppSvg.newAntifreez,
+                    fit: BoxFit.scaleDown,
+                    height: sizer.h(40),
+                  );
+                },
               ),
             ),
+            SizedBox(height: sizer.h(5)),
             MyMontserratText(
               text: label,
               fontSize: sizer.w(12),
               color: AppColor.black,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w400,
               textAlign: TextAlign.center,
               maxLines: 2,
             ),
@@ -96,4 +115,48 @@ class CategoryItem extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget buildCategoryShimmer(BuildContext context) {
+  final sizer = AppSizer(context);
+
+  return SizedBox(
+    height: sizer.h(144),
+    child: ListView.separated(
+      scrollDirection: Axis.horizontal,
+      itemCount: 6,
+      separatorBuilder: (_, __) => SizedBox(width: sizer.w(16)),
+      itemBuilder: (_, index) {
+        return Shimmer.fromColors(
+          baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+          highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+          child: SizedBox(
+            width: sizer.w(70),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Container(
+                  height: sizer.w(70),
+                  width: sizer.w(70),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColor.white,
+                  ),
+                ),
+                SizedBox(height: sizer.h(5)),
+                Container(
+                  height: sizer.w(15),
+                  width: sizer.w(70),
+                  decoration: BoxDecoration(
+                    color: AppColor.white,
+                    borderRadius: BorderRadius.circular(sizer.w(5)),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    ),
+  );
 }

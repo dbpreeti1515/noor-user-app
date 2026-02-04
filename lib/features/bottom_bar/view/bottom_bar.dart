@@ -30,73 +30,83 @@ class BottomBarScreen extends StatelessWidget {
     final AppSizer appSizer = AppSizer(context);
 
     return Obx(
-      () => Scaffold(
-        body: pages[controller.selectedIndex.value - 1],
-        bottomNavigationBar: BottomNavigationBar(
-          type: BottomNavigationBarType.fixed,
-          backgroundColor: Colors.white,
-          selectedItemColor: AppColor.greenText,
-          unselectedItemColor: Colors.grey,
-          currentIndex: controller.selectedIndex.value,
-          onTap: (index) {
-            if (index == 0) {
-              context.go(AppRoutes.homescreen);
-              controller.changeIndex(1);
-            } else {
-              controller.changeIndex(index);
-            }
-          },
-          items: [
-            BottomNavigationBarItem(
-              icon: Padding(
-                padding: EdgeInsets.only(
-                  top: appSizer.h(10),
-                  left: appSizer.w(10),
+      () => Theme(
+        data: Theme.of(context).copyWith(
+          splashColor: Colors.transparent,
+          highlightColor: Colors.transparent,
+          splashFactory: NoSplash.splashFactory,
+        ),
+        child: Scaffold(
+          body: pages[controller.selectedIndex.value - 1],
+          bottomNavigationBar: BottomNavigationBar(
+            type: BottomNavigationBarType.fixed,
+            backgroundColor: Colors.white,
+            selectedItemColor: AppColor.greenText,
+            unselectedItemColor: Colors.grey,
+            currentIndex: controller.selectedIndex.value,
+            onTap: (index) {
+              if (index == 0) {
+                context.go(AppRoutes.homescreen);
+                controller.changeIndex(1);
+              } else {
+                controller.changeIndex(index);
+              }
+            },
+            items: [
+              BottomNavigationBarItem(
+                icon: Padding(
+                  padding: EdgeInsets.only(
+                    top: appSizer.h(10),
+                    left: appSizer.w(10),
+                  ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SvgPicture.asset(
+                        AppSvg.bottomIcon,
+                        height: appSizer.w(18),
+                      ),
+                      SizedBox(height: appSizer.h(4)),
+                      SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(11)),
+                    ],
+                  ),
                 ),
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    SvgPicture.asset(AppSvg.bottomIcon, height: appSizer.w(18)),
-                    SizedBox(height: appSizer.h(4)),
-                    SvgPicture.asset(AppSvg.appLogo, height: appSizer.w(11)),
-                  ],
+                label: '',
+              ),
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  controller.selectedIndex.value == 1
+                      ? AppSvg.greenHome
+                      : AppSvg.blackHome,
                 ),
+                label: L10n.tr.home,
               ),
-              label: '',
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 1
-                    ? AppSvg.greenHome
-                    : AppSvg.blackHome,
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  controller.selectedIndex.value == 2
+                      ? AppSvg.greenDelivery
+                      : AppSvg.blackDelivery,
+                ),
+                label: L10n.tr.delivery,
               ),
-              label: L10n.tr.home,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 2
-                    ? AppSvg.greenDelivery
-                    : AppSvg.blackDelivery,
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  controller.selectedIndex.value == 3
+                      ? AppSvg.greenBidding
+                      : AppSvg.blackBidding,
+                ),
+                label: L10n.tr.bidding,
               ),
-              label: L10n.tr.delivery,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 3
-                    ? AppSvg.greenBidding
-                    : AppSvg.blackBidding,
+              BottomNavigationBarItem(
+                icon: SvgPicture.asset(
+                  controller.selectedIndex.value == 4
+                      ? AppSvg.greenChat
+                      : AppSvg.blackChat,
+                ),
+                label: L10n.tr.chatting,
               ),
-              label: L10n.tr.bidding,
-            ),
-            BottomNavigationBarItem(
-              icon: SvgPicture.asset(
-                controller.selectedIndex.value == 4
-                    ? AppSvg.greenChat
-                    : AppSvg.blackChat,
-              ),
-              label: L10n.tr.chatting,
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

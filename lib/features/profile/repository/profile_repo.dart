@@ -9,16 +9,14 @@ import '../../../utils/constants/enum.dart';
 class ProfileRepo {
   final NetworkApiServices _apiService = NetworkApiServices();
 
-  Future<MapSD> getCurrentUser() async {
-    try {
-      return await _apiService.sendHttpRequest(
-        endpoints: ApiConstants.endPoints.getCurrentUser,
-        method: HttpMethod.get,
-        includeHeaders: true,
-      );
-    } catch (e) {
-      rethrow;
-    }
+  Future<ApiResponse> getCurrentUser() async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.getCurrentUser,
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    log(response.toString());
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
   // ------------- Update Profile -------------
@@ -36,7 +34,6 @@ class ProfileRepo {
               : null,
       includeHeaders: true,
     );
-
     return ApiResponse.fromJson(response, (d) => d);
   }
 
@@ -55,7 +52,7 @@ class ProfileRepo {
   // ------------- Get Notification -------------
   Future<ApiResponse> getNotifications() async {
     final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.getNotificationSettings,
+      endpoints: ApiConstants.endPoints.notificationSetting,
       method: HttpMethod.get,
       includeHeaders: true,
     );
@@ -66,7 +63,7 @@ class ProfileRepo {
   // ------------- Update Notification -------------
   Future<ApiResponse> updateNotificationSettings(Map<String, bool> data) async {
     final response = await _apiService.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.getNotificationSettings,
+      endpoints: ApiConstants.endPoints.notificationSetting,
       method: HttpMethod.patch,
       body: data,
       includeHeaders: true,

@@ -1,7 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-
 import '../../utils/constants/app_sizer.dart';
 import '../../utils/constants/enum.dart';
 import 'app_debounce.dart';
@@ -87,7 +86,7 @@ class AppSnackBar {
                       fontWeight: FontWeight.w800,
                       color: getColor(type),
                     ),
-                  ),  
+                  ),
                   // Message (conditionally rendered)
                   if (message.isNotEmpty) ...[
                     SizedBox(height: sizer.h(2)), // Small gap
@@ -121,30 +120,31 @@ class AppSnackBar {
 
     final overlay = Overlay.of(context);
     overlayEntry = OverlayEntry(
-      builder: (context) => Positioned(
-        top:
-            MediaQuery.of(context).padding.top +
-            sizer.h(20), // Adjust this value to show at the top
-        left: sizer.w(20),
-        right: sizer.w(20),
-        child: Material(
-          color: Colors.transparent,
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(sizer.w(12)),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
-                  blurRadius: sizer.w(12),
-                  offset: Offset(0, 2),
+      builder:
+          (context) => Positioned(
+            top:
+                MediaQuery.of(context).padding.top +
+                sizer.h(20), // Adjust this value to show at the top
+            left: sizer.w(20),
+            right: sizer.w(20),
+            child: Material(
+              color: Colors.transparent,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(sizer.w(12)),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.2),
+                      blurRadius: sizer.w(12),
+                      offset: Offset(0, 2),
+                    ),
+                  ],
                 ),
-              ],
+                child: snackBarContent,
+              ),
             ),
-            child: snackBarContent,
           ),
-        ),
-      ),
     );
 
     // Insert the overlay entry

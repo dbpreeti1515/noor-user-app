@@ -11,6 +11,7 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/helper/helper_methods.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -77,7 +78,7 @@ class OtpVerificationScreen extends StatelessWidget {
                   SizedBox(height: sizer.h(9)),
                   MyMontserratText(
                     text:
-                        "${L10n.tr.otpVerificationDescription} ${phoneNumber ?? ''}",
+                        "${L10n.tr.otpVerificationDescription} ${maskPhoneNumber(phoneNumber.toString())}",
                     fontSize: sizer.w(15),
                     maxLines: 5,
                     fontWeight: FontWeight.w500,

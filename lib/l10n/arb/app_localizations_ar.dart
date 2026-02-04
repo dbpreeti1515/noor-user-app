@@ -980,4 +980,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addMoney => 'مالیات اضافہ کریں';
+
+  @override
+  String get seeAll => 'سب دیکھیں';
 }

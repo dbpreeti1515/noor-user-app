@@ -1961,6 +1961,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add Money'**
   String get addMoney;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See All'**
+  String get seeAll;
 }
 
 class _AppLocalizationsDelegate

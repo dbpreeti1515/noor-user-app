@@ -134,18 +134,7 @@ class LoginScreen extends StatelessWidget {
                 ReusableButton(
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
-                      bool isLogin = await controller.login(context);
-                      if (isLogin) {
-                        context.pushReplacementNamed(RouteConstants.homescreen);
-                        // context.pushNamed(
-                        //   RouteConstants.otpVerification,
-                        //   extra: {
-                        //     'number':
-                        //         "+${controller.phoneController.value.countryCode}${controller.phoneController.value.nsn}",
-                        //   },
-                        // );
-                        controller.clearControllers();
-                      }
+                      await controller.login(context);
                     }
                   },
                   text: L10n.tr.login,

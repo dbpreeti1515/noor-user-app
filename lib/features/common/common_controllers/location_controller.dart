@@ -9,6 +9,12 @@ class LocationController extends GetxController {
   var latitude = 0.0.obs;
   var longitude = 0.0.obs;
 
+  @override
+  void onInit() {
+    fetchLocation();
+    super.onInit();
+  }
+
   Future<void> fetchLocation() async {
     try {
       isLoading.value = true;

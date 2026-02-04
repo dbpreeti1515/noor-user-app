@@ -18,8 +18,8 @@ class OtpVerificationController extends GetxController {
   var canResendCode = false.obs;
   var hasError = false.obs;
   Timer? _timer;
-  final RxInt countdown = 50.obs;
-  static const int _initialCountdown = 50;
+  final RxInt countdown = 30.obs;
+  static const int _initialCountdown = 30;
   TextEditingController otpController = TextEditingController();
 
   //----------------------------------helper function------------------------------------

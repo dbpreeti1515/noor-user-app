@@ -14,8 +14,8 @@ class ForgetOtpController extends GetxController {
   TextEditingController otpController = TextEditingController();
 
   Timer? _timer;
-  final RxInt countdown = 50.obs;
-  static const int _initialCountdown = 50;
+  final RxInt countdown = 30.obs;
+  static const int _initialCountdown = 30;
 
   @override
   void onInit() {

@@ -1001,4 +1001,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noCategoriesFound => 'کیفیٹ نہیں پہuncha';
+  String get seeAll => 'سب دیکھیں';
 }

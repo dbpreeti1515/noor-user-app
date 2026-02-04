@@ -3,10 +3,14 @@ import 'package:get/state_manager.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/models/login_model.dart';
+import 'package:seer_app/utils/extensions/extensions.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 
 class LoginController extends GetxController {
   final AuthRepository _authRepository = AuthRepository();
@@ -36,6 +40,8 @@ class LoginController extends GetxController {
       final Map<String, String> data = {
         ApiParams.key.phoneNumber: phoneController.value.international,
         ApiParams.key.password: passwordController.text.trim(),
+        ApiParams.key.role: UserType.customer.name,
+        "deviceToken": "",
       };
       debugPrint("data is -----------------login----------------$data");
       bool loginSuccess = false;
@@ -44,19 +50,28 @@ class LoginController extends GetxController {
         context: context,
         onSuccess: (message, response) async {
           LoginDataModel authModel = LoginDataModel.fromJson(response.data);
-          _userPreferences.saveTokens(response.token!);
           _userPreferences.setDriverId(authModel.sId ?? '');
           _userPreferences.setDriverName(authModel.fullName ?? '');
-          print("data is -----------------login11----------------$authModel");
-          print(
-            "token is -----------------login-222---------------${authModel.sId}",
-          );
-          print(
-            "token is -----------------login--333--------------${response.token}",
-          );
           print(
             "token is -----------------login---444---------${authModel.fullName}",
           );
+          if (response.token != null) {
+            _userPreferences.saveTokens(response.token!);
+          }
+
+          if (authModel.isVerified == true) {
+            print("home screen");
+            context.pushReplacementNamed(RouteConstants.homescreen);
+          } else if (authModel.isVerified == false) {
+            print("otp screen");
+            context.pushNamed(
+              RouteConstants.otpVerification,
+              extra: {'number': phoneController.value.international},
+            );
+          } else {
+            print("account not verified");
+          }
+          clearControllers();
         },
       );
       return loginSuccess;

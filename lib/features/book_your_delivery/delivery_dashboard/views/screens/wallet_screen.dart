@@ -82,7 +82,7 @@ class WalletScreen extends StatelessWidget {
                       context.pushNamed(RouteConstants.seeAllTransactions);
                     },
                     child: MyMontserratText(
-                      text: 'See All',
+                      text: L10n.tr.seeAll,
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w500,
                       color: AppColor.greenText,

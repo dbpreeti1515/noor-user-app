@@ -315,5 +315,6 @@
   "active": "Active",
   "completed": "Completed",
   "yourLocation": "Your Location",
-  "noCategoriesFound": "No Categories Found"
+  "noCategoriesFound": "No Categories Found",
+  "seeAll": "See All"
 }

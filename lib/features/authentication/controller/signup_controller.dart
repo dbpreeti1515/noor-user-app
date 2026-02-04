@@ -7,6 +7,7 @@ import 'package:seer_app/features/authentication/models/user_model.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 
 class SignupController extends GetxController {
   //--------------------------------------repo--------------------------------------
@@ -46,7 +47,7 @@ class SignupController extends GetxController {
         ApiParams.key.email: emailController.text.trim(),
         ApiParams.key.phoneNumber: phoneController.value.international.trim(),
         ApiParams.key.password: passwordController.text.trim(),
-        ApiParams.key.role: "customer",
+        ApiParams.key.role: UserType.customer.name,
         ApiParams.key.termsAndConditions: isChecked.value,
       };
       debugPrint(
@@ -81,6 +82,7 @@ class SignupController extends GetxController {
   //------------------------------------dispose--------------------------------
 
   clearControllers() {
+    fullNameController.clear();
     emailController.clear();
     passwordController.clear();
     phoneController.value = const PhoneNumber(isoCode: IsoCode.IN, nsn: '');

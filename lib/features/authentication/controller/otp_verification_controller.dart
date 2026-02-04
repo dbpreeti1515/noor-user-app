@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/features/authentication/models/user_model.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
@@ -17,8 +18,8 @@ class OtpVerificationController extends GetxController {
   var canResendCode = false.obs;
   var hasError = false.obs;
   Timer? _timer;
-  final RxInt countdown = 50.obs;
-  static const int _initialCountdown = 50;
+  final RxInt countdown = 30.obs;
+  static const int _initialCountdown = 30;
   TextEditingController otpController = TextEditingController();
 
   //----------------------------------helper function------------------------------------
@@ -88,14 +89,14 @@ class OtpVerificationController extends GetxController {
         response: await _authRepository.verifyOtp(data),
         context: context,
         onSuccess: (message, response) {
-          // if (response.data != null) {
-          //   UserModel user = UserModel.fromJson(response.data);
-          //   _userPreferences.setDriverId(user.sId ?? '');
-          //   _userPreferences.setDriverName(user.fullName ?? '');
-          // }
-          // if (response.token != null) {
-          //   _userPreferences.saveTokens(response.token!);
-          // }
+          if (response.data != null) {
+            UserModel user = UserModel.fromJson(response.data);
+            _userPreferences.setDriverId(user.sId ?? '');
+            _userPreferences.setDriverName(user.fullName ?? '');
+          }
+          if (response.token != null) {
+            _userPreferences.saveTokens(response.token!);
+          }
         },
       );
       return isSuccess;

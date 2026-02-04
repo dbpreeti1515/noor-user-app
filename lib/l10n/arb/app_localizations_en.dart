@@ -1003,4 +1003,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noCategoriesFound => 'No Categories Found';
+  String get seeAll => 'See All';
 }

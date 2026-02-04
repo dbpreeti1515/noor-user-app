@@ -194,12 +194,17 @@ class SignupScreen extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                     SizedBox(width: sizer.w(4)),
-                    MyMontserratText(
-                      text: L10n.tr.termsAndConditions,
-                      color: AppColor.textColor,
-                      fontSize: sizer.w(15),
-                      fontWeight: FontWeight.w500,
-                      textDecoration: TextDecoration.underline,
+                    GestureDetector(
+                      onTap: () {
+                        context.pushNamed(RouteConstants.termsAndCondition);
+                      },
+                      child: MyMontserratText(
+                        text: L10n.tr.termsAndConditions,
+                        color: AppColor.textColor,
+                        fontSize: sizer.w(15),
+                        fontWeight: FontWeight.w500,
+                        textDecoration: TextDecoration.underline,
+                      ),
                     ),
                   ],
                 ),

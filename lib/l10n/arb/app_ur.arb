@@ -308,5 +308,12 @@
   "withdraw": "استرکر",
   "myAvailableBalance": "می موجود بیلنس",
   "transaction": "معاملات",
-  "addMoney": "مالیات اضافہ کریں"
+  "addMoney": "مالیات اضافہ کریں",
+  "chat": "چیٹ",
+  "order": "آرڈر",
+  "completedOrders": "مکمل شدہ آرڈرز",
+  "active": "ایکٹیو",
+  "completed": "مکمل",
+  "yourLocation": "آپ کا لوکیشن",
+  "noCategoriesFound": "کیفیٹ نہیں پہuncha"
 }

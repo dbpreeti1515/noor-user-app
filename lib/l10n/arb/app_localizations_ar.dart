@@ -980,4 +980,25 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get addMoney => 'مالیات اضافہ کریں';
+
+  @override
+  String get chat => 'چیٹ';
+
+  @override
+  String get order => 'آرڈر';
+
+  @override
+  String get completedOrders => 'مکمل شدہ آرڈرز';
+
+  @override
+  String get active => 'ایکٹیو';
+
+  @override
+  String get completed => 'مکمل';
+
+  @override
+  String get yourLocation => 'آپ کا لوکیشن';
+
+  @override
+  String get noCategoriesFound => 'کیفیٹ نہیں پہuncha';
 }

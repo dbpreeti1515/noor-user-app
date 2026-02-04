@@ -1,16 +1,12 @@
-import 'package:flutter/material.dart';
+import 'dart:developer';
+import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/features/profile/models/notification_model.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
-
-// class NotificationScreenController extends GetxController {
-//   var allNotification = false.obs;
-//   var chatNotification = false.obs;
-// }
 
 class NotificationScreenController extends GetxController
     with WidgetsBindingObserver {
@@ -63,7 +59,7 @@ class NotificationScreenController extends GetxController
 
   Future<void> toggleChatNotification(bool value) async {
     if (!isNotificationPermissionGranted.value) return;
-    if (isUpdatingChatNotification.value) return; // 🔒 lock
+    if (isUpdatingChatNotification.value) return;
 
     isUpdatingChatNotification.value = true;
 
@@ -97,7 +93,6 @@ class NotificationScreenController extends GetxController
   Future<void> syncPermissionWithBackend() async {
     await checkNotificationPermission();
 
-    /// ❌ Permission revoked → force backend false
     if (!isNotificationPermissionGranted.value) {
       if (allNotification.value || chatNotification.value) {
         allNotification.value = false;
@@ -107,8 +102,6 @@ class NotificationScreenController extends GetxController
       return;
     }
 
-    /// ✅ Permission granted
-    /// 🔥 Auto-enable ONLY if user NEVER managed settings
     final hasUserManaged = await hasUserManagedNotifications();
     if (!hasUserManaged && !allNotification.value && !chatNotification.value) {
       allNotification.value = true;
@@ -117,23 +110,22 @@ class NotificationScreenController extends GetxController
     }
   }
 
-  // ---------------- API ----------------
-
-  // Future<void> getNotificationSettings() async {
-  //   try {
-  //     ApiResponseHandler.handleResponse(
-  //       response: await profileRepo.getNotificationSettings(),
-  //       context: L10n.navigatorKey.currentContext!,
-  //       onSuccess: (message, response) {
-  //         log(response.data.toString());
-  //         allNotification.value = response.data['allNotification'] ?? false;
-  //         chatNotification.value = response.data['chatNotification'] ?? false;
-  //       },
-  //     );
-  //   } catch (e) {
-  //     log('Error getting notification settings: $e');
-  //   }
-  // }
+  Future<void> getNotificationSettings() async {
+    try {
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: await profileRepo.getNotifications(),
+        onSuccess: (message, response) {
+          final model = NotificationModel.fromJson(response.data);
+          allNotification.value = model.allNotifications ?? false;
+          chatNotification.value = model.chatNotifications ?? false;
+        },
+      );
+    } catch (e, stackTrace) {
+      log('Error getting notification settings: $e', stackTrace: stackTrace);
+    }
+  }
 
   Future<bool> updateNotificationSettings() async {
     try {
@@ -143,9 +135,12 @@ class NotificationScreenController extends GetxController
       };
       bool loginSuccess = false;
       loginSuccess = ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
         response: await profileRepo.updateNotificationSettings(data),
-        context: L10n.navigatorKey.currentContext!,
-        onSuccess: (message, response) async {},
+        onSuccess: (message, response) async {
+          getNotificationSettings();
+        },
       );
       return loginSuccess;
     } catch (e) {
@@ -159,9 +154,9 @@ class NotificationScreenController extends GetxController
   void onInit() {
     super.onInit();
     WidgetsBinding.instance.addObserver(this);
-    // getNotificationSettings().then((_) {
-    //   syncPermissionWithBackend();
-    // });
+    getNotificationSettings().then((_) {
+      syncPermissionWithBackend();
+    });
   }
 
   @override

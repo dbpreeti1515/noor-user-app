@@ -102,4 +102,6 @@ class AppSvg {
 
   static const String absherVerification = 'assets/svgs/absher.svg';
   static const String verifyIcon = 'assets/svgs/verify_icon.svg';
+  static const String businessInformation =
+      'assets/svgs/business_information.svg';
 }

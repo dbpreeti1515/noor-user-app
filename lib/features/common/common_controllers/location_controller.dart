@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/services/location_service.dart';
+import 'package:seer_app/data/snackbar/app_snackbar.dart';
 
 class LocationController extends GetxController {
   var isLoading = false.obs;
@@ -11,11 +12,11 @@ class LocationController extends GetxController {
 
   @override
   void onInit() {
-    fetchLocation();
+    fetchLocation(openSettins: false);
     super.onInit();
   }
 
-  Future<void> fetchLocation() async {
+  Future<void> fetchLocation({bool openSettins = true}) async {
     try {
       isLoading.value = true;
 
@@ -27,6 +28,15 @@ class LocationController extends GetxController {
         position.latitude,
         position.longitude,
       );
+    } on LocationPermissionDeniedException catch (e) {
+      log(e.toString());
+      address.value = L10n.tr.locationNotFound;
+
+      // Show toast message for permission denied
+      AppSnackBar.showToast(message: e.message);
+
+      // Open app settings so user can enable permission manually
+      openSettins ? await LocationService.openAppSettings() : null;
     } catch (e) {
       log(e.toString());
       address.value = L10n.tr.locationNotFound;

@@ -22,7 +22,7 @@ class TransparentAppBar extends StatelessWidget {
   final bool profileIcon;
   final Color? iconColor;
   final Color? profileColor;
-  final String title;
+  final String? title;
   final void Function()? notificationTap;
   final void Function()? profileTap;
   final void Function()? walletTap;
@@ -42,7 +42,7 @@ class TransparentAppBar extends StatelessWidget {
     this.iconColor,
     this.profileIcon = true,
     this.showLocationIcon = true,
-    this.title = 'Your Location',
+    this.title,
     this.textColor,
     this.onTap,
     this.walletIcon = false,
@@ -130,7 +130,7 @@ class TransparentAppBar extends StatelessWidget {
                           child: Row(
                             children: [
                               MyMontserratText(
-                                text: title,
+                                text: title ?? L10n.tr.yourLocation,
                                 color: textColor ?? AppColor.textColor,
                                 fontSize: sizer.w(14),
                               ),
@@ -163,16 +163,15 @@ class TransparentAppBar extends StatelessWidget {
                             );
                           }
 
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              MyMontserratText(
-                                text: controller.address.value,
-                                color: textColor ?? AppColor.textColor,
-                                fontSize: sizer.w(12),
-                                fontWeight: FontWeight.w500,
-                              ),
-                            ],
+                          return SizedBox(
+                            width: sizer.w(250),
+                            child: MyMontserratText(
+                              text: controller.address.value,
+                              color: textColor ?? AppColor.textColor,
+                              fontSize: sizer.w(12),
+                              fontWeight: FontWeight.w500,
+                              maxLines: 1,
+                            ),
                           );
                         }),
                       ],
@@ -229,13 +228,13 @@ class TransparentAppBar extends StatelessWidget {
                         ),
                       ),
 
-                    SizedBox(width: sizer.w(4)),
+                    SizedBox(width: sizer.w(11)),
                     profileIcon
                         ? InkWell(
                           onTap: profileTap,
                           child: Container(
-                            height: sizer.w(52),
-                            width: sizer.w(52),
+                            height: sizer.w(44),
+                            width: sizer.w(44),
                             decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(sizer.w(43)),
                               color: AppColor.dividerColor.withAlpha(

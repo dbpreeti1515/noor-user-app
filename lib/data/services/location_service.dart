@@ -2,7 +2,31 @@ import 'package:geolocator/geolocator.dart';
 import 'package:geocoding/geocoding.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 
+/// Custom exception for location permission denied forever
+class LocationPermissionDeniedException implements Exception {
+  final String message;
+  final bool isPermanentlyDenied;
+
+  LocationPermissionDeniedException({
+    required this.message,
+    this.isPermanentlyDenied = false,
+  });
+
+  @override
+  String toString() => message;
+}
+
 class LocationService {
+  /// Opens the app settings for the user to manually enable location permission
+  static Future<bool> openAppSettings() async {
+    return await Geolocator.openAppSettings();
+  }
+
+  /// Opens the location settings on the device
+  static Future<bool> openLocationSettings() async {
+    return await Geolocator.openLocationSettings();
+  }
+
   static Future<Position> getCurrentPosition() async {
     bool serviceEnabled;
     LocationPermission permission;
@@ -18,12 +42,18 @@ class LocationService {
     if (permission == LocationPermission.denied) {
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
-        throw L10n.tr.locationPermissionDenied;
+        throw LocationPermissionDeniedException(
+          message: L10n.tr.locationPermissionDenied,
+          isPermanentlyDenied: false,
+        );
       }
     }
 
     if (permission == LocationPermission.deniedForever) {
-      throw L10n.tr.locationPermissionPermanentlyDenied;
+      throw LocationPermissionDeniedException(
+        message: L10n.tr.locationPermissionPermanentlyDenied,
+        isPermanentlyDenied: true,
+      );
     }
 
     return await Geolocator.getCurrentPosition(

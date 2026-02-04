@@ -1,19 +1,47 @@
-import 'package:get/state_manager.dart';
-import 'package:seer_app/utils/constants/app_svg.dart';
+import 'dart:developer';
+
+import 'package:get/get.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/categories_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
 
 class CategoriesItemsController extends GetxController {
-  final categories =
-      [
-        {"label": "Oil Rage", "icon": AppSvg.oilRange},
-        {"label": "Engine & Transmit", "icon": AppSvg.engine},
-        {"label": "New Solvent Aqueous", "icon": AppSvg.aqueous},
-        {"label": "New Solvent Organic", "icon": AppSvg.organic},
-        {"label": "Recycle Fuel Oil", "icon": AppSvg.oil},
-        {"label": "New Oil", "icon": AppSvg.newOil},
-        {"label": "New Antifreez", "icon": AppSvg.newAntifreez},
-        {"label": "DRUNS", "icon": AppSvg.druns},
-        {"label": "Spill Kits", "icon": AppSvg.spillKits},
-        {"label": "Totes", "icon": AppSvg.totes},
-        {"label": "Base Oil", "icon": AppSvg.baseOil},
-      ].obs;
+  // ***************************** Categories List *****************************
+  final RxList<CategoriesModel> categories = <CategoriesModel>[].obs;
+  final RxBool isLoading = false.obs;
+
+  // ***************************** Repositories *****************************
+  final MarketPlaceDashboardRepo repo = MarketPlaceDashboardRepo();
+
+  Future<void> getCategories() async {
+    try {
+      isLoading.value = true;
+      final ApiResponse response = await repo.getCategories();
+
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: response,
+        onSuccess: (message, response) {
+          final data = response.data;
+          if (data is List) {
+            categories.assignAll(
+              data.map((e) => CategoriesModel.fromJson(e)).toList(),
+            );
+          }
+        },
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    getCategories();
+  }
 }

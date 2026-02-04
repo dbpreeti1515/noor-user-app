@@ -33,7 +33,7 @@ class LanguageController extends GetxController {
         appLocale.value = Locale(savedLang);
 
         // ✅ SAFE now
-        Get.updateLocale(appLocale.value);
+        // Get.updateLocale(appLocale.value);
       }
     });
   }
@@ -48,7 +48,6 @@ class LanguageController extends GetxController {
 
     storage.write('language', selectedLangCode);
 
-    // ✅ User-triggered → always safe
-    Get.updateLocale(newLocale);
+    // Get.updateLocale(newLocale);
   }
 }

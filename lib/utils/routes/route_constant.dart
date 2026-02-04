@@ -57,6 +57,8 @@ class RouteConstants {
   static const String walletScreen = 'wallet_screen';
   static const String addMoney = 'add_money_screen';
   static const String seeAllTransactions = 'see_all_transactions_screen';
+  static const String editBusinessInformation =
+      'edit_business_information_screen';
 }
 
 class AppRoutes {
@@ -116,4 +118,5 @@ class AppRoutes {
   static const String walletScreen = '/wallet_screen';
   static const String addMoney = '/add_money';
   static const String seeAllTransactions = '/see_all_transactions';
+  static const String editBusinessInformation = '/edit_business_information';
 }

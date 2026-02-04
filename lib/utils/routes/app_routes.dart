@@ -29,6 +29,7 @@ import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/review_booking.dart';
 import 'package:seer_app/features/profile/views/screens/change_language_screen.dart';
 import 'package:seer_app/features/profile/views/screens/change_password_screen.dart';
+import 'package:seer_app/features/profile/views/screens/edit_business_information.dart';
 import 'package:seer_app/features/profile/views/screens/feedback_screen.dart';
 import 'package:seer_app/features/profile/views/screens/help_support_screen.dart';
 import 'package:seer_app/features/profile/views/screens/my_profile_screen.dart';
@@ -223,9 +224,14 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.profile,
         path: AppRoutes.profile,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, ProfileScreen()),
+        pageBuilder: (context, state) {
+          final origin = state.extra as String? ?? "";
+          return _buildTransitionPage(
+            context,
+            state,
+            ProfileScreen(origin: origin),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.myProfile,
@@ -428,6 +434,16 @@ class AppRouter {
               context,
               state,
               TransactionHistoryScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.editBusinessInformation,
+        path: AppRoutes.editBusinessInformation,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              EditBusinessInformationScreen(),
             ),
       ),
     ],

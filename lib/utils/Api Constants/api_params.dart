@@ -21,8 +21,8 @@ class _Key {
   final String profilePicture = "profilePicture";
   final String currentPassword = "currentPassword";
   final String newPassword = "newPassword";
-  final String allNotification = "allNotification";
-  final String chatNotification = "chatNotification";
+  final String allNotification = "allNotifications";
+  final String chatNotification = "chatNotifications";
   final String message = "message";
 }
 

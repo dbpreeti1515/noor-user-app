@@ -11,11 +11,11 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
-import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/features/profile/controller/logout_controller.dart';
 
 class ProfileScreen extends StatelessWidget {
-  const ProfileScreen({super.key});
+  final String? origin;
+  const ProfileScreen({super.key, this.origin});
 
   @override
   Widget build(BuildContext context) {
@@ -76,15 +76,10 @@ class ProfileScreen extends StatelessWidget {
                         user?.profilePicture ?? '',
                         fit: BoxFit.cover,
                         errorBuilder: (context, error, stackTrace) {
-                          return Padding(
-                            padding: EdgeInsets.all(sizer.w(8)),
-                            child: SvgPicture.asset(
-                              AppSvg.profileLogo,
-                              colorFilter: ColorFilter.mode(
-                                AppColor.borderColor,
-                                BlendMode.srcIn,
-                              ),
-                            ),
+                          return SvgPicture.asset(
+                            AppSvg.profileLogo,
+                            fit: BoxFit.scaleDown,
+                            height: sizer.h(40),
                           );
                         },
                       ),
@@ -148,23 +143,11 @@ class ProfileScreen extends StatelessWidget {
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: sizer.w(15),
-                vertical: sizer.h(20),
+                vertical: sizer.h(10),
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: sizer.h(3)),
-
-                  ProfileMenuCard(
-                    sizer: sizer,
-                    items: [
-                      ProfileMenuItem(
-                        title: L10n.tr.saveAddresses,
-                        icon: AppSvg.locationIcon,
-                        onTap: () {},
-                      ),
-                    ],
-                  ),
                   buildSectionDivider(L10n.tr.supportLegal, sizer),
                   ProfileMenuCard(
                     sizer: sizer,
@@ -190,10 +173,20 @@ class ProfileScreen extends StatelessWidget {
                           context.pushNamed(RouteConstants.privacyPolicy);
                         },
                       ),
+                      if (origin == "seller")
+                        ProfileMenuItem(
+                          title: L10n.tr.businessInformation,
+                          icon: AppSvg.businessInformation,
+                          onTap: () {
+                            context.pushNamed(
+                              RouteConstants.editBusinessInformation,
+                            );
+                          },
+                        ),
                     ],
                   ),
 
-                  buildSectionDivider(L10n.tr.helpFeedback, sizer),
+                  buildSectionDivider(L10n.tr.helpSupport, sizer),
 
                   ProfileMenuCard(
                     sizer: sizer,
@@ -203,13 +196,6 @@ class ProfileScreen extends StatelessWidget {
                         icon: AppSvg.helpSupportIcon,
                         onTap: () {
                           context.pushNamed(RouteConstants.helpSupport);
-                        },
-                      ),
-                      ProfileMenuItem(
-                        title: L10n.tr.feedback,
-                        icon: AppSvg.feedbackIcon,
-                        onTap: () {
-                          context.pushNamed(RouteConstants.feedback);
                         },
                       ),
                     ],

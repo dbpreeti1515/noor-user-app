@@ -308,5 +308,12 @@
   "withdraw": "Withdraw",
   "myAvailableBalance": "My Available Balance",
   "transaction": "Transaction",
-  "addMoney": "Add Money"
+  "addMoney": "Add Money",
+  "chat": "Chat",
+  "order": "Order",
+  "completedOrders": "Completed Orders",
+  "active": "Active",
+  "completed": "Completed",
+  "yourLocation": "Your Location",
+  "noCategoriesFound": "No Categories Found"
 }

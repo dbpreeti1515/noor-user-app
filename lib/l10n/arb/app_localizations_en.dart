@@ -982,4 +982,25 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addMoney => 'Add Money';
+
+  @override
+  String get chat => 'Chat';
+
+  @override
+  String get order => 'Order';
+
+  @override
+  String get completedOrders => 'Completed Orders';
+
+  @override
+  String get active => 'Active';
+
+  @override
+  String get completed => 'Completed';
+
+  @override
+  String get yourLocation => 'Your Location';
+
+  @override
+  String get noCategoriesFound => 'No Categories Found';
 }

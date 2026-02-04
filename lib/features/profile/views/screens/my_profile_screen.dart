@@ -62,12 +62,21 @@ class MyProfileScreen extends StatelessWidget {
                                     controller.profileImagePath.value,
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
-                                      return Icon(Icons.error);
+                                      return SvgPicture.asset(
+                                        AppSvg.noProfile,
+                                        fit: BoxFit.scaleDown,
+                                      );
                                     },
                                   )
                                   : Image.file(
                                     File(controller.profileImagePath.value),
                                     fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return SvgPicture.asset(
+                                        AppSvg.noProfile,
+                                        fit: BoxFit.scaleDown,
+                                      );
+                                    },
                                   ))
                               : SvgPicture.asset(
                                 AppSvg.noProfile,

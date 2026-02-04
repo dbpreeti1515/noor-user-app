@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +14,7 @@ class ChatListScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return Scaffold(
-      appBar: SimpleAppbar(title: 'Chat'),
+      appBar: SimpleAppbar(title: L10n.tr.chat),
 
       body: Padding(
         padding: EdgeInsets.all(sizer.w(4)),

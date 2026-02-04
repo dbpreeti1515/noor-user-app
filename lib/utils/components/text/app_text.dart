@@ -46,6 +46,7 @@ class MyMontserratText extends StatelessWidget {
       textAlign: textAlign ?? TextAlign.start,
       maxLines: maxLines ?? 2,
       overflow: overflow ?? TextOverflow.ellipsis,
+      softWrap: true,
     );
   }
 }

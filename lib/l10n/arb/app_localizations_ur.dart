@@ -8,6 +8,22 @@ import 'app_localizations.dart';
 class AppLocalizationsUr extends AppLocalizations {
   AppLocalizationsUr([String locale = 'ur']) : super(locale);
 
+  @override     
+  String get transaction => 'معاملات';
+  
+  @override
+  String get addMoney => 'مالیات اضافہ کریں';
+  
+
+  @override
+  String get myAvailableBalance => 'می موجود بیلنس';
+
+  @override
+  String get wallet => 'والٹ';
+
+  @override
+  String get withdraw => 'استرکر';
+
   @override
   String get welcome => 'خوش آمدید';
 
@@ -952,4 +968,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get loading => 'لوڈنگ';
+
+  @override
+  String get areYouSureLogout => 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟';
 }

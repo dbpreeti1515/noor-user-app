@@ -9,6 +9,21 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get transaction => 'Transaction';
+
+  @override
+  String get addMoney => 'Add Money';
+
+  @override
+  String get myAvailableBalance => 'My Available Balance';
+
+  @override
+  String get withdraw => 'Withdraw';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
   String get welcome => 'Welcome';
 
   @override
@@ -964,4 +979,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loading => 'Loading';
+
+  @override
+  String get areYouSureLogout => 'Are you sure you want to logout?';
 }

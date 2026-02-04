@@ -302,5 +302,13 @@
   "locationServicesAreDisabled": "لوکیشن سروسز غیر فعال ہیں",
   "locationPermissionDenied": "لوکیشن کی اجازت مسترد کر دی گئی",
   "locationPermissionPermanentlyDenied": "لوکیشن کی اجازت مستقل طور پر مسترد کر دی گئی",
-  "loading": "لوڈنگ"
+  "loading": "لوڈنگ",
+  "areYouSureLogout": "کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟",
+  "wallet": "والٹ",
+  "withdraw": "استرکر",
+  "myAvailableBalance": "می موجود بیلنس",
+  "transaction": "معاملات",
+  "addMoney": "مالیات اضافہ کریں",
+   
+
 }

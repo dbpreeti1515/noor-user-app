@@ -304,5 +304,11 @@
   "locationServicesAreDisabled": "خدمات الموقع معطلة",
   "locationPermissionDenied": "تم رفض إذن الموقع",
   "locationPermissionPermanentlyDenied": "تم رفض إذن الموقع بشكل دائم",
-  "loading": "تحميل"
+  "loading": "تحميل",
+  "areYouSureLogout": "کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟",
+  "wallet": "والٹ",
+  "withdraw": "استرکر",
+  "myAvailableBalance": "می موجود بیلنس",
+  "transaction": "معاملات",
+  "addMoney": "مالیات اضافہ کریں",
 }

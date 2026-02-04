@@ -9,6 +9,21 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
+  String get transaction => 'معاملات';
+
+  @override
+  String get addMoney => 'مالیات اضافہ کریں';
+
+  @override
+  String get myAvailableBalance => 'می موجود بیلنس';
+
+  @override
+  String get withdraw => 'استرکر';
+
+  @override
+  String get wallet => 'والٹ';
+
+  @override
   String get welcome => 'مرحباً';
 
   @override
@@ -962,4 +977,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get loading => 'تحميل';
+
+  @override
+  String get areYouSureLogout => 'کیا آپ واقعی لاگ آؤٹ کرنا چاہتے ہیں؟';
 }

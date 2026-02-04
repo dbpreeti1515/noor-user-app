@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/wallet_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
@@ -20,7 +21,7 @@ class WalletScreen extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: SimpleAppbar(
-        title: 'Wallet',
+        title: L10n.tr.wallet,
         leadingIcon: Icon(
           Icons.arrow_back,
           color: AppColor.black,
@@ -44,7 +45,7 @@ class WalletScreen extends StatelessWidget {
                   Expanded(
                     child: ReusableButton2(
                       onTap: () {},
-                      text: 'Withdraw',
+                      text: L10n.tr.withdraw,
                       textColor: AppColor.greenText,
                       buttonColor: Color(0xFFE8F5E9),
                       borderRadius: 10,
@@ -57,7 +58,7 @@ class WalletScreen extends StatelessWidget {
                       onTap: () {
                         context.pushNamed(RouteConstants.addMoney);
                       },
-                      text: 'Add money',
+                      text: L10n.tr.addMoney,
                       textColor: AppColor.white,
                       buttonColor: AppColor.greenText,
                       borderRadius: 10,
@@ -71,7 +72,7 @@ class WalletScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   MyMontserratText(
-                    text: 'Transaction',
+                    text: L10n.tr.transaction,
                     fontSize: sizer.w(16),
                     fontWeight: FontWeight.w600,
                     color: AppColor.black,
@@ -130,7 +131,7 @@ class WalletScreen extends StatelessWidget {
           ),
           SizedBox(height: sizer.h(4)),
           MyMontserratText(
-            text: 'My Available Blance',
+            text: L10n.tr.myAvailableBalance,
             fontSize: sizer.w(14),
             color: AppColor.greenText,
             fontWeight: FontWeight.w600,

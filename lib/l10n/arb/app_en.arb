@@ -306,7 +306,7 @@
   "areYouSureLogout": "Are you sure you want to logout?",
   "wallet": "Wallet",
   "withdraw": "Withdraw",
-  'myAvailableBalance': 'My Available Balance',
+  "myAvailableBalance": "My Available Balance",
   "transaction": "Transaction",
-  "addMoney": "Add Money",
+  "addMoney": "Add Money"
 }

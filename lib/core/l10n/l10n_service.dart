@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../l10n/arb/app_localizations.dart';
-import '../../utils/routes/app_routes.dart';
+import 'package:seer_app/l10n/arb/app_localizations.dart';
+import 'package:seer_app/utils/routes/app_routes.dart';
 
 class L10n {
   static final GlobalKey<NavigatorState> navigatorKey =

@@ -100,12 +100,6 @@ abstract class AppLocalizations {
     Locale('ur'),
   ];
 
-  String get wallet;
-  String get withdraw;
-  String get myAvailableBalance;
-  String get transaction;
-  String get addMoney;
-
   /// No description provided for @welcome.
   ///
   /// In en, this message translates to:
@@ -1937,6 +1931,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Are you sure you want to logout?'**
   String get areYouSureLogout;
+
+  /// No description provided for @wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wallet;
+
+  /// No description provided for @withdraw.
+  ///
+  /// In en, this message translates to:
+  /// **'Withdraw'**
+  String get withdraw;
+
+  /// No description provided for @myAvailableBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'My Available Balance'**
+  String get myAvailableBalance;
+
+  /// No description provided for @transaction.
+  ///
+  /// In en, this message translates to:
+  /// **'Transaction'**
+  String get transaction;
+
+  /// No description provided for @addMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Money'**
+  String get addMoney;
 }
 
 class _AppLocalizationsDelegate

@@ -54,12 +54,9 @@ class SellerDashboard extends StatelessWidget {
               context.pushNamed(RouteConstants.emptyNotifications);
             },
             child: SizedBox(
-              height: sizer.w(24),
-              width: sizer.w(24),
-              child: SvgPicture.asset(
-                AppSvg.notification,
-                fit: BoxFit.scaleDown,
-              ),
+              // height: sizer.w(24),
+              // width: sizer.w(24),
+              child: SvgPicture.asset(AppSvg.notification, fit: BoxFit.contain),
             ),
           ),
         ],

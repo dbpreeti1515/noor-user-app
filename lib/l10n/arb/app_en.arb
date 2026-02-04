@@ -308,5 +308,7 @@
   "withdraw": "Withdraw",
   "myAvailableBalance": "My Available Balance",
   "transaction": "Transaction",
-  "addMoney": "Add Money"
+  "addMoney": "Add Money",
+  "seeAll": "See All"
+
 }

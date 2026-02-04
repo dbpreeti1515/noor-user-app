@@ -982,4 +982,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get addMoney => 'Add Money';
+
+  @override
+  String get seeAll => 'See All';
 }

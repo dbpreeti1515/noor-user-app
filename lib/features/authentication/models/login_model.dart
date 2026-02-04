@@ -5,6 +5,7 @@ class LoginDataModel {
   String? phoneNumber;
   String? role;
   String? profilePicture;
+  bool? isVerified;
 
   LoginDataModel({
     this.sId,
@@ -13,6 +14,7 @@ class LoginDataModel {
     this.phoneNumber,
     this.role,
     this.profilePicture,
+    this.isVerified,
   });
 
   LoginDataModel.fromJson(Map<String, dynamic> json) {
@@ -22,6 +24,7 @@ class LoginDataModel {
     phoneNumber = json['phoneNumber'];
     role = json['role'];
     profilePicture = json['profilePicture'];
+    isVerified = json['isVerified'];
   }
 
   Map<String, dynamic> toJson() {
@@ -32,6 +35,7 @@ class LoginDataModel {
     data['phoneNumber'] = this.phoneNumber;
     data['role'] = this.role;
     data['profilePicture'] = this.profilePicture;
+    data['isVerified'] = this.isVerified;
     return data;
   }
 }

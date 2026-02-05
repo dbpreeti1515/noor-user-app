@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:seer_app/utils/components/image/app_cache_image.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class CategoryProductContainer extends StatelessWidget {
   final String imageUrl;
@@ -29,7 +32,17 @@ class CategoryProductContainer extends StatelessWidget {
             ),
             child: Padding(
               padding: EdgeInsets.all(sizer.w(6)),
-              child: Image.network(imageUrl, fit: BoxFit.contain),
+              child: AppCacheImage(
+                image: imageUrl,
+                isNetworkImage: true,
+                width: sizer.w(90),
+                height: sizer.w(86),
+                fit: BoxFit.contain,
+                errorWidget: SvgPicture.asset(
+                  AppSvg.noProduct,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
           ),
           MyMontserratText(

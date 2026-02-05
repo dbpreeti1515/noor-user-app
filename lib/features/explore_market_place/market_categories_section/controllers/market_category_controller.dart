@@ -1,46 +1,42 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/models/market_category_group_model.dart';
 
 class MarketCategoryController extends GetxController {
-  final List<Map<String, String>> categories = [
-    {
-      'imageUrl':
-          'https://www.pngfind.com/pngs/m/58-585296_silver-spark-plugs-car-spark-plug-hd-png.png',
-      'title': 'Cleaners & Repellents',
-    },
-    {
-      'imageUrl':
-          'https://www.vhv.rs/dpng/d/587-5874051_motor-oil-png-high-quality-image-car-oil.png',
-      'title': 'Kitchen & Appliances',
-    },
-    {
-      'imageUrl':
-          'https://isomarsshop.in/cdn/shop/products/md1.jpg?crop=center&height=1200&v=1625290866&width=1200',
-      'title': 'stationery & Papers',
-    },
-    {
-      'imageUrl':
-          'https://www.jiomart.com/images/product/original/rvggrwyz8v/we-shine-home-cleaning-combo-pack-kitchen-floor-glass-cleaner-mosquito-repellent-product-images-orvggrwyz8v-p597747456-0-202305151436.jpg?im=Resize=(420,420)',
-      'title': 'Cleaners & Repellents',
-    },
-    {
-      'imageUrl':
-          'https://www.pngfind.com/pngs/m/58-585296_silver-spark-plugs-car-spark-plug-hd-png.png',
-      'title': 'Car Electronics',
-    },
-    {
-      'imageUrl':
-          'https://www.vhv.rs/dpng/d/587-5874051_motor-oil-png-high-quality-image-car-oil.png',
-      'title': 'Kitchen & Appliances',
-    },
-    {
-      'imageUrl':
-          'https://isomarsshop.in/cdn/shop/products/md1.jpg?crop=center&height=1200&v=1625290866&width=1200',
-      'title': 'stationery & Papers',
-    },
-    {
-      'imageUrl':
-          'https://www.jiomart.com/images/product/original/rvggrwyz8v/we-shine-home-cleaning-combo-pack-kitchen-floor-glass-cleaner-mosquito-repellent-product-images-orvggrwyz8v-p597747456-0-202305151436.jpg?im=Resize=(420,420)',
-      'title': 'Cleaners & Repellents',
-    },
-  ];
+  final MarketPlaceDashboardRepo _repo = MarketPlaceDashboardRepo();
+  var isLoading = false.obs;
+  List<MarketCategoryGroupModel> categoryGroups = [];
+
+  @override
+  void onInit() {
+    super.onInit();
+    getCategoryGroups();
+  }
+
+  Future<void> getCategoryGroups() async {
+    isLoading.value = true;
+    update();
+    try {
+      final response = await _repo.getCategoryGroups();
+      ApiResponseHandler.handleResponse(
+        response: response,
+        shouldShowSnackbar: false,
+        onSuccess: (message, data) {
+          if (data.data != null) {
+            categoryGroups =
+                (data.data as List)
+                    .map((e) => MarketCategoryGroupModel.fromJson(e))
+                    .toList();
+          }
+        },
+      );
+    } catch (e) {
+      debugPrint("Error fetching category groups: $e");
+    } finally {
+      isLoading.value = false;
+      update();
+    }
+  }
 }

@@ -316,5 +316,6 @@
   "completed": "Completed",
   "yourLocation": "Your Location",
   "noCategoriesFound": "No Categories Found",
-  "seeAll": "See All"
+  "seeAll": "See All",
+  "deleteAccount": "Delete Account"
 }

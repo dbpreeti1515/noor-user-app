@@ -20,8 +20,14 @@ class ProfileMenuItem {
 class ProfileMenuCard extends StatelessWidget {
   final List<ProfileMenuItem> items;
   final AppSizer sizer;
+  final Widget? footer;
 
-  const ProfileMenuCard({super.key, required this.items, required this.sizer});
+  const ProfileMenuCard({
+    super.key,
+    required this.items,
+    required this.sizer,
+    this.footer,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -39,8 +45,10 @@ class ProfileMenuCard extends StatelessWidget {
       ),
       child: Column(
         mainAxisSize: MainAxisSize.min,
-        children:
-            items.map((item) => _MenuTile(item: item, sizer: sizer)).toList(),
+        children: [
+          ...items.map((item) => _MenuTile(item: item, sizer: sizer)),
+          if (footer != null) ...[SizedBox(height: sizer.h(10)), footer!],
+        ],
       ),
     );
   }

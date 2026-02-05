@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -16,6 +18,8 @@ class SellerDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final CurrentUserController controller = Get.find<CurrentUserController>();
+
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: AppBar(
@@ -27,16 +31,35 @@ class SellerDashboard extends StatelessWidget {
           },
           child: Row(
             children: [
-              Container(
-                width: sizer.w(52),
-                height: sizer.w(52),
-                decoration: BoxDecoration(shape: BoxShape.circle),
-                clipBehavior: Clip.antiAlias,
-                child: Image.network(
-                  'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                  fit: BoxFit.cover,
-                ),
-              ),
+              Obx(() {
+                final user = controller.userModel.value;
+                return Container(
+                  width: sizer.w(52),
+                  height: sizer.w(52),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(width: 1, color: AppColor.borderColor),
+                  ),
+                  clipBehavior: Clip.antiAlias,
+                  child: Image.network(
+                    user?.profilePicture ?? '',
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Padding(
+                        padding: EdgeInsets.all(sizer.w(8)),
+                        child: SvgPicture.asset(
+                          AppSvg.profileLogo,
+                          fit: BoxFit.scaleDown,
+                          colorFilter: ColorFilter.mode(
+                            AppColor.borderColor,
+                            BlendMode.srcIn,
+                          ),
+                        ),
+                      );
+                    },
+                  ),
+                );
+              }),
               SizedBox(width: sizer.w(11)),
               MyMontserratText(
                 text: L10n.tr.dashboard,
@@ -69,12 +92,15 @@ class SellerDashboard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              MyMontserratText(
-                text: '${L10n.tr.welcomeBack}, Abdullah!',
-                fontSize: sizer.w(20),
-                color: AppColor.black,
-                fontWeight: FontWeight.w600,
-              ),
+              Obx(() {
+                final user = controller.userModel.value;
+                return MyMontserratText(
+                  text: '${L10n.tr.welcomeBack}, ${user?.fullName ?? ''} !',
+                  fontSize: sizer.w(20),
+                  color: AppColor.black,
+                  fontWeight: FontWeight.w600,
+                );
+              }),
               SizedBox(height: sizer.w(21)),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceAround,

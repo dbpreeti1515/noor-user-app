@@ -991,5 +991,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noCategoriesFound => 'کیفیٹ نہیں پہuncha';
+
+  @override
   String get seeAll => 'سب دیکھیں';
 }

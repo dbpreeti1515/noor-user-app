@@ -170,20 +170,17 @@ class ChangePasswordScreen extends StatelessWidget {
             ],
           ),
         ),
-        bottomNavigationBar: SafeArea(
-          child: Padding(
-            padding: EdgeInsets.all(sizer.w(21)),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.all(sizer.w(21)),
+          child: SafeArea(
             child: ReusableButton(
               onTap: () {
                 if (formKey.currentState!.validate()) {
                   // Submit the form
                   controller.updatePassword(context);
                 }
-                // controller.updateProfile(context);
-                // context.pop();
               },
-              height: sizer.h(56),
-              width: double.infinity,
+
               text: L10n.tr.submit,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,

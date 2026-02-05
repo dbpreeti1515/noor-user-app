@@ -1,7 +1,10 @@
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
+
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 
 class MarketPlaceDashboardRepo {
   final NetworkApiServices _sevices = NetworkApiServices();
@@ -13,5 +16,21 @@ class MarketPlaceDashboardRepo {
       includeHeaders: true,
     );
     return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<GetProductList> getProductList({
+    required int page,
+    required int limit,
+  }) async {
+    final response = await _sevices.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.getProductsList,
+      method: HttpMethod.get,
+      includeHeaders: true,
+      queryParams: {
+        ApiParams.key.page: page.toString(),
+        ApiParams.key.limit: limit.toString(),
+      },
+    );
+    return GetProductList.fromJson(response);
   }
 }

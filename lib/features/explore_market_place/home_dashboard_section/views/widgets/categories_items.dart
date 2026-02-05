@@ -2,19 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/categories_items_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
+import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:shimmer/shimmer.dart';
 
 class CategoryListView extends StatelessWidget {
   CategoryListView({super.key});
 
-  final CategoriesItemsController controller = Get.put(
-    CategoriesItemsController(),
-  );
+  final MarketDashboardController controller =
+      Get.find<MarketDashboardController>();
 
   @override
   Widget build(BuildContext context) {
@@ -24,7 +23,7 @@ class CategoryListView extends StatelessWidget {
       height: sizer.h(144),
       child: Obx(() {
         if (controller.isLoading.value) {
-          return buildCategoryShimmer(context);
+          return AppShimerEffect.buildCategoryListShimmer(context);
         }
 
         if (controller.categories.isEmpty) {
@@ -115,48 +114,4 @@ class CategoryItem extends StatelessWidget {
       ),
     );
   }
-}
-
-Widget buildCategoryShimmer(BuildContext context) {
-  final sizer = AppSizer(context);
-
-  return SizedBox(
-    height: sizer.h(144),
-    child: ListView.separated(
-      scrollDirection: Axis.horizontal,
-      itemCount: 6,
-      separatorBuilder: (_, __) => SizedBox(width: sizer.w(16)),
-      itemBuilder: (_, index) {
-        return Shimmer.fromColors(
-          baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
-          highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
-          child: SizedBox(
-            width: sizer.w(70),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  height: sizer.w(70),
-                  width: sizer.w(70),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColor.white,
-                  ),
-                ),
-                SizedBox(height: sizer.h(5)),
-                Container(
-                  height: sizer.w(15),
-                  width: sizer.w(70),
-                  decoration: BoxDecoration(
-                    color: AppColor.white,
-                    borderRadius: BorderRadius.circular(sizer.w(5)),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    ),
-  );
 }

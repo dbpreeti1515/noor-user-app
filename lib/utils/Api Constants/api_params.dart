@@ -24,6 +24,8 @@ class _Key {
   final String allNotification = "allNotifications";
   final String chatNotification = "chatNotifications";
   final String message = "message";
+  final String page = "page";
+  final String limit = "limit";
 }
 
 class ApiHeaders {

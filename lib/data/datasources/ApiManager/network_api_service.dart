@@ -92,7 +92,12 @@ class NetworkApiServices {
       }
     }
 
-    final Uri finalUrl = _buildUrl(baseUrl, id, queryParams);
+    // Add language parameter
+    final language = await UserPreferences().getLanguage();
+    MapSD activeQueryParams = queryParams != null ? Map.from(queryParams) : {};
+    activeQueryParams['lng'] = language;
+
+    final Uri finalUrl = _buildUrl(baseUrl, id, activeQueryParams);
 
     try {
       if (files != null && files.isNotEmpty) {

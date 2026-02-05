@@ -1,0 +1,128 @@
+class GetProductList {
+  String? status;
+  String? message;
+  List<GetProductListModel>? data;
+  Pagination? pagination;
+
+  GetProductList({this.status, this.message, this.data, this.pagination});
+
+  GetProductList.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    message = json['message'];
+    if (json['data'] != null) {
+      data = <GetProductListModel>[];
+      json['data'].forEach((v) {
+        data!.add(GetProductListModel.fromJson(v));
+      });
+    }
+    pagination =
+        json['pagination'] != null
+            ? Pagination.fromJson(json['pagination'])
+            : null;
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    data['message'] = message;
+    if (this.data != null) {
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    }
+    if (pagination != null) {
+      data['pagination'] = pagination!.toJson();
+    }
+    return data;
+  }
+}
+
+class GetProductListModel {
+  String? sId;
+  String? name;
+  String? description;
+  Category? category;
+  int? price;
+  List<String>? images;
+  bool? inStock;
+
+  GetProductListModel({
+    this.sId,
+    this.name,
+    this.description,
+    this.category,
+    this.price,
+    this.images,
+    this.inStock,
+  });
+
+  GetProductListModel.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    name = json['name'];
+    description = json['description'];
+    category =
+        json['category'] != null ? Category.fromJson(json['category']) : null;
+    price = json['price'];
+    images = json['images'].cast<String>();
+    inStock = json['inStock'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['name'] = name;
+    data['description'] = description;
+    if (category != null) {
+      data['category'] = category!.toJson();
+    }
+    data['price'] = price;
+    data['images'] = images;
+    data['inStock'] = inStock;
+    return data;
+  }
+}
+
+class Category {
+  String? sId;
+  String? name;
+  String? icon;
+
+  Category({this.sId, this.name, this.icon});
+
+  Category.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    name = json['name'];
+    icon = json['icon'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['name'] = name;
+    data['icon'] = icon;
+    return data;
+  }
+}
+
+class Pagination {
+  int? currentPage;
+  int? totalPages;
+  int? totalCount;
+  int? limit;
+
+  Pagination({this.currentPage, this.totalPages, this.totalCount, this.limit});
+
+  Pagination.fromJson(Map<String, dynamic> json) {
+    currentPage = json['currentPage'];
+    totalPages = json['totalPages'];
+    totalCount = json['totalCount'];
+    limit = json['limit'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['currentPage'] = currentPage;
+    data['totalPages'] = totalPages;
+    data['totalCount'] = totalCount;
+    data['limit'] = limit;
+    return data;
+  }
+}

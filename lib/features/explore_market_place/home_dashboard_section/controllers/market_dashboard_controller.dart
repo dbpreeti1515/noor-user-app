@@ -1,28 +1,140 @@
-import 'package:get/state_manager.dart';
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/categories_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
 
 class MarketDashboardController extends GetxController {
-  var productList =
-      <Map<String, String>>[
-        {
-          'imageUrl':
-              'https://www.pngfind.com/pngs/m/58-585296_silver-spark-plugs-car-spark-plug-hd-png.png',
-          'productQuantity': '25 Lbs Bag',
-          'productName': 'Universal Absorbent Granules',
-          'price': '30.00﷼',
+  // ***************************** Categories List *****************************
+  final RxList<CategoriesModel> categories = <CategoriesModel>[].obs;
+  final RxList<GetProductListModel> productList = <GetProductListModel>[].obs;
+  final RxBool isLoading = false.obs;
+  RxBool isProductListLoading = false.obs;
+  RxBool isMoreProductListLoading = false.obs;
+
+  final ScrollController productListController = ScrollController();
+
+  int _page = 1;
+  final int _limit = 10;
+  bool _hasMore = true;
+
+  //
+  void _setupProductListPagination() {
+    productListController.addListener(() {
+      if (productListController.position.pixels >=
+              productListController.position.maxScrollExtent - 200 &&
+          !_isLoadingAny() &&
+          _hasMore) {
+        getProductList();
+      }
+    });
+  }
+
+  bool _isLoadingAny() =>
+      isProductListLoading.value || isMoreProductListLoading.value;
+
+  // ***************************** Repositories *****************************
+  final MarketPlaceDashboardRepo repo = MarketPlaceDashboardRepo();
+
+  Future<void> getCategories() async {
+    try {
+      isLoading.value = true;
+      final ApiResponse response = await repo.getCategories();
+
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: response,
+        onSuccess: (message, response) {
+          final data = response.data;
+          if (data is List) {
+            categories.assignAll(
+              data.map((e) => CategoriesModel.fromJson(e)).toList(),
+            );
+          }
         },
-        {
-          'imageUrl':
-              'https://www.vhv.rs/dpng/d/587-5874051_motor-oil-png-high-quality-image-car-oil.png',
-          'productQuantity': '25 Lbs Bag',
-          'productName': 'Engine Oil Premium',
-          'price': '20.00﷼',
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> getProductList({bool isInitial = false}) async {
+    if (_isLoadingAny()) return;
+
+    try {
+      if (isInitial) {
+        _page = 1;
+        _hasMore = true;
+        productList.clear();
+        isProductListLoading.value = true;
+      } else {
+        if (!_hasMore) return;
+        isMoreProductListLoading.value = true;
+      }
+
+      final GetProductList response = await repo.getProductList(
+        page: _page,
+        limit: _limit,
+      );
+
+      final apiResponse = ApiResponse(
+        status: Status.success,
+        message: response.message ?? '',
+        data: response.data,
+      );
+
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: apiResponse,
+        onSuccess: (message, apiRes) {
+          final newProducts = response.data ?? [];
+
+          if (isInitial) {
+            productList.assignAll(newProducts);
+          } else {
+            productList.addAll(newProducts);
+          }
+
+          if (response.pagination != null) {
+            final currentPage = response.pagination?.currentPage ?? _page;
+            final totalPages = response.pagination?.totalPages ?? 1;
+            _hasMore = currentPage < totalPages;
+            if (_hasMore) {
+              _page = currentPage + 1;
+            }
+          } else {
+            if (newProducts.length < _limit) {
+              _hasMore = false;
+            } else {
+              _page++;
+            }
+          }
         },
-        {
-          'imageUrl':
-              'https://www.pngfind.com/pngs/m/58-585296_silver-spark-plugs-car-spark-plug-hd-png.png',
-          'productQuantity': '5 Kg Box',
-          'productName': 'Brake Cleaner Spray',
-          'price': '50.00﷼',
+        onError: (message, _) {
+          log("Error: $message");
         },
-      ].obs;
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isProductListLoading.value = false;
+      isMoreProductListLoading.value = false;
+    }
+  }
+
+  @override
+  void onInit() {
+    super.onInit();
+    getCategories();
+    getProductList(isInitial: true);
+    _setupProductListPagination();
+  }
 }

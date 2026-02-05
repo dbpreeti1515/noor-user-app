@@ -24,7 +24,6 @@ class MarketCategoryScreen extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: Size.fromHeight(kToolbarHeight),
         child: TransparentAppBar(
-          currentLocation: 'Location Not Found',
           iconColor: AppColor.greenText,
           profileColor: AppColor.greenText,
           notificationIcon: false,

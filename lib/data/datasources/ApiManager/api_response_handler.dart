@@ -53,7 +53,6 @@ class ApiResponseHandler {
             message: message,
           );
         } else if (context == null) {
-          // Fallback to toast if context is not available
           AppSnackBar.showToast(message: message);
         }
       }

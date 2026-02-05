@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 
 import 'storage_utility.dart';
@@ -166,5 +167,14 @@ class UserPreferences {
   Future<void> removeUserManagedNotifications() async {
     await _storage.removeData('user_managed_notifications');
     log("User Managed Notifications Removed");
+  }
+
+  // --------------------------
+  // LANGUAGE SETTINGS
+  // --------------------------
+  Future<String> getLanguage() async {
+    // Language is stored in the default GetStorage box by LanguageController
+    final box = GetStorage();
+    return box.read('language') ?? 'en';
   }
 }

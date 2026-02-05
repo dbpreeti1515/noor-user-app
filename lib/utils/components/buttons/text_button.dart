@@ -87,7 +87,6 @@ class ReusableButton2 extends StatelessWidget {
   final String text;
   final Color textColor;
   final double? borderRadius;
-  final TextStyle? textStyle;
   final bool isEnable;
   final Widget? iconImage;
   final double? fontSize;
@@ -104,7 +103,6 @@ class ReusableButton2 extends StatelessWidget {
     required this.text,
     required this.textColor,
     this.borderRadius,
-    this.textStyle,
     this.isEnable = true,
     this.iconImage,
     this.fontSize,

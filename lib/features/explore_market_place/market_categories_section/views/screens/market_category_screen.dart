@@ -87,7 +87,7 @@ class MarketCategoryScreen extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               SizedBox(height: sizer.h(10)),
-                              AppShimerEffect(
+                              AppShimerEffect.buildDefaultShimmer(
                                 width: sizer.w(130),
                                 height: sizer.h(15),
                               ),
@@ -107,13 +107,13 @@ class MarketCategoryScreen extends StatelessWidget {
                                 itemBuilder: (context, index) {
                                   return Column(
                                     children: [
-                                      AppShimerEffect(
+                                      AppShimerEffect.buildDefaultShimmer(
                                         width: sizer.w(86),
                                         height: sizer.w(86),
                                         radius: sizer.w(13),
                                       ),
                                       SizedBox(height: sizer.h(8)),
-                                      AppShimerEffect(
+                                      AppShimerEffect.buildDefaultShimmer(
                                         width: sizer.w(60),
                                         height: sizer.w(10),
                                       ),

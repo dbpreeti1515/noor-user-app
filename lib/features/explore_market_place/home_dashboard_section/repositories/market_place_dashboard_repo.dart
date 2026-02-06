@@ -32,8 +32,8 @@ class MarketPlaceDashboardRepo {
       },
     );
     return GetProductList.fromJson(response);
-}
-  
+  }
+
   Future<dynamic> getCategoryGroups() async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getCategoryGroups,
@@ -41,4 +41,5 @@ class MarketPlaceDashboardRepo {
       includeHeaders: true,
     );
     return ApiResponse.fromJson(response, (d) => d);
+  }
 }

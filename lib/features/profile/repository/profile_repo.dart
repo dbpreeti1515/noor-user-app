@@ -41,7 +41,7 @@ class ProfileRepo {
   Future<ApiResponse> updatePassword(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.updatePassword,
-      method: HttpMethod.patch,
+      method: HttpMethod.put,
       body: data,
       includeHeaders: true,
     );

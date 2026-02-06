@@ -1,20 +1,22 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class ProductCard extends StatelessWidget {
   final String? imageUrl;
-  final String productQuantity;
+  final bool? inStock;
   final String productName;
   final String price;
   final void Function()? onTap;
   const ProductCard({
     super.key,
     this.imageUrl,
-    required this.productQuantity,
+    this.inStock,
     required this.productName,
     required this.price,
     this.onTap,
@@ -42,13 +44,29 @@ class ProductCard extends StatelessWidget {
               height: sizer.h(100),
               padding: EdgeInsets.all(sizer.w(9)),
               decoration: BoxDecoration(
-                color: AppColor.containerColor2.withAlpha((.05 * 255).round()),
+                // color: AppColor.containerColor2.withAlpha((.05 * 255).round()),
                 borderRadius: BorderRadius.circular(sizer.w(13)),
               ),
               child:
                   imageUrl != null
-                      ? Image.network(imageUrl!, fit: BoxFit.contain)
-                      : Icon(Icons.gif_box_outlined),
+                      ? Image.network(
+                        imageUrl!,
+                        fit: BoxFit.contain,
+                        errorBuilder: (context, error, stackTrace) {
+                          return SvgPicture.asset(
+                            AppSvg.emptyProduct,
+                            fit: BoxFit.contain,
+                            height: sizer.h(100),
+                            width: sizer.w(116),
+                          );
+                        },
+                      )
+                      : SvgPicture.asset(
+                        AppSvg.emptyProduct,
+                        fit: BoxFit.contain,
+                        height: sizer.h(100),
+                        width: sizer.w(116),
+                      ),
             ),
 
             SizedBox(height: sizer.h(4)),
@@ -63,36 +81,36 @@ class ProductCard extends StatelessWidget {
             SizedBox(height: sizer.h(3)),
 
             MyMontserratText(
-              text: productQuantity,
+              text: inStock == true ? "Available" : "Out of Stock",
               fontSize: sizer.w(12),
               maxLines: 2,
-              color: AppColor.naturalGrey,
-              fontWeight: FontWeight.w600,
+              color: inStock == true ? AppColor.greenText : AppColor.redIcon,
+              fontWeight: FontWeight.w500,
             ),
             SizedBox(height: sizer.h(3)),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                MyMontserratText(
-                  text: price,
-                  fontSize: sizer.w(12),
-                  maxLines: 2,
-                  color: AppColor.naturalBlack,
-                  fontWeight: FontWeight.w800,
+                SizedBox(
+                  width: sizer.w(60),
+                  child: MyMontserratText(
+                    text: "$price ﷼",
+                    fontSize: sizer.w(12),
+                    maxLines: 2,
+                    color: AppColor.naturalBlack,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
                 ReusableButton2(
                   isEnable: true,
                   onTap: onTap,
-                  height: sizer.w(26),
+                  height: sizer.w(25),
                   width: sizer.w(54),
                   text: L10n.tr.buy,
                   textColor: AppColor.white,
                   borderRadius: sizer.w(9),
-                  textStyle: TextStyle(
-                    fontSize: sizer.w(12),
-                    color: AppColor.white,
-                    fontWeight: FontWeight.w800,
-                  ),
+                  fontSize: sizer.w(12),
                 ),
               ],
             ),

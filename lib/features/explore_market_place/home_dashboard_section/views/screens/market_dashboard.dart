@@ -7,6 +7,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/co
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/categories_items.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
+import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -28,7 +29,6 @@ class MarketDashboard extends StatelessWidget {
       appBar: PreferredSize(
         preferredSize: const Size.fromHeight(kToolbarHeight),
         child: TransparentAppBar(
-          currentLocation: 'Location Not Found',
           iconColor: AppColor.greenText,
           profileColor: AppColor.greenText,
           notificationIcon: false,
@@ -69,6 +69,7 @@ class MarketDashboard extends StatelessWidget {
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
+              SizedBox(height: sizer.h(14)),
               CategoryListView(),
               SizedBox(height: sizer.h(205), child: ImageSliding()),
               SizedBox(height: sizer.h(10)),
@@ -78,11 +79,34 @@ class MarketDashboard extends StatelessWidget {
                 color: AppColor.black,
                 fontWeight: FontWeight.w700,
               ),
+
               SizedBox(height: sizer.h(10)),
               SizedBox(
                 height: sizer.h(227),
-                child: Obx(
-                  () => ListView.separated(
+                child: Obx(() {
+                  if (productController.isProductListLoading.value) {
+                    return ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
+                      itemCount: 3,
+                      itemBuilder: (context, index) {
+                        return AppShimerEffect.buildProductListShimmer(context);
+                      },
+                    );
+                  }
+
+                  if (productController.productList.isEmpty) {
+                    return Center(
+                      child: MyMontserratText(
+                        text: L10n.tr.noCategoriesFound,
+                        fontSize: sizer.w(16),
+                        color: AppColor.black,
+                        fontWeight: FontWeight.w500,
+                      ),
+                    );
+                  }
+                  return ListView.separated(
+                    controller: productController.productListController,
                     scrollDirection: Axis.horizontal,
                     separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
                     itemCount: productController.productList.length,
@@ -92,14 +116,14 @@ class MarketDashboard extends StatelessWidget {
                         onTap: () {
                           context.push(AppRoutes.marketproductDetail);
                         },
-                        imageUrl: product['imageUrl'] ?? '',
-                        productQuantity: product['productQuantity'] ?? '',
-                        productName: product['productName'] ?? '',
-                        price: product['price'] ?? '',
+                        imageUrl: product.images?.first ?? '',
+                        inStock: product.inStock ?? false,
+                        productName: product.name ?? '',
+                        price: product.price?.toStringAsFixed(2) ?? '',
                       );
                     },
-                  ),
-                ),
+                  );
+                }),
               ),
               SizedBox(height: sizer.h(28)),
               Align(

@@ -27,5 +27,6 @@ class ApiEndPoints {
 
   // ************************* Market Place *************************
   final String getCategories = "customer/categories";
+  final String getProductsList = "customer/products";
   final String getCategoryGroups = "customer/category-groups";
 }

@@ -13,7 +13,6 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class TransparentAppBar extends StatelessWidget {
-  final String? currentLocation;
   final bool walletIcon;
   final VoidCallback? onBackTap;
   final VoidCallback? onCartTap;
@@ -33,7 +32,6 @@ class TransparentAppBar extends StatelessWidget {
 
   const TransparentAppBar({
     super.key,
-    this.currentLocation,
     this.onBackTap,
     this.onCartTap,
     this.notificationTap,

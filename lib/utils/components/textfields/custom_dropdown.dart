@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CustomExpandedDropdown extends StatefulWidget {
   final ExpandedDropdownController controller;
-  final String hintText;
+  final String? hintText;
   final String? title;
   final double buttonWidth;
   final double buttonHeight;
@@ -19,7 +20,7 @@ class CustomExpandedDropdown extends StatefulWidget {
     required this.controller,
     required this.buttonWidth,
     required this.buttonHeight,
-    this.hintText = "Select an option",
+    this.hintText,
     required this.listOfItems,
     this.title,
     this.validator,
@@ -81,7 +82,8 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                             MyMontserratText(
                               text:
                                   widget.controller.valueSelected.value.isEmpty
-                                      ? widget.hintText
+                                      ? widget.hintText ??
+                                          L10n.tr.selectAnOption
                                       : widget.controller.valueSelected.value,
                               color: AppColor.sheltenGrey,
                               fontSize: sizer.w(14),
@@ -107,11 +109,12 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                       if (widget.controller.isOpen.value)
                         ConstrainedBox(
                           constraints: BoxConstraints(
-                            maxHeight: widget.maxHeight ?? sizer.h(120),
+                            maxHeight: widget.maxHeight ?? sizer.h(165),
                           ),
                           child:
                               widget.controller.isOpen.value
                                   ? ListView.builder(
+                                    padding: EdgeInsets.zero,
                                     itemCount: widget.listOfItems.length,
                                     itemBuilder: (context, index) {
                                       final option = widget.listOfItems[index];

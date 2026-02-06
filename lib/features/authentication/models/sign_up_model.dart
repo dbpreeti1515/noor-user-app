@@ -1,4 +1,4 @@
-class UserModel {
+class SignUpModel {
   String? sId;
   String? fullName;
   String? email;
@@ -8,7 +8,7 @@ class UserModel {
   bool? isVerified;
   bool? termsAndConditions;
 
-  UserModel({
+  SignUpModel({
     this.sId,
     this.fullName,
     this.email,
@@ -19,7 +19,7 @@ class UserModel {
     this.termsAndConditions,
   });
 
-  UserModel.fromJson(Map<String, dynamic> json) {
+  SignUpModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     fullName = json['fullName'];
     email = json['email'];

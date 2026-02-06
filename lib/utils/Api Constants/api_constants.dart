@@ -29,4 +29,5 @@ class ApiEndPoints {
   final String getCategories = "customer/categories";
   final String getProductsList = "customer/products";
   final String getCategoryGroups = "customer/category-groups";
+  final String getProductDetail = "customer/products";
 }

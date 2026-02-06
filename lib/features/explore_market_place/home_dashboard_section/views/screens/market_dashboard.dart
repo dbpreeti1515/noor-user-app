@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/categories_items.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
@@ -24,6 +25,7 @@ class MarketDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final productController = Get.put(MarketDashboardController());
+    final detailController = Get.put(MarketProductDetailController());
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.containerColor2.withAlpha((.001 * 255).round()),
@@ -100,6 +102,7 @@ class MarketDashboard extends StatelessWidget {
                           fontWeight: FontWeight.w700,
                         ),
 
+
                         SizedBox(height: sizer.h(10)),
                         SizedBox(
                           height: sizer.h(227),
@@ -139,9 +142,11 @@ class MarketDashboard extends StatelessWidget {
                                 final product =
                                     productController.productList[index];
                                 return ProductCard(
-                                  onTap: () {
-                                    context.push(AppRoutes.marketproductDetail);
-                                  },
+                                onTap:
+                            () => detailController.getProductDetail(
+                              context,
+                              product.sId ?? '',
+                            ),
                                   imageUrl: product.images?.first ?? '',
                                   inStock: product.inStock ?? false,
                                   productName: product.name ?? '',
@@ -166,6 +171,7 @@ class MarketDashboard extends StatelessWidget {
                         SizedBox(height: sizer.h(28)),
                       ],
                     ),
+
                   ),
                 );
               }),

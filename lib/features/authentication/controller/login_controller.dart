@@ -5,7 +5,6 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/models/login_model.dart';
-import 'package:seer_app/utils/extensions/extensions.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';

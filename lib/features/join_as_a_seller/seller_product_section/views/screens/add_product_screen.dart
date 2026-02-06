@@ -14,11 +14,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class AddProductScreen extends StatelessWidget {
-  AddProductScreen({super.key});
-
-  final ExpandedDropdownController dropdownController = Get.put(
-    ExpandedDropdownController(),
-  );
+  const AddProductScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -55,11 +51,12 @@ class AddProductScreen extends StatelessWidget {
               SizedBox(height: sizer.w(11)),
               CustomExpandedDropdown(
                 title: L10n.tr.category,
-                controller: dropdownController,
+                controller: controller.dropdownController,
                 buttonWidth: sizer.w(387),
                 buttonHeight: sizer.h(56),
                 listOfItems: controller.categoryOptions,
               ),
+
               SizedBox(height: sizer.w(11)),
               CustomTextField(
                 controller: controller.priceController,
@@ -165,15 +162,8 @@ class AddProductScreen extends StatelessWidget {
 
               ReusableButton(
                 onTap: () {
-                  final productData = {
-                    'name': controller.productNameController.text,
-                    'description': controller.descriptionController.text,
-                    'price': controller.priceController.text,
-                    'category': dropdownController.valueSelected.value,
-                  };
-                  controller.priceController.clear();
-                  controller.descriptionController.clear();
-                  controller.productNameController.clear();
+                  final productData = controller.createProductModel();
+                  controller.clearControllers();
                   context.pop(productData);
                 },
 

@@ -44,4 +44,14 @@ class MarketPlaceDashboardRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  Future<dynamic> getProductDetail({required String id}) async {
+    final response = await _sevices.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.getProductDetail,
+      method: HttpMethod.get,
+      id: id,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

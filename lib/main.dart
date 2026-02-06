@@ -1,8 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -14,6 +17,11 @@ void main() async {
   await GetStorage.init();
   await AppLocalStorage.init('seer_app');
   Get.put(LanguageController());
+
+  // Print Bearer Token
+  final userPreferences = UserPreferences();
+  final token = await userPreferences.getAccessToken();
+  log("Bearer Token: $token");
 
   SystemChrome.setEnabledSystemUIMode(
     SystemUiMode.manual,

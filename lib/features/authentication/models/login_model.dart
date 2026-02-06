@@ -28,7 +28,7 @@ class LoginDataModel {
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = new Map<String, dynamic>();
+    final Map<String, dynamic> data = <String, dynamic>{};
     data['_id'] = this.sId;
     data['fullName'] = this.fullName;
     data['email'] = this.email;

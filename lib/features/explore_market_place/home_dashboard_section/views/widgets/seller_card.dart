@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class SellerCard extends StatelessWidget {
   final String subtitle;
@@ -35,9 +37,23 @@ class SellerCard extends StatelessWidget {
                   ? Image.network(
                     imageUrl.toString(),
                     fit: BoxFit.cover,
-                    height: sizer.w(65),
+                    errorBuilder: (context, error, stackTrace) {
+                      return Padding(
+                        padding: EdgeInsets.all(sizer.w(8)),
+                        child: SvgPicture.asset(
+                          AppSvg.profileLogo,
+                          fit: BoxFit.scaleDown,
+                        ),
+                      );
+                    },
                   )
-                  : Icon(Icons.person, size: sizer.w(43)),
+                  : Padding(
+                    padding: EdgeInsets.all(sizer.w(8)),
+                    child: SvgPicture.asset(
+                      AppSvg.profileLogo,
+                      fit: BoxFit.scaleDown,
+                    ),
+                  ),
         ),
         SizedBox(width: sizer.w(9)),
         Column(

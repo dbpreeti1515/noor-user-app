@@ -1009,4 +1009,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAccount => 'Delete Account';
+
+  @override
+  String get selectAnOption => 'Select an option';
 }

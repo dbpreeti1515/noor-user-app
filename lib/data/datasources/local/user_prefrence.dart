@@ -114,25 +114,25 @@ class UserPreferences {
     return _storage.readData<String>('role');
   }
 
-  Future<void> setDriverId(String id) async {
-    await _storage.writeData('driver_id', id);
+  Future<void> setUserId(String id) async {
+    await _storage.writeData('user_id', id);
   }
 
-  Future<String?> getDriverId() async {
-    return _storage.readData<String>('driver_id');
+  Future<String?> getUserId() async {
+    return _storage.readData<String>('user_id');
   }
 
-  Future<void> setDriverName(String name) async {
-    await _storage.writeData('driver_name', name);
+  Future<void> setUserName(String name) async {
+    await _storage.writeData('user_name', name);
   }
 
-  Future<String?> getDriverName() async {
-    return _storage.readData<String>('driver_name');
+  Future<String?> getUserName() async {
+    return _storage.readData<String>('user_name');
   }
 
-  Future<void> clearSelectedDriver() async {
-    await _storage.removeData("driver_name");
-    await _storage.removeData("driver_id");
+  Future<void> clearSelectedUser() async {
+    await _storage.removeData("user_name");
+    await _storage.removeData("user_id");
   }
 
   // --------------------------

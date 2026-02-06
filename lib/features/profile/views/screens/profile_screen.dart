@@ -234,10 +234,36 @@ class ProfileScreen extends StatelessWidget {
                         },
                       ),
                     ],
+                    footer: GestureDetector(
+                      onTap: () {
+                        // DELETE ACCOUNT LOGIC
+                      },
+                      child: Padding(
+                        padding: EdgeInsets.symmetric(vertical: sizer.h(8)),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Icon(
+                              Icons.delete_outline,
+                              color: AppColor.redIcon,
+                              size: sizer.w(24),
+                            ),
+                            SizedBox(width: sizer.w(10)),
+                            MyMontserratText(
+                              text: L10n.tr.deleteAccount,
+                              fontSize: sizer.w(14),
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.redIcon,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
                   ),
                 ],
               ),
             ),
+            SizedBox(height: sizer.h(30)),
           ],
         ),
       ),

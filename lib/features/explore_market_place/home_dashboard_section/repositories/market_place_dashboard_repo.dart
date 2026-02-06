@@ -32,5 +32,13 @@ class MarketPlaceDashboardRepo {
       },
     );
     return GetProductList.fromJson(response);
-  }
+}
+  
+  Future<dynamic> getCategoryGroups() async {
+    final response = await _sevices.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.getCategoryGroups,
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
 }

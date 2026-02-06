@@ -50,11 +50,12 @@ class LoginController extends GetxController {
         context: context,
         onSuccess: (message, response) async {
           LoginDataModel authModel = LoginDataModel.fromJson(response.data);
-          _userPreferences.setDriverId(authModel.sId ?? '');
-          _userPreferences.setDriverName(authModel.fullName ?? '');
+          _userPreferences.setUserId(authModel.sId ?? '');
+          _userPreferences.setUserName(authModel.fullName ?? '');
           print(
-            "token is -----------------login---444---------${authModel.fullName}",
+            "name is -----------------login---444---------${authModel.fullName}",
           );
+          print("id is -----------------login---444---------${authModel.sId}");
           if (response.token != null) {
             _userPreferences.saveTokens(response.token!);
           }

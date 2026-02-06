@@ -91,8 +91,8 @@ class OtpVerificationController extends GetxController {
         onSuccess: (message, response) {
           if (response.data != null) {
             UserModel user = UserModel.fromJson(response.data);
-            _userPreferences.setDriverId(user.sId ?? '');
-            _userPreferences.setDriverName(user.fullName ?? '');
+            _userPreferences.setUserId(user.sId ?? '');
+            _userPreferences.setUserName(user.fullName ?? '');
           }
           if (response.token != null) {
             _userPreferences.saveTokens(response.token!);

@@ -12,7 +12,7 @@ class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context) {
     Timer(const Duration(milliseconds: 3500), () async {
       final bool isFirstTime = await _userPreferences.getIsFirstTime();
-      final String? driverId = await _userPreferences.getDriverId();
+      final String? userId = await _userPreferences.getUserId();
 
       if (!context.mounted) {
         return;
@@ -23,14 +23,12 @@ class SplashScreenController extends GetxController {
 
         context.pushReplacementNamed(RouteConstants.animationOnboarding);
         debugPrint("isFirstTime is -----------111111111111------$isFirstTime");
-      } else if (driverId != null && driverId.isNotEmpty) {
+      } else if (userId != null && userId.isNotEmpty) {
         context.pushReplacementNamed(RouteConstants.homescreen);
-        debugPrint("driverId is ----------22222222222222222-------$driverId");
+        debugPrint("userId is ----------22222222222222222-------$userId");
       } else {
         context.pushReplacementNamed(RouteConstants.signup);
-        debugPrint(
-          "driverId is -------333333333333333333333----------$driverId",
-        );
+        debugPrint("userId is -------333333333333333333333----------$userId");
       }
     });
   }

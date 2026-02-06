@@ -113,4 +113,24 @@ class AppShimerEffect {
       ),
     );
   }
+
+  static Widget buildDefaultShimmer({
+    required double width,
+    required double height,
+    double radius = 5.0,
+    Color? color,
+  }) {
+    return Shimmer.fromColors(
+      baseColor: Colors.grey[300]!,
+      highlightColor: Colors.grey[400]!,
+      child: Container(
+        width: width,
+        height: height,
+        decoration: BoxDecoration(
+          color: color ?? AppColor.white,
+          borderRadius: BorderRadius.circular(radius),
+        ),
+      ),
+    );
+  }
 }

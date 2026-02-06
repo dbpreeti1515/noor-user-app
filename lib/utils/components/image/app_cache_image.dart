@@ -70,7 +70,7 @@ class _AppCacheImageState extends State<AppCacheImage> {
                     progressIndicatorBuilder: (context, url, progress) {
                       return !_hasError
                           ? widget.progressIndicatorWidget ??
-                              AppShimerEffect(
+                              AppShimerEffect.buildDefaultShimmer(
                                 width: widget.width,
                                 height: widget.height,
                                 radius: 1,

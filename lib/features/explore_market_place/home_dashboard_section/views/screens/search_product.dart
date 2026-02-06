@@ -58,7 +58,6 @@ class SearchProduct extends StatelessWidget {
               ),
               SizedBox(height: sizer.h(15)),
               GridView.count(
-                
                 shrinkWrap: true,
                 physics: const NeverScrollableScrollPhysics(),
                 crossAxisCount: 2,

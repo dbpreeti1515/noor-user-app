@@ -13,6 +13,8 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/see_all_category_container.dart';
 
 class MarketCategoryScreen extends StatelessWidget {
   const MarketCategoryScreen({super.key});
@@ -81,7 +83,7 @@ class MarketCategoryScreen extends StatelessWidget {
                       return ListView.builder(
                         shrinkWrap: true,
                         physics: NeverScrollableScrollPhysics(),
-                        itemCount: 3,
+                        itemCount: 1,
                         itemBuilder: (context, index) {
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -106,11 +108,55 @@ class MarketCategoryScreen extends StatelessWidget {
                                 itemCount: 4,
                                 itemBuilder: (context, index) {
                                   return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       AppShimerEffect.buildDefaultShimmer(
                                         width: sizer.w(86),
                                         height: sizer.w(86),
                                         radius: sizer.w(13),
+                                      ),
+                                      SizedBox(height: sizer.h(8)),
+                                      AppShimerEffect.buildDefaultShimmer(
+                                        width: sizer.w(50),
+                                        height: sizer.w(10),
+                                      ),
+                                      SizedBox(height: sizer.h(8)),
+                                      AppShimerEffect.buildDefaultShimmer(
+                                        width: sizer.w(60),
+                                        height: sizer.w(10),
+                                      ),
+                                    ],
+                                  );
+                                },
+                              ),
+                              SizedBox(height: sizer.h(18)),
+                              GridView.builder(
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 4,
+                                      childAspectRatio:
+                                          sizer.w(86) / sizer.w(129),
+                                      crossAxisSpacing: sizer.w(17),
+                                      mainAxisSpacing: sizer.w(17),
+                                    ),
+                                itemCount: 4,
+                                itemBuilder: (context, index) {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      AppShimerEffect.buildDefaultShimmer(
+                                        width: sizer.w(86),
+                                        height: sizer.w(86),
+                                        radius: sizer.w(13),
+                                      ),
+                                      SizedBox(height: sizer.h(8)),
+                                      AppShimerEffect.buildDefaultShimmer(
+                                        width: sizer.w(50),
+                                        height: sizer.w(10),
                                       ),
                                       SizedBox(height: sizer.h(8)),
                                       AppShimerEffect.buildDefaultShimmer(
@@ -128,27 +174,12 @@ class MarketCategoryScreen extends StatelessWidget {
                     }
 
                     if (controller.categoryGroups.isEmpty) {
-                      return SizedBox(
-                        height: sizer.h(420),
-                        child: Center(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              SvgPicture.asset(
-                                AppSvg.noProduct,
-                                height: sizer.w(150),
-                                width: sizer.w(150),
-                              ),
-                              SizedBox(height: sizer.h(20)),
-                              MyMontserratText(
-                                text: "No Categories Found",
-                                fontSize: sizer.w(16),
-                                fontWeight: FontWeight.w600,
-                                color: AppColor.grey,
-                              ),
-                            ],
-                          ),
-                        ),
+                      return EmptyStateWidget(
+                        title: "No Categories Found",
+                        description:
+                            "There are no categories available at the moment.",
+                        iconPath: AppSvg.noProduct,
+                        height: sizer.h(440),
                       );
                     }
 
@@ -183,8 +214,27 @@ class MarketCategoryScreen extends StatelessWidget {
                                       crossAxisSpacing: sizer.w(17),
                                       mainAxisSpacing: sizer.w(17),
                                     ),
-                                itemCount: group.subCategories!.length,
+                                itemCount:
+                                    (group.subCategories!.length > 8 &&
+                                            !controller.expandedCategories
+                                                .contains(group.name))
+                                        ? 8
+                                        : group.subCategories!.length,
                                 itemBuilder: (context, subIndex) {
+                                  if (group.subCategories!.length > 8 &&
+                                      !controller.expandedCategories.contains(
+                                        group.name,
+                                      ) &&
+                                      subIndex == 7) {
+                                    return SeeAllCategoryContainer(
+                                      onTap: () {
+                                        controller.toggleCategoryExpansion(
+                                          group.name!,
+                                        );
+                                      },
+                                    );
+                                  }
+
                                   final subCategory =
                                       group.subCategories![subIndex];
                                   return CategoryProductContainer(

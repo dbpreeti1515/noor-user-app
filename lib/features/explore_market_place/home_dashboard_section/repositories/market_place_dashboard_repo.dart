@@ -21,6 +21,7 @@ class MarketPlaceDashboardRepo {
   Future<GetProductList> getProductList({
     required int page,
     required int limit,
+    String? search,
   }) async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getProductsList,
@@ -29,6 +30,7 @@ class MarketPlaceDashboardRepo {
       queryParams: {
         ApiParams.key.page: page.toString(),
         ApiParams.key.limit: limit.toString(),
+        if (search != null && search.isNotEmpty) ApiParams.key.search: search,
       },
     );
     return GetProductList.fromJson(response);

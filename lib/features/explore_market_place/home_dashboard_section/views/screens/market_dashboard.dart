@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:lottie/lottie.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -39,110 +40,143 @@ class MarketDashboard extends StatelessWidget {
           },
         ),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomTextField(
-                onTap: () {
-                  context.push(AppRoutes.searchProduct);
-                },
-                readOnly: true,
-                textFieldColor: AppColor.textFieldColor4,
-                cursorWidth: 1,
-                cursorColor: AppColor.grey,
-                cursorHeight: sizer.w(21),
-                hintText: L10n.tr.findSearchProduct,
-                hintWeight: FontWeight.w600,
-                hintTextColor: AppColor.borderColor,
-                hintSize: sizer.w(14),
-                borderRadius: sizer.w(9),
-                prefixIcon: SvgPicture.asset(
-                  AppSvg.searchIcon,
-                  fit: BoxFit.scaleDown,
-                ),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+        child: Column(
+          children: [
+            CustomTextField(
+              onTap: () {
+                context.push(AppRoutes.searchProduct);
+              },
+              readOnly: true,
+              textFieldColor: AppColor.textFieldColor4,
+              cursorWidth: 1,
+              cursorColor: AppColor.grey,
+              cursorHeight: sizer.w(21),
+              hintText: L10n.tr.findSearchProduct,
+              hintWeight: FontWeight.w600,
+              hintTextColor: AppColor.borderColor,
+              hintSize: sizer.w(14),
+              borderRadius: sizer.w(9),
+              prefixIcon: SvgPicture.asset(
+                AppSvg.searchIcon,
+                fit: BoxFit.scaleDown,
               ),
-              SizedBox(height: sizer.h(20)),
-              MyMontserratText(
-                text: L10n.tr.categories,
-                fontSize: sizer.w(16),
-                color: AppColor.black,
-                fontWeight: FontWeight.w700,
-              ),
-              SizedBox(height: sizer.h(14)),
-              CategoryListView(),
-              SizedBox(height: sizer.h(205), child: ImageSliding()),
-              SizedBox(height: sizer.h(10)),
-              MyMontserratText(
-                text: L10n.tr.allProducts,
-                fontSize: sizer.w(16),
-                color: AppColor.black,
-                fontWeight: FontWeight.w700,
-              ),
+            ),
+            SizedBox(height: sizer.h(10)),
+            Expanded(
+              child: Obx(() {
+                if (productController.isFirstLoad.value) {
+                  return Center(
+                    child: LottieBuilder.asset(
+                      "assets/lotties/trolley_loding.json",
+                      height: sizer.w(80),
+                    ),
+                  );
+                }
 
-              SizedBox(height: sizer.h(10)),
-              SizedBox(
-                height: sizer.h(227),
-                child: Obx(() {
-                  if (productController.isProductListLoading.value) {
-                    return ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
-                      itemCount: 3,
-                      itemBuilder: (context, index) {
-                        return AppShimerEffect.buildProductListShimmer(context);
-                      },
-                    );
-                  }
+                return RefreshIndicator(
+                  onRefresh: productController.refreshDashboard,
+                  child: SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        SizedBox(
+                          height: sizer.h(10),
+                        ), // Added top spacing for scrolling content
+                        MyMontserratText(
+                          text: L10n.tr.categories,
+                          fontSize: sizer.w(16),
+                          color: AppColor.black,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        SizedBox(height: sizer.h(14)),
+                        CategoryListView(),
+                        SizedBox(height: sizer.h(205), child: ImageSliding()),
+                        SizedBox(height: sizer.h(10)),
+                        MyMontserratText(
+                          text: L10n.tr.allProducts,
+                          fontSize: sizer.w(16),
+                          color: AppColor.black,
+                          fontWeight: FontWeight.w700,
+                        ),
 
-                  if (productController.productList.isEmpty) {
-                    return Center(
-                      child: MyMontserratText(
-                        text: L10n.tr.noCategoriesFound,
-                        fontSize: sizer.w(16),
-                        color: AppColor.black,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    );
-                  }
-                  return ListView.separated(
-                    controller: productController.productListController,
-                    scrollDirection: Axis.horizontal,
-                    separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
-                    itemCount: productController.productList.length,
-                    itemBuilder: (context, index) {
-                      final product = productController.productList[index];
-                      return ProductCard(
-                        onTap:
+
+                        SizedBox(height: sizer.h(10)),
+                        SizedBox(
+                          height: sizer.h(227),
+                          child: Obx(() {
+                            if (productController.isProductListLoading.value) {
+                              return ListView.separated(
+                                scrollDirection: Axis.horizontal,
+                                separatorBuilder:
+                                    (_, __) => SizedBox(width: sizer.w(21)),
+                                itemCount: 3,
+                                itemBuilder: (context, index) {
+                                  return AppShimerEffect.buildProductListShimmer(
+                                    context,
+                                  );
+                                },
+                              );
+                            }
+
+                            if (productController.productList.isEmpty) {
+                              return Center(
+                                child: MyMontserratText(
+                                  text: L10n.tr.noCategoriesFound,
+                                  fontSize: sizer.w(16),
+                                  color: AppColor.black,
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              );
+                            }
+                            return ListView.separated(
+                              controller:
+                                  productController.productListController,
+                              scrollDirection: Axis.horizontal,
+                              separatorBuilder:
+                                  (_, __) => SizedBox(width: sizer.w(21)),
+                              itemCount: productController.productList.length,
+                              itemBuilder: (context, index) {
+                                final product =
+                                    productController.productList[index];
+                                return ProductCard(
+                                onTap:
                             () => detailController.getProductDetail(
                               context,
                               product.sId ?? '',
                             ),
-                        imageUrl: product.images?.first ?? '',
-                        inStock: product.inStock ?? false,
-                        productName: product.name ?? '',
-                        price: product.price?.toStringAsFixed(2) ?? '',
-                      );
-                    },
-                  );
-                }),
-              ),
-              SizedBox(height: sizer.h(28)),
-              Align(
-                alignment: Alignment.bottomCenter,
-                child: Padding(
-                  padding: EdgeInsets.only(bottom: sizer.h(9)),
-                  child: SvgPicture.asset(
-                    AppSvg.transparentBg,
-                    fit: BoxFit.contain,
+                                  imageUrl: product.images?.first ?? '',
+                                  inStock: product.inStock ?? false,
+                                  productName: product.name ?? '',
+                                  price:
+                                      product.price?.toStringAsFixed(2) ?? '',
+                                );
+                              },
+                            );
+                          }),
+                        ),
+                        SizedBox(height: sizer.h(28)),
+                        Align(
+                          alignment: Alignment.bottomCenter,
+                          child: Padding(
+                            padding: EdgeInsets.only(bottom: sizer.h(9)),
+                            child: SvgPicture.asset(
+                              AppSvg.transparentBg,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
+                        SizedBox(height: sizer.h(28)),
+                      ],
+                    ),
+
                   ),
-                ),
-              ),
-              SizedBox(height: sizer.h(28)),
-            ],
-          ),
+                );
+              }),
+            ),
+          ],
         ),
       ),
     );

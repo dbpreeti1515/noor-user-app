@@ -117,7 +117,7 @@ class AppShimerEffect {
   static Widget buildDefaultShimmer({
     required double width,
     required double height,
-    double radius = 5.0,
+    double radius = 3.0,
     Color? color,
   }) {
     return Shimmer.fromColors(

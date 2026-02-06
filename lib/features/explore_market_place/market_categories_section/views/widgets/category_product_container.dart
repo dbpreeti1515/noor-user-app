@@ -20,12 +20,12 @@ class CategoryProductContainer extends StatelessWidget {
     final sizer = AppSizer(context);
     return SizedBox(
       height: sizer.w(129),
-      width: sizer.w(86),
+      width: sizer.w(90),
       child: Column(
         children: [
           Container(
-            width: sizer.w(90),
-            height: sizer.w(86),
+            width: sizer.w(95),
+            height: sizer.w(90),
             decoration: BoxDecoration(
               color: AppColor.greenText.withAlpha((.05 * 255).round()),
               borderRadius: BorderRadius.circular(sizer.w(13)),
@@ -35,8 +35,8 @@ class CategoryProductContainer extends StatelessWidget {
               child: AppCacheImage(
                 image: imageUrl,
                 isNetworkImage: true,
-                width: sizer.w(90),
-                height: sizer.w(86),
+                width: sizer.w(95),
+                height: sizer.w(90),
                 fit: BoxFit.contain,
                 errorWidget: SvgPicture.asset(
                   AppSvg.noProduct,

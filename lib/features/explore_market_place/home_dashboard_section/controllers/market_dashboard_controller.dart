@@ -15,6 +15,7 @@ class MarketDashboardController extends GetxController {
   final RxBool isLoading = false.obs;
   RxBool isProductListLoading = false.obs;
   RxBool isMoreProductListLoading = false.obs;
+  RxBool isFirstLoad = true.obs;
 
   final ScrollController productListController = ScrollController();
 
@@ -130,11 +131,24 @@ class MarketDashboardController extends GetxController {
     }
   }
 
+  Future<void> refreshDashboard() async {
+    isFirstLoad.value = true;
+    await Future.delayed(Duration(seconds: 2));
+    isFirstLoad.value = false;
+    getCategories();
+    await getProductList(isInitial: true);
+  }
+
   @override
   void onInit() {
     super.onInit();
-    getCategories();
-    getProductList(isInitial: true);
+    isFirstLoad.value = true;
+    Future.delayed(Duration(seconds: 2), () {
+      isFirstLoad.value = false;
+      getCategories();
+      getProductList(isInitial: true);
+    });
+
     _setupProductListPagination();
   }
 }

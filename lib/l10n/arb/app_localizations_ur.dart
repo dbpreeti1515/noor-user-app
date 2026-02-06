@@ -997,4 +997,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get deleteAccount => 'اکاؤنٹ کو دیکھیں';
+
+  @override
+  String get selectAnOption => 'کوئی خيار منتخب کریں';
 }

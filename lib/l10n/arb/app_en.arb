@@ -317,5 +317,6 @@
   "yourLocation": "Your Location",
   "noCategoriesFound": "No Categories Found",
   "seeAll": "See All",
-  "deleteAccount": "Delete Account"
+  "deleteAccount": "Delete Account",
+  "selectAnOption": "Select an option"
 }

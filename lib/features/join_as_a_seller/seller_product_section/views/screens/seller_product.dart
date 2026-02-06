@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/widgets/product_view_listtile.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -27,10 +28,10 @@ class SellerProduct extends StatelessWidget {
         shape: const CircleBorder(),
         backgroundColor: AppColor.greenText,
         onPressed: () async {
-          final result = await context.push<Map<String, String>>(
+          final result = await context.push<AddProductModel>(
             AppRoutes.addProduct,
           );
-          if (result != null && result['name'] != null) {
+          if (result != null) {
             controller.addProduct(result);
           }
         },

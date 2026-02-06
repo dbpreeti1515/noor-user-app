@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
-import 'package:seer_app/features/authentication/models/user_model.dart';
+import 'package:seer_app/features/authentication/models/sign_up_model.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
@@ -63,7 +63,7 @@ class SignupController extends GetxController {
           );
 
           if (response.data != null) {
-            UserModel user = UserModel.fromJson(response.data);
+            SignUpModel user = SignUpModel.fromJson(response.data);
             _userPreferences.setUserId(user.sId ?? '');
             _userPreferences.setUserName(user.fullName ?? '');
             _userPreferences.saveTokens(response.token!);

@@ -88,14 +88,13 @@ class AuthRepository {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
-  /*
-  Future<ApiResponse> logout() async {
+  Future<ApiResponse> logout(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(
       endpoints: ApiConstants.endPoints.logoutEndpoint,
-      method: HttpMethod.post,
+      method: HttpMethod.put,
       includeHeaders: true,
+      body: data,
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
-  */
 }

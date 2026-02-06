@@ -17,6 +17,7 @@ class ApiEndPoints {
   final String resendOtp = "users/auth/send-otp";
   final String forgotPasswordEndpoint = "users/auth/forgot-password";
   final String resetPasswordEndpoint = "users/auth/reset-password";
+  final String logoutEndpoint = "users/auth/logout";
 
   // Profile Section
   final String getCurrentUser = "users/me";
@@ -26,4 +27,5 @@ class ApiEndPoints {
 
   // ************************* Market Place *************************
   final String getCategories = "customer/categories";
+  final String getCategoryGroups = "customer/category-groups";
 }

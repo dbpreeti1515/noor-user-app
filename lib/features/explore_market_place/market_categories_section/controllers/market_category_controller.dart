@@ -8,6 +8,16 @@ class MarketCategoryController extends GetxController {
   final MarketPlaceDashboardRepo _repo = MarketPlaceDashboardRepo();
   var isLoading = false.obs;
   List<MarketCategoryGroupModel> categoryGroups = [];
+  Set<String> expandedCategories = {};
+
+  void toggleCategoryExpansion(String categoryName) {
+    if (expandedCategories.contains(categoryName)) {
+      expandedCategories.remove(categoryName);
+    } else {
+      expandedCategories.add(categoryName);
+    }
+    update();
+  }
 
   @override
   void onInit() {

@@ -81,6 +81,7 @@ flutter:
     - assets/svgs/
     - assets/lotties/
     - assets/lotties/seer_animation.json
+    - assets/lotties/trolley_loding.json
 
   # To add assets to your application, add an assets section, like this:
   # assets:

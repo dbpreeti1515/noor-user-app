@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/category_empty_state.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -20,21 +20,14 @@ class CategoryListView extends StatelessWidget {
     final sizer = AppSizer(context);
 
     return SizedBox(
-      height: sizer.h(144),
+      height: sizer.h(160),
       child: Obx(() {
         if (controller.isLoading.value) {
           return AppShimerEffect.buildCategoryListShimmer(context);
         }
 
         if (controller.categories.isEmpty) {
-          return Center(
-            child: MyMontserratText(
-              text: L10n.tr.noCategoriesFound,
-              fontSize: sizer.w(16),
-              color: AppColor.black,
-              fontWeight: FontWeight.w500,
-            ),
-          );
+          return const CategoryEmptyState();
         }
 
         return ListView.separated(

@@ -1010,4 +1010,112 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectAnOption => 'کوئی خيار منتخب کریں';
+
+  @override
+  String get inStock => 'اسٹاک میں موجود';
+
+  @override
+  String get outOfStock => 'اسٹاک ختم';
+
+  @override
+  String get editProduct => 'ایڈٹ پروڈکٹ';
+
+  @override
+  String get update => 'اپ ڈیٹ';
+
+  @override
+  String get delete => 'ڈیلٹ';
+
+  @override
+  String get yesDelete => 'ہاں، ڈیلٹ کریں';
+
+  @override
+  String get deleteProduct => 'ڈیلٹ پروڈکٹ';
+
+  @override
+  String get deleteProductDescription => 'کیا آپ اس پروڈکٹ کو دیکھیں؟';
+
+  @override
+  String get alert => 'انتباہ';
+
+  @override
+  String get noKeepIt => 'نہیں، اسے دیکھیں';
+
+  @override
+  String get noInternetConnection => 'کوئی انٹرنیٹ کنکشن نہیں';
+
+  @override
+  String get pleaseCheckYourInternetConnectionAndTryAgain =>
+      'براہ کرم اپنے انٹرنیٹ کنکشن کو چیک کریں اور دوبارہ کوشش کریں';
+
+  @override
+  String get retry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get noVehicleFound => 'کوئی وہیکل نہیں ملا';
+
+  @override
+  String get size => 'سائز';
+
+  @override
+  String get capacity => 'کیپیسٹی';
+
+  @override
+  String get vtrEnterShopName => 'يرجى إدخال اسم المتجر';
+
+  @override
+  String get vtrInvalidShopName =>
+      'يجب أن يبدأ اسم المتجر بحرف ويمكن أن يتضمن أرقامًا ورموزًا أساسية';
+
+  @override
+  String get vtrDateRequired => 'تاريخ الميلاد مطلوب';
+
+  @override
+  String get vtrBusinessTypeRequired => 'يرجى اختيار نوع العمل';
+
+  @override
+  String get vtrEnterVatNumber => 'يرجى إدخال رقم تسجيل ضريبة القيمة المضافة';
+
+  @override
+  String get vtrInvalidVatNumber =>
+      'يجب أن يتكون رقم ضريبة القيمة المضافة من 15 رقمًا';
+
+  @override
+  String get vtrCityRequired => 'يرجى إدخال المدينة';
+
+  @override
+  String get vtrStreetRequired => 'يرجى إدخال الشارع';
+
+  @override
+  String get vtrPostCodeRequired => 'يرجى إدخال الرمز البريدي';
+
+  @override
+  String get vtrEnterNationalId => 'يرجى إدخال الهوية الوطنية';
+
+  @override
+  String get vtrInvalidNationalId => 'هوية وطنية غير صالحة';
+
+  @override
+  String get vtrEnterTaxId => 'يرجى إدخال رقم التعريف الضريبي';
+
+  @override
+  String get vtrUploadOneImage => 'يرجى تحميل صورة واحدة على الأقل';
+
+  @override
+  String get vtrAgreeToTerms => 'يرجى الموافقة على الشروط والأحكام';
+
+  @override
+  String get vtrEnterBusinessName => 'يرجى إدخال اسم العمل';
+
+  @override
+  String get vtrInvalidBusinessName => 'يرجى إدخال اسم عمل صالح';
+
+  @override
+  String get pleaseUploadAtLeastOneImage => 'يرجى تحميل صورة واحدة على الأقل';
+
+  @override
+  String get pleaseUploadBusinessLogo => 'يرجى تحميل شعار العمل';
+
+  @override
+  String get businessLogo => 'شعار العمل';
 }

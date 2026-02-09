@@ -1000,4 +1000,113 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get selectAnOption => 'کوئی خيار منتخب کریں';
+
+  @override
+  String get inStock => 'اسٹاک میں موجود';
+
+  @override
+  String get outOfStock => 'اسٹاک ختم';
+
+  @override
+  String get editProduct => 'ایڈٹ پروڈکٹ';
+
+  @override
+  String get update => 'اپ ڈیٹ';
+
+  @override
+  String get delete => 'ڈیلٹ';
+
+  @override
+  String get yesDelete => 'ہاں، ڈیلٹ کریں';
+
+  @override
+  String get deleteProduct => 'ڈیلٹ پروڈکٹ';
+
+  @override
+  String get deleteProductDescription => 'کیا آپ اس پروڈکٹ کو دیکھیں؟';
+
+  @override
+  String get alert => 'انتباہ';
+
+  @override
+  String get noKeepIt => 'نہیں، اسے دیکھیں';
+
+  @override
+  String get noInternetConnection => 'کوئی انٹرنیٹ کنکشن نہیں';
+
+  @override
+  String get pleaseCheckYourInternetConnectionAndTryAgain =>
+      'براہ کرم اپنے انٹرنیٹ کنکشن کو چیک کریں اور دوبارہ کوشش کریں';
+
+  @override
+  String get retry => 'دوبارہ کوشش کریں';
+
+  @override
+  String get noVehicleFound => 'کوئی وہیکل نہیں ملا';
+
+  @override
+  String get size => 'سائز';
+
+  @override
+  String get capacity => 'کیپیسٹی';
+
+  @override
+  String get vtrEnterShopName => 'براہ کرم دکان کا نام درج کریں';
+
+  @override
+  String get vtrInvalidShopName =>
+      'دکان کا نام ایک حرف سے شروع ہونا چاہیے اور اس میں نمبر شامل ہو سکتے ہیں';
+
+  @override
+  String get vtrDateRequired => 'تاریخ پیدائش ضروری ہے';
+
+  @override
+  String get vtrBusinessTypeRequired => 'براہ کرم کاروبار کی قسم منتخب کریں';
+
+  @override
+  String get vtrEnterVatNumber => 'براہ کرم VAT رجسٹریشن نمبر درج کریں';
+
+  @override
+  String get vtrInvalidVatNumber => 'VAT نمبر 15 ہندسوں کا ہونا چاہیے';
+
+  @override
+  String get vtrCityRequired => 'براہ کرم شہر درج کریں';
+
+  @override
+  String get vtrStreetRequired => 'براہ کرم سڑک درج کریں';
+
+  @override
+  String get vtrPostCodeRequired => 'براہ کرم پوسٹ کوڈ درج کریں';
+
+  @override
+  String get vtrEnterNationalId => 'براہ کرم قومی شناختی کارڈ نمبر درج کریں';
+
+  @override
+  String get vtrInvalidNationalId => 'قومی شناختی کارڈ نمبر غلط ہے';
+
+  @override
+  String get vtrEnterTaxId => 'براہ کرم ٹیکس شناختی نمبر درج کریں';
+
+  @override
+  String get vtrUploadOneImage => 'براہ کرم کم از کم ایک تصویر اپ لوڈ کریں';
+
+  @override
+  String get vtrAgreeToTerms => 'براہ کرم شرائط و ضوابط سے اتفاق کریں';
+
+  @override
+  String get vtrEnterBusinessName => 'براہ کرم کاروبار کا نام درج کریں';
+
+  @override
+  String get vtrInvalidBusinessName =>
+      'براہ کرم ایک درست کاروبار کا نام درج کریں';
+
+  @override
+  String get pleaseUploadAtLeastOneImage =>
+      'براہ کرم کم از کم ایک تصویر اپ لوڈ کریں';
+
+  @override
+  String get pleaseUploadBusinessLogo => 'براہ کرم کاروبار کا لوگو اپ لوڈ کریں';
+
+  @override
+  String get businessLogo => 'کاروبار کا لوگو';
 }

@@ -7,7 +7,9 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
+import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_list.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
@@ -51,7 +53,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
                 controller: controller.dropdownController,
                 buttonWidth: sizer.w(387),
                 buttonHeight: sizer.h(56),
-                listOfItems: controller.businessTypeOptions,
+                listOfItems: AppList.businessTypeOptions,
               ),
               SizedBox(height: sizer.h(12)),
 
@@ -97,13 +99,17 @@ class EditBusinessInformationScreen extends StatelessWidget {
                 controller: controller.postCodeController,
               ),
               SizedBox(height: sizer.h(12)),
-
-              CustomTextField(
+              MyMontserratText(
+                textAlign: TextAlign.center,
+                text: L10n.tr.businessPhoneNumber,
+                fontWeight: FontWeight.w600,
+                color: AppColor.textBlackColor,
+                fontSize: sizer.w(16),
+              ),
+              SizedBox(height: sizer.h(9)),
+              PhoneInputField(
                 controller: controller.phoneNumberController,
-                labalText: L10n.tr.businessPhoneNumber,
                 hintText: L10n.tr.enterBusinessPhoneNumber,
-                keyboardType: TextInputType.phone,
-                fillColor: Colors.white,
               ),
 
               SizedBox(height: sizer.h(18)),
@@ -134,7 +140,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
 
               Obx(
                 () =>
-                    controller.images.isEmpty
+                    controller.identityImages.isEmpty
                         ? GestureDetector(
                           onTap: controller.pickImage,
                           child: Container(
@@ -157,7 +163,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
                           spacing: 10,
                           runSpacing: 10,
                           children: List.generate(
-                            controller.images.length,
+                            controller.identityImages.length,
                             (index) => Stack(
                               children: [
                                 ClipRRect(
@@ -165,7 +171,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
                                     sizer.w(17),
                                   ),
                                   child: Image.file(
-                                    controller.images[index],
+                                    controller.identityImages[index],
                                     width: sizer.w(107),
                                     height: sizer.w(107),
                                     fit: BoxFit.cover,

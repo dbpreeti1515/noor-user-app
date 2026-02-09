@@ -14,7 +14,7 @@ class SellerRegistrationAppbar extends StatelessWidget
   const SellerRegistrationAppbar({
     super.key,
     required this.currentIndex,
-    this.totalSteps = 4,
+    this.totalSteps = 3,
     this.title,
   });
 

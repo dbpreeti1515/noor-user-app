@@ -117,7 +117,7 @@ class SellerScreen extends StatelessWidget {
 
                       ReusableButton(
                         onTap: () {
-                          context.pushNamed(RouteConstants.sellerregistration1);
+                          context.pushNamed(RouteConstants.sellerregistration2);
                         },
                         text: L10n.tr.registration,
                         backgroundColor: AppColor.primaryColor2,

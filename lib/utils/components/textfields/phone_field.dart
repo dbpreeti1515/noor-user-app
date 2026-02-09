@@ -11,12 +11,18 @@ class PhoneInputField extends StatelessWidget {
   final PhoneController controller;
   final String? hintText;
   final String? Function(PhoneNumber?)? validator;
+  final bool readOnly;
+  final Widget? suffixIcon;
+  final bool isCountrySelectionEnabled;
 
   const PhoneInputField({
     super.key,
     required this.controller,
     this.hintText,
     this.validator,
+    this.readOnly = false,
+    this.isCountrySelectionEnabled = true,
+    this.suffixIcon,
   });
 
   @override
@@ -25,6 +31,7 @@ class PhoneInputField extends StatelessWidget {
     return PhoneFormField(
       cursorColor: AppColor.greenText,
       controller: controller,
+      readOnly: readOnly,
       validator:
           validator ??
           PhoneValidator.compose([
@@ -37,7 +44,7 @@ class PhoneInputField extends StatelessWidget {
               errorText: L10n.tr.vtrInvalidContact,
             ),
           ]),
-
+      isCountrySelectionEnabled: isCountrySelectionEnabled,
       countrySelectorNavigator: CountrySelectorNavigator.draggableBottomSheet(
         backgroundColor: AppColor.white,
 
@@ -100,6 +107,17 @@ class PhoneInputField extends StatelessWidget {
       decoration: InputDecoration(
         filled: true,
         fillColor: AppColor.white,
+        suffixIcon:
+            suffixIcon != null
+                ? Padding(
+                  padding: EdgeInsets.only(
+                    top: sizer.h(16),
+                    bottom: sizer.h(16),
+                    right: sizer.w(10),
+                  ),
+                  child: suffixIcon,
+                )
+                : null,
         hintText: hintText ?? L10n.tr.enterYourPhoneNumber,
         hintStyle: GoogleFonts.montserrat(
           fontWeight: FontWeight.w500,
@@ -111,23 +129,23 @@ class PhoneInputField extends StatelessWidget {
           horizontal: sizer.w(16),
         ),
         enabledBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
         ),
         focusedBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
         ),
         focusedErrorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: Colors.red),
         ),
         errorBorder: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: Colors.red),
         ),
         border: OutlineInputBorder(
-          borderRadius: BorderRadius.circular(10),
+          borderRadius: BorderRadius.circular(8),
           borderSide: BorderSide(color: AppColor.textfieldColor, width: 1.4),
         ),
       ),

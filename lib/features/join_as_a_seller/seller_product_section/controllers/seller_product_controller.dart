@@ -7,4 +7,15 @@ class SellerProductController extends GetxController {
   void addProduct(AddProductModel product) {
     productList.add(product);
   }
+
+  void updateProduct(AddProductModel oldProduct, AddProductModel newProduct) {
+    final index = productList.indexOf(oldProduct);
+    if (index != -1) {
+      productList[index] = newProduct;
+    }
+  }
+
+  void removeProduct(AddProductModel product) {
+    productList.remove(product);
+  }
 }

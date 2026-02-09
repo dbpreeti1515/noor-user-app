@@ -38,7 +38,6 @@ class AppSvg {
   static const String trackIcon = 'assets/svgs/track_icon.svg';
   static const String backIcon = 'assets/svgs/back_icon.svg';
   static const String chatFrame = 'assets/svgs/chat_frame.svg';
-  static const String emailText = 'assets/svgs/email_text.svg';
   static const String paymentCard = 'assets/svgs/payment_card.svg';
   static const String cvcIcon = 'assets/svgs/cvc_icon.svg';
   static const String call = 'assets/svgs/call.svg';
@@ -105,4 +104,5 @@ class AppSvg {
   static const String businessInformation =
       'assets/svgs/business_information.svg';
   static const String emptyProduct = 'assets/svgs/empty_product.svg';
+  static const String noVehicle = 'assets/svgs/no_vehicle.svg';
 }

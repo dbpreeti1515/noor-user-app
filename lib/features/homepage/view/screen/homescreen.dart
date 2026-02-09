@@ -18,7 +18,7 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    Get.put(CurrentUserController());
+    final controller = Get.put(CurrentUserController());
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: PreferredSize(
@@ -63,13 +63,24 @@ class Homescreen extends StatelessWidget {
                 title: L10n.tr.explore,
                 title2: L10n.tr.marketPlace,
               ),
-              CustomContainer(
-                onTap: () {
-                  context.go(AppRoutes.sellerScreen);
-                },
-                title: L10n.tr.joinAsA,
-                title2: L10n.tr.seller,
-              ),
+              Obx(() {
+                return CustomContainer(
+                  onTap:
+                      controller.isLoading.value == true
+                          ? () {}
+                          : () {
+                            controller.userModel.value?.isSeller == true
+                                ? context.pushNamed(
+                                  RouteConstants.sellerBottomBar,
+                                )
+                                : context.pushNamed(
+                                  RouteConstants.sellerScreen,
+                                );
+                          },
+                  title: L10n.tr.joinAsA,
+                  title2: L10n.tr.seller,
+                );
+              }),
               Container(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(sizer.w(10)),

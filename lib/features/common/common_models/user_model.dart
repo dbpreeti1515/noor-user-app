@@ -4,6 +4,7 @@ class CurrentUserData {
   String? email;
   String? phoneNumber;
   String? profilePicture;
+  bool? isSeller;
   String? role;
 
   CurrentUserData({
@@ -12,6 +13,7 @@ class CurrentUserData {
     this.email,
     this.phoneNumber,
     this.profilePicture,
+    this.isSeller,
     this.role,
   });
 
@@ -21,6 +23,7 @@ class CurrentUserData {
     email = json['email'];
     phoneNumber = json['phoneNumber'];
     profilePicture = json['profilePicture'];
+    isSeller = json['isSeller'];
     role = json['role'];
   }
 
@@ -31,6 +34,7 @@ class CurrentUserData {
     data['email'] = email;
     data['phoneNumber'] = phoneNumber;
     data['profilePicture'] = profilePicture;
+    data['isSeller'] = isSeller;
     data['role'] = role;
     return data;
   }

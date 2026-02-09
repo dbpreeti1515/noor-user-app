@@ -69,6 +69,7 @@ class ReusableButton extends StatelessWidget {
                   GoogleFonts.montserrat(
                     color: textColor,
                     fontWeight: FontWeight.w600,
+                    decoration: TextDecoration.none,
                     fontSize: sizer.w(16),
                   ),
               textAlign: TextAlign.center,

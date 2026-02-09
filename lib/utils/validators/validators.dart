@@ -93,4 +93,115 @@ class Validator {
 
     return null;
   }
+
+  // validate business name
+  static String? validateBusinessName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrEnterBusinessName;
+    }
+    if (!RegExp(r'^[a-zA-Z\s]{2,100}$').hasMatch(value.trim())) {
+      return L10n.tr.vtrInvalidBusinessName;
+    }
+    return null;
+  }
+
+  // VALIDATE SHOP NAME
+  static String? validateShopName(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrEnterShopName;
+    }
+    // Shop name can include letters, numbers, spaces, and basic symbols (- & ')
+    if (!RegExp(r"^[a-zA-Z0-9\s-&']+$").hasMatch(value.trim())) {
+      return L10n.tr.vtrInvalidShopName;
+    }
+    return null;
+  }
+
+  // VALIDATE DATE (For Date of Birth, etc.)
+  static String? validateDate(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrDateRequired;
+    }
+    return null;
+  }
+
+  // VALIDATE BUSINESS TYPE (Dropdown)
+  static String? validateBusinessType(Object? value) {
+    if (value == null) {
+      return L10n.tr.vtrBusinessTypeRequired;
+    }
+    return null;
+  }
+
+  // VALIDATE VAT NUMBER
+  static String? validateVatNumber(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrEnterVatNumber;
+    }
+    // VAT number usually numeric and fixed length (e.g. 15 for Saudi)
+    if (!RegExp(r'^\d{15}$').hasMatch(value.trim())) {
+      return L10n.tr.vtrInvalidVatNumber;
+    }
+    return null;
+  }
+
+  // VALIDATE CITY
+  static String? validateCity(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrCityRequired;
+    }
+    return null;
+  }
+
+  // VALIDATE STREET
+  static String? validateStreet(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrStreetRequired;
+    }
+    return null;
+  }
+
+  // VALIDATE POST CODE
+  static String? validatePostCode(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrPostCodeRequired;
+    }
+    return null;
+  }
+
+  // VALIDATE NATIONAL ID
+  static String? validateNationalId(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrEnterNationalId;
+    }
+    // National ID validation (assuming numeric)
+    if (!RegExp(r'^\d+$').hasMatch(value.trim())) {
+      return L10n.tr.vtrInvalidNationalId;
+    }
+    return null;
+  }
+
+  // VALIDATE TAX ID
+  static String? validateTaxId(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrEnterTaxId;
+    }
+    return null;
+  }
+
+  // VALIDATE IMAGES LIST
+  static String? validateImages(List<dynamic> images) {
+    if (images.isEmpty) {
+      return L10n.tr.vtrUploadOneImage;
+    }
+    return null;
+  }
+
+  // VALIDATE TERMS CHECKBOX
+  static String? validateTerms(bool value) {
+    if (!value) {
+      return L10n.tr.vtrAgreeToTerms;
+    }
+    return null;
+  }
 }

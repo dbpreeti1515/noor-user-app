@@ -180,13 +180,13 @@ class MarketProductDetail extends StatelessWidget {
                 ),
                 SizedBox(height: sizer.h(4)),
 
-                SellerCard(
-                  imageUrl:
-                      controller.productDetail.value.sellerId?.profilePicture ??
-                      "",
-                  name: 'Jane Cooper',
-                  subtitle: 'Global Bazaar Emporium',
-                ),
+                // SellerCard(
+                //   imageUrl:
+                //       controller.productDetail.value.sellerId?.profilePicture ??
+                //       "",
+                //   name: controller.productDetail.value.sellerId?.fullName ?? "",
+                //   subtitle: controller.productDetail.value.sellerId?.name ?? "",
+                // ),
                 SizedBox(height: sizer.h(18)),
               ],
             ),

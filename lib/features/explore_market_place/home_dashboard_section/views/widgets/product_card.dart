@@ -33,6 +33,7 @@ class ProductCard extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(sizer.w(16)),
           border: Border.all(width: 1, color: AppColor.border2),
+          color: AppColor.white,
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
@@ -40,7 +41,7 @@ class ProductCard extends StatelessWidget {
           children: [
             Container(
               alignment: Alignment.center,
-              width: sizer.w(116),
+              // width: sizer.w(116),
               height: sizer.h(100),
               padding: EdgeInsets.all(sizer.w(9)),
               decoration: BoxDecoration(
@@ -53,19 +54,24 @@ class ProductCard extends StatelessWidget {
                         imageUrl!,
                         fit: BoxFit.contain,
                         errorBuilder: (context, error, stackTrace) {
-                          return SvgPicture.asset(
-                            AppSvg.emptyProduct,
-                            fit: BoxFit.contain,
-                            height: sizer.h(100),
-                            width: sizer.w(116),
+                          return Center(
+                            child: SvgPicture.asset(
+                              AppSvg.emptyProduct,
+                              fit: BoxFit.contain,
+                              alignment: Alignment.center,
+                              height: sizer.h(100),
+                              width: sizer.w(116),
+                            ),
                           );
                         },
                       )
-                      : SvgPicture.asset(
-                        AppSvg.emptyProduct,
-                        fit: BoxFit.contain,
-                        height: sizer.h(100),
-                        width: sizer.w(116),
+                      : Center(
+                        child: SvgPicture.asset(
+                          AppSvg.emptyProduct,
+                          fit: BoxFit.contain,
+                          height: sizer.h(100),
+                          width: sizer.w(116),
+                        ),
                       ),
             ),
 

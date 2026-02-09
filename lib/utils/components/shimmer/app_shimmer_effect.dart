@@ -54,7 +54,7 @@ class AppShimerEffect {
       highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
       child: Container(
         width: sizer.w(138),
-        padding: EdgeInsets.all(sizer.w(9)),
+        padding: EdgeInsets.all(sizer.w(12)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(sizer.w(16)),
           border: Border.all(width: 1, color: AppColor.border2),
@@ -63,7 +63,8 @@ class AppShimerEffect {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Container(
-              width: sizer.w(116),
+              alignment: Alignment.center,
+              // width: sizer.w(142),
               height: sizer.h(100),
               decoration: BoxDecoration(
                 color: AppColor.white,

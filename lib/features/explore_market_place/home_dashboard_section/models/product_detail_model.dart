@@ -26,7 +26,9 @@ class ProductDetailModel {
     category =
         json['category'] != null ? Category.fromJson(json['category']) : null;
     price = json['price'];
-    images = json['images'].cast<String>();
+    if (json['images'] != null) {
+      images = json['images'].cast<String>();
+    }
     inStock = json['inStock'];
     sellerId =
         json['sellerId'] != null ? SellerId.fromJson(json['sellerId']) : null;
@@ -53,21 +55,57 @@ class ProductDetailModel {
 class Category {
   String? sId;
   String? name;
-  String? icon;
+  CategoryIcon? icon;
 
   Category({this.sId, this.name, this.icon});
 
   Category.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     name = json['name'];
-    icon = json['icon'];
+    icon = json['icon'] != null ? CategoryIcon.fromJson(json['icon']) : null;
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['_id'] = sId;
     data['name'] = name;
-    data['icon'] = icon;
+    if (icon != null) {
+      data['icon'] = icon!.toJson();
+    }
+    return data;
+  }
+}
+
+class CategoryIcon {
+  String? url;
+  String? key;
+  String? fileName;
+  String? mimeType;
+  int? sizeBytes;
+
+  CategoryIcon({
+    this.url,
+    this.key,
+    this.fileName,
+    this.mimeType,
+    this.sizeBytes,
+  });
+
+  CategoryIcon.fromJson(Map<String, dynamic> json) {
+    url = json['url'];
+    key = json['key'];
+    fileName = json['fileName'];
+    mimeType = json['mimeType'];
+    sizeBytes = json['sizeBytes'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['url'] = url;
+    data['key'] = key;
+    data['fileName'] = fileName;
+    data['mimeType'] = mimeType;
+    data['sizeBytes'] = sizeBytes;
     return data;
   }
 }

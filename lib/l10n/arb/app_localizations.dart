@@ -2021,6 +2021,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select an option'**
   String get selectAnOption;
+
+  /// No description provided for @inStock.
+  ///
+  /// In en, this message translates to:
+  /// **'In Stock'**
+  String get inStock;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Out Stock'**
+  String get outOfStock;
+
+  /// No description provided for @editProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit Product'**
+  String get editProduct;
+
+  /// No description provided for @update.
+  ///
+  /// In en, this message translates to:
+  /// **'Update'**
+  String get update;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @yesDelete.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, Delete'**
+  String get yesDelete;
+
+  /// No description provided for @deleteProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Product'**
+  String get deleteProduct;
+
+  /// No description provided for @deleteProductDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Are you sure you want to delete this product?'**
+  String get deleteProductDescription;
+
+  /// No description provided for @alert.
+  ///
+  /// In en, this message translates to:
+  /// **'Alert'**
+  String get alert;
+
+  /// No description provided for @noKeepIt.
+  ///
+  /// In en, this message translates to:
+  /// **'No, Keep it'**
+  String get noKeepIt;
+
+  /// No description provided for @noInternetConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'No Internet Connection'**
+  String get noInternetConnection;
+
+  /// No description provided for @pleaseCheckYourInternetConnectionAndTryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please check your internet connection and try again'**
+  String get pleaseCheckYourInternetConnectionAndTryAgain;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get retry;
+
+  /// No description provided for @noVehicleFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Vehicle Found'**
+  String get noVehicleFound;
+
+  /// No description provided for @size.
+  ///
+  /// In en, this message translates to:
+  /// **'Size'**
+  String get size;
+
+  /// No description provided for @capacity.
+  ///
+  /// In en, this message translates to:
+  /// **'Capacity'**
+  String get capacity;
+
+  /// No description provided for @vtrEnterShopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter shop name'**
+  String get vtrEnterShopName;
+
+  /// No description provided for @vtrInvalidShopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop name must start with a letter and can include numbers and basic symbols'**
+  String get vtrInvalidShopName;
+
+  /// No description provided for @vtrDateRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth is required'**
+  String get vtrDateRequired;
+
+  /// No description provided for @vtrBusinessTypeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select business type'**
+  String get vtrBusinessTypeRequired;
+
+  /// No description provided for @vtrEnterVatNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter VAT registration number'**
+  String get vtrEnterVatNumber;
+
+  /// No description provided for @vtrInvalidVatNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'VAT number must be 15 digits'**
+  String get vtrInvalidVatNumber;
+
+  /// No description provided for @vtrCityRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter city'**
+  String get vtrCityRequired;
+
+  /// No description provided for @vtrStreetRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter street'**
+  String get vtrStreetRequired;
+
+  /// No description provided for @vtrPostCodeRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter post code'**
+  String get vtrPostCodeRequired;
+
+  /// No description provided for @vtrEnterNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter national ID'**
+  String get vtrEnterNationalId;
+
+  /// No description provided for @vtrInvalidNationalId.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid National ID'**
+  String get vtrInvalidNationalId;
+
+  /// No description provided for @vtrEnterTaxId.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter tax identification number'**
+  String get vtrEnterTaxId;
+
+  /// No description provided for @vtrUploadOneImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload at least one image'**
+  String get vtrUploadOneImage;
+
+  /// No description provided for @vtrAgreeToTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Please agree to terms and conditions'**
+  String get vtrAgreeToTerms;
+
+  /// No description provided for @vtrEnterBusinessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter business name'**
+  String get vtrEnterBusinessName;
+
+  /// No description provided for @vtrInvalidBusinessName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid business name'**
+  String get vtrInvalidBusinessName;
+
+  /// No description provided for @pleaseUploadAtLeastOneImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload at least one image'**
+  String get pleaseUploadAtLeastOneImage;
+
+  /// No description provided for @pleaseUploadBusinessLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Please upload business logo'**
+  String get pleaseUploadBusinessLogo;
+
+  /// No description provided for @businessLogo.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Logo'**
+  String get businessLogo;
 }
 
 class _AppLocalizationsDelegate

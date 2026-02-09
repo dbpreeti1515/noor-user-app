@@ -20,6 +20,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/vi
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/search_product.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
 import 'package:seer_app/features/onboardign/view/animation_onboarding.dart';
@@ -49,8 +50,6 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 class AppRouter {
   static final GlobalKey<NavigatorState> navigatorKey =
       GlobalKey<NavigatorState>();
-  //       // / Helper function to wrap widgets with BackButtonHandler for automatic back button handling
-
   static Widget _wrapWithBackButtonHandler(Widget child) {
     return BackButtonHandler(child: child);
   }
@@ -66,16 +65,13 @@ class AppRouter {
       child: _wrapWithBackButtonHandler(child),
 
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
-        // CURVE
         final curvedAnimation = CurvedAnimation(
           parent: animation,
           curve: Curves.decelerate,
         );
 
-        // FADE
         final fade = FadeTransition(opacity: curvedAnimation, child: child);
 
-        // SLIDE (optional)
         final slide = SlideTransition(
           position: Tween<Offset>(
             begin: const Offset(0.0, 0.0),
@@ -86,9 +82,6 @@ class AppRouter {
 
         return slide;
       },
-      // transitionsBuilder: (context, animation, secondaryAnimation, child) {
-      //   return FadeTransition(opacity: animation, child: child);
-      // },
     );
   }
 
@@ -346,9 +339,14 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.addProduct,
         path: AppRoutes.addProduct,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, AddProductScreen()),
+        pageBuilder: (context, state) {
+          final product = state.extra as AddProductModel?;
+          return _buildTransitionPage(
+            context,
+            state,
+            AddProductScreen(product: product),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.sellerScreen,

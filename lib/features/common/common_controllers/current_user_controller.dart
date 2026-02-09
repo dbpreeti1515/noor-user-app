@@ -8,12 +8,14 @@ import 'package:seer_app/features/profile/repository/profile_repo.dart';
 class CurrentUserController extends GetxController {
   // ************************ Repositories ************************
   final ProfileRepo repo = ProfileRepo();
+  final RxBool isLoading = false.obs;
 
   // ************************ Variables ************************
   var userModel = Rxn<CurrentUserData>();
 
   Future<void> getCurrentUser() async {
     try {
+      isLoading.value = true;
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: false,
         successSnackbarHide: true,
@@ -25,6 +27,8 @@ class CurrentUserController extends GetxController {
       );
     } catch (e) {
       log(e.toString());
+    } finally {
+      isLoading.value = false;
     }
   }
 

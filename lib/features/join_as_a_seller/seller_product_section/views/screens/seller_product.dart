@@ -46,7 +46,7 @@ class SellerProduct extends StatelessWidget {
           itemCount: controller.productList.length,
           itemBuilder: (context, index) {
             final product = controller.productList[index];
-            return ProductViewListtile(product: product, statusValue: 0);
+            return ProductViewListtile(product: product);
           },
         );
       }),

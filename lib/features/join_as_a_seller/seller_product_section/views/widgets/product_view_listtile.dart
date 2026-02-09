@@ -1,26 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/product_view_listtile_controller.dart';
+import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class ProductViewListtile extends StatelessWidget {
   final AddProductModel product;
-  final int statusValue;
-  const ProductViewListtile({
-    super.key,
-    required this.product,
-    required this.statusValue,
-  });
+  const ProductViewListtile({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
-    var statuscontroller = Get.put(
-      ProductViewListtileController(statusValue: statusValue),
-    );
     final sizer = AppSizer(context);
     return SizedBox(
       height: sizer.w(69),
@@ -45,18 +40,55 @@ class ProductViewListtile extends StatelessWidget {
           color: AppColor.black,
         ),
         subtitle: MyMontserratText(
-          text: 'SAR ${product.price ?? '0'}',
+          text: '﷼ ${product.price ?? '0'}',
           fontSize: sizer.w(14),
           fontWeight: FontWeight.w400,
           color: AppColor.greenText,
         ),
-        trailing: Obx(() {
-          return StatusContainer(
-            containerColor: statuscontroller.getStatusColor(),
-            textColor: statuscontroller.getStatusTextColor(),
-            title: statuscontroller.getStatusText(),
-          );
-        }),
+        trailing: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            InkWell(
+              onTap: () async {
+                final result = await context.push<AddProductModel>(
+                  AppRoutes.addProduct,
+                  extra: product,
+                );
+                if (result != null) {
+                  final controller = Get.find<SellerProductController>();
+                  controller.updateProduct(product, result);
+                }
+              },
+              child: Container(
+                padding: EdgeInsets.all(sizer.w(5)),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColor.buttonColor.withAlpha((0.1 * 255).round()),
+                ),
+                child: Icon(
+                  Icons.edit,
+                  color: AppColor.buttonColor,
+                  size: sizer.w(20),
+                ),
+              ),
+            ),
+            SizedBox(width: sizer.w(10)),
+            StatusContainer(
+              containerColor:
+                  product.isAvailable == true
+                      ? AppColor.greenText.withAlpha((0.1 * 255).round())
+                      : AppColor.redIcon.withAlpha((0.1 * 255).round()),
+              textColor:
+                  product.isAvailable == true
+                      ? AppColor.greenText
+                      : AppColor.redIcon,
+              title:
+                  product.isAvailable == true
+                      ? L10n.tr.inStock
+                      : L10n.tr.outOfStock,
+            ),
+          ],
+        ),
       ),
     );
   }

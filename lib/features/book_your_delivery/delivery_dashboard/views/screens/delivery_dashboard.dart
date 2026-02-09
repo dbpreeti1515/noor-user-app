@@ -11,6 +11,7 @@ import 'package:seer_app/features/common/common_controllers/current_user_control
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/home_bottomsheets.dart';
+import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -30,10 +31,21 @@ class DeliveryDashboard extends StatelessWidget {
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
-      shape: RoundedRectangleBorder(
+      backgroundColor: Colors.transparent,
+      shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
-      builder: (_) => SelectVehicleBottomSheet(),
+      builder: (_) {
+        return DraggableScrollableSheet(
+          expand: false,
+          initialChildSize: 0.8,
+          minChildSize: 0.4,
+          maxChildSize: 0.85,
+          builder: (_, scrollController) {
+            return SelectVehicleBottomSheet(scrollController: scrollController);
+          },
+        );
+      },
     );
   }
 
@@ -60,7 +72,6 @@ class DeliveryDashboard extends StatelessWidget {
             profilePic: user?.profilePicture ?? '',
             walletIcon: true,
             walletTap: () {
-              print('-----------wallet tap----------------');
               context.pushNamed(RouteConstants.walletScreen);
             },
             showLocationIcon: false,
@@ -239,15 +250,41 @@ class DeliveryDashboard extends StatelessWidget {
 
                   SizedBox(height: sizer.h(9)),
                   Obx(() {
+                    if (deliveryController.isLoading.value) {
+                      return SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: List.generate(3, (index) {
+                            return Padding(
+                              padding: EdgeInsets.only(right: sizer.w(10)),
+                              child: AppShimerEffect.buildVehicleShimmer(
+                                context,
+                              ),
+                            );
+                          }),
+                        ),
+                      );
+                    }
+                    if (deliveryController.vehicleList.isEmpty) {
+                      return Center(
+                        child: MyMontserratText(
+                          text: L10n.tr.noVehicleFound,
+                          fontSize: sizer.w(14),
+                          color: AppColor.textColor,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      );
+                    }
                     if (deliveryController.isVehicleConfirmed.value) {
                       final mainIndex =
-                          deliveryController.selectedSubVehicleIndex.value;
+                          deliveryController.selectedMainVehicleIndex.value;
 
                       return SelectedVehicleContainer(
                         deliveryController: deliveryController,
                         mainIndex: mainIndex,
                       );
                     }
+
                     return SingleChildScrollView(
                       scrollDirection: Axis.horizontal,
                       child: Row(
@@ -260,6 +297,9 @@ class DeliveryDashboard extends StatelessWidget {
                                     .value ==
                                 index;
 
+                            final vehicle =
+                                deliveryController.vehicleList[index];
+
                             return GestureDetector(
                               onTap: () {
                                 deliveryController.selectMainVehicle(index);
@@ -269,12 +309,8 @@ class DeliveryDashboard extends StatelessWidget {
                                 width: sizer.w(215),
                                 child: VehicleContainer(
                                   index: index,
-                                  title:
-                                      deliveryController
-                                          .vehicleList[index]['title']!,
-                                  image:
-                                      deliveryController
-                                          .vehicleList[index]['image']!,
+                                  title: vehicle.name ?? '',
+                                  image: vehicle.imagePath ?? '',
                                   isSelected: isSelected,
                                 ),
                               ),

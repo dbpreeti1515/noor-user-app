@@ -25,6 +25,9 @@ class ApiEndPoints {
   final String notificationSetting = "users/notifications";
   final String helpAndSupport = "users/help-support";
 
+  // ************************* Book Your Delivery *************************
+  final String vehicleTypes = "customer/vehicle";
+
   // ************************* Market Place *************************
   final String getCategories = "customer/categories";
   final String getProductsList = "customer/products";

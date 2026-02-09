@@ -1012,4 +1012,112 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectAnOption => 'Select an option';
+
+  @override
+  String get inStock => 'In Stock';
+
+  @override
+  String get outOfStock => 'Out Stock';
+
+  @override
+  String get editProduct => 'Edit Product';
+
+  @override
+  String get update => 'Update';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get yesDelete => 'Yes, Delete';
+
+  @override
+  String get deleteProduct => 'Delete Product';
+
+  @override
+  String get deleteProductDescription =>
+      'Are you sure you want to delete this product?';
+
+  @override
+  String get alert => 'Alert';
+
+  @override
+  String get noKeepIt => 'No, Keep it';
+
+  @override
+  String get noInternetConnection => 'No Internet Connection';
+
+  @override
+  String get pleaseCheckYourInternetConnectionAndTryAgain =>
+      'Please check your internet connection and try again';
+
+  @override
+  String get retry => 'Retry';
+
+  @override
+  String get noVehicleFound => 'No Vehicle Found';
+
+  @override
+  String get size => 'Size';
+
+  @override
+  String get capacity => 'Capacity';
+
+  @override
+  String get vtrEnterShopName => 'Please enter shop name';
+
+  @override
+  String get vtrInvalidShopName =>
+      'Shop name must start with a letter and can include numbers and basic symbols';
+
+  @override
+  String get vtrDateRequired => 'Date of birth is required';
+
+  @override
+  String get vtrBusinessTypeRequired => 'Please select business type';
+
+  @override
+  String get vtrEnterVatNumber => 'Please enter VAT registration number';
+
+  @override
+  String get vtrInvalidVatNumber => 'VAT number must be 15 digits';
+
+  @override
+  String get vtrCityRequired => 'Please enter city';
+
+  @override
+  String get vtrStreetRequired => 'Please enter street';
+
+  @override
+  String get vtrPostCodeRequired => 'Please enter post code';
+
+  @override
+  String get vtrEnterNationalId => 'Please enter national ID';
+
+  @override
+  String get vtrInvalidNationalId => 'Invalid National ID';
+
+  @override
+  String get vtrEnterTaxId => 'Please enter tax identification number';
+
+  @override
+  String get vtrUploadOneImage => 'Please upload at least one image';
+
+  @override
+  String get vtrAgreeToTerms => 'Please agree to terms and conditions';
+
+  @override
+  String get vtrEnterBusinessName => 'Please enter business name';
+
+  @override
+  String get vtrInvalidBusinessName => 'Please enter a valid business name';
+
+  @override
+  String get pleaseUploadAtLeastOneImage => 'Please upload at least one image';
+
+  @override
+  String get pleaseUploadBusinessLogo => 'Please upload business logo';
+
+  @override
+  String get businessLogo => 'Business Logo';
 }

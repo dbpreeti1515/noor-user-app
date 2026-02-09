@@ -141,7 +141,15 @@ class MyProfileScreen extends StatelessWidget {
                       ),
                       SizedBox(height: sizer.h(8)),
 
-                      PhoneInputField(controller: controller.phoneController),
+                      PhoneInputField(
+                        controller: controller.phoneController,
+                        isCountrySelectionEnabled: false,
+                        readOnly: true,
+                        suffixIcon: SvgPicture.asset(
+                          AppSvg.lock,
+                          fit: BoxFit.scaleDown,
+                        ),
+                      ),
                       SizedBox(height: sizer.h(12)),
 
                       CustomTextField(
@@ -153,8 +161,13 @@ class MyProfileScreen extends StatelessWidget {
                           AppSvg.emailIcon,
                           fit: BoxFit.scaleDown,
                         ),
+                        readOnly: true,
                         fillColor: Colors.white,
                         validator: Validator.validateEmail,
+                        suffixIcon: SvgPicture.asset(
+                          AppSvg.lock,
+                          fit: BoxFit.scaleDown,
+                        ),
                       ),
                     ],
                   ),

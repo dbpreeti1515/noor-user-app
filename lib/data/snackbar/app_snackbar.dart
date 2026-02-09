@@ -12,12 +12,9 @@ class AppSnackBar {
     required BuildContext context,
     required String title,
     String message = '',
-    SnackbarType type = SnackbarType.success, // Default type is success
+    SnackbarType type = SnackbarType.success,
   }) {
-    // final width = MediaQuery.of(context).size.width;
-    // final height = MediaQuery.of(context).size.height;
     final sizer = AppSizer(context);
-    // Determine the color and icon based on the type
     Color getColor(SnackbarType type) {
       switch (type) {
         case SnackbarType.error:

@@ -313,4 +313,36 @@ class AppShimerEffect {
       ),
     );
   }
+
+  static Widget buildVehicleShimmer(BuildContext context) {
+    final sizer = AppSizer(context);
+    return Shimmer.fromColors(
+      baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+      highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: sizer.w(15)),
+        child: Column(
+          children: [
+            Container(
+              height: sizer.w(121),
+              width: sizer.w(215),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(sizer.w(16)),
+              ),
+            ),
+            SizedBox(height: sizer.h(10)),
+            Container(
+              height: sizer.h(20),
+              width: sizer.w(215),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(sizer.w(5)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 }

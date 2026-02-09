@@ -154,7 +154,7 @@ class SellerRegistration1Screen extends StatelessWidget {
               controller.dateController.textEditingController.clear();
               context.pushNamed(RouteConstants.sellerregistration2);
             },
-        
+
             text: L10n.tr.next,
             backgroundColor: AppColor.primaryColor2,
             textColor: AppColor.primaryColor1,

@@ -1,7 +1,11 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
-import 'package:seer_app/utils/constants/app_svg.dart';
 
 class DeliveryDashboardController extends GetxController {
   // ----------------------------- TextField Controllers ----------------
@@ -18,43 +22,15 @@ class DeliveryDashboardController extends GetxController {
   final heightController = TextEditingController();
   final descriptionController = TextEditingController();
 
-  //------------------------------ Vehicle Selections ----------------
-  final subVehicles = [
-    {
-      'title': 'Light Truck',
-      'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-      'image': AppSvg.truck,
-    },
-    {
-      'title': 'Light Truck',
-      'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-      'image': AppSvg.van,
-    },
-    {
-      'title': 'Light Truck',
-      'desc': 'Up to 5 tons, 15m³\n6m x 2.5m x 2m',
-      'image': AppSvg.truck,
-    },
-  ];
+  //------------------------------ Rx Variables ----------------
+  final vehicleList = <VehicleModel>[].obs;
+  final subVehicleList = <TruckDetails>[].obs;
 
-  final List<Map<String, String>> vehicleList = [
-    {'title': 'Tanker Truck', 'image': AppSvg.truck},
-    {'title': 'Refrigerated Van', 'image': AppSvg.van},
-    {'title': 'FlatBed Truck', 'image': AppSvg.truck},
-    {'title': 'Box Truck', 'image': AppSvg.van},
-  ];
-
-  /// Selected index from main vehicle list (horizontal)
   var selectedMainVehicleIndex = (-1).obs;
-
-  /// Selected sub-category vehicle from bottom sheet
   var selectedSubVehicleIndex = (-1).obs;
-
-  /// Whether the user has confirmed their vehicle selection
   var isVehicleConfirmed = false.obs;
-
-  //------------------------------ Drop-Off Fields ----------------
   final dropOffList = <int>[].obs;
+  final RxBool isLoading = false.obs;
 
   //------------------------------ Helper Functions ----------------
 
@@ -62,7 +38,11 @@ class DeliveryDashboardController extends GetxController {
   void selectMainVehicle(int index) {
     selectedMainVehicleIndex.value = index;
     selectedSubVehicleIndex.value = -1;
-    isVehicleConfirmed.value = false;
+
+    final vehicle = vehicleList[index];
+
+    // Assign sub vehicles
+    subVehicleList.assignAll(vehicle.truckDetails ?? []);
   }
 
   /// Confirm the selection
@@ -79,19 +59,16 @@ class DeliveryDashboardController extends GetxController {
     isVehicleConfirmed.value = false;
   }
 
-  /// Add drop-off field (if empty)
   void addDropOff() {
     if (dropOffList.isEmpty) {
       dropOffList.add(1);
     }
   }
 
-  /// Remove specific drop-off
   void removeDropOff(int index) {
     dropOffList.remove(index);
   }
 
-  /// Clear all form controllers
   void clearControllers() {
     senderNameController.clear();
     senderPhoneController.clear();
@@ -106,19 +83,37 @@ class DeliveryDashboardController extends GetxController {
     descriptionController.clear();
   }
 
+  // ************************ Api Services ************************
+  final DeliveryDashRepo repo = DeliveryDashRepo();
+
+  // ************************ Api Calls ************************
+  Future<void> getVehicleTypes() async {
+    isLoading.value = true;
+    try {
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: await repo.getVehicleTypes(),
+        onSuccess: (message, response) {
+          final List list = response.data;
+          log(list.toString());
+
+          vehicleList.assignAll(
+            list.map((e) => VehicleModel.fromJson(e)).toList(),
+          );
+        },
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  // ************************* App Cycle ************************
   @override
-  void onClose() {
-    senderNameController.dispose();
-    senderPhoneController.dispose();
-    pickupDateController.dispose();
-    pickupTimeController.dispose();
-    pickupLocationController.dispose();
-    orderTypeController.dispose();
-    weightController.dispose();
-    lengthController.dispose();
-    widthController.dispose();
-    heightController.dispose();
-    descriptionController.dispose();
-    super.onClose();
+  void onInit() {
+    super.onInit();
+    getVehicleTypes();
   }
 }

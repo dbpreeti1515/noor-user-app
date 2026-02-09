@@ -98,14 +98,7 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                           ],
                         ),
                       ),
-                      if (field.hasError)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 6),
-                          child: Text(
-                            field.errorText ?? '',
-                            style: TextStyle(color: Colors.red, fontSize: 12),
-                          ),
-                        ),
+
                       if (widget.controller.isOpen.value)
                         ConstrainedBox(
                           constraints: BoxConstraints(
@@ -162,6 +155,15 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                 ),
               ),
             ),
+
+            if (field.hasError)
+              Padding(
+                padding: EdgeInsets.only(top: sizer.w(2), left: sizer.w(20)),
+                child: Text(
+                  field.errorText ?? '',
+                  style: TextStyle(color: AppColor.redAlert, fontSize: 12),
+                ),
+              ),
           ],
         );
       },

@@ -3,7 +3,10 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/data/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
+import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -12,166 +15,237 @@ import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
-class AddProductScreen extends StatelessWidget {
-  const AddProductScreen({super.key});
+class AddProductScreen extends StatefulWidget {
+  final AddProductModel? product;
+  const AddProductScreen({super.key, this.product});
+
+  @override
+  State<AddProductScreen> createState() => _AddProductScreenState();
+}
+
+class _AddProductScreenState extends State<AddProductScreen> {
+  late final AddProductScreenController controller;
+
+  @override
+  void initState() {
+    super.initState();
+    controller = Get.put(AddProductScreenController());
+    if (widget.product != null) {
+      controller.initializeWithProduct(widget.product!);
+    } else {
+      controller.clearControllers();
+    }
+  }
+
+  @override
+  void dispose() {
+    Get.delete<AddProductScreenController>();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(AddProductScreenController());
+    final formKey = GlobalKey<FormState>();
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
-        title: L10n.tr.addProduct,
+        title:
+            widget.product == null ? L10n.tr.addProduct : L10n.tr.editProduct,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
       ),
-      body: SingleChildScrollView(
-        child: Padding(
-          padding: EdgeInsets.all(sizer.w(21)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              CustomTextField(
-                controller: controller.productNameController,
-                borderRadius: sizer.w(11),
-                hintText: L10n.tr.enterProductName,
-                labalFontWeight: FontWeight.w500,
-                labalText: L10n.tr.productName,
-              ),
+      body: Form(
+        key: formKey,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(sizer.w(21)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                CustomTextField(
+                  controller: controller.productNameController,
+                  borderRadius: sizer.w(11),
+                  hintText: L10n.tr.enterProductName,
+                  labalFontWeight: FontWeight.w500,
+                  labalText: L10n.tr.productName,
+                  validator: Validator.nullValidator,
+                ),
+                SizedBox(height: sizer.w(11)),
 
-              CustomTextField(
-                controller: controller.descriptionController,
-                hintText: L10n.tr.enterDescription,
-                isNotesField: true,
-                labalFontWeight: FontWeight.w500,
-                labalText: L10n.tr.description,
-                maxLines: 4,
-                borderRadius: sizer.w(11),
-              ),
-              SizedBox(height: sizer.w(11)),
-              CustomExpandedDropdown(
-                title: L10n.tr.category,
-                controller: controller.dropdownController,
-                buttonWidth: sizer.w(387),
-                buttonHeight: sizer.h(56),
-                listOfItems: controller.categoryOptions,
-              ),
+                CustomTextField(
+                  controller: controller.descriptionController,
+                  hintText: L10n.tr.enterDescription,
+                  isNotesField: true,
+                  labalFontWeight: FontWeight.w500,
+                  labalText: L10n.tr.description,
+                  maxLines: 4,
+                  borderRadius: sizer.w(11),
+                  validator: Validator.nullValidator,
+                ),
+                SizedBox(height: sizer.w(11)),
+                CustomExpandedDropdown(
+                  title: L10n.tr.category,
+                  controller: controller.dropdownController,
+                  buttonWidth: sizer.w(387),
+                  buttonHeight: sizer.h(56),
+                  listOfItems: controller.categoryOptions,
+                  validator: Validator.nullValidator,
+                ),
 
-              SizedBox(height: sizer.w(11)),
-              CustomTextField(
-                controller: controller.priceController,
-                hintText: L10n.tr.enterProductPrice,
-                labalFontWeight: FontWeight.w500,
-                labalText: L10n.tr.price,
-                borderRadius: sizer.w(11),
-                keyboardType: TextInputType.number,
-              ),
-              SizedBox(height: sizer.w(11)),
-              MyMontserratText(
-                text: L10n.tr.productImages,
-                color: AppColor.shelterBlack,
-                fontSize: sizer.w(20),
-                fontWeight: FontWeight.w600,
-              ),
-              SizedBox(height: sizer.w(11)),
-              Obx(
-                () =>
-                    controller.images.isEmpty
-                        ? GestureDetector(
-                          onTap: controller.pickImage,
-                          child: Container(
-                            width: sizer.w(99),
-                            height: sizer.w(99),
-                            decoration: BoxDecoration(
-                              color: AppColor.white,
-                              border: Border.all(
-                                color: AppColor.textfieldColor,
-                              ),
-                              borderRadius: BorderRadius.circular(sizer.w(17)),
-                            ),
-                            child: SvgPicture.asset(
-                              AppSvg.addIcon,
-                              fit: BoxFit.scaleDown,
-                            ),
-                          ),
-                        )
-                        : Wrap(
-                          spacing: 10,
-                          runSpacing: 10,
-                          children: List.generate(
-                            controller.images.length,
-                            (index) => Stack(
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(
-                                    sizer.w(17),
-                                  ),
-                                  child: Image.file(
-                                    controller.images[index],
-                                    width: sizer.w(107),
-                                    height: sizer.w(107),
-                                    fit: BoxFit.cover,
-                                  ),
+                SizedBox(height: sizer.w(11)),
+                CustomTextField(
+                  controller: controller.priceController,
+                  hintText: L10n.tr.enterProductPrice,
+                  labalFontWeight: FontWeight.w500,
+                  labalText: L10n.tr.price,
+                  borderRadius: sizer.w(11),
+                  keyboardType: TextInputType.number,
+                  validator: Validator.nullValidator,
+                ),
+                SizedBox(height: sizer.w(11)),
+                MyMontserratText(
+                  text: L10n.tr.productImages,
+                  color: AppColor.shelterBlack,
+                  fontSize: sizer.w(20),
+                  fontWeight: FontWeight.w600,
+                ),
+                SizedBox(height: sizer.w(11)),
+                Obx(
+                  () =>
+                      controller.images.isEmpty
+                          ? GestureDetector(
+                            onTap: controller.pickImage,
+                            child: Container(
+                              width: sizer.w(99),
+                              height: sizer.w(99),
+                              decoration: BoxDecoration(
+                                color: AppColor.white,
+                                border: Border.all(
+                                  color: AppColor.textfieldColor,
                                 ),
-                                Positioned(
-                                  top: sizer.w(1),
-                                  right: sizer.w(1),
-                                  child: GestureDetector(
-                                    onTap: () => controller.removeImage(index),
-                                    child: Container(
-                                      decoration: BoxDecoration(
-                                        color: AppColor.black.withAlpha(
-                                          (.5 * 255).round(),
+                                borderRadius: BorderRadius.circular(
+                                  sizer.w(17),
+                                ),
+                              ),
+                              child: SvgPicture.asset(
+                                AppSvg.addIcon,
+                                fit: BoxFit.scaleDown,
+                              ),
+                            ),
+                          )
+                          : Wrap(
+                            spacing: 10,
+                            runSpacing: 10,
+                            children: List.generate(
+                              controller.images.length,
+                              (index) => Stack(
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(
+                                      sizer.w(17),
+                                    ),
+                                    child: Image.file(
+                                      controller.images[index],
+                                      width: sizer.w(107),
+                                      height: sizer.w(107),
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: sizer.w(1),
+                                    right: sizer.w(1),
+                                    child: GestureDetector(
+                                      onTap:
+                                          () => controller.removeImage(index),
+                                      child: Container(
+                                        decoration: BoxDecoration(
+                                          color: AppColor.black.withAlpha(
+                                            (.5 * 255).round(),
+                                          ),
+                                          shape: BoxShape.circle,
                                         ),
-                                        shape: BoxShape.circle,
-                                      ),
-                                      padding: const EdgeInsets.all(4),
-                                      child: Icon(
-                                        Icons.close,
-                                        size: sizer.w(21),
-                                        color: AppColor.white,
+                                        padding: const EdgeInsets.all(4),
+                                        child: Icon(
+                                          Icons.close,
+                                          size: sizer.w(21),
+                                          color: AppColor.white,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                              ],
-                            ),
-                          )..add(
-                            GestureDetector(
-                              onTap: controller.pickImage,
-                              child: Container(
-                                width: sizer.w(107),
-                                height: sizer.w(107),
-                                decoration: BoxDecoration(
-                                  color: Colors.white,
-                                  border: Border.all(
-                                    color: Colors.grey.shade400,
+                                ],
+                              ),
+                            )..add(
+                              GestureDetector(
+                                onTap: controller.pickImage,
+                                child: Container(
+                                  width: sizer.w(107),
+                                  height: sizer.w(107),
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    border: Border.all(
+                                      color: Colors.grey.shade400,
+                                    ),
+                                    borderRadius: BorderRadius.circular(10),
                                   ),
-                                  borderRadius: BorderRadius.circular(10),
-                                ),
-                                child: SvgPicture.asset(
-                                  AppSvg.addIcon,
-                                  fit: BoxFit.scaleDown,
+                                  child: SvgPicture.asset(
+                                    AppSvg.addIcon,
+                                    fit: BoxFit.scaleDown,
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-              ),
-              SizedBox(height: sizer.w(34)),
+                ),
+                SizedBox(height: sizer.h(34)),
 
-              ReusableButton(
-                onTap: () {
-                  final productData = controller.createProductModel();
-                  controller.clearControllers();
-                  context.pop(productData);
-                },
+                ReusableButton(
+                  onTap: () {
+                    if (formKey.currentState!.validate()) {
+                      final productData = controller.createProductModel();
+                      context.pop(productData);
+                    }
+                  },
+                  text: widget.product == null ? L10n.tr.save : L10n.tr.update,
+                  backgroundColor: AppColor.greenText,
+                  textColor: AppColor.white,
+                ),
 
-                text: L10n.tr.save,
-                backgroundColor: AppColor.greenText,
-                textColor: AppColor.white,
-              ),
-            ],
+                SizedBox(height: sizer.h(11)),
+                widget.product == null
+                    ? const SizedBox.shrink()
+                    : ReusableButton(
+                      onTap: () {
+                        CustomAlertPopup.showCustomAlertPopup(
+                          context: context,
+                          title: L10n.tr.deleteProduct,
+                          description: L10n.tr.deleteProductDescription,
+                          onTap: () {
+                            controller.deleteProduct(context, widget.product!);
+                            AppSnackBar.showSnackbar(
+                              context: context,
+                              title: 'Product Deleted Successfully',
+                              type: SnackbarType.success,
+                            );
+                          },
+                          onTapText: L10n.tr.yesDelete,
+                          cancelText: L10n.tr.noKeepIt,
+                        );
+                      },
+                      text: L10n.tr.delete,
+                      backgroundColor: AppColor.redIcon.withValues(
+                        alpha: 0.025,
+                      ),
+                      textColor: AppColor.redIcon,
+                      borderSide: BorderSide(
+                        color: AppColor.redIcon.withValues(alpha: .5),
+                        width: 1,
+                      ),
+                    ),
+              ],
+            ),
           ),
         ),
       ),

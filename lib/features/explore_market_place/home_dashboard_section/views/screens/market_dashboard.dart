@@ -13,6 +13,7 @@ import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -69,7 +70,7 @@ class MarketDashboard extends StatelessWidget {
                 if (productController.isFirstLoad.value) {
                   return Center(
                     child: LottieBuilder.asset(
-                      "assets/lotties/trolley_loding.json",
+                      AppJson.trolleyLoading,
                       height: sizer.w(80),
                     ),
                   );
@@ -101,7 +102,6 @@ class MarketDashboard extends StatelessWidget {
                           color: AppColor.black,
                           fontWeight: FontWeight.w700,
                         ),
-
 
                         SizedBox(height: sizer.h(10)),
                         SizedBox(
@@ -142,11 +142,11 @@ class MarketDashboard extends StatelessWidget {
                                 final product =
                                     productController.productList[index];
                                 return ProductCard(
-                                onTap:
-                            () => detailController.getProductDetail(
-                              context,
-                              product.sId ?? '',
-                            ),
+                                  onTap:
+                                      () => detailController.getProductDetail(
+                                        context,
+                                        product.sId ?? '',
+                                      ),
                                   imageUrl: product.images?.first ?? '',
                                   inStock: product.inStock ?? false,
                                   productName: product.name ?? '',
@@ -171,7 +171,6 @@ class MarketDashboard extends StatelessWidget {
                         SizedBox(height: sizer.h(28)),
                       ],
                     ),
-
                   ),
                 );
               }),

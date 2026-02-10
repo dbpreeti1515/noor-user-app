@@ -353,5 +353,7 @@
   "vtrInvalidBusinessName": "براہ کرم ایک درست کاروبار کا نام درج کریں",
   "pleaseUploadAtLeastOneImage": "براہ کرم کم از کم ایک تصویر اپ لوڈ کریں",
   "pleaseUploadBusinessLogo": "براہ کرم کاروبار کا لوگو اپ لوڈ کریں",
-  "businessLogo": "کاروبار کا لوگو"
+  "businessLogo": "کاروبار کا لوگو",
+  "subcategory":"سب کیٹگری"
+
 }

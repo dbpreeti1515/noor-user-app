@@ -1118,4 +1118,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get businessLogo => 'شعار العمل';
+
+  @override
+  String get subcategory => 'الفئة الفرعية  ';
 }

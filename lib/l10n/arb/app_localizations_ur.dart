@@ -1109,4 +1109,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get businessLogo => 'کاروبار کا لوگو';
+
+  @override
+  String get subcategory => 'سب کیٹگری';
 }

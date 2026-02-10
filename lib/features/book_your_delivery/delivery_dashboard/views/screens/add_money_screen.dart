@@ -132,7 +132,7 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
             ),
             ReusableButton(
               onTap: () {
-                walletController.addMoney();
+                walletController.addMoney(context);
               },
               text: L10n.tr.addMoney,
               backgroundColor: AppColor.primaryColor2,

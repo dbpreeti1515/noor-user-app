@@ -37,243 +37,271 @@ class MarketCategoryScreen extends StatelessWidget {
           },
         ),
       ),
-      body: RefreshIndicator(
-        onRefresh: () async {
-          await controller.getCategoryGroups();
-        },
-        color: AppColor.greenText,
-        child: SingleChildScrollView(
-          physics: const AlwaysScrollableScrollPhysics(),
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                CustomTextField(
-                  onTap: () {
-                    context.push(AppRoutes.searchProduct);
-                  },
-                  readOnly: true,
-                  textFieldColor: AppColor.textFieldColor4,
-                  cursorWidth: 1,
-                  cursorColor: AppColor.grey,
-                  cursorHeight: sizer.w(21),
-                  hintText: L10n.tr.findTheBestDeals,
-                  hintSize: sizer.w(14),
-                  hintWeight: FontWeight.w600,
-                  hintTextColor: AppColor.borderColor,
-                  borderRadius: sizer.w(9),
-                  prefixIcon: SvgPicture.asset(
-                    AppSvg.searchIcon,
-                    fit: BoxFit.scaleDown,
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+        child: Column(
+          children: [
+            CustomTextField(
+              onTap: () {
+                context.push(AppRoutes.searchProduct);
+              },
+              readOnly: true,
+              textFieldColor: AppColor.textFieldColor4,
+              cursorWidth: 1,
+              cursorColor: AppColor.grey,
+              cursorHeight: sizer.w(21),
+              hintText: L10n.tr.findTheBestDeals,
+              hintSize: sizer.w(14),
+              hintWeight: FontWeight.w600,
+              hintTextColor: AppColor.borderColor,
+              borderRadius: sizer.w(9),
+              prefixIcon: SvgPicture.asset(
+                AppSvg.searchIcon,
+                fit: BoxFit.scaleDown,
+              ),
+            ),
+
+            SizedBox(height: sizer.h(18)),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async {
+                  await controller.getCategoryGroups();
+                },
+                color: AppColor.greenText,
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  child: Padding(
+                    padding: EdgeInsets.symmetric(horizontal: sizer.w(1)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        MyMontserratText(
+                          text: L10n.tr.categories,
+                          fontSize: sizer.w(20),
+                          color: AppColor.black,
+                          fontWeight: FontWeight.w700,
+                        ),
+                        SizedBox(height: sizer.h(5)),
+
+                        GetBuilder<MarketCategoryController>(
+                          builder: (controller) {
+                            if (controller.isLoading.value) {
+                              return ListView.builder(
+                                shrinkWrap: true,
+                                physics: NeverScrollableScrollPhysics(),
+                                itemCount: 1,
+                                itemBuilder: (context, index) {
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      SizedBox(height: sizer.h(10)),
+                                      AppShimerEffect.buildDefaultShimmer(
+                                        width: sizer.w(130),
+                                        height: sizer.h(15),
+                                      ),
+                                      SizedBox(height: sizer.h(18)),
+                                      GridView.builder(
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: 4,
+                                              childAspectRatio:
+                                                  sizer.w(86) / sizer.w(129),
+                                              crossAxisSpacing: sizer.w(17),
+                                              mainAxisSpacing: sizer.w(17),
+                                            ),
+                                        itemCount: 4,
+                                        itemBuilder: (context, index) {
+                                          return Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              AppShimerEffect.buildDefaultShimmer(
+                                                width: sizer.w(86),
+                                                height: sizer.w(86),
+                                                radius: sizer.w(13),
+                                              ),
+                                              SizedBox(height: sizer.h(8)),
+                                              AppShimerEffect.buildDefaultShimmer(
+                                                width: sizer.w(50),
+                                                height: sizer.w(10),
+                                              ),
+                                              SizedBox(height: sizer.h(8)),
+                                              AppShimerEffect.buildDefaultShimmer(
+                                                width: sizer.w(60),
+                                                height: sizer.w(10),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      ),
+                                      SizedBox(height: sizer.h(18)),
+                                      GridView.builder(
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: 4,
+                                              childAspectRatio:
+                                                  sizer.w(86) / sizer.w(129),
+                                              crossAxisSpacing: sizer.w(17),
+                                              mainAxisSpacing: sizer.w(17),
+                                            ),
+                                        itemCount: 4,
+                                        itemBuilder: (context, index) {
+                                          return Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              AppShimerEffect.buildDefaultShimmer(
+                                                width: sizer.w(86),
+                                                height: sizer.w(86),
+                                                radius: sizer.w(13),
+                                              ),
+                                              SizedBox(height: sizer.h(8)),
+                                              AppShimerEffect.buildDefaultShimmer(
+                                                width: sizer.w(50),
+                                                height: sizer.w(10),
+                                              ),
+                                              SizedBox(height: sizer.h(8)),
+                                              AppShimerEffect.buildDefaultShimmer(
+                                                width: sizer.w(60),
+                                                height: sizer.w(10),
+                                              ),
+                                            ],
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  );
+                                },
+                              );
+                            }
+
+                            if (controller.categoryGroups.isEmpty) {
+                              return EmptyStateWidget(
+                                title: "No Categories Found",
+                                description:
+                                    "There are no categories available at the moment.",
+                                iconPath: AppSvg.noProduct,
+                                height: sizer.h(440),
+                              );
+                            }
+
+                            return ListView.separated(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemCount: controller.categoryGroups.length,
+                              separatorBuilder:
+                                  (context, index) =>
+                                      SizedBox(height: sizer.h(18)),
+                              itemBuilder: (context, index) {
+                                final group = controller.categoryGroups[index];
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyMontserratText(
+                                      text: group.name ?? "Unnamed Category",
+                                      fontSize: sizer.w(14),
+                                      color: AppColor.black,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                    SizedBox(height: sizer.h(18)),
+                                    if (group.subCategories != null &&
+                                        group.subCategories!.isNotEmpty)
+                                      GridView.builder(
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        gridDelegate:
+                                            SliverGridDelegateWithFixedCrossAxisCount(
+                                              crossAxisCount: 4,
+                                              childAspectRatio:
+                                                  sizer.w(86) / sizer.w(129),
+                                              crossAxisSpacing: sizer.w(17),
+                                              mainAxisSpacing: sizer.w(17),
+                                            ),
+                                        itemCount:
+                                            (group.subCategories!.length > 8 &&
+                                                    !controller
+                                                        .expandedCategories
+                                                        .contains(group.name))
+                                                ? 8
+                                                : group.subCategories!.length,
+                                        itemBuilder: (context, subIndex) {
+                                          if (group.subCategories!.length > 8 &&
+                                              !controller.expandedCategories
+                                                  .contains(group.name) &&
+                                              subIndex == 7) {
+                                            return SeeAllCategoryContainer(
+                                              onTap: () {
+                                                controller
+                                                    .toggleCategoryExpansion(
+                                                      group.name!,
+                                                    );
+                                              },
+                                            );
+                                          }
+
+                                          final subCategory =
+                                              group.subCategories![subIndex];
+                                          return CategoryProductContainer(
+                                            imageUrl: subCategory.icon ?? "",
+                                            title:
+                                                subCategory.name ?? "Unknown",
+                                            onTap: () {
+                                              context.push(
+                                                AppRoutes.marketSubCategory,
+                                                extra: {
+                                                  'id': subCategory.sId,
+                                                  'name': subCategory.name,
+                                                },
+                                              );
+                                            },
+                                          );
+                                        },
+                                      )
+                                    else
+                                      Container(
+                                        width: double.infinity,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: sizer.h(20),
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppColor.grey.withOpacity(
+                                            0.05,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            sizer.w(10),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: MyMontserratText(
+                                            text:
+                                                "No items in ${group.name ?? 'this category'}",
+                                            fontSize: sizer.w(12),
+                                            color: AppColor.grey,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ),
-                SizedBox(height: sizer.h(18)),
-                MyMontserratText(
-                  text: L10n.tr.categories,
-                  fontSize: sizer.w(20),
-                  color: AppColor.black,
-                  fontWeight: FontWeight.w700,
-                ),
-                SizedBox(height: sizer.h(5)),
-
-                GetBuilder<MarketCategoryController>(
-                  builder: (controller) {
-                    if (controller.isLoading.value) {
-                      return ListView.builder(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        itemCount: 1,
-                        itemBuilder: (context, index) {
-                          return Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(height: sizer.h(10)),
-                              AppShimerEffect.buildDefaultShimmer(
-                                width: sizer.w(130),
-                                height: sizer.h(15),
-                              ),
-                              SizedBox(height: sizer.h(18)),
-                              GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 4,
-                                      childAspectRatio:
-                                          sizer.w(86) / sizer.w(129),
-                                      crossAxisSpacing: sizer.w(17),
-                                      mainAxisSpacing: sizer.w(17),
-                                    ),
-                                itemCount: 4,
-                                itemBuilder: (context, index) {
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      AppShimerEffect.buildDefaultShimmer(
-                                        width: sizer.w(86),
-                                        height: sizer.w(86),
-                                        radius: sizer.w(13),
-                                      ),
-                                      SizedBox(height: sizer.h(8)),
-                                      AppShimerEffect.buildDefaultShimmer(
-                                        width: sizer.w(50),
-                                        height: sizer.w(10),
-                                      ),
-                                      SizedBox(height: sizer.h(8)),
-                                      AppShimerEffect.buildDefaultShimmer(
-                                        width: sizer.w(60),
-                                        height: sizer.w(10),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              ),
-                              SizedBox(height: sizer.h(18)),
-                              GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 4,
-                                      childAspectRatio:
-                                          sizer.w(86) / sizer.w(129),
-                                      crossAxisSpacing: sizer.w(17),
-                                      mainAxisSpacing: sizer.w(17),
-                                    ),
-                                itemCount: 4,
-                                itemBuilder: (context, index) {
-                                  return Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      AppShimerEffect.buildDefaultShimmer(
-                                        width: sizer.w(86),
-                                        height: sizer.w(86),
-                                        radius: sizer.w(13),
-                                      ),
-                                      SizedBox(height: sizer.h(8)),
-                                      AppShimerEffect.buildDefaultShimmer(
-                                        width: sizer.w(50),
-                                        height: sizer.w(10),
-                                      ),
-                                      SizedBox(height: sizer.h(8)),
-                                      AppShimerEffect.buildDefaultShimmer(
-                                        width: sizer.w(60),
-                                        height: sizer.w(10),
-                                      ),
-                                    ],
-                                  );
-                                },
-                              ),
-                            ],
-                          );
-                        },
-                      );
-                    }
-
-                    if (controller.categoryGroups.isEmpty) {
-                      return EmptyStateWidget(
-                        title: "No Categories Found",
-                        description:
-                            "There are no categories available at the moment.",
-                        iconPath: AppSvg.noProduct,
-                        height: sizer.h(440),
-                      );
-                    }
-
-                    return ListView.separated(
-                      shrinkWrap: true,
-                      physics: NeverScrollableScrollPhysics(),
-                      itemCount: controller.categoryGroups.length,
-                      separatorBuilder:
-                          (context, index) => SizedBox(height: sizer.h(18)),
-                      itemBuilder: (context, index) {
-                        final group = controller.categoryGroups[index];
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            MyMontserratText(
-                              text: group.name ?? "Unnamed Category",
-                              fontSize: sizer.w(14),
-                              color: AppColor.black,
-                              fontWeight: FontWeight.w600,
-                            ),
-                            SizedBox(height: sizer.h(18)),
-                            if (group.subCategories != null &&
-                                group.subCategories!.isNotEmpty)
-                              GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 4,
-                                      childAspectRatio:
-                                          sizer.w(86) / sizer.w(129),
-                                      crossAxisSpacing: sizer.w(17),
-                                      mainAxisSpacing: sizer.w(17),
-                                    ),
-                                itemCount:
-                                    (group.subCategories!.length > 8 &&
-                                            !controller.expandedCategories
-                                                .contains(group.name))
-                                        ? 8
-                                        : group.subCategories!.length,
-                                itemBuilder: (context, subIndex) {
-                                  if (group.subCategories!.length > 8 &&
-                                      !controller.expandedCategories.contains(
-                                        group.name,
-                                      ) &&
-                                      subIndex == 7) {
-                                    return SeeAllCategoryContainer(
-                                      onTap: () {
-                                        controller.toggleCategoryExpansion(
-                                          group.name!,
-                                        );
-                                      },
-                                    );
-                                  }
-
-                                  final subCategory =
-                                      group.subCategories![subIndex];
-                                  return CategoryProductContainer(
-                                    imageUrl: subCategory.icon ?? "",
-                                    title: subCategory.name ?? "Unknown",
-                                  );
-                                },
-                              )
-                            else
-                              Container(
-                                width: double.infinity,
-                                padding: EdgeInsets.symmetric(
-                                  vertical: sizer.h(20),
-                                ),
-                                decoration: BoxDecoration(
-                                  color: AppColor.grey.withOpacity(0.05),
-                                  borderRadius: BorderRadius.circular(
-                                    sizer.w(10),
-                                  ),
-                                ),
-                                child: Center(
-                                  child: MyMontserratText(
-                                    text:
-                                        "No items in ${group.name ?? 'this category'}",
-                                    fontSize: sizer.w(12),
-                                    color: AppColor.grey,
-                                    fontWeight: FontWeight.w500,
-                                  ),
-                                ),
-                              ),
-                          ],
-                        );
-                      },
-                    );
-                  },
-                ),
-              ],
+              ),
             ),
-          ),
+          ],
         ),
       ),
     );

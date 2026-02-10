@@ -146,6 +146,8 @@ class WalletScreen extends StatelessWidget {
                   fontSize: sizer.w(32),
                   fontWeight: FontWeight.w600,
                   color: AppColor.black,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
                 ),
                 SizedBox(width: sizer.w(4)),
                 MyMontserratText(

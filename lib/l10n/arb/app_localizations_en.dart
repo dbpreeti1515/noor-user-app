@@ -1120,4 +1120,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessLogo => 'Business Logo';
+
+  @override
+  String get subcategory => 'Sub Category';
 }

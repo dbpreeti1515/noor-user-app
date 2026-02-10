@@ -353,5 +353,7 @@
   "vtrInvalidBusinessName": "Please enter a valid business name",
   "pleaseUploadAtLeastOneImage": "Please upload at least one image",
   "pleaseUploadBusinessLogo": "Please upload business logo",
-  "businessLogo": "Business Logo"
+  "businessLogo": "Business Logo",
+  "subcategory":"Sub Category"
+
 }

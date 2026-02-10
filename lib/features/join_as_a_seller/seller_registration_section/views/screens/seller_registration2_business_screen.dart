@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
-import 'package:seer_app/features/profile/controller/edit_business_info_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/edit_business_info_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/image/single_image_picker_component.dart';
@@ -67,10 +67,22 @@ class _SellerRegistration2BusinessScreenState
                   ),
                   SizedBox(height: sizer.h(14)),
 
+                  CustomTextField(
+                    controller: controller.businessEmailController,
+                    labalText: L10n.tr.businessEmail,
+                    hintText: L10n.tr.enterBusinessEmail,
+                    keyboardType: TextInputType.emailAddress,
+                    fillColor: AppColor.white,
+                    validator: Validator.validateEmail,
+                  ),
+                  SizedBox(height: sizer.h(14)),
+
                   DateInputField(
                     hintText: L10n.tr.enterDate,
                     title: L10n.tr.dateOfBirth,
                     controller: controller.dateController,
+                    firstDate: DateTime(1900),
+                    lastDate: DateTime.now(),
                     validator: Validator.validateDate,
                   ),
                   SizedBox(height: sizer.h(14)),
@@ -90,7 +102,6 @@ class _SellerRegistration2BusinessScreenState
                     controller: controller.vatRegistrationNumberController,
                     labalText: L10n.tr.enterVatRegistrationNumber,
                     hintText: L10n.tr.vatRegistrationNumber,
-                    keyboardType: TextInputType.number,
                     fillColor: Colors.white,
                     validator: Validator.validateVatNumber,
                   ),

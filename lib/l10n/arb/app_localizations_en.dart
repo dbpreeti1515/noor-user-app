@@ -1120,4 +1120,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get businessLogo => 'Business Logo';
+
+  @override
+  String get businessEmail => 'Business Email';
+
+  @override
+  String get enterBusinessEmail => 'Enter Business Email';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Notifications are disabled. Enable notification permission to receive alerts';
 }

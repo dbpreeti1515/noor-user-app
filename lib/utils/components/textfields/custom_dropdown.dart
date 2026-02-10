@@ -36,6 +36,10 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     return FormField<String>(
+      initialValue:
+          widget.controller.valueSelected.value.isEmpty
+              ? null
+              : widget.controller.valueSelected.value,
       validator: widget.validator,
       builder: (FormFieldState<String> field) {
         return Column(

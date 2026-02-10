@@ -353,5 +353,8 @@
   "vtrInvalidBusinessName": "براہ کرم ایک درست کاروبار کا نام درج کریں",
   "pleaseUploadAtLeastOneImage": "براہ کرم کم از کم ایک تصویر اپ لوڈ کریں",
   "pleaseUploadBusinessLogo": "براہ کرم کاروبار کا لوگو اپ لوڈ کریں",
-  "businessLogo": "کاروبار کا لوگو"
+  "businessLogo": "کاروبار کا لوگو",
+  "businessEmail": "کاروبار کا ای میل",
+  "enterBusinessEmail": "کاروبار کا ای میل درج کریں",
+  "notificationPermissionMessage": "اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔"
 }

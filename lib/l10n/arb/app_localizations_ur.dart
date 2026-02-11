@@ -1112,6 +1112,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get subcategory => 'سب کیٹگری';
+
+  @override
   String get businessEmail => 'کاروبار کا ای میل';
 
   @override

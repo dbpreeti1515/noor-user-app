@@ -354,8 +354,7 @@
   "pleaseUploadAtLeastOneImage": "Please upload at least one image",
   "pleaseUploadBusinessLogo": "Please upload business logo",
   "businessLogo": "Business Logo",
-  "subcategory":"Sub Category"
-
+  "subcategory":"Sub Category",
   "businessEmail": "Business Email",
   "enterBusinessEmail": "Enter Business Email",
   "notificationPermissionMessage": "Notifications are disabled. Enable notification permission to receive alerts"

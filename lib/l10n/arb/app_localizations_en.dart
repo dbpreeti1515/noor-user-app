@@ -1123,6 +1123,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subcategory => 'Sub Category';
+
+  @override
   String get businessEmail => 'Business Email';
 
   @override

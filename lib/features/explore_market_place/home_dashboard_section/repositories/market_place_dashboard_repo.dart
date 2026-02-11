@@ -22,6 +22,7 @@ class MarketPlaceDashboardRepo {
     required int page,
     required int limit,
     String? search,
+    String? categoryId,
   }) async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getProductsList,
@@ -31,6 +32,8 @@ class MarketPlaceDashboardRepo {
         ApiParams.key.page: page.toString(),
         ApiParams.key.limit: limit.toString(),
         if (search != null && search.isNotEmpty) ApiParams.key.search: search,
+        if (categoryId != null && categoryId.isNotEmpty)
+          ApiParams.key.categoryId: categoryId,
       },
     );
     return GetProductList.fromJson(response);

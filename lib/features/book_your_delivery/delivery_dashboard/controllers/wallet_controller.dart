@@ -1,4 +1,6 @@
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 
 class WalletController extends GetxController {
   var balance = 110.00.obs;
@@ -85,7 +87,7 @@ class WalletController extends GetxController {
     }
   }
 
-  void addMoney() {
+  void addMoney(BuildContext context) {
     double? amount = double.tryParse(inputAmount.value);
     if (amount != null && amount > 0) {
       balance.value += amount;
@@ -100,7 +102,7 @@ class WalletController extends GetxController {
         ),
       );
       inputAmount.value = "0.00"; // Reset after success
-      Get.back();
+      context.pop();
     }
   }
 

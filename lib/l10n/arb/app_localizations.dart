@@ -2232,6 +2232,11 @@ abstract class AppLocalizations {
   /// **'Business Logo'**
   String get businessLogo;
 
+  /// No description provided for @subcategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Sub Category'**
+  String get subcategory;
   /// No description provided for @businessEmail.
   ///
   /// In en, this message translates to:

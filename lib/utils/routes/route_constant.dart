@@ -33,6 +33,7 @@ class RouteConstants {
   static const String marketDashboard = 'market_dashboard';
   static const String marketproductDetail = 'market_product_detail';
   static const String marketCategory = 'market_category_screen';
+  static const String marketSubCategory = 'market_subcategory_screen';
   static const String marketChatting = 'market_chatting_screen';
 
   static const String searchProduct = 'search_product';
@@ -96,6 +97,7 @@ class AppRoutes {
   static const String marketDashboard = '/market_dashboard';
   static const String marketproductDetail = '/market_product_detail';
   static const String marketCategory = '/market_category_screen';
+  static const String marketSubCategory = '/market_subcategory_screen';
   static const String marketChatting = '/market_chatting_screen';
 
   static const String searchProduct = '/search_product';

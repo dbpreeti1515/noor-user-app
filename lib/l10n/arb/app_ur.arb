@@ -354,6 +354,8 @@
   "pleaseUploadAtLeastOneImage": "براہ کرم کم از کم ایک تصویر اپ لوڈ کریں",
   "pleaseUploadBusinessLogo": "براہ کرم کاروبار کا لوگو اپ لوڈ کریں",
   "businessLogo": "کاروبار کا لوگو",
+  "subcategory":"سب کیٹگری"
+
   "businessEmail": "کاروبار کا ای میل",
   "enterBusinessEmail": "کاروبار کا ای میل درج کریں",
   "notificationPermissionMessage": "اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔"

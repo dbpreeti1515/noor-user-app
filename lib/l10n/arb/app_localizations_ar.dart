@@ -1120,6 +1120,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get businessLogo => 'شعار العمل';
 
   @override
+  String get subcategory => 'الفئة الفرعية  ';
   String get businessEmail => 'بريد العمل';
 
   @override

@@ -27,6 +27,7 @@ class _Key {
   final String message = "message";
   final String page = "page";
   final String limit = "limit";
+  final String categoryId = "category";
 
   final String businessEmail = "businessEmail";
   final String dateOfBirth = "dateOfBirth";

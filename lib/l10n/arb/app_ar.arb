@@ -355,5 +355,8 @@
   "vtrInvalidBusinessName": "يرجى إدخال اسم عمل صالح",
   "pleaseUploadAtLeastOneImage": "يرجى تحميل صورة واحدة على الأقل",
   "pleaseUploadBusinessLogo": "يرجى تحميل شعار العمل",
-  "businessLogo": "شعار العمل"
+  "businessLogo": "شعار العمل",
+  "businessEmail": "بريد العمل",
+  "enterBusinessEmail": "أدخل بريد العمل",
+  "notificationPermissionMessage": "الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات."
 }

@@ -2,6 +2,7 @@ import 'dart:developer';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/features/profile/models/notification_model.dart';
@@ -79,9 +80,7 @@ class NotificationScreenController extends GetxController
     isNotificationPermissionGranted.value = status.isGranted;
 
     permissionMessage.value =
-        status.isGranted
-            ? ''
-            : 'Notifications are disabled. Enable notification permission to receive alerts.';
+        status.isGranted ? '' : L10n.tr.notificationPermissionMessage;
   }
 
   Future<void> openNotificationSettings() async {

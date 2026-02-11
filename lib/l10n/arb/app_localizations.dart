@@ -2231,6 +2231,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Business Logo'**
   String get businessLogo;
+
+  /// No description provided for @businessEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Business Email'**
+  String get businessEmail;
+
+  /// No description provided for @enterBusinessEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Business Email'**
+  String get enterBusinessEmail;
+
+  /// No description provided for @notificationPermissionMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are disabled. Enable notification permission to receive alerts'**
+  String get notificationPermissionMessage;
 }
 
 class _AppLocalizationsDelegate

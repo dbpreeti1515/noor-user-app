@@ -2,17 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
-import 'package:seer_app/features/profile/controller/edit_business_info_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/edit_business_info_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class SellerRegistration4TaxScreen extends StatefulWidget {
@@ -97,7 +95,7 @@ class _SellerRegistration4TaxScreenState
                   onTap: () {
                     if (formKey.currentState!.validate()) {
                       if (controller.isChecked.value == true) {
-                        context.pushNamed(RouteConstants.sellerBottomBar);
+                        controller.submitSellerRegistration(context);
                       } else {
                         Fluttertoast.showToast(msg: L10n.tr.acceptTerms);
                       }

@@ -1123,4 +1123,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get subcategory => 'Sub Category';
+  String get businessEmail => 'Business Email';
+
+  @override
+  String get enterBusinessEmail => 'Enter Business Email';
+
+  @override
+  String get notificationPermissionMessage =>
+      'Notifications are disabled. Enable notification permission to receive alerts';
 }

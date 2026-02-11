@@ -1121,4 +1121,12 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subcategory => 'الفئة الفرعية  ';
+  String get businessEmail => 'بريد العمل';
+
+  @override
+  String get enterBusinessEmail => 'أدخل بريد العمل';
+
+  @override
+  String get notificationPermissionMessage =>
+      'الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات.';
 }

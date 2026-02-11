@@ -3,9 +3,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
-import 'package:seer_app/features/profile/controller/edit_business_info_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/edit_business_info_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
-import 'package:seer_app/utils/components/image/multi_image_picker_form_field.dart';
+import 'package:seer_app/utils/components/image/single_image_picker_component.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -71,13 +71,24 @@ class _SellerRegistration3VerifyScreenState
                 SizedBox(height: sizer.h(10)),
 
                 /// Image Picker with Validation
-                MultiImagePickerFormField(
-                  images: controller.identityImages,
+                // MultiImagePickerFormField(
+                //   images: controller.identityImages,
+                //   onPickImage: controller.pickImage,
+                //   onRemoveImage: controller.removeImage,
+                //   validator: (images) {
+                //     if (images == null || images.isEmpty) {
+                //       return L10n.tr.pleaseUploadAtLeastOneImage;
+                //     }
+                //     return null;
+                //   },
+                // ),
+                SingleImagePickerFormField(
+                  image: controller.identityImages,
                   onPickImage: controller.pickImage,
                   onRemoveImage: controller.removeImage,
-                  validator: (images) {
-                    if (images == null || images.isEmpty) {
-                      return L10n.tr.pleaseUploadAtLeastOneImage;
+                  validator: (image) {
+                    if (image == null) {
+                      return L10n.tr.pleaseUploadBusinessLogo;
                     }
                     return null;
                   },

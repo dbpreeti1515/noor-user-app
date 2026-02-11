@@ -33,4 +33,8 @@ class ApiEndPoints {
   final String getProductsList = "customer/products";
   final String getCategoryGroups = "customer/category-groups";
   final String getProductDetail = "customer/products";
+
+  // ************************* Join As A Seller *************************
+  final String sellerRegistration = "seller/register";
+  final String getProducts = "seller/products";
 }

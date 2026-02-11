@@ -8,6 +8,8 @@ class DateInputField extends StatelessWidget {
   final String hintText;
   final String title;
   final double? width;
+  final DateTime? firstDate;
+  final DateTime? lastDate;
   final String? Function(String?)? validator;
   final DateInputController controller;
 
@@ -18,6 +20,8 @@ class DateInputField extends StatelessWidget {
     required this.controller,
     this.width,
     this.validator,
+    this.firstDate,
+    this.lastDate,
   });
 
   @override
@@ -43,7 +47,11 @@ class DateInputField extends StatelessWidget {
               splashColor: Colors.transparent,
               highlightColor: Colors.transparent,
               onTap: () async {
-                await controller.selectDate(context);
+                await controller.selectDate(
+                  context,
+                  firstDate: firstDate,
+                  lastDate: lastDate,
+                );
                 field.didChange(controller.textEditingController.text);
               },
               child: AnimatedContainer(

@@ -1112,4 +1112,12 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get subcategory => 'سب کیٹگری';
+  String get businessEmail => 'کاروبار کا ای میل';
+
+  @override
+  String get enterBusinessEmail => 'کاروبار کا ای میل درج کریں';
+
+  @override
+  String get notificationPermissionMessage =>
+      'اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔';
 }

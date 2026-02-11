@@ -28,6 +28,20 @@ class _Key {
   final String page = "page";
   final String limit = "limit";
   final String categoryId = "category";
+
+  final String businessEmail = "businessEmail";
+  final String dateOfBirth = "dateOfBirth";
+  final String bussinessShopName = "bussinessShopName";
+  final String bussinessType = "bussinessType";
+  final String vatRegistrationNumber = "vatRegistrationNumber";
+  final String city = "city";
+  final String street = "street";
+  final String postalCode = "postalCode";
+  final String bussinessPhoneNumber = "bussinessPhoneNumber";
+  final String nationalId = "nationalId";
+  final String taxIdentificationNumber = "taxIdentificationNumber";
+  final String businessLogo = "businessLogo";
+  final String nationalIdImage = "nationalIdImage";
 }
 
 class ApiHeaders {

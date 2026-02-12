@@ -118,4 +118,14 @@ class MarketSearchProductController extends GetxController {
       isMoreLoading.value = false;
     }
   }
+
+  //-------clear
+  void clearSearch() {
+    searchController.clear();
+    productList.clear();
+    isLoading.value = false;
+    isMoreLoading.value = false;
+    _page = 1;
+    _hasMore = true;
+  }
 }

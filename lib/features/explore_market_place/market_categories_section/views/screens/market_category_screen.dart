@@ -226,23 +226,30 @@ class MarketCategoryScreen extends StatelessWidget {
                                               mainAxisSpacing: sizer.w(17),
                                             ),
                                         itemCount:
-                                            (group.subCategories!.length > 8 &&
-                                                    !controller
-                                                        .expandedCategories
-                                                        .contains(group.name))
-                                                ? 8
-                                                : group.subCategories!.length,
+                                            (() {
+                                              final total =
+                                                  group.subCategories!.length;
+                                              // Show at most 7 items + See All (total 8)
+                                              return (total > 7 ? 7 : total) +
+                                                  1;
+                                            })(),
                                         itemBuilder: (context, subIndex) {
-                                          if (group.subCategories!.length > 8 &&
-                                              !controller.expandedCategories
-                                                  .contains(group.name) &&
-                                              subIndex == 7) {
+                                          final total =
+                                              group.subCategories!.length;
+                                          final currentItemCount =
+                                              (total > 7 ? 7 : total) + 1;
+
+                                          if (subIndex ==
+                                              currentItemCount - 1) {
                                             return SeeAllCategoryContainer(
                                               onTap: () {
-                                                controller
-                                                    .toggleCategoryExpansion(
-                                                      group.name!,
-                                                    );
+                                                context.push(
+                                                  AppRoutes.marketSubCategory,
+                                                  extra: {
+                                                    'id': group.sId,
+                                                    'name': group.name,
+                                                  },
+                                                );
                                               },
                                             );
                                           }
@@ -254,13 +261,13 @@ class MarketCategoryScreen extends StatelessWidget {
                                             title:
                                                 subCategory.name ?? "Unknown",
                                             onTap: () {
-                                              context.push(
-                                                AppRoutes.marketSubCategory,
-                                                extra: {
-                                                  'id': subCategory.sId,
-                                                  'name': subCategory.name,
-                                                },
-                                              );
+                                              // context.push(
+                                              //   AppRoutes.marketSubCategory,
+                                              //   extra: {
+                                              //     'id': subCategory.sId,
+                                              //     'name': subCategory.name,
+                                              //   },
+                                              // );
                                             },
                                           );
                                         },

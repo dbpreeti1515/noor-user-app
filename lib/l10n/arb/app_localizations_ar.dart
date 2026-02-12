@@ -1121,6 +1121,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get subcategory => 'الفئة الفرعية  ';
+
+  @override
   String get businessEmail => 'بريد العمل';
 
   @override

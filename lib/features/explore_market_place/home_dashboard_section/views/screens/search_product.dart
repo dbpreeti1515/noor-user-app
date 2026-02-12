@@ -36,6 +36,7 @@ class SearchProduct extends StatelessWidget {
                 InkWell(
                   onTap: () {
                     context.pop();
+                    controller.clearSearch();
                   },
                   child: SvgPicture.asset(AppSvg.backIcon),
                 ),

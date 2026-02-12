@@ -9,6 +9,7 @@ class MarketCategoryController extends GetxController {
   var isLoading = false.obs;
   List<MarketCategoryGroupModel> categoryGroups = [];
   Set<String> expandedCategories = {};
+  final ScrollController scrollController = ScrollController();
 
   void toggleCategoryExpansion(String categoryName) {
     if (expandedCategories.contains(categoryName)) {

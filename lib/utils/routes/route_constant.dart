@@ -37,6 +37,7 @@ class RouteConstants {
   static const String marketChatting = 'market_chatting_screen';
 
   static const String searchProduct = 'search_product';
+  static const String marketProductList = 'market_product_list';
 
   //-----------------------------------------seller side -----------------------
   static const String sellerScreen = 'seller_screen';
@@ -99,7 +100,7 @@ class AppRoutes {
   static const String marketCategory = '/market_category_screen';
   static const String marketSubCategory = '/market_subcategory_screen';
   static const String marketChatting = '/market_chatting_screen';
-
+  static const String marketProductList = '/market_product_list';
   static const String searchProduct = '/search_product';
 
   //-------------------------seller side------------------------

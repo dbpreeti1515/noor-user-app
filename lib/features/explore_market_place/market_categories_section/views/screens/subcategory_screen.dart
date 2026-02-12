@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/subcategory_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
+import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SubcategoryScreen extends StatelessWidget {
   final String categoryId;
@@ -23,7 +25,6 @@ class SubcategoryScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final controller = Get.put(SubcategoryController());
-    final detailController = Get.put(MarketProductDetailController());
 
     // Set category context
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -55,50 +56,36 @@ class SubcategoryScreen extends StatelessWidget {
             SizedBox(height: sizer.h(10)),
             Expanded(
               child: Obx(() {
-                if (controller.isLoading.value &&
-                    controller.productList.isEmpty) {
+                if (controller.isSubCategoryLoading.value &&
+                    controller.subCategoryList.isEmpty) {
                   return const Center(
                     child: CircularProgressIndicator(color: AppColor.greenText),
                   );
                 }
 
-                if (controller.productList.isEmpty) {
-                  return Center(
-                    child: MyMontserratText(
-                      text: "No products found in this category",
-                      fontSize: sizer.w(14),
-                      color: AppColor.grey,
-                    ),
+                if (controller.subCategoryList.isEmpty) {
+                  return EmptyStateWidget(
+                    title: "No Sub Categories Found",
+                    description:
+                        "There are no sub categories available at the moment.",
+                    iconPath: AppSvg.noProduct,
+                    height: sizer.h(440),
                   );
                 }
 
                 return ListView.separated(
-                  controller: controller.scrollController,
-                  itemCount:
-                      controller.productList.length +
-                      (controller.isMoreLoading.value ? 1 : 0),
+                  itemCount: controller.subCategoryList.length,
                   separatorBuilder:
                       (context, index) => Divider(
                         color: AppColor.grey.withOpacity(0.2),
                         height: sizer.h(1),
                       ),
                   itemBuilder: (context, index) {
-                    if (index == controller.productList.length) {
-                      return const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: CircularProgressIndicator(
-                            color: AppColor.greenText,
-                          ),
-                        ),
-                      );
-                    }
-
-                    final product = controller.productList[index];
+                    final subCategory = controller.subCategoryList[index];
                     return ListTile(
                       contentPadding: EdgeInsets.zero,
                       title: MyMontserratText(
-                        text: product.name ?? "",
+                        text: subCategory.name ?? "",
                         fontSize: sizer.w(14),
                         color: AppColor.black,
                         fontWeight: FontWeight.w500,
@@ -109,9 +96,13 @@ class SubcategoryScreen extends StatelessWidget {
                         color: AppColor.black,
                       ),
                       onTap: () {
-                        detailController.getProductDetail(
-                          context,
-                          product.sId ?? '',
+                        // Navigate to product list for this subcategory
+                        context.pushNamed(
+                          RouteConstants.marketProductList,
+                          extra: {
+                            'id': subCategory.sId,
+                            'name': subCategory.name,
+                          },
                         );
                       },
                     );

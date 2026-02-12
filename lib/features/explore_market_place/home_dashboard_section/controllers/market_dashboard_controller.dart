@@ -66,6 +66,8 @@ class MarketDashboardController extends GetxController {
     }
   }
 
+
+
   Future<void> getProductList({bool isInitial = false}) async {
     if (_isLoadingAny()) return;
 

@@ -5,12 +5,15 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/models/market_subcategory_model.dart';
 
 class SubcategoryController extends GetxController {
   final MarketPlaceDashboardRepo _repo = MarketPlaceDashboardRepo();
 
   final RxList<GetProductListModel> productList = <GetProductListModel>[].obs;
+  final RxList<SubCategoryData> subCategoryList = <SubCategoryData>[].obs;
   final RxBool isLoading = false.obs;
+  final RxBool isSubCategoryLoading = false.obs;
   final RxBool isMoreLoading = false.obs;
 
   final ScrollController scrollController = ScrollController();
@@ -28,7 +31,34 @@ class SubcategoryController extends GetxController {
       _page = 1;
       _hasMore = true;
       productList.clear();
-      getProducts(isInitial: true);
+      subCategoryList.clear();
+      getSubCategories(id!);
+    }
+  }
+
+  Future<void> getSubCategories(String parentId) async {
+    isSubCategoryLoading.value = true;
+    update();
+    try {
+      final response = await _repo.getSubCategories(id: parentId);
+      ApiResponseHandler.handleResponse(
+        response: response,
+        shouldShowSnackbar: false,
+        onSuccess: (message, data) {
+          if (data.data != null) {
+            subCategoryList.assignAll(
+              (data.data as List)
+                  .map((e) => SubCategoryData.fromJson(e))
+                  .toList(),
+            );
+          }
+        },
+      );
+    } catch (e) {
+      debugPrint("Error fetching sub categories: $e");
+    } finally {
+      isSubCategoryLoading.value = false;
+      update();
     }
   }
 

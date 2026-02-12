@@ -262,7 +262,7 @@ class MarketCategoryScreen extends StatelessWidget {
                                                 subCategory.name ?? "Unknown",
                                             onTap: () {
                                               // context.push(
-                                              //   AppRoutes.marketSubCategory,
+                                              //   AppRoutes.marketProductList,
                                               //   extra: {
                                               //     'id': subCategory.sId,
                                               //     'name': subCategory.name,

@@ -9,6 +9,8 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/mo
 class MarketPlaceDashboardRepo {
   final NetworkApiServices _sevices = NetworkApiServices();
 
+  //-----------------categoty on home page-------
+
   Future<dynamic> getCategories() async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getCategories,
@@ -17,6 +19,8 @@ class MarketPlaceDashboardRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  //--------------get all product -------
 
   Future<GetProductList> getProductList({
     required int page,
@@ -39,6 +43,18 @@ class MarketPlaceDashboardRepo {
     return GetProductList.fromJson(response);
   }
 
+  //--------------get product detail--------
+  Future<dynamic> getProductDetail({required String id}) async {
+    final response = await _sevices.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.getProductDetail,
+      method: HttpMethod.get,
+      id: id,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+  //--------------get category group--------
+
   Future<dynamic> getCategoryGroups() async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getCategoryGroups,
@@ -48,9 +64,11 @@ class MarketPlaceDashboardRepo {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<dynamic> getProductDetail({required String id}) async {
+  //--------------get sub category--------
+
+  Future<dynamic> getSubCategories({required String id}) async {
     final response = await _sevices.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.getProductDetail,
+      endpoints: ApiConstants.endPoints.getSubCategories,
       method: HttpMethod.get,
       id: id,
       includeHeaders: true,

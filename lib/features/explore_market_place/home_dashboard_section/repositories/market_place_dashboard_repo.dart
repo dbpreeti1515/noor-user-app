@@ -27,6 +27,7 @@ class MarketPlaceDashboardRepo {
     required int limit,
     String? search,
     String? categoryId,
+    String? subCategoryId,
   }) async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getProductsList,
@@ -38,12 +39,15 @@ class MarketPlaceDashboardRepo {
         if (search != null && search.isNotEmpty) ApiParams.key.search: search,
         if (categoryId != null && categoryId.isNotEmpty)
           ApiParams.key.categoryId: categoryId,
+        if (subCategoryId != null && subCategoryId.isNotEmpty)
+          ApiParams.key.subCategoryId: subCategoryId,
       },
     );
     return GetProductList.fromJson(response);
   }
 
   //--------------get product detail--------
+
   Future<dynamic> getProductDetail({required String id}) async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getProductDetail,
@@ -53,6 +57,7 @@ class MarketPlaceDashboardRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
   //--------------get category group--------
 
   Future<dynamic> getCategoryGroups() async {
@@ -66,12 +71,20 @@ class MarketPlaceDashboardRepo {
 
   //--------------get sub category--------
 
-  Future<dynamic> getSubCategories({required String id}) async {
+  Future<dynamic> getSubCategories({
+    required String id,
+    int? page,
+    int? limit,
+  }) async {
     final response = await _sevices.sendHttpRequest(
       endpoints: ApiConstants.endPoints.getSubCategories,
       method: HttpMethod.get,
       id: id,
       includeHeaders: true,
+      queryParams: {
+        if (page != null) ApiParams.key.page: page.toString(),
+        if (limit != null) ApiParams.key.limit: limit.toString(),
+      },
     );
     return ApiResponse.fromJson(response, (d) => d);
   }

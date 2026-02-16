@@ -42,4 +42,5 @@ class ApiEndPoints {
   // ************************* Join As A Seller *************************
   final String sellerRegistration = "seller/register";
   final String getProducts = "seller/products";
+  final String addProduct = "seller/products";
 }

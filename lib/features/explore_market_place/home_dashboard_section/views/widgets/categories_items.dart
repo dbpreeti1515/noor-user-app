@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/category_empty_state.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -39,7 +41,12 @@ class CategoryListView extends StatelessWidget {
             return CategoryItem(
               iconPath: item.icon ?? '',
               label: item.name ?? '',
-              onTap: () {},
+              onTap: () {
+                // context.push(
+                //   RouteConstants.marketProductList,
+                //   extra: {'categoryId': item.sId, 'name': item.name},
+                // );
+              },
             );
           },
         );

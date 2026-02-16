@@ -4,8 +4,8 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/snackbar/app_snackbar.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
@@ -19,7 +19,7 @@ import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class AddProductScreen extends StatefulWidget {
-  final AddProductModel? product;
+  final GetProductListModel? product;
   const AddProductScreen({super.key, this.product});
 
   @override
@@ -93,6 +93,43 @@ class _AddProductScreenState extends State<AddProductScreen> {
                   listOfItems: controller.categoryOptions,
                   validator: Validator.nullValidator,
                 ),
+                Obx(() {
+                  if (controller.isSubCategoryLoading.value) {
+                    return Padding(
+                      padding: EdgeInsets.symmetric(
+                        vertical: sizer.w(11),
+                        horizontal: sizer.w(11),
+                      ),
+                      child: const Center(
+                        child: CircularProgressIndicator(
+                          color: AppColor.greenText,
+                        ),
+                      ),
+                    );
+                  }
+                  if (controller.subCategoryOptions.isNotEmpty) {
+                    return Column(
+                      children: [
+                        SizedBox(height: sizer.w(11)),
+                        CustomExpandedDropdown(
+                          title: L10n.tr.subcategory,
+                          hintText: L10n.tr.selectAnOption,
+                          controller: controller.subCategoryDropdownController,
+                          buttonWidth: sizer.w(387),
+                          buttonHeight: sizer.h(56),
+                          listOfItems: controller.subCategoryOptions,
+                          validator: Validator.nullValidator,
+                          isMoreLoading:
+                              controller.isMoreSubCategoryLoading.value,
+                          onLoadMore: () {
+                            controller.fetchSubCategories(isInitial: false);
+                          },
+                        ),
+                      ],
+                    );
+                  }
+                  return const SizedBox.shrink();
+                }),
 
                 SizedBox(height: sizer.w(11)),
                 CustomTextField(
@@ -201,16 +238,26 @@ class _AddProductScreenState extends State<AddProductScreen> {
                 ),
                 SizedBox(height: sizer.h(34)),
 
-                ReusableButton(
-                  onTap: () {
-                    if (formKey.currentState!.validate()) {
-                      final productData = controller.createProductModel();
-                      context.pop(productData);
-                    }
-                  },
-                  text: widget.product == null ? L10n.tr.save : L10n.tr.update,
-                  backgroundColor: AppColor.greenText,
-                  textColor: AppColor.white,
+                Obx(
+                  () => ReusableButton2(
+                    onTap: () {
+                      if (formKey.currentState!.validate()) {
+                        if (widget.product == null) {
+                          controller.addProduct(context);
+                        } else {
+                          // Handle update logic if needed
+                          final productData = controller.createProductModel();
+                          context.pop(productData);
+                        }
+                      }
+                    },
+                    isLoading: controller.isAdding.value,
+                    text:
+                        widget.product == null ? L10n.tr.save : L10n.tr.update,
+                    buttonColor: AppColor.greenText,
+                    textColor: AppColor.white,
+                    width: sizer.w(390),
+                  ),
                 ),
 
                 SizedBox(height: sizer.h(11)),

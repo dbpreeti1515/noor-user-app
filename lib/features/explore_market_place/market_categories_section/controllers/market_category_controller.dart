@@ -5,7 +5,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/re
 import 'package:seer_app/features/explore_market_place/market_categories_section/models/market_category_group_model.dart';
 
 class MarketCategoryController extends GetxController {
-  final MarketPlaceDashboardRepo _repo = MarketPlaceDashboardRepo();
+  final MarketPlaceDashboardRepo repo = MarketPlaceDashboardRepo();
   var isLoading = false.obs;
   List<MarketCategoryGroupModel> categoryGroups = [];
   Set<String> expandedCategories = {};
@@ -30,7 +30,7 @@ class MarketCategoryController extends GetxController {
     isLoading.value = true;
     update();
     try {
-      final response = await _repo.getCategoryGroups();
+      final response = await repo.getCategoryGroups();
       ApiResponseHandler.handleResponse(
         response: response,
         shouldShowSnackbar: false,
@@ -43,6 +43,7 @@ class MarketCategoryController extends GetxController {
           }
         },
       );
+      debugPrint("categoryGroups: ${response.data} +++++++++++++++++++++++");
     } catch (e) {
       debugPrint("Error fetching category groups: $e");
     } finally {

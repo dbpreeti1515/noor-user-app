@@ -134,11 +134,28 @@ class MarketDashboard extends StatelessWidget {
                               scrollDirection: Axis.horizontal,
                               separatorBuilder:
                                   (_, __) => SizedBox(width: sizer.w(21)),
-                              itemCount: productController.productList.length,
+                              itemCount:
+                                  productController.productList.length +
+                                  (productController
+                                          .isMoreProductListLoading
+                                          .value
+                                      ? 1
+                                      : 0),
                               itemBuilder: (context, index) {
+                                if (index ==
+                                    productController.productList.length) {
+                                  return Center(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: CircularProgressIndicator(
+                                        color: AppColor.greenText,
+                                        strokeWidth: 3,
+                                      ),
+                                    ),
+                                  );
+                                }
                                 final product =
                                     productController.productList[index];
-                                print("product id ${product.sId}");
                                 return ProductCard(
                                   onTap:
                                       () => detailController.getProductDetail(

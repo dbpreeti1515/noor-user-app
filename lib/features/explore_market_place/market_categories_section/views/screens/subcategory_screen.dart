@@ -28,7 +28,7 @@ class SubcategoryScreen extends StatelessWidget {
 
     // Set category context
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      controller.setCategory(categoryId, categoryName);
+      controller.getSubCategories(categoryId);
     });
 
     return Scaffold(
@@ -74,13 +74,26 @@ class SubcategoryScreen extends StatelessWidget {
                 }
 
                 return ListView.separated(
-                  itemCount: controller.subCategoryList.length,
+                  controller: controller.scrollController,
+                  itemCount:
+                      controller.subCategoryList.length +
+                      (controller.isMoreLoading.value ? 1 : 0),
                   separatorBuilder:
                       (context, index) => Divider(
                         color: AppColor.grey.withOpacity(0.2),
                         height: sizer.h(1),
                       ),
                   itemBuilder: (context, index) {
+                    if (index == controller.subCategoryList.length) {
+                      return Padding(
+                        padding: EdgeInsets.symmetric(vertical: sizer.h(10)),
+                        child: const Center(
+                          child: CircularProgressIndicator(
+                            color: AppColor.greenText,
+                          ),
+                        ),
+                      );
+                    }
                     final subCategory = controller.subCategoryList[index];
                     return ListTile(
                       contentPadding: EdgeInsets.zero,
@@ -100,9 +113,20 @@ class SubcategoryScreen extends StatelessWidget {
                         context.pushNamed(
                           RouteConstants.marketProductList,
                           extra: {
-                            'id': subCategory.sId,
-                            'name': subCategory.name,
+                            'categoryId': controller.categoryId,
+                            'subCategoryId':
+                                controller.subCategoryList[index].sId,
+                            'name': controller.subCategoryList[index].name,
                           },
+                        );
+                        print(
+                          "navighate------------++++++++++++++++++++++++:😋 ${controller.categoryId}",
+                        );
+                        print(
+                          "subCategoryId: ${controller.subCategoryList[index].sId}",
+                        );
+                        print(
+                          "name: ${controller.subCategoryList[index].name}",
                         );
                       },
                     );

@@ -15,26 +15,25 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 class MarketProductList extends StatelessWidget {
   final String? subCategoryId;
   final String? subCategoryName;
+  final String? categoryId;
 
   const MarketProductList({
     super.key,
     this.subCategoryId,
     this.subCategoryName,
+    this.categoryId,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final controller = Get.put(SubcategoryController());
-    final productListController = Get.put(MarketDashboardController());
+    final detailController = Get.put(MarketProductDetailController());
 
     // Set subcategory and fetch products
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (subCategoryId != null) {
-        controller.categoryId = subCategoryId;
-        controller.categoryName = subCategoryName;
-        controller.getProducts(isInitial: true);
-      }
+      controller.setCategory(categoryId, subCategoryId, subCategoryName);
+      controller.getProductList(isInitial: true);
     });
 
     return Scaffold(
@@ -102,8 +101,9 @@ class MarketProductList extends StatelessWidget {
                     final product = controller.productList[index];
                     return ProductCard(
                       onTap:
-                          () => productListController.getProductList(
-                            isInitial: true,
+                          () => detailController.getProductDetail(
+                            context,
+                            product.sId ?? '',
                           ),
                       imageUrl: product.images?.first ?? '',
                       inStock: product.inStock ?? false,

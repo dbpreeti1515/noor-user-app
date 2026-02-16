@@ -13,12 +13,36 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class SellerProduct extends StatelessWidget {
+class SellerProduct extends StatefulWidget {
   const SellerProduct({super.key});
 
   @override
+  State<SellerProduct> createState() => _SellerProductState();
+}
+
+class _SellerProductState extends State<SellerProduct> {
+  final SellerProductController controller = Get.put(SellerProductController());
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    _scrollController.addListener(() {
+      if (_scrollController.position.pixels >=
+          _scrollController.position.maxScrollExtent - 200) {
+        controller.getProducts(isInitial: false);
+      }
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
-    var controller = Get.put(SellerProductController());
     final sizer = AppSizer(context);
 
     return Scaffold(
@@ -32,24 +56,60 @@ class SellerProduct extends StatelessWidget {
             AppRoutes.addProduct,
           );
           if (result != null) {
-            controller.addProduct(result);
+            controller.onRefresh();
           }
         },
         child: Icon(Icons.add, size: sizer.w(34)),
       ),
       body: Obx(() {
-        if (controller.productList.isEmpty) {
-          return _buildEmptyState(sizer);
+        if (controller.isLoading.value) {
+          return _buildShimmer(sizer);
         }
-        return ListView.builder(
-          padding: EdgeInsets.all(sizer.w(11)),
-          itemCount: controller.productList.length,
-          itemBuilder: (context, index) {
-            final product = controller.productList[index];
-            return ProductViewListtile(product: product);
-          },
+        if (controller.productList.isEmpty) {
+          return RefreshIndicator(
+            onRefresh: controller.onRefresh,
+            child: Stack(children: [ListView(), _buildEmptyState(sizer)]),
+          );
+        }
+        return RefreshIndicator(
+          onRefresh: controller.onRefresh,
+          child: ListView.separated(
+            controller: _scrollController,
+            padding: EdgeInsets.all(sizer.w(11)),
+            itemCount: controller.productList.length + 1,
+            separatorBuilder: (context, index) => SizedBox(height: sizer.w(11)),
+            itemBuilder: (context, index) {
+              if (index == controller.productList.length) {
+                return controller.isMoreLoading.value
+                    ? const Center(
+                      child: CircularProgressIndicator(
+                        color: AppColor.greenText,
+                      ),
+                    )
+                    : const SizedBox.shrink();
+              }
+              final product = controller.productList[index];
+              return ProductViewListtile(product: product);
+            },
+          ),
         );
       }),
+    );
+  }
+
+  Widget _buildShimmer(AppSizer sizer) {
+    return ListView.separated(
+      padding: EdgeInsets.all(sizer.w(11)),
+      itemCount: 10,
+      separatorBuilder: (context, index) => SizedBox(height: sizer.w(11)),
+      itemBuilder:
+          (context, index) => Container(
+            height: sizer.w(69),
+            decoration: BoxDecoration(
+              color: Colors.grey.shade200,
+              borderRadius: BorderRadius.circular(sizer.w(11)),
+            ),
+          ),
     );
   }
 

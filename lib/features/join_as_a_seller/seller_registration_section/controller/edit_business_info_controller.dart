@@ -137,7 +137,7 @@ class EditBusinessInfoController extends GetxController {
           context: context,
           onSuccess: (messege, response) {
             log(response.toString());
-            context.pushNamed(RouteConstants.sellerBottomBar);
+            context.goNamed(RouteConstants.sellerBottomBar);
           },
         );
       }

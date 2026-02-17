@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
@@ -10,8 +11,10 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
+import 'package:seer_app/utils/components/image/app_cache_image.dart';
+
 class ProductViewListtile extends StatelessWidget {
-  final AddProductModel product;
+  final GetProductListModel product;
   const ProductViewListtile({super.key, required this.product});
 
   @override
@@ -30,11 +33,17 @@ class ProductViewListtile extends StatelessWidget {
           clipBehavior: Clip.hardEdge,
           child:
               (product.images != null && product.images!.isNotEmpty)
-                  ? Image.file(product.images![0], fit: BoxFit.cover)
+                  ? AppCacheImage(
+                    image: product.images![0],
+                    isNetworkImage: true,
+                    width: sizer.w(56),
+                    height: sizer.w(56),
+                    fit: BoxFit.cover,
+                  )
                   : Container(color: Colors.grey.shade200),
         ),
         title: MyMontserratText(
-          text: product.productName ?? '',
+          text: product.name ?? '',
           fontSize: sizer.w(16),
           fontWeight: FontWeight.w700,
           color: AppColor.black,
@@ -56,7 +65,7 @@ class ProductViewListtile extends StatelessWidget {
                 );
                 if (result != null) {
                   final controller = Get.find<SellerProductController>();
-                  controller.updateProduct(product, result);
+                  controller.onRefresh();
                 }
               },
               child: Container(
@@ -75,15 +84,15 @@ class ProductViewListtile extends StatelessWidget {
             SizedBox(width: sizer.w(10)),
             StatusContainer(
               containerColor:
-                  product.isAvailable == true
+                  product.inStock == true
                       ? AppColor.greenText.withAlpha((0.1 * 255).round())
                       : AppColor.redIcon.withAlpha((0.1 * 255).round()),
               textColor:
-                  product.isAvailable == true
+                  product.inStock == true
                       ? AppColor.greenText
                       : AppColor.redIcon,
               title:
-                  product.isAvailable == true
+                  product.inStock == true
                       ? L10n.tr.inStock
                       : L10n.tr.outOfStock,
             ),

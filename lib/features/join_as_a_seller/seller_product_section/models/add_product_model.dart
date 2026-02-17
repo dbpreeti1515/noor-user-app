@@ -5,6 +5,9 @@ class AddProductModel {
   final String? description;
   final String? price;
   final String? category;
+  final String? categoryId;
+  final String? subCategoryId;
+  final String? subCategory;
   final List<File>? images;
   final bool? isAvailable;
 
@@ -13,6 +16,9 @@ class AddProductModel {
     this.description,
     this.price,
     this.category,
+    this.categoryId,
+    this.subCategoryId,
+    this.subCategory,
     this.images,
     this.isAvailable,
   });
@@ -23,6 +29,9 @@ class AddProductModel {
         description: json["description"],
         price: json["price"],
         category: json["category"],
+        categoryId: json["categoryId"],
+        subCategoryId: json["subCategoryId"],
+        subCategory: json["subCategory"],
         images:
             json["images"] == null
                 ? []
@@ -35,6 +44,9 @@ class AddProductModel {
     "description": description,
     "price": price,
     "category": category,
+    "categoryId": categoryId,
+    "subCategoryId": subCategoryId,
+    "subCategory": subCategory,
     "images":
         images == null ? [] : List<dynamic>.from(images!.map((x) => x.path)),
     "is_available": isAvailable,

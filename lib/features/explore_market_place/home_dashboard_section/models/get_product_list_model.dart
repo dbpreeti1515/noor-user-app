@@ -43,6 +43,7 @@ class GetProductListModel {
   int? price;
   List<String>? images;
   bool? inStock;
+  Category? subCategory;
 
   GetProductListModel({
     this.sId,
@@ -52,6 +53,7 @@ class GetProductListModel {
     this.price,
     this.images,
     this.inStock,
+    this.subCategory,
   });
 
   GetProductListModel.fromJson(Map<String, dynamic> json) {
@@ -59,12 +61,19 @@ class GetProductListModel {
     name = json['name'];
     description = json['description'];
     category =
-        json['category'] != null ? Category.fromJson(json['category']) : null;
+        (json['category'] != null && json['category'] is Map<String, dynamic>)
+            ? Category.fromJson(json['category'])
+            : null;
     price = json['price'];
     if (json['images'] != null) {
       images = json['images'].cast<String>();
     }
     inStock = json['inStock'];
+    subCategory =
+        (json['subCategory'] != null &&
+                json['subCategory'] is Map<String, dynamic>)
+            ? Category.fromJson(json['subCategory'])
+            : null;
   }
 
   Map<String, dynamic> toJson() {
@@ -78,6 +87,9 @@ class GetProductListModel {
     data['price'] = price;
     data['images'] = images;
     data['inStock'] = inStock;
+    if (subCategory != null) {
+      data['subCategory'] = subCategory!.toJson();
+    }
     return data;
   }
 }

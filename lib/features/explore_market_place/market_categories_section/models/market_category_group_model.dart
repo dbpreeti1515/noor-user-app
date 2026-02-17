@@ -1,12 +1,12 @@
 class MarketCategoryGroupModel {
-  String? sId;
+  String? Id;
   String? name;
   String? icon;
   String? parentId;
   List<SubCategories>? subCategories;
 
   MarketCategoryGroupModel({
-    this.sId,
+    this.Id,
     this.name,
     this.icon,
     this.parentId,
@@ -14,7 +14,7 @@ class MarketCategoryGroupModel {
   });
 
   MarketCategoryGroupModel.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
+    Id = json['_id'];
     name = json['name'];
     icon = json['icon'];
     parentId = json['parentId'];
@@ -28,7 +28,7 @@ class MarketCategoryGroupModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
+    data['_id'] = Id;
     data['name'] = name;
     data['icon'] = icon;
     data['parentId'] = parentId;

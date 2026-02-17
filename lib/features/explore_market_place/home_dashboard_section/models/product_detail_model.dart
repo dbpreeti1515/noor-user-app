@@ -1,3 +1,28 @@
+class GetProductDetail {
+  String? status;
+  ProductDetailModel? data;
+  String? message;
+
+  GetProductDetail({this.status, this.data, this.message});
+
+  GetProductDetail.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    data =
+        json['data'] != null ? ProductDetailModel.fromJson(json['data']) : null;
+    message = json['message'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    if (this.data != null) {
+      data['data'] = this.data!.toJson();
+    }
+    data['message'] = message;
+    return data;
+  }
+}
+
 class ProductDetailModel {
   String? sId;
   String? name;
@@ -112,19 +137,25 @@ class CategoryIcon {
 
 class SellerId {
   String? sId;
-  String? profilePicture;
+  String? name;
+  String? bussinesname;
+  String? sellerimage;
 
-  SellerId({this.sId, this.profilePicture});
+  SellerId({this.sId, this.name, this.bussinesname, this.sellerimage});
 
   SellerId.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
-    profilePicture = json['profilePicture'];
+    name = json['name'];
+    bussinesname = json['bussinesname'];
+    sellerimage = json['sellerimage'];
   }
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['_id'] = sId;
-    data['profilePicture'] = profilePicture;
+    data['name'] = name;
+    data['bussinesname'] = bussinesname;
+    data['sellerimage'] = sellerimage;
     return data;
   }
 }

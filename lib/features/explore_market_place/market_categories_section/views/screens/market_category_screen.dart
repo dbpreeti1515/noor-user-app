@@ -20,7 +20,6 @@ class MarketCategoryScreen extends StatelessWidget {
   const MarketCategoryScreen({super.key});
 
   @override
-  @override
   Widget build(BuildContext context) {
     var controller = Get.put(MarketCategoryController());
     final sizer = AppSizer(context);
@@ -246,9 +245,15 @@ class MarketCategoryScreen extends StatelessWidget {
                                                 context.push(
                                                   AppRoutes.marketSubCategory,
                                                   extra: {
-                                                    'id': group.sId,
+                                                    'categoryId': group.Id,
                                                     'name': group.name,
                                                   },
+                                                );
+                                                print(
+                                                  "categoryId++++++++++++++++++++++++:😁😁😀😋😏 ${group.Id}",
+                                                );
+                                                print(
+                                                  "subCategoryId: ${group.subCategories![subIndex].sId}",
                                                 );
                                               },
                                             );
@@ -261,13 +266,19 @@ class MarketCategoryScreen extends StatelessWidget {
                                             title:
                                                 subCategory.name ?? "Unknown",
                                             onTap: () {
-                                              // context.push(
-                                              //   AppRoutes.marketSubCategory,
-                                              //   extra: {
-                                              //     'id': subCategory.sId,
-                                              //     'name': subCategory.name,
-                                              //   },
-                                              // );
+                                              context.pushNamed(
+                                                RouteConstants
+                                                    .marketProductList,
+                                                extra: {
+                                                  'categoryId': group.Id,
+                                                  'subCategoryId':
+                                                      subCategory.sId,
+                                                  'name': subCategory.name,
+                                                },
+                                              );
+                                              print(
+                                                "navighate direct to product list: categoryId: ${group.Id}, subCategoryId: ${subCategory.sId}",
+                                              );
                                             },
                                           );
                                         },

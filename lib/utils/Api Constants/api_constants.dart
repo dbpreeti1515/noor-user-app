@@ -6,7 +6,8 @@ class ApiConstants {
 
 class _BaseUrls {
   const _BaseUrls();
-  final String url = "https://seer-api-abdallah-noor.onrender.com/api/v1/";
+  // final String url = "https://seer-api-abdallah-noor.onrender.com/api/v1/";
+  final String url = "https://seerbackend-syub5.ondigitalocean.app/api/v1/";
 }
 
 class ApiEndPoints {
@@ -29,12 +30,18 @@ class ApiEndPoints {
   final String vehicleTypes = "customer/vehicle";
 
   // ************************* Market Place *************************
+  //home page category / pro list
   final String getCategories = "customer/categories";
   final String getProductsList = "customer/products";
-  final String getCategoryGroups = "customer/category-groups";
+  //product detail
   final String getProductDetail = "customer/products";
+  //category groups
+  final String getCategoryGroups = "customer/category-groups";
+  //sub categories
+  final String getSubCategories = "customer/subcategories";
 
   // ************************* Join As A Seller *************************
   final String sellerRegistration = "seller/register";
   final String getProducts = "seller/products";
+  final String addProduct = "seller/products";
 }

@@ -27,7 +27,8 @@ class _Key {
   final String message = "message";
   final String page = "page";
   final String limit = "limit";
-  final String categoryId = "category";
+  final String categoryId = "categoryId";
+  final String subCategoryId = "subCategoryId";
 
   final String businessEmail = "businessEmail";
   final String dateOfBirth = "dateOfBirth";
@@ -42,6 +43,14 @@ class _Key {
   final String taxIdentificationNumber = "taxIdentificationNumber";
   final String businessLogo = "businessLogo";
   final String nationalIdImage = "nationalIdImage";
+
+  final String name = "name";
+  final String description = "description";
+  final String category = "category";
+  final String subCategory = "subCategory";
+  final String price = "price";
+  final String productImages = "productImages";
+  final String inStock = "inStock";
 }
 
 class ApiHeaders {

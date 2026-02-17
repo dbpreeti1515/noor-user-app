@@ -1,25 +1,33 @@
 import 'dart:developer';
 
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
 
 class SellerProductController extends GetxController {
-  final productList = <AddProductModel>[].obs;
+  final productList = <GetProductListModel>[].obs;
+  final isLoading = false.obs;
+  final isMoreLoading = false.obs;
 
-  void addProduct(AddProductModel product) {
-    productList.add(product);
+  int _page = 1;
+  final int _limit = 10;
+  bool _hasMore = true;
+
+  @override
+  void onInit() {
+    super.onInit();
+    getProducts();
   }
 
-  void updateProduct(AddProductModel oldProduct, AddProductModel newProduct) {
-    final index = productList.indexOf(oldProduct);
-    if (index != -1) {
-      productList[index] = newProduct;
-    }
+  Future<void> onRefresh() async {
+    await getProducts(isInitial: true);
   }
 
-  void removeProduct(AddProductModel product) {
+  // NOTE: These methods might need adjustment if used with AddProductModel
+  // For now, I'll keep them but they might be deprecated for the list view
+  void removeProduct(GetProductListModel product) {
     productList.remove(product);
   }
 
@@ -27,17 +35,57 @@ class SellerProductController extends GetxController {
   final ProductRepo _repo = ProductRepo();
 
   // ************************ Api Call ************************
-  Future<void> getProducts() async {
+  Future<void> getProducts({bool isInitial = true}) async {
+    if (isInitial) {
+      isLoading.value = true;
+      _page = 1;
+      _hasMore = true;
+      productList.clear();
+    } else {
+      if (!_hasMore || isMoreLoading.value) return;
+      isMoreLoading.value = true;
+    }
+    update();
+
     try {
-      final response = await _repo.getProducts();
+      final response = await _repo.getProducts(_page, _limit);
       ApiResponseHandler.handleResponse(
         response: response,
         shouldShowSnackbar: false,
         successSnackbarHide: true,
-        onSuccess: (message, response) {},
+        onSuccess: (message, data) {
+          final productData = GetProductList.fromJson(response.toJson());
+          debugPrint("productData: ${productData.toJson()}");
+          final List<GetProductListModel> newProducts = productData.data ?? [];
+
+          if (isInitial) {
+            productList.assignAll(newProducts);
+          } else {
+            productList.addAll(newProducts);
+          }
+
+          if (productData.pagination != null) {
+            final currentPage = productData.pagination?.currentPage ?? _page;
+            final totalPages = productData.pagination?.totalPages ?? 1;
+            _hasMore = currentPage < totalPages;
+            if (_hasMore) {
+              _page = currentPage + 1;
+            }
+          } else {
+            if (newProducts.length < _limit) {
+              _hasMore = false;
+            } else {
+              _page++;
+            }
+          }
+        },
       );
     } catch (e) {
       log(e.toString());
+    } finally {
+      isLoading.value = false;
+      isMoreLoading.value = false;
+      update();
     }
   }
 }

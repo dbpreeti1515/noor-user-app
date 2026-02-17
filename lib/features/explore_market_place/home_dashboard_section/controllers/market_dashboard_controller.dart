@@ -66,6 +66,8 @@ class MarketDashboardController extends GetxController {
     }
   }
 
+  /// Fetches the product list with pagination.
+  /// [isInitial] reset page count and clears existing products if true.
   Future<void> getProductList({bool isInitial = false}) async {
     if (_isLoadingAny()) return;
 
@@ -79,6 +81,7 @@ class MarketDashboardController extends GetxController {
         if (!_hasMore) return;
         isMoreProductListLoading.value = true;
       }
+      update(); // Ensure UI updates for loading state
 
       final GetProductList response = await repo.getProductList(
         page: _page,
@@ -124,13 +127,15 @@ class MarketDashboardController extends GetxController {
         },
       );
     } catch (e) {
-      log(e.toString());
+      log("MarketDashboardController.getProductList error: ${e.toString()}");
     } finally {
       isProductListLoading.value = false;
       isMoreProductListLoading.value = false;
+      update(); // Ensure UI updates after data fetch
     }
   }
 
+  /// Refreshes the dashboard by reloading categories and products.
   Future<void> refreshDashboard() async {
     isFirstLoad.value = true;
     await Future.delayed(Duration(seconds: 2));

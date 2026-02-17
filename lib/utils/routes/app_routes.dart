@@ -17,11 +17,12 @@ import 'package:seer_app/features/bottom_bar/view/market_bottom_bar.dart';
 import 'package:seer_app/features/bottom_bar/view/seller_bottom_bar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
+import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_product_list.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/subcategory_screen.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/search_product.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
 import 'package:seer_app/features/onboardign/view/animation_onboarding.dart';
@@ -319,7 +320,7 @@ class AppRouter {
         path: AppRoutes.marketSubCategory,
         pageBuilder: (context, state) {
           final extra = state.extra as Map<String, dynamic>;
-          final id = extra['id'] as String;
+          final id = extra['categoryId'] as String;
           final name = extra['name'] as String;
           return _buildTransitionPage(
             context,
@@ -342,6 +343,25 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, SearchProduct()),
       ),
+      GoRoute(
+        name: RouteConstants.marketProductList,
+        path: AppRoutes.marketProductList,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          final id = extra?['subCategoryId'] as String?;
+          final categoryId = extra?['categoryId'] as String?;
+          final name = extra?['name'] as String?;
+          return _buildTransitionPage(
+            context,
+            state,
+            MarketProductList(
+              subCategoryId: id,
+              subCategoryName: name,
+              categoryId: categoryId,
+            ),
+          );
+        },
+      ),
 
       //-------------------------seller side------------------------
       GoRoute(
@@ -355,7 +375,7 @@ class AppRouter {
         name: RouteConstants.addProduct,
         path: AppRoutes.addProduct,
         pageBuilder: (context, state) {
-          final product = state.extra as AddProductModel?;
+          final product = state.extra as GetProductListModel?;
           return _buildTransitionPage(
             context,
             state,

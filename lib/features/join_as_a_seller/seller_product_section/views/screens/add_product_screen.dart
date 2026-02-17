@@ -1,21 +1,21 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
+
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/data/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
 import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/image/app_cache_image.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class AddProductScreen extends StatefulWidget {
@@ -183,11 +183,9 @@ class _AddProductScreenState extends State<AddProductScreen> {
                                     borderRadius: BorderRadius.circular(
                                       sizer.w(17),
                                     ),
-                                    child: Image.file(
+                                    child: _buildImageWidget(
                                       controller.images[index],
-                                      width: sizer.w(107),
-                                      height: sizer.w(107),
-                                      fit: BoxFit.cover,
+                                      sizer,
                                     ),
                                   ),
                                   Positioned(
@@ -236,6 +234,28 @@ class _AddProductScreenState extends State<AddProductScreen> {
                             ),
                           ),
                 ),
+                SizedBox(height: sizer.h(20)),
+                if (widget.product != null)
+                  Obx(
+                    () => Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        MyMontserratText(
+                          text: L10n.tr.inStock,
+                          fontSize: sizer.w(16),
+                          color: AppColor.black,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        Switch(
+                          value: controller.isAvailable.value,
+                          activeColor: AppColor.greenText,
+                          onChanged: (value) {
+                            controller.isAvailable.value = value;
+                          },
+                        ),
+                      ],
+                    ),
+                  ),
                 SizedBox(height: sizer.h(34)),
 
                 Obx(
@@ -245,9 +265,10 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         if (widget.product == null) {
                           controller.addProduct(context);
                         } else {
-                          // Handle update logic if needed
-                          final productData = controller.createProductModel();
-                          context.pop(productData);
+                          controller.updateProduct(
+                            context,
+                            widget.product!.sId ?? "",
+                          );
                         }
                       }
                     },
@@ -271,11 +292,6 @@ class _AddProductScreenState extends State<AddProductScreen> {
                           description: L10n.tr.deleteProductDescription,
                           onTap: () {
                             controller.deleteProduct(context, widget.product!);
-                            AppSnackBar.showSnackbar(
-                              context: context,
-                              title: 'Product Deleted Successfully',
-                              type: SnackbarType.success,
-                            );
                           },
                           onTapText: L10n.tr.yesDelete,
                           cancelText: L10n.tr.noKeepIt,
@@ -296,6 +312,30 @@ class _AddProductScreenState extends State<AddProductScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  Widget _buildImageWidget(dynamic image, AppSizer sizer) {
+    if (image is File) {
+      return Image.file(
+        image,
+        width: sizer.w(107),
+        height: sizer.w(107),
+        fit: BoxFit.cover,
+      );
+    } else if (image is String) {
+      return AppCacheImage(
+        image: image,
+        width: sizer.w(107),
+        height: sizer.w(107),
+        fit: BoxFit.cover,
+        isNetworkImage: true,
+      );
+    }
+    return Container(
+      width: sizer.w(107),
+      height: sizer.w(107),
+      color: Colors.grey,
     );
   }
 }

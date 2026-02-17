@@ -184,14 +184,27 @@ class NetworkApiServices {
 
     for (final entry in files.entries) {
       if (entry.value != null) {
-        request.files.add(
-          await http.MultipartFile.fromPath(
-            entry.key,
-            entry.value.path,
-            filename: entry.value.path.split('/').last,
-            contentType: MediaType('image', 'jpeg'),
-          ),
-        );
+        if (entry.value is List) {
+          for (var file in entry.value) {
+            request.files.add(
+              await http.MultipartFile.fromPath(
+                entry.key,
+                file.path,
+                filename: file.path.split('/').last,
+                contentType: MediaType('image', 'jpeg'),
+              ),
+            );
+          }
+        } else {
+          request.files.add(
+            await http.MultipartFile.fromPath(
+              entry.key,
+              entry.value.path,
+              filename: entry.value.path.split('/').last,
+              contentType: MediaType('image', 'jpeg'),
+            ),
+          );
+        }
       }
     }
 

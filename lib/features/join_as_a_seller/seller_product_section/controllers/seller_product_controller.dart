@@ -22,8 +22,6 @@ class SellerProductController extends GetxController {
   }
 
   Future<void> onRefresh() async {
-    _page = 1;
-    _hasMore = true;
     await getProducts(isInitial: true);
   }
 

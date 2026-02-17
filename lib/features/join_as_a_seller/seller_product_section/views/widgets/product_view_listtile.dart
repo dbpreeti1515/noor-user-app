@@ -11,6 +11,8 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
+import 'package:seer_app/utils/components/image/app_cache_image.dart';
+
 class ProductViewListtile extends StatelessWidget {
   final GetProductListModel product;
   const ProductViewListtile({super.key, required this.product});
@@ -31,7 +33,13 @@ class ProductViewListtile extends StatelessWidget {
           clipBehavior: Clip.hardEdge,
           child:
               (product.images != null && product.images!.isNotEmpty)
-                  ? Image.network(product.images![0], fit: BoxFit.cover)
+                  ? AppCacheImage(
+                    image: product.images![0],
+                    isNetworkImage: true,
+                    width: sizer.w(56),
+                    height: sizer.w(56),
+                    fit: BoxFit.cover,
+                  )
                   : Container(color: Colors.grey.shade200),
         ),
         title: MyMontserratText(

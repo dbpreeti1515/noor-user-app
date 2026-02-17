@@ -13,6 +13,7 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
 
 class AddProductScreenController extends GetxController {
@@ -53,7 +54,7 @@ class AddProductScreenController extends GetxController {
   RxString selectedSubCategoryName = "".obs;
 
   // for selected an images
-  final images = <File>[].obs;
+  final images = <dynamic>[].obs;
   final RxBool isAvailable = true.obs;
   final RxBool isSubCategoryLoading = false.obs;
   final RxBool isMoreSubCategoryLoading = false.obs;
@@ -100,12 +101,18 @@ class AddProductScreenController extends GetxController {
     priceController.text = product.price?.toString() ?? '';
     dropdownController.valueSelected.value = product.category?.name ?? '';
     selectedCategoryId.value = product.category?.sId ?? '';
+    selectedCategoryName.value = product.category?.name ?? '';
+
+    subCategoryDropdownController.valueSelected.value =
+        product.subCategory?.name ?? '';
+    selectedSubCategoryId.value = product.subCategory?.sId ?? '';
+    selectedSubCategoryName.value = product.subCategory?.name ?? '';
+
     isAvailable.value = product.inStock ?? true;
 
     // Handle images if they are URLs
     if (product.images != null) {
-      // images.assignAll(...) - This would need a way to handle URLs in a File list
-      // For now, keeping it clear or handling it as per app logic
+      images.assignAll(product.images!);
     }
   }
 
@@ -118,15 +125,87 @@ class AddProductScreenController extends GetxController {
       categoryId: selectedCategoryId.value,
       subCategoryId: selectedSubCategoryId.value,
       subCategory: selectedSubCategoryName.value,
-      images: List.from(images),
+      images: [],
       isAvailable: isAvailable.value,
     );
   }
 
-  void deleteProduct(BuildContext context, GetProductListModel product) {
-    sellerProductController.removeProduct(product);
-    context.pop();
-    context.pop();
+  Future<void> updateProduct(BuildContext context, String productId) async {
+    isAdding.value = true;
+    update();
+
+    final Map<String, dynamic> body = {
+      ApiParams.key.name: productNameController.text,
+      ApiParams.key.description: descriptionController.text,
+      ApiParams.key.category: selectedCategoryId.value,
+      ApiParams.key.subCategory: selectedSubCategoryId.value,
+      ApiParams.key.price: priceController.text,
+      ApiParams.key.inStock: isAvailable.value,
+    };
+    print("update product body: ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
+
+    // Convert new images to files
+    List<File> fileImages = [];
+    for (var img in images) {
+      if (img is File) {
+        fileImages.add(img);
+      }
+    }
+    print(
+      "IMAGEEEEEEEEEEEEEEEEEEEEEEEE: ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ ${fileImages.length}",
+    );
+
+    try {
+      final response = await productRepo.updateProduct(
+        productId: productId,
+        body: body,
+        images: fileImages,
+      );
+      ApiResponseHandler.handleResponse(
+        response: response,
+        onSuccess: (message, data) {
+          if (Get.isRegistered<SellerProductController>()) {
+            Get.find<SellerProductController>().onRefresh();
+          }
+          context.pop(true);
+        },
+      );
+    } catch (e) {
+      AppSnackBar.showToast(message: "Error updating product: $e");
+      debugPrint("Error updating product: $e");
+    } finally {
+      isAdding.value = false;
+      update();
+    }
+  }
+
+  Future<void> deleteProduct(
+    BuildContext context,
+    GetProductListModel product,
+  ) async {
+    isAdding.value = true;
+    update();
+    try {
+      final response = await productRepo.deleteProduct(
+        productId: product.sId ?? "",
+      );
+      ApiResponseHandler.handleResponse(
+        response: response,
+        onSuccess: (message, data) {
+          if (Get.isRegistered<SellerProductController>()) {
+            Get.find<SellerProductController>().removeProduct(product);
+            Get.find<SellerProductController>().onRefresh();
+          }
+          context.pop();
+          context.pop();
+        },
+      );
+    } catch (e) {
+      AppSnackBar.showToast(message: "Error deleting product: $e");
+    } finally {
+      isAdding.value = false;
+      update();
+    }
   }
 
   // ------------------- Repositories -------------------
@@ -277,13 +356,14 @@ class AddProductScreenController extends GetxController {
     isAdding.value = true;
     update();
 
-    final body = {
-      "name": productNameController.text,
-      "description": descriptionController.text,
-      "category": selectedCategoryId.value,
-      "subCategory": selectedSubCategoryId.value,
-      "price": priceController.text,
+    final Map<String, dynamic> body = {
+      ApiParams.key.name: productNameController.text,
+      ApiParams.key.description: descriptionController.text,
+      ApiParams.key.category: selectedCategoryId.value,
+      ApiParams.key.subCategory: selectedSubCategoryId.value,
+      ApiParams.key.price: priceController.text,
     };
+    print("body ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠: $body");
 
     try {
       final response = await productRepo.addProduct(body: body, images: images);
@@ -297,6 +377,7 @@ class AddProductScreenController extends GetxController {
         },
       );
     } catch (e) {
+      AppSnackBar.showToast(message: "Error adding product: $e");
       debugPrint("Error adding product: $e");
     } finally {
       isAdding.value = false;

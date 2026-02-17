@@ -72,9 +72,11 @@ class _SellerProductState extends State<SellerProduct> {
           );
         }
         return RefreshIndicator(
+          color: AppColor.greenText,
           onRefresh: controller.onRefresh,
           child: ListView.separated(
             controller: _scrollController,
+            physics: const AlwaysScrollableScrollPhysics(),
             padding: EdgeInsets.all(sizer.w(11)),
             itemCount: controller.productList.length + 1,
             separatorBuilder: (context, index) => SizedBox(height: sizer.w(11)),
@@ -99,7 +101,7 @@ class _SellerProductState extends State<SellerProduct> {
 
   Widget _buildShimmer(AppSizer sizer) {
     return ListView.separated(
-      padding: EdgeInsets.all(sizer.w(11)),
+      padding: EdgeInsets.all(sizer.w(25)),
       itemCount: 10,
       separatorBuilder: (context, index) => SizedBox(height: sizer.w(11)),
       itemBuilder:

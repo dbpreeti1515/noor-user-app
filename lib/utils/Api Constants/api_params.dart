@@ -43,6 +43,14 @@ class _Key {
   final String taxIdentificationNumber = "taxIdentificationNumber";
   final String businessLogo = "businessLogo";
   final String nationalIdImage = "nationalIdImage";
+
+  final String name = "name";
+  final String description = "description";
+  final String category = "category";
+  final String subCategory = "subCategory";
+  final String price = "price";
+  final String productImages = "productImages";
+  final String inStock = "inStock";
 }
 
 class ApiHeaders {

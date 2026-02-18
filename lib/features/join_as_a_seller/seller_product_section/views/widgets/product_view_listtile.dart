@@ -2,19 +2,17 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
-
 import 'package:seer_app/utils/components/image/app_cache_image.dart';
 
 class ProductViewListtile extends StatelessWidget {
-  final GetProductListModel product;
+  final SellerProductModel product;
   const ProductViewListtile({super.key, required this.product});
 
   @override
@@ -59,7 +57,7 @@ class ProductViewListtile extends StatelessWidget {
           children: [
             InkWell(
               onTap: () async {
-                final result = await context.push<AddProductModel>(
+                final result = await context.push(
                   AppRoutes.addProduct,
                   extra: product,
                 );

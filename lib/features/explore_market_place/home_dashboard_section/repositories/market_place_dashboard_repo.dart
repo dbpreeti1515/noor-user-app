@@ -4,7 +4,7 @@ import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
+import 'package:seer_app/features/common/common_models/get_product_list_model.dart';
 
 class MarketPlaceDashboardRepo {
   final NetworkApiServices _sevices = NetworkApiServices();

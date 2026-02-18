@@ -17,6 +17,7 @@ class ReusableButton extends StatelessWidget {
   final IconData? iconData;
   final Widget? image;
   final Color? iconColor;
+  final bool isLoading;
 
   const ReusableButton({
     super.key,
@@ -32,13 +33,14 @@ class ReusableButton extends StatelessWidget {
     this.iconData,
     this.iconColor,
     this.image,
+    this.isLoading = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
     return GestureDetector(
-      onTap: onTap,
+      onTap: !isLoading ? onTap : null,
       child: Container(
         alignment: Alignment.center,
         height: height ?? sizer.h(48),
@@ -51,31 +53,41 @@ class ReusableButton extends StatelessWidget {
                   : Border.all(color: backgroundColor, width: 1),
           borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            iconData != null
-                ? Row(
-                  children: [
-                    Icon(iconData, color: iconColor ?? textColor),
-                    SizedBox(width: sizer.w(8)),
-                  ],
-                )
-                : const SizedBox.shrink(),
-            Text(
-              text,
-              style:
-                  textStyle ??
-                  GoogleFonts.montserrat(
-                    color: textColor,
-                    fontWeight: FontWeight.w600,
-                    decoration: TextDecoration.none,
-                    fontSize: sizer.w(16),
+        child:
+            isLoading
+                ? SizedBox(
+                  height: sizer.w(22),
+                  width: sizer.w(22),
+                  child: CircularProgressIndicator(
+                    strokeWidth: 2.5,
+                    valueColor: AlwaysStoppedAnimation<Color>(textColor),
                   ),
-              textAlign: TextAlign.center,
-            ),
-          ],
-        ),
+                )
+                : Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    iconData != null
+                        ? Row(
+                          children: [
+                            Icon(iconData, color: iconColor ?? textColor),
+                            SizedBox(width: sizer.w(8)),
+                          ],
+                        )
+                        : const SizedBox.shrink(),
+                    Text(
+                      text,
+                      style:
+                          textStyle ??
+                          GoogleFonts.montserrat(
+                            color: textColor,
+                            fontWeight: FontWeight.w600,
+                            decoration: TextDecoration.none,
+                            fontSize: sizer.w(16),
+                          ),
+                      textAlign: TextAlign.center,
+                    ),
+                  ],
+                ),
       ),
     );
   }

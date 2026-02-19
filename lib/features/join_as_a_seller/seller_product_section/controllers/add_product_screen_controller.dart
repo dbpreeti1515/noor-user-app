@@ -146,7 +146,7 @@ class AddProductScreenController extends GetxController {
 
     final Map<String, dynamic> body = {};
 
-    // Change Detection logic
+    // Field Change Detection logic
     if (productNameController.text != (originalProduct?.name ?? '')) {
       body[ApiParams.key.name] = productNameController.text;
     }
@@ -166,29 +166,35 @@ class AddProductScreenController extends GetxController {
       body[ApiParams.key.inStock] = isAvailable.value;
     }
 
-    print("update product body (filtered): ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
+    // Separate existing image URLs from newly picked files
+    List<String> remainingUrls = images.whereType<String>().toList();
+    List<String> originalUrls = originalProduct?.images ?? [];
+    List<File> fileImages = images.whereType<File>().toList();
 
-    // If no changes and no new images, hit API might not be needed, but user wants it optional
-    if (body.isEmpty && images.every((element) => element is! File)) {
+    // Only send oldImages if something changed in the image list
+    bool imagesChanged =
+        originalUrls.length != remainingUrls.length ||
+        !originalUrls.every((url) => remainingUrls.contains(url));
+
+    print("update product body (filtered): ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
+    print("oldImages to keep: $remainingUrls");
+    print("new file images: ${fileImages.length}");
+
+    // If no changes at all, return
+    if (body.isEmpty && !imagesChanged && fileImages.isEmpty) {
       isAdding.value = false;
       update();
       context.pop();
       return;
     }
 
-    // Convert new images to files
-    List<File> fileImages = [];
-    for (var img in images) {
-      if (img is File) {
-        fileImages.add(img);
-      }
-    }
-
     try {
       final response = await productRepo.updateProduct(
         productId: productId,
         body: body,
-        images: fileImages,
+        newImages: fileImages.isNotEmpty ? fileImages : null,
+        oldImages: remainingUrls,
+        sendOldImages: imagesChanged,
       );
       ApiResponseHandler.handleResponse(
         response: response,

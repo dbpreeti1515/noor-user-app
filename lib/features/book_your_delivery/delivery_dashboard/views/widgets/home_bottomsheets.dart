@@ -9,18 +9,28 @@ import 'package:seer_app/utils/components/dashed_border/dashed_border.dart';
 import 'package:seer_app/utils/components/dateFormater/date_formet.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
+import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/components/time_formatter/time_input_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 
 class HomeBottomSheets {
   static void showPickupBottomSheet(
     BuildContext context, {
-    bool isDropOff = false,
+    DeliveryStopType stopType = DeliveryStopType.pickup,
   }) {
     final sizer = AppSizer(context);
     final DeliveryDashboardController controller =
         Get.find<DeliveryDashboardController>();
+    final bool isPickup = stopType == DeliveryStopType.pickup;
+    final bool isDrop2 = stopType == DeliveryStopType.drop2;
+    final String locationSubtitle =
+        isPickup ? L10n.tr.senderLocation : 'Receiver Location';
+    final String nameHintText =
+        isPickup ? L10n.tr.enterSenderFullName : "Enter Receiver's Full Name";
+    final String nameLabelText =
+        isPickup ? L10n.tr.sendersName : L10n.tr.receiverName;
 
     showModalBottomSheet(
       context: context,
@@ -61,7 +71,7 @@ class HomeBottomSheets {
                                   fontSize: sizer.w(17),
                                 ),
                                 MyMontserratText(
-                                  text: L10n.tr.senderLocation,
+                                  text: locationSubtitle,
                                   fontSize: sizer.w(13),
                                   color: AppColor.textGreyColor,
                                   fontWeight: FontWeight.normal,
@@ -72,7 +82,10 @@ class HomeBottomSheets {
                         ),
                         GestureDetector(
                           onTap: () {
-                            showLocationbottomSheet(context);
+                            showLocationbottomSheet(
+                              context,
+                              stopType: stopType,
+                            );
                           },
                           child: Container(
                             padding: EdgeInsets.all(5),
@@ -96,24 +109,31 @@ class HomeBottomSheets {
                     SizedBox(height: sizer.h(19)),
 
                     CustomTextField(
-                      controller: controller.senderNameController,
-                      hintText: L10n.tr.enterSenderFullName,
-                      labalText: L10n.tr.sendersName,
+                      controller:
+                          isPickup
+                              ? controller.senderNameController.value
+                              : isDrop2
+                              ? controller.receiverNameController2.value
+                              : controller.receiverNameController1.value,
+                      hintText: nameHintText,
+                      labalText: nameLabelText,
                       hintTextColor: AppColor.textGrey,
                       labalSize: sizer.w(14),
                     ),
                     SizedBox(height: sizer.h(9)),
 
-                    CustomTextField(
-                      controller: controller.senderPhoneController,
-                      hintText: L10n.tr.enterSenderPhone,
-                      labalText: L10n.tr.sendersPhone,
-                      hintTextColor: AppColor.textGrey,
-                      labalSize: sizer.w(14),
+                    PhoneInputField(
+                      controller:
+                          isPickup
+                              ? controller.senderPhoneController
+                              : isDrop2
+                              ? controller.receiverPhoneController2
+                              : controller.receiverPhoneController1,
                     ),
+
                     SizedBox(height: sizer.h(9)),
 
-                    isDropOff
+                    !isPickup
                         ? CustomPaint(
                           painter: DashedBorderPainter(
                             color: AppColor.greenText.withValues(alpha: .5),
@@ -126,6 +146,7 @@ class HomeBottomSheets {
                             onTap: () {
                               AddProductBottomsheet.addProductDetailsBottomSheet(
                                 context,
+                                isSecond: isDrop2,
                               );
                             },
                             splashColor: Colors.transparent,
@@ -156,7 +177,8 @@ class HomeBottomSheets {
                             SizedBox(
                               width: sizer.w(181),
                               child: DateInputField(
-                                controller: controller.pickupDateController,
+                                controller:
+                                    controller.pickupDateController.value,
                                 hintText: L10n.tr.enterDate,
                                 title: L10n.tr.date,
                               ),
@@ -166,7 +188,8 @@ class HomeBottomSheets {
                               width: sizer.w(181),
                               child: TimeInputField(
                                 title: L10n.tr.time,
-                                controller: controller.pickupTimeController,
+                                controller:
+                                    controller.pickupTimeController.value,
                               ),
                             ),
                           ],
@@ -175,7 +198,7 @@ class HomeBottomSheets {
                     SizedBox(height: sizer.h(19)),
                     ReusableButton(
                       onTap: () {
-                        controller.clearControllers();
+                        controller.forceRebuild();
                         context.pop();
                       },
                       text: L10n.tr.confirmAndProceed,
@@ -194,9 +217,15 @@ class HomeBottomSheets {
   }
 
   //location bottom sheet
-  static void showLocationbottomSheet(BuildContext context) {
+  static void showLocationbottomSheet(
+    BuildContext context, {
+    DeliveryStopType stopType = DeliveryStopType.pickup,
+  }) {
     final DeliveryDashboardController controller =
         Get.find<DeliveryDashboardController>();
+    final bool isPickup = stopType == DeliveryStopType.pickup;
+    final String locationHintText =
+        isPickup ? L10n.tr.pickUpLocation : 'Receiver Location';
 
     showModalBottomSheet(
       context: context,
@@ -222,8 +251,13 @@ class HomeBottomSheets {
                       CustomTextField(
                         labalFontWeight: FontWeight.w700,
                         labalText: L10n.tr.addLocation,
-                        hintText: L10n.tr.pickUpLocation,
-                        controller: controller.pickupLocationController,
+                        hintText: locationHintText,
+                        controller:
+                            isPickup
+                                ? controller.pickupLocationController.value
+                                : stopType == DeliveryStopType.drop2
+                                ? controller.dropOffLocationController2.value
+                                : controller.dropOffLocationController1.value,
                         prefixIcon: Icon(Icons.location_on_outlined),
                       ),
                       SizedBox(height: sizer.h(605)),

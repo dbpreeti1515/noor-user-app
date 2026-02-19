@@ -16,6 +16,7 @@ import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -132,46 +133,119 @@ class DeliveryDashboard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Obx(() {
+                            deliveryController.rebuildTrigger.value;
                             return Column(
                               children: [
                                 PickupDetailCard(
                                   label: L10n.tr.pickUp,
-                                  pickupDetails: null,
+                                  pickupDetails:
+                                      deliveryController
+                                                  .senderNameController
+                                                  .value
+                                                  .text !=
+                                              ''
+                                          ? PickupDetails(
+                                            name:
+                                                deliveryController
+                                                    .senderNameController
+                                                    .value
+                                                    .text,
+                                            phone:
+                                                "+${deliveryController.senderPhoneController.value.countryCode}${deliveryController.senderPhoneController.value.nsn}",
+                                            address:
+                                                deliveryController
+                                                    .pickupLocationController
+                                                    .value
+                                                    .text,
+                                            label: L10n.tr.pickUp,
+                                          )
+                                          : null,
                                   onTap:
                                       () =>
                                           HomeBottomSheets.showPickupBottomSheet(
                                             context,
+                                            stopType: DeliveryStopType.pickup,
                                           ),
                                 ),
                                 SizedBox(height: sizer.h(7)),
                                 PickupDetailCard(
                                   label: L10n.tr.dropOff,
 
-                                  pickupDetails: null,
+                                  pickupDetails:
+                                      deliveryController
+                                                  .receiverNameController1
+                                                  .value
+                                                  .text !=
+                                              ''
+                                          ? PickupDetails(
+                                            name:
+                                                deliveryController
+                                                    .receiverNameController1
+                                                    .value
+                                                    .text,
+                                            phone:
+                                                "+${deliveryController.receiverPhoneController1.value.countryCode}${deliveryController.receiverPhoneController1.value.nsn}",
+                                            address:
+                                                deliveryController
+                                                    .dropOffLocationController1
+                                                    .value
+                                                    .text,
+                                            label: L10n.tr.dropOff,
+                                          )
+                                          : null,
                                   onTap:
                                       () =>
                                           HomeBottomSheets.showPickupBottomSheet(
                                             context,
-                                            isDropOff: true,
+                                            stopType: DeliveryStopType.drop1,
                                           ),
                                 ),
-                                SizedBox(height: sizer.h(7)),
-                                ...deliveryController.dropOffList.map((index) {
-                                  return PickupDetailCard(
+                                if (deliveryController
+                                    .dropOffList
+                                    .isNotEmpty) ...[
+                                  SizedBox(height: sizer.h(7)),
+                                  PickupDetailCard(
                                     label: L10n.tr.dropOff,
-                                    pickupDetails: null,
+                                    pickupDetails:
+                                        deliveryController
+                                                    .receiverNameController2
+                                                    .value
+                                                    .text !=
+                                                ''
+                                            ? PickupDetails(
+                                              name:
+                                                  deliveryController
+                                                      .receiverNameController2
+                                                      .value
+                                                      .text,
+                                              phone:
+                                                  "+${deliveryController.receiverPhoneController2.value.countryCode}${deliveryController.receiverPhoneController2.value.nsn}",
+                                              address:
+                                                  deliveryController
+                                                      .dropOffLocationController2
+                                                      .value
+                                                      .text,
+                                              label: L10n.tr.dropOff,
+                                            )
+                                            : null,
                                     onTap:
                                         () =>
                                             HomeBottomSheets.showPickupBottomSheet(
                                               context,
-                                              isDropOff: true,
+                                              stopType: DeliveryStopType.drop2,
                                             ),
                                     showRemoveIcon: true,
                                     onRemove: () {
-                                      deliveryController.removeDropOff(index);
+                                      if (deliveryController
+                                          .dropOffList
+                                          .isNotEmpty) {
+                                        deliveryController.removeDropOff(
+                                          deliveryController.dropOffList.first,
+                                        );
+                                      }
                                     },
-                                  );
-                                }),
+                                  ),
+                                ],
                               ],
                             );
                           }),

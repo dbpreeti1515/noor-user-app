@@ -73,41 +73,103 @@ class HomeReviewBookingScreen extends StatelessWidget {
                         DeliveryDetailItemData(
                           title: "Pick Up",
                           address:
-                              "2972 Westheimer Rd. Santa Ana, Illinois 85486",
+                              deliveryController
+                                  .pickupLocationController
+                                  .value
+                                  .text,
                           iconPath: AppSvg.pickUp,
                           isPickUp: true,
-                          senderName: "Abdullah Noor",
-                          phoneNumber: "123 123 1234",
-                          pickupDate: "20/07/2025",
-                          pickupTime: "03:00 PM",
+                          senderName:
+                              deliveryController
+                                  .senderNameController
+                                  .value
+                                  .text,
+                          phoneNumber:
+                              deliveryController
+                                  .senderPhoneController
+                                  .value
+                                  .nsn,
+                          pickupDate:
+                              deliveryController
+                                  .pickupDateController
+                                  .value
+                                  .textEditingController
+                                  .text,
+                          pickupTime:
+                              deliveryController
+                                  .pickupTimeController
+                                  .value
+                                  .text,
                           initiallyExpanded: false,
                         ),
                         DeliveryDetailItemData(
                           title: "Drop Off",
-                          address: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+                          address:
+                              deliveryController
+                                  .dropOffLocationController1
+                                  .value
+                                  .text,
                           iconPath: AppSvg.dropOff,
                           isPickUp: false,
-                          receiverName: "Prashant Kushwaha",
-                          receiverNumber: "999 399 9257",
-                          orderType: "Liquid Product",
-                          approximateWeight: "40 Kg",
-                          dimensions: "30 X 20 X 10 cm",
+                          receiverName:
+                              deliveryController
+                                  .receiverNameController1
+                                  .value
+                                  .text,
+                          receiverNumber:
+                              deliveryController
+                                  .receiverPhoneController1
+                                  .value
+                                  .nsn,
+                          orderType:
+                              deliveryController
+                                  .orderTypeController1
+                                  .value
+                                  .text,
+                          approximateWeight:
+                              deliveryController.weightController1.value.text,
+                          dimensions:
+                              "${deliveryController.lengthController1.value.text} X ${deliveryController.widthController1.value.text} X ${deliveryController.heightController1.value.text}",
                           description:
-                              "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
+                              deliveryController
+                                  .descriptionController1
+                                  .value
+                                  .text,
                           initiallyExpanded: false,
                         ),
                         DeliveryDetailItemData(
                           title: "Drop Off",
-                          address: "1901 Thornridge Cir. Shiloh, Hawaii 81063",
+                          address:
+                              deliveryController
+                                  .dropOffLocationController2
+                                  .value
+                                  .text,
                           iconPath: AppSvg.dropOff,
                           isPickUp: false,
-                          receiverName: "Prashant Kushwaha",
-                          receiverNumber: "999 399 9257",
-                          orderType: "Liquid Product",
-                          approximateWeight: "40 Kg",
-                          dimensions: "30 X 20 X 10 cm",
+                          receiverName:
+                              deliveryController
+                                  .receiverNameController2
+                                  .value
+                                  .text,
+                          receiverNumber:
+                              deliveryController
+                                  .receiverPhoneController2
+                                  .value
+                                  .nsn,
+                          orderType:
+                              deliveryController
+                                  .orderTypeController2
+                                  .value
+                                  .text,
+                          approximateWeight:
+                              deliveryController.weightController2.value.text,
+                          dimensions:
+                              "${deliveryController.lengthController2.value.text} X ${deliveryController.widthController2.value.text} X ${deliveryController.heightController2.value.text}",
                           description:
-                              "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
+                              deliveryController
+                                  .descriptionController2
+                                  .value
+                                  .text,
                           initiallyExpanded: false,
                         ),
                       ],
@@ -122,6 +184,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                   ),
                   CustomTextField(
+                    controller: deliveryController.bidAmountController.value,
                     hintText: L10n.tr.enterBidAmmount,
                     hintSize: sizer.w(14),
                   ),
@@ -139,10 +202,11 @@ class HomeReviewBookingScreen extends StatelessWidget {
         child: SafeArea(
           child: ReusableButton2(
             onTap: () {
-              biddingController.isBiddingAvailable.value = true;
-              bottomBarController.changeIndex(3);
-              biddingController.startTimer(context);
-              context.pop();
+              deliveryController.createTrip();
+              // biddingController.isBiddingAvailable.value = true;
+              // bottomBarController.changeIndex(3);
+              // biddingController.startTimer(context);
+              // context.pop();
             },
             height: sizer.h(47),
             width: sizer.w(430),

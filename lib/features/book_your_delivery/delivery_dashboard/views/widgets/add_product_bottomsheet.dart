@@ -19,9 +19,15 @@ class AddProductBottomsheet {
   }) {
     final DeliveryDashboardController controller =
         Get.find<DeliveryDashboardController>();
-    final ExpandedDropdownController dropdownController = Get.put(
-      ExpandedDropdownController(),
-    );
+    final ExpandedDropdownController dropdownController =
+        ExpandedDropdownController();
+    final TextEditingController orderTypeController =
+        isSecond
+            ? controller.orderTypeController2.value
+            : controller.orderTypeController1.value;
+    if (orderTypeController.text.isNotEmpty) {
+      dropdownController.selectOption(orderTypeController.text);
+    }
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -140,6 +146,8 @@ class AddProductBottomsheet {
                       SizedBox(height: sizer.h(30)),
                       ReusableButton(
                         onTap: () {
+                          orderTypeController.text =
+                              dropdownController.valueSelected.value;
                           context.pop();
                         },
                         width: sizer.w(430),

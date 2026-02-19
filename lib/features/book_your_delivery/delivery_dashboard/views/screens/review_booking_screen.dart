@@ -137,41 +137,43 @@ class HomeReviewBookingScreen extends StatelessWidget {
                                   .text,
                           initiallyExpanded: false,
                         ),
-                        DeliveryDetailItemData(
-                          title: "Drop Off",
-                          address:
-                              deliveryController
-                                  .dropOffLocationController2
-                                  .value
-                                  .text,
-                          iconPath: AppSvg.dropOff,
-                          isPickUp: false,
-                          receiverName:
-                              deliveryController
-                                  .receiverNameController2
-                                  .value
-                                  .text,
-                          receiverNumber:
-                              deliveryController
-                                  .receiverPhoneController2
-                                  .value
-                                  .nsn,
-                          orderType:
-                              deliveryController
-                                  .orderTypeController2
-                                  .value
-                                  .text,
-                          approximateWeight:
-                              deliveryController.weightController2.value.text,
-                          dimensions:
-                              "${deliveryController.lengthController2.value.text} X ${deliveryController.widthController2.value.text} X ${deliveryController.heightController2.value.text}",
-                          description:
-                              deliveryController
-                                  .descriptionController2
-                                  .value
-                                  .text,
-                          initiallyExpanded: false,
-                        ),
+                        if (deliveryController.dropOffList.isNotEmpty &&
+                            deliveryController.hasSecondDropOffDetails())
+                          DeliveryDetailItemData(
+                            title: "Drop Off",
+                            address:
+                                deliveryController
+                                    .dropOffLocationController2
+                                    .value
+                                    .text,
+                            iconPath: AppSvg.dropOff,
+                            isPickUp: false,
+                            receiverName:
+                                deliveryController
+                                    .receiverNameController2
+                                    .value
+                                    .text,
+                            receiverNumber:
+                                deliveryController
+                                    .receiverPhoneController2
+                                    .value
+                                    .nsn,
+                            orderType:
+                                deliveryController
+                                    .orderTypeController2
+                                    .value
+                                    .text,
+                            approximateWeight:
+                                deliveryController.weightController2.value.text,
+                            dimensions:
+                                "${deliveryController.lengthController2.value.text} X ${deliveryController.widthController2.value.text} X ${deliveryController.heightController2.value.text}",
+                            description:
+                                deliveryController
+                                    .descriptionController2
+                                    .value
+                                    .text,
+                            initiallyExpanded: false,
+                          ),
                       ],
                     ),
                   ),
@@ -202,7 +204,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
         child: SafeArea(
           child: ReusableButton2(
             onTap: () {
-              deliveryController.createTrip();
+              deliveryController.createTrip(context);
               // biddingController.isBiddingAvailable.value = true;
               // bottomBarController.changeIndex(3);
               // biddingController.startTimer(context);

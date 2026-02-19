@@ -6,7 +6,10 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 class TimeInputController extends GetxController {
   Rx<TimeOfDay?> selectedTime = Rx<TimeOfDay?>(null);
 
-  void pickTime(BuildContext context) async {
+  Future<void> pickTime(
+    BuildContext context, {
+    TextEditingController? textController,
+  }) async {
     final TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: selectedTime.value ?? TimeOfDay.now(),
@@ -51,6 +54,7 @@ class TimeInputController extends GetxController {
 
     if (picked != null) {
       selectedTime.value = picked;
+      textController?.text = formattedTime;
     }
   }
 

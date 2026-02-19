@@ -12,7 +12,7 @@ class TimeInputField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final TimeInputController controller = Get.put(TimeInputController());
+    final TimeInputController timeController = Get.put(TimeInputController());
     final sizer = AppSizer(context);
 
     return Column(
@@ -27,8 +27,19 @@ class TimeInputField extends StatelessWidget {
 
         const SizedBox(height: 10),
         Obx(() {
+          final String selectedText =
+              timeController.selectedTime.value == null
+                  ? (controller?.text.isNotEmpty == true
+                      ? controller!.text
+                      : "12:00 PM")
+                  : timeController.formattedTime;
+
           return GestureDetector(
-            onTap: () => controller.pickTime(context),
+            onTap:
+                () => timeController.pickTime(
+                  context,
+                  textController: controller,
+                ),
             child: Container(
               height: sizer.h(56),
               padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
@@ -44,19 +55,15 @@ class TimeInputField extends StatelessWidget {
                     color: AppColor.borderColor,
                   ),
                   SizedBox(width: sizer.w(4)),
-                  controller.selectedTime.value == null
-                      ? MyMontserratText(
-                        text: "12:00 PM",
-                        fontSize: sizer.w(15),
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.borderColor,
-                      )
-                      : MyMontserratText(
-                        text: controller.formattedTime,
-                        color: Colors.black,
-                        fontSize: sizer.w(15),
-                        fontWeight: FontWeight.w500,
-                      ),
+                  MyMontserratText(
+                    text: selectedText,
+                    color:
+                        timeController.selectedTime.value == null
+                            ? AppColor.borderColor
+                            : Colors.black,
+                    fontSize: sizer.w(15),
+                    fontWeight: FontWeight.w500,
+                  ),
                 ],
               ),
             ),

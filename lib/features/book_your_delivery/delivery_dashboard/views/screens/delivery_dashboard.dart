@@ -350,12 +350,12 @@ class DeliveryDashboard extends StatelessWidget {
                       );
                     }
                     if (deliveryController.isVehicleConfirmed.value) {
-                      final mainIndex =
-                          deliveryController.selectedMainVehicleIndex.value;
+                      final subIndex =
+                          deliveryController.selectedSubVehicleIndex.value;
 
                       return SelectedVehicleContainer(
                         deliveryController: deliveryController,
-                        mainIndex: mainIndex,
+                        mainIndex: subIndex,
                       );
                     }
 

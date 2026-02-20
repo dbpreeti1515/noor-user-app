@@ -162,7 +162,11 @@ class MarketDashboard extends StatelessWidget {
                                         context,
                                         product.sId ?? '',
                                       ),
-                                  imageUrl: product.images?.first ?? '',
+                                  imageUrl:
+                                      (product.images != null &&
+                                              product.images!.isNotEmpty)
+                                          ? product.images!.first
+                                          : '',
                                   inStock: product.inStock ?? false,
                                   productName: product.name ?? '',
                                   price:

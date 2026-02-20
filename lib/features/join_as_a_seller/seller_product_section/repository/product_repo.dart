@@ -1,10 +1,6 @@
-import 'dart:convert';
 import 'dart:io';
-import 'package:http/http.dart' as http;
-import 'package:http_parser/http_parser.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
@@ -43,8 +39,6 @@ class ProductRepo {
   }
 
   //--------------------------update product api ----------------
-  // Uses a raw MultipartRequest to support multiple oldImages fields
-  // (same key repeated per API spec) without modifying NetworkApiServices.
   Future<ApiResponse> updateProduct({
     required String productId,
     required Map<String, dynamic> body,
@@ -52,57 +46,30 @@ class ProductRepo {
     List<String>? oldImages,
     bool sendOldImages = false,
   }) async {
-    final url = Uri.parse(
-      '${ApiConstants.baseUrls.url}${ApiConstants.endPoints.addProduct}/$productId',
-    );
+    final Map<String, dynamic> updatedBody = Map.from(body);
+    final Map<String, dynamic> files = {};
 
-    final request = http.MultipartRequest('PATCH', url);
-
-    // Add auth headers
-    final headers = await UserPreferences().getHeader();
-    headers.remove('Content-Type');
-    request.headers.addAll(headers);
-
-    // Add basic text fields
-    body.forEach((k, v) {
-      request.fields[k] = v.toString();
-    });
-
-    // Add oldImages as separate form-data parts (one per URL)
     if (sendOldImages) {
       if (oldImages == null || oldImages.isEmpty) {
-        // API rule: send empty string to clear all images
-        request.fields[ApiParams.key.oldImages] = '';
+        updatedBody[ApiParams.key.oldImages] = '';
       } else {
-        for (final imageUrl in oldImages) {
-          request.files.add(
-            http.MultipartFile.fromString(ApiParams.key.oldImages, imageUrl),
-          );
-        }
+        files[ApiParams.key.oldImages] = oldImages;
       }
     }
 
-    // Add new image files
     if (newImages != null && newImages.isNotEmpty) {
-      for (final file in newImages) {
-        request.files.add(
-          await http.MultipartFile.fromPath(
-            ApiParams.key.productImages,
-            file.path,
-            filename: file.path.split('/').last,
-            contentType: MediaType('image', 'jpeg'),
-          ),
-        );
-      }
+      files[ApiParams.key.productImages] = newImages;
     }
 
-    final stream = await request.send().timeout(
-      NetworkApiServices.defaultTimeout,
+    final response = await _servies.sendHttpRequest(
+      endpoints: '${ApiConstants.endPoints.updateProduct}/$productId',
+      method: HttpMethod.patch,
+      body: updatedBody,
+      includeHeaders: true,
+      files: files.isNotEmpty ? files : null,
     );
-    final response = await http.Response.fromStream(stream);
-    print("update product response:😎😎😎😎😎😎😎😎😎😎😎😎 ${response.body}");
-    final decoded = jsonDecode(response.body) as Map<String, dynamic>;
-    return ApiResponse.fromJson(decoded, (d) => d);
+    print("update product response:😎😎😎😎😎😎😎😎😎😎😎😎 $response");
+    return ApiResponse.fromJson(response, (d) => d);
   }
 
   //--------------------------delete product api ----------------

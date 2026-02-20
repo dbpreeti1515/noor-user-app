@@ -2,9 +2,8 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
 import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -19,7 +18,7 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class AddProductScreen extends StatefulWidget {
-  final GetProductListModel? product;
+  final SellerProductModel? product;
   const AddProductScreen({super.key, this.product});
 
   @override
@@ -267,7 +266,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         } else {
                           controller.updateProduct(
                             context,
-                            widget.product!.sId ?? "",
+                            widget.product!.id ?? "",
                           );
                         }
                       }
@@ -290,6 +289,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                           context: context,
                           title: L10n.tr.deleteProduct,
                           description: L10n.tr.deleteProductDescription,
+                          isLoading: controller.isDeleting,
                           onTap: () {
                             controller.deleteProduct(context, widget.product!);
                           },

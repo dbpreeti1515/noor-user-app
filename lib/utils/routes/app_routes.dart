@@ -22,7 +22,7 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/subcategory_screen.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/search_product.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
 import 'package:seer_app/features/onboardign/view/animation_onboarding.dart';
@@ -375,7 +375,7 @@ class AppRouter {
         name: RouteConstants.addProduct,
         path: AppRoutes.addProduct,
         pageBuilder: (context, state) {
-          final product = state.extra as GetProductListModel?;
+          final product = state.extra as SellerProductModel?;
           return _buildTransitionPage(
             context,
             state,

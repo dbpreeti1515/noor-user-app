@@ -50,6 +50,7 @@ class _Key {
   final String subCategory = "subCategory";
   final String price = "price";
   final String productImages = "productImages";
+  final String oldImages = "oldImages";
   final String inStock = "inStock";
 }
 

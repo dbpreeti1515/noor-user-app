@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
+import 'package:seer_app/features/common/common_models/get_product_list_model.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
 
 class MarketSearchProductController extends GetxController {

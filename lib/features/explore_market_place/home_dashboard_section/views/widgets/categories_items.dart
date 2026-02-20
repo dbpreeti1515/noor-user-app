@@ -42,10 +42,10 @@ class CategoryListView extends StatelessWidget {
               iconPath: item.icon ?? '',
               label: item.name ?? '',
               onTap: () {
-                // context.push(
-                //   RouteConstants.marketProductList,
-                //   extra: {'categoryId': item.sId, 'name': item.name},
-                // );
+                context.push(
+                  AppRoutes.marketSubCategory,
+                  extra: {'categoryId': item.sId, 'name': item.name},
+                );
               },
             );
           },

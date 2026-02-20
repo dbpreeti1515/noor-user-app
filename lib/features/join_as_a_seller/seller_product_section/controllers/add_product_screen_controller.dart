@@ -8,10 +8,10 @@ import 'package:seer_app/data/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/categories_model.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/market_category_controller.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/models/market_subcategory_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
@@ -32,6 +32,7 @@ class AddProductScreenController extends GetxController {
 
   final productRepo = ProductRepo();
   final RxBool isAdding = false.obs;
+  final RxBool isDeleting = false.obs;
 
   //------------------------------controller----------------
   final productNameController = TextEditingController();
@@ -63,6 +64,10 @@ class AddProductScreenController extends GetxController {
   bool _hasMoreSubCategories = true;
   final int _subCategoryLimit = 10;
 
+  // Store original product for change detection
+  SellerProductModel? originalProduct;
+  bool _isInitializing = false;
+
   // -------------------Methods-------------------
   Future<void> pickImage() async {
     final picker = ImagePicker();
@@ -93,20 +98,24 @@ class AddProductScreenController extends GetxController {
     _hasMoreSubCategories = true;
     images.clear();
     isAvailable.value = true;
+    originalProduct = null;
   }
 
-  void initializeWithProduct(GetProductListModel product) {
+  void initializeWithProduct(SellerProductModel product) {
+    _isInitializing = true;
+    originalProduct = product;
     productNameController.text = product.name ?? '';
     descriptionController.text = product.description ?? '';
     priceController.text = product.price?.toString() ?? '';
     dropdownController.valueSelected.value = product.category?.name ?? '';
-    selectedCategoryId.value = product.category?.sId ?? '';
+    selectedCategoryId.value = product.category?.id ?? '';
     selectedCategoryName.value = product.category?.name ?? '';
 
-    subCategoryDropdownController.valueSelected.value =
-        product.subCategory?.name ?? '';
-    selectedSubCategoryId.value = product.subCategory?.sId ?? '';
-    selectedSubCategoryName.value = product.subCategory?.name ?? '';
+    // Initialize subcategory
+    selectedSubCategoryId.value = product.subCategoryId ?? '';
+    // Name will be set after fetchSubCategories matches the ID
+    selectedSubCategoryName.value = '';
+    subCategoryDropdownController.valueSelected.value = '';
 
     isAvailable.value = product.inStock ?? true;
 
@@ -114,6 +123,7 @@ class AddProductScreenController extends GetxController {
     if (product.images != null) {
       images.assignAll(product.images!);
     }
+    _isInitializing = false;
   }
 
   AddProductModel createProductModel() {
@@ -134,32 +144,57 @@ class AddProductScreenController extends GetxController {
     isAdding.value = true;
     update();
 
-    final Map<String, dynamic> body = {
-      ApiParams.key.name: productNameController.text,
-      ApiParams.key.description: descriptionController.text,
-      ApiParams.key.category: selectedCategoryId.value,
-      ApiParams.key.subCategory: selectedSubCategoryId.value,
-      ApiParams.key.price: priceController.text,
-      ApiParams.key.inStock: isAvailable.value,
-    };
-    print("update product body: ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
+    final Map<String, dynamic> body = {};
 
-    // Convert new images to files
-    List<File> fileImages = [];
-    for (var img in images) {
-      if (img is File) {
-        fileImages.add(img);
-      }
+    // Field Change Detection logic
+    if (productNameController.text != (originalProduct?.name ?? '')) {
+      body[ApiParams.key.name] = productNameController.text;
     }
-    print(
-      "IMAGEEEEEEEEEEEEEEEEEEEEEEEE: ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ ${fileImages.length}",
-    );
+    if (descriptionController.text != (originalProduct?.description ?? '')) {
+      body[ApiParams.key.description] = descriptionController.text;
+    }
+    if (selectedCategoryId.value != (originalProduct?.category?.id ?? '')) {
+      body[ApiParams.key.category] = selectedCategoryId.value;
+    }
+    if (selectedSubCategoryId.value != (originalProduct?.subCategoryId ?? '')) {
+      body[ApiParams.key.subCategory] = selectedSubCategoryId.value;
+    }
+    if (priceController.text != (originalProduct?.price?.toString() ?? '')) {
+      body[ApiParams.key.price] = priceController.text;
+    }
+    if (isAvailable.value != (originalProduct?.inStock ?? true)) {
+      body[ApiParams.key.inStock] = isAvailable.value;
+    }
+
+    // Separate existing image URLs from newly picked files
+    List<String> remainingUrls = images.whereType<String>().toList();
+    List<String> originalUrls = originalProduct?.images ?? [];
+    List<File> fileImages = images.whereType<File>().toList();
+
+    // Only send oldImages if something changed in the image list
+    bool imagesChanged =
+        originalUrls.length != remainingUrls.length ||
+        !originalUrls.every((url) => remainingUrls.contains(url));
+
+    print("update product body (filtered): ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
+    print("oldImages to keep: $remainingUrls");
+    print("new file images: ${fileImages.length}");
+
+    // If no changes at all, return
+    if (body.isEmpty && !imagesChanged && fileImages.isEmpty) {
+      isAdding.value = false;
+      update();
+      context.pop();
+      return;
+    }
 
     try {
       final response = await productRepo.updateProduct(
         productId: productId,
         body: body,
-        images: fileImages,
+        newImages: fileImages.isNotEmpty ? fileImages : null,
+        oldImages: remainingUrls,
+        sendOldImages: imagesChanged,
       );
       ApiResponseHandler.handleResponse(
         response: response,
@@ -181,14 +216,15 @@ class AddProductScreenController extends GetxController {
 
   Future<void> deleteProduct(
     BuildContext context,
-    GetProductListModel product,
+    SellerProductModel product,
   ) async {
-    isAdding.value = true;
+    isDeleting.value = true;
     update();
     try {
       final response = await productRepo.deleteProduct(
-        productId: product.sId ?? "",
+        productId: product.id ?? "NA",
       );
+      print("delete product response:😃😃😃😃😃🤣 $response");
       ApiResponseHandler.handleResponse(
         response: response,
         onSuccess: (message, data) {
@@ -203,7 +239,7 @@ class AddProductScreenController extends GetxController {
     } catch (e) {
       AppSnackBar.showToast(message: "Error deleting product: $e");
     } finally {
-      isAdding.value = false;
+      isDeleting.value = false;
       update();
     }
   }
@@ -223,7 +259,7 @@ class AddProductScreenController extends GetxController {
     // Listen to category selection changes
     ever(dropdownController.valueSelected, (categoryName) {
       if (categoryName.isNotEmpty) {
-        onCategorySelected(categoryName);
+        onCategorySelected(categoryName, clearSubCategory: !_isInitializing);
       }
     });
 
@@ -245,7 +281,10 @@ class AddProductScreenController extends GetxController {
   }
 
   /// Handles category selection and triggers subcategory fetching.
-  Future<void> onCategorySelected(String categoryName) async {
+  Future<void> onCategorySelected(
+    String categoryName, {
+    bool clearSubCategory = true,
+  }) async {
     selectedCategoryName.value = categoryName;
 
     // Find category ID
@@ -255,16 +294,18 @@ class AddProductScreenController extends GetxController {
     );
     selectedCategoryId.value = category.sId ?? "";
 
-    // Clear subcategory selection
-    selectedSubCategoryId.value = "";
-    selectedSubCategoryName.value = "";
-    subCategoryDropdownController.valueSelected.value = "";
-    subCategoryOptions.clear();
+    if (clearSubCategory) {
+      // Clear subcategory selection
+      selectedSubCategoryId.value = "";
+      selectedSubCategoryName.value = "";
+      subCategoryDropdownController.valueSelected.value = "";
+      subCategoryOptions.clear();
+    }
 
     if (selectedCategoryId.value.isNotEmpty) {
       _subCategoryPage = 1;
       _hasMoreSubCategories = true;
-      subCategoryOptions.clear();
+      if (clearSubCategory) subCategoryOptions.clear();
       await fetchSubCategories(isInitial: true);
     }
   }
@@ -305,6 +346,20 @@ class AddProductScreenController extends GetxController {
           if (isInitial) {
             subCategoryOptions.assignAll(newNames);
             fullSubCategoryList.assignAll(newSubCats);
+
+            // Match subcategory ID to name if we're initializing
+            if (selectedSubCategoryId.value.isNotEmpty &&
+                selectedSubCategoryName.value.isEmpty) {
+              final matched = newSubCats.firstWhere(
+                (element) => element.sId == selectedSubCategoryId.value,
+                orElse: () => SubCategoryData(),
+              );
+              if (matched.name != null) {
+                selectedSubCategoryName.value = matched.name!;
+                subCategoryDropdownController.valueSelected.value =
+                    matched.name!;
+              }
+            }
           } else {
             subCategoryOptions.addAll(newNames);
             fullSubCategoryList.addAll(newSubCats);

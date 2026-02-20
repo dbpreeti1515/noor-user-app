@@ -1,13 +1,12 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/get_product_list_model.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
 
 class SellerProductController extends GetxController {
-  final productList = <GetProductListModel>[].obs;
+  final productList = <SellerProductModel>[].obs;
   final isLoading = false.obs;
   final isMoreLoading = false.obs;
 
@@ -27,7 +26,7 @@ class SellerProductController extends GetxController {
 
   // NOTE: These methods might need adjustment if used with AddProductModel
   // For now, I'll keep them but they might be deprecated for the list view
-  void removeProduct(GetProductListModel product) {
+  void removeProduct(SellerProductModel product) {
     productList.remove(product);
   }
 
@@ -54,9 +53,9 @@ class SellerProductController extends GetxController {
         shouldShowSnackbar: false,
         successSnackbarHide: true,
         onSuccess: (message, data) {
-          final productData = GetProductList.fromJson(response.toJson());
+          final productData = SellerProductResponse.fromJson(response.toJson());
           debugPrint("productData: ${productData.toJson()}");
-          final List<GetProductListModel> newProducts = productData.data ?? [];
+          final List<SellerProductModel> newProducts = productData.data ?? [];
 
           if (isInitial) {
             productList.assignAll(newProducts);

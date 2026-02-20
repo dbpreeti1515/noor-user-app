@@ -12,18 +12,17 @@ class OrderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // List of Tabs
-    List<Tab> tabs = [Tab(text: L10n.tr.active), Tab(text: L10n.tr.completed)];
+    List<Tab> tabs = [
+      Tab(text: L10n.tr.active),
+      Tab(text: L10n.tr.completed),
+      Tab(text: L10n.tr.cancel),
+    ];
 
     // List of Tab Views
     List<Widget> tabViews = [
       ActiveOrderScreen(),
-      Center(
-        child: MyMontserratText(
-          text: L10n.tr.completedOrders,
-          color: AppColor.textBlackColor,
-          fontWeight: FontWeight.normal,
-        ),
-      ),
+      ActiveOrderScreen(),
+      ActiveOrderScreen(),
     ];
 
     return Scaffold(

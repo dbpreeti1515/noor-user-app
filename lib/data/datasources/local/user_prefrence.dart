@@ -177,4 +177,18 @@ class UserPreferences {
     final box = GetStorage();
     return box.read('language') ?? 'en';
   }
+
+  //-------------Set trip id------------------
+  Future<void> setTripId(String id) async {
+    await _storage.writeData('trip_id', id);
+    log("Trip ID Set: $id");
+  }
+
+  Future<String?> getTripId() async {
+    return _storage.readData<String>('trip_id');
+  }
+
+  Future<void> removeTripId() async {
+    await _storage.removeData('trip_id');
+  }
 }

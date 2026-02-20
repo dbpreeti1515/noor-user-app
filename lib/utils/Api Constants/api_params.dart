@@ -52,6 +52,29 @@ class _Key {
   final String productImages = "productImages";
   final String oldImages = "oldImages";
   final String inStock = "inStock";
+
+  //-----------Create Trip Keys----------------
+  final String vehicleType = "vehicleType";
+  // final String description = "description";
+  final String currency = "currency";
+  final String totalDistance = "totalDistance";
+  final String bidAmount = "bidAmount";
+  final String pickupLocation = "pickupLocation";
+  final String deliveryLocation = "deliveryLocation";
+  final String location = "location";
+  final String coordinates = "coordinates";
+  // final String name = "name";
+  // final String phoneNumber = "phoneNumber";
+  final String orderType = "orderType";
+  final String approximateWeight = "approximateWeight";
+  final String dimensions = "dimensions";
+  final String productDescription = "productDescription";
+  final String type = "type";
+  final String date = "date";
+  final String time = "time";
+  final String length = "length";
+  final String width = "width";
+  final String height = "height";
 }
 
 class ApiHeaders {

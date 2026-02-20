@@ -13,12 +13,21 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class AddProductBottomsheet {
   //location bottom sheet
-  static void addProductDetailsBottomSheet(BuildContext context) {
+  static void addProductDetailsBottomSheet(
+    BuildContext context, {
+    bool isSecond = false,
+  }) {
     final DeliveryDashboardController controller =
         Get.find<DeliveryDashboardController>();
-    final ExpandedDropdownController dropdownController = Get.put(
-      ExpandedDropdownController(),
-    );
+    final ExpandedDropdownController dropdownController =
+        ExpandedDropdownController();
+    final TextEditingController orderTypeController =
+        isSecond
+            ? controller.orderTypeController2.value
+            : controller.orderTypeController1.value;
+    if (orderTypeController.text.isNotEmpty) {
+      dropdownController.selectOption(orderTypeController.text);
+    }
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
@@ -52,7 +61,10 @@ class AddProductBottomsheet {
                       ),
                       SizedBox(height: sizer.h(16)),
                       CustomUnitTextField(
-                        controller: controller.weightController,
+                        controller:
+                            isSecond
+                                ? controller.weightController2.value
+                                : controller.weightController1.value,
                         hintText: L10n.tr.enterWeightOfPackageInKgs,
                         unit: L10n.tr.kg,
                         labalText: L10n.tr.approximateWeight,
@@ -80,7 +92,10 @@ class AddProductBottomsheet {
                           children: [
                             Expanded(
                               child: CustomUnitTextField(
-                                controller: controller.lengthController,
+                                controller:
+                                    isSecond
+                                        ? controller.lengthController2.value
+                                        : controller.lengthController1.value,
                                 hintText: L10n.tr.l,
                                 unit: L10n.tr.cm,
                                 labalText: L10n.tr.length,
@@ -90,7 +105,10 @@ class AddProductBottomsheet {
                             _baselineIcon(sizer),
                             Expanded(
                               child: CustomUnitTextField(
-                                controller: controller.widthController,
+                                controller:
+                                    isSecond
+                                        ? controller.widthController2.value
+                                        : controller.widthController1.value,
                                 hintText: L10n.tr.w,
                                 unit: L10n.tr.cm,
                                 labalText: L10n.tr.width,
@@ -101,7 +119,10 @@ class AddProductBottomsheet {
 
                             Expanded(
                               child: CustomUnitTextField(
-                                controller: controller.heightController,
+                                controller:
+                                    isSecond
+                                        ? controller.heightController2.value
+                                        : controller.heightController1.value,
                                 hintText: L10n.tr.h,
                                 unit: L10n.tr.cm,
                                 labalText: L10n.tr.height,
@@ -113,7 +134,10 @@ class AddProductBottomsheet {
                       SizedBox(height: sizer.h(16)),
 
                       CustomTextField(
-                        controller: controller.descriptionController,
+                        controller:
+                            isSecond
+                                ? controller.descriptionController2.value
+                                : controller.descriptionController1.value,
                         labalText: L10n.tr.deliveryProductDescription,
                         hintText: L10n.tr.enterProductDescription,
                         maxLines: 4,
@@ -122,6 +146,8 @@ class AddProductBottomsheet {
                       SizedBox(height: sizer.h(30)),
                       ReusableButton(
                         onTap: () {
+                          orderTypeController.text =
+                              dropdownController.valueSelected.value;
                           context.pop();
                         },
                         width: sizer.w(430),

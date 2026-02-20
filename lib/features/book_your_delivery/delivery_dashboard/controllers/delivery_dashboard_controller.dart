@@ -2,25 +2,59 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
+import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
+import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
+import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 
 class DeliveryDashboardController extends GetxController {
-  // ----------------------------- TextField Controllers ----------------
-  final senderNameController = TextEditingController();
-  final senderPhoneController = TextEditingController();
-  final pickupDateController = DateInputController();
-  final pickupTimeController = TextEditingController();
-  final pickupLocationController = TextEditingController();
+  final biddingController = Get.put(BiddingController());
+  final bottomBarController = Get.put(BottomBarController());
 
-  final orderTypeController = TextEditingController();
-  final weightController = TextEditingController();
-  final lengthController = TextEditingController();
-  final widthController = TextEditingController();
-  final heightController = TextEditingController();
-  final descriptionController = TextEditingController();
+  ///------Rebuild-----------
+  RxInt rebuildTrigger = 0.obs;
+
+  void forceRebuild() {
+    rebuildTrigger.value++;
+  }
+
+  ///-----------------Pickup Details-----------------
+  final bidAmountController = TextEditingController().obs;
+  final senderNameController = TextEditingController().obs;
+  final senderPhoneController = PhoneController();
+  final pickupDateController = DateInputController().obs;
+  final pickupTimeController = TextEditingController().obs;
+  final pickupLocationController = TextEditingController().obs;
+
+  ///-----------------DropOff Details-----------------
+  ///----1st-------
+  final receiverNameController1 = TextEditingController().obs;
+  final receiverPhoneController1 = PhoneController();
+  final dropOffLocationController1 = TextEditingController().obs;
+  final orderTypeController1 = TextEditingController().obs;
+  final weightController1 = TextEditingController().obs;
+  final lengthController1 = TextEditingController().obs;
+  final widthController1 = TextEditingController().obs;
+  final heightController1 = TextEditingController().obs;
+  final descriptionController1 = TextEditingController().obs;
+
+  ///----2nd-------
+  final receiverNameController2 = TextEditingController().obs;
+  final receiverPhoneController2 = PhoneController();
+  final dropOffLocationController2 = TextEditingController().obs;
+  final orderTypeController2 = TextEditingController().obs;
+  final weightController2 = TextEditingController().obs;
+  final lengthController2 = TextEditingController().obs;
+  final widthController2 = TextEditingController().obs;
+  final heightController2 = TextEditingController().obs;
+  final descriptionController2 = TextEditingController().obs;
 
   //------------------------------ Rx Variables ----------------
   final vehicleList = <VehicleModel>[].obs;
@@ -61,7 +95,7 @@ class DeliveryDashboardController extends GetxController {
 
   void addDropOff() {
     if (dropOffList.isEmpty) {
-      dropOffList.add(1);
+      dropOffList.add(2);
     }
   }
 
@@ -69,18 +103,44 @@ class DeliveryDashboardController extends GetxController {
     dropOffList.remove(index);
   }
 
+  bool hasSecondDropOffDetails() {
+    return receiverNameController2.value.text.trim().isNotEmpty ||
+        receiverPhoneController2.value.nsn.trim().isNotEmpty ||
+        dropOffLocationController2.value.text.trim().isNotEmpty ||
+        orderTypeController2.value.text.trim().isNotEmpty ||
+        weightController2.value.text.trim().isNotEmpty ||
+        lengthController2.value.text.trim().isNotEmpty ||
+        widthController2.value.text.trim().isNotEmpty ||
+        heightController2.value.text.trim().isNotEmpty ||
+        descriptionController2.value.text.trim().isNotEmpty;
+  }
+
   void clearControllers() {
-    senderNameController.clear();
-    senderPhoneController.clear();
-    pickupDateController.textEditingController.clear();
-    pickupTimeController.clear();
-    pickupLocationController.clear();
-    orderTypeController.clear();
-    weightController.clear();
-    lengthController.clear();
-    widthController.clear();
-    heightController.clear();
-    descriptionController.clear();
+    senderNameController.value.clear();
+    senderPhoneController.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    pickupDateController.value.textEditingController.clear();
+    pickupTimeController.value.clear();
+    pickupLocationController.value.clear();
+    orderTypeController1.value.clear();
+    weightController1.value.clear();
+    lengthController1.value.clear();
+    widthController1.value.clear();
+    heightController1.value.clear();
+    descriptionController1.value.clear();
+    receiverNameController1.value.clear();
+    receiverPhoneController1.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    dropOffLocationController1.value.clear();
+    orderTypeController2.value.clear();
+    weightController2.value.clear();
+    lengthController2.value.clear();
+    widthController2.value.clear();
+    heightController2.value.clear();
+    descriptionController2.value.clear();
+    receiverNameController2.value.clear();
+    receiverPhoneController2.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    dropOffLocationController2.value.clear();
+    // changeVehicle();     isko uncomment krna hai 
+    dropOffList.clear();
   }
 
   // ************************ Api Services ************************
@@ -105,6 +165,126 @@ class DeliveryDashboardController extends GetxController {
       );
     } catch (e) {
       log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> createTrip(BuildContext context) async {
+    isLoading.value = true;
+    try {
+      // 1. Convert Date from DD-MM-YYYY to YYYY-MM-DD
+      String apiDate = pickupDateController.value.textEditingController.text;
+      if (apiDate.isNotEmpty) {
+        final dateParts = apiDate.split('-');
+        if (dateParts.length == 3) {
+          // Assuming format is DD-MM-YYYY
+          apiDate = "${dateParts[2]}-${dateParts[1]}-${dateParts[0]}";
+        }
+      }
+
+      // 2. Prepare Delivery Locations
+      final List<MapSD> deliveryLocation = [];
+
+      // Helper to map order type
+      String mapOrderType(String displayType) {
+        if (displayType == L10n.tr.liquidProduct) return "liquid";
+        if (displayType == L10n.tr.physicsProduct) return "physical";
+        return displayType.toLowerCase();
+      }
+
+      final MapSD drop1 = {
+        ApiParams.key.location: dropOffLocationController1.value.text,
+        ApiParams.key.coordinates: {
+          ApiParams.key.type: "Point",
+          ApiParams.key.coordinates: [75.8839, 22.7244],
+        },
+        ApiParams.key.name: receiverNameController1.value.text,
+        ApiParams.key.phoneNumber: receiverPhoneController1.value.international,
+        ApiParams.key.orderType: mapOrderType(orderTypeController1.value.text),
+        ApiParams.key.approximateWeight:
+            num.tryParse(weightController1.value.text) ?? 0,
+        ApiParams.key.dimensions: {
+          ApiParams.key.length: num.tryParse(lengthController1.value.text) ?? 0,
+          ApiParams.key.width: num.tryParse(widthController1.value.text) ?? 0,
+          ApiParams.key.height: num.tryParse(heightController1.value.text) ?? 0,
+        },
+        ApiParams.key.productDescription: descriptionController1.value.text,
+      };
+      deliveryLocation.add(drop1);
+
+      final bool shouldSendSecondDropOff =
+          dropOffList.isNotEmpty && hasSecondDropOffDetails();
+
+      if (shouldSendSecondDropOff) {
+        final MapSD drop2 = {
+          ApiParams.key.location: dropOffLocationController2.value.text,
+          ApiParams.key.coordinates: {
+            ApiParams.key.type: "Point",
+            ApiParams.key.coordinates: [75.8647, 22.6926],
+          },
+          ApiParams.key.name: receiverNameController2.value.text,
+          ApiParams.key.phoneNumber:
+              receiverPhoneController2.value.international,
+          ApiParams.key.orderType: mapOrderType(
+            orderTypeController2.value.text,
+          ),
+          ApiParams.key.approximateWeight:
+              num.tryParse(weightController2.value.text) ?? 0,
+          ApiParams.key.dimensions: {
+            ApiParams.key.length:
+                num.tryParse(lengthController2.value.text) ?? 0,
+            ApiParams.key.width: num.tryParse(widthController2.value.text) ?? 0,
+            ApiParams.key.height:
+                num.tryParse(heightController2.value.text) ?? 0,
+          },
+          ApiParams.key.productDescription: descriptionController2.value.text,
+        };
+        deliveryLocation.add(drop2);
+      }
+
+      // 3. Prepare Trip Body
+      final String selectedVehicleType =
+          selectedSubVehicleIndex.value != -1
+              ? subVehicleList[selectedSubVehicleIndex.value].name ?? ""
+              : vehicleList[selectedMainVehicleIndex.value].name ?? "";
+
+      final MapSD body = {
+        ApiParams.key.vehicleType: selectedVehicleType,
+        ApiParams.key.description: "tripDescription",
+        ApiParams.key.currency: "﷼",
+        ApiParams.key.totalDistance: 15.5,
+        ApiParams.key.bidAmount:
+            num.tryParse(bidAmountController.value.text) ?? 0,
+        ApiParams.key.pickupLocation: {
+          ApiParams.key.location: pickupLocationController.value.text,
+          ApiParams.key.coordinates: {
+            ApiParams.key.type: "Point",
+            ApiParams.key.coordinates: [75.8937, 22.7533],
+          },
+          ApiParams.key.name: senderNameController.value.text,
+          ApiParams.key.phoneNumber: senderPhoneController.value.international,
+          ApiParams.key.date: apiDate,
+          ApiParams.key.time: pickupTimeController.value.text,
+        },
+        ApiParams.key.deliveryLocation: deliveryLocation,
+      };
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: true, // Show snackbar for better feedback
+        successSnackbarHide: false,
+        response: await repo.createTrip(body: body),
+        onSuccess: (message, response) {
+          log("Trip Created Success: ${response.data}");
+          clearControllers();
+          biddingController.isBiddingAvailable.value = true;
+          bottomBarController.changeIndex(3);
+          biddingController.startTimer(context);
+          context.pop();
+          // Optionally clear controllers or navigate away
+        },
+      );
+    } catch (e) {
+      log("Create Trip Error: ${e.toString()}");
     } finally {
       isLoading.value = false;
     }

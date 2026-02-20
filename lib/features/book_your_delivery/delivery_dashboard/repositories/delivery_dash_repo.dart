@@ -14,4 +14,14 @@ class DeliveryDashRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
-}
+
+  Future<ApiResponse> createTrip({required Map<String, dynamic> body}) async {
+    final response = await _services.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.createTrip,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+} 

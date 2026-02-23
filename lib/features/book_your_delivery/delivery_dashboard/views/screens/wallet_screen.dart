@@ -97,8 +97,9 @@ class WalletScreen extends StatelessWidget {
                   physics: NeverScrollableScrollPhysics(),
                   itemCount: walletController.transactions.length,
                   separatorBuilder:
-                      (context, index) =>
-                          Divider(color: AppColor.borderColor.withOpacity(0.2)),
+                      (context, index) => Divider(
+                        color: AppColor.borderColor.withValues(alpha: 0.2),
+                      ),
                   itemBuilder: (context, index) {
                     final tx = walletController.transactions[index];
                     return _buildTransactionItem(sizer, tx);
@@ -118,9 +119,9 @@ class WalletScreen extends StatelessWidget {
       width: double.infinity,
       padding: EdgeInsets.symmetric(vertical: sizer.h(20)),
       decoration: BoxDecoration(
-        color: AppColor.containerColor2.withOpacity(0.04),
+        color: AppColor.containerColor2.withValues(alpha: 0.04),
         borderRadius: BorderRadius.circular(15),
-        border: Border.all(color: AppColor.borderColor.withOpacity(0.4)),
+        border: Border.all(color: AppColor.borderColor.withValues(alpha: 0.4)),
       ),
       child: Column(
         children: [
@@ -209,7 +210,7 @@ class WalletScreen extends StatelessWidget {
                 MyMontserratText(
                   text: tx.date,
                   fontSize: sizer.w(12),
-                  color: AppColor.textGrey.withOpacity(0.6),
+                  color: AppColor.textGrey.withValues(alpha: 0.6),
                 ),
               ],
             ),

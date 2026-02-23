@@ -59,7 +59,7 @@
 //         borderRadius: BorderRadius.circular(borderRadius),
 //         boxShadow: [
 //           BoxShadow(
-//             color: AppColor.greyTextColor.withOpacity(0.2), // Shadow color
+//             color: AppColor.greyTextColor.withValues(alpha :0.2), // Shadow color
 //             blurRadius: 0.5, // Spread of the shadow
 //             spreadRadius: 0.5, // Extent of the shadow in all directions
 //           ),

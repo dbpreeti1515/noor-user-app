@@ -75,9 +75,9 @@ class Validator {
   }
 
   // VALIDATE NULL VALUE
-  static String? nullValidator(String? value) {
+  static String? nullValidator(String? value, {String? messege}) {
     if (value == null || value.isEmpty) {
-      return L10n.tr.vtrFieldRequired;
+      return messege ?? L10n.tr.vtrFieldRequired;
     }
     return null;
   }
@@ -201,6 +201,22 @@ class Validator {
   static String? validateTerms(bool value) {
     if (!value) {
       return L10n.tr.vtrAgreeToTerms;
+    }
+    return null;
+  }
+
+  // VALIDATE DATE
+  static String? validatePickupDate(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter pick-up date';
+    }
+    return null;
+  }
+
+  // VALIDATE TIME
+  static String? validatePickupTime(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter pick-up time';
     }
     return null;
   }

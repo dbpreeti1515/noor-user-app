@@ -24,4 +24,13 @@ class DeliveryDashRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
-} 
+
+  Future<ApiResponse> getOrderTypes() async {
+    final response = await _services.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.orderType,
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+}

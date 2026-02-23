@@ -140,6 +140,7 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                                     thumbVisibility: true,
                                     child: ListView.builder(
                                       controller: _scrollController,
+                                      shrinkWrap: true,
                                       padding: EdgeInsets.zero,
                                       itemCount:
                                           widget.listOfItems.length +

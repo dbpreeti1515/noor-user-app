@@ -183,7 +183,7 @@
   "vtrEnterOtp": "Please enter OTP",
   "vtrOtpLength": "OTP must be 4 digits",
   "vtrOtpInvalid": "OTP must contain only numbers",
-  "vtrFieldRequired": "Field cannot be empty",
+  "vtrFieldRequired": "Required field",
   "errNoInternet": "No Internet Connection",
   "errTimeout": "Request timed out. Please try again later.",
   "errUnexpected": "An unexpected error occurred. Please try again.",
@@ -357,5 +357,17 @@
   "subcategory":"Sub Category",
   "businessEmail": "Business Email",
   "enterBusinessEmail": "Enter Business Email",
-  "notificationPermissionMessage": "Notifications are disabled. Enable notification permission to receive alerts"
+  "notificationPermissionMessage": "Notifications are disabled. Enable notification permission to receive alerts",
+  "receiverLocation": "Receiver Location",
+  "enterReceiverFullName": "Enter Receiver's Full Name",
+  "pleaseAddALocation": "Please add a location",
+  "pleaseAddProductDetails": "Please add product details",
+  "orderTypeIsRequired": "Order type is required",
+  "weightIsRequired": "Weight is required",
+  "lengthIsRequired": "Length is required",
+  "widthIsRequired": "Width is required",
+  "heightIsRequired": "Height is required",
+  "descriptionIsRequired": "Description is required",
+  "locationIsRequired": "Location is required",
+  "nameIsRequired" : "Name is required"
 }

@@ -75,7 +75,7 @@
 //       ),
 //       bottomNavigationBar: widget.images.length != 1
 //           ? Container(
-//               color: AppColor.white.withOpacity(0.3),
+//               color: AppColor.white.withValues(alpha :0.3),
 //               margin: const EdgeInsets.symmetric(horizontal: 50, vertical: 30),
 //               padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 4),
 //               child: MyTextNotoSans(

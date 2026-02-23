@@ -1861,7 +1861,7 @@
 //     final Color? headerForeground =
 //         themeData.rangePickerHeaderForegroundColor ??
 //             defaults.rangePickerHeaderForegroundColor;
-//     final Color? headerDisabledForeground = headerForeground?.withOpacity(0.38);
+//     final Color? headerDisabledForeground = headerForeground?.withValues(alpha :0.38);
 //     final TextStyle? headlineStyle = themeData.rangePickerHeaderHeadlineStyle ??
 //         defaults.rangePickerHeaderHeadlineStyle;
 //     final TextStyle? headlineHelpStyle =
@@ -2968,7 +2968,7 @@
 //       );
 //     } else if (widget.isDisabled) {
 //       itemStyle = textTheme.bodyMedium
-//           ?.apply(color: colorScheme.onSurface.withOpacity(0.38));
+//           ?.apply(color: colorScheme.onSurface.withValues(alpha :0.38));
 //     } else if (widget.isToday) {
 //       // The current day gets a different text color and a circle stroke
 //       // border.

@@ -8,12 +8,12 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/order_type_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/trip_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 
 class DeliveryDashboardController extends GetxController {
@@ -33,7 +33,9 @@ class DeliveryDashboardController extends GetxController {
   ///-----------------Pickup Details-----------------
   final bidAmountController = TextEditingController().obs;
   final senderNameController = TextEditingController().obs;
-  final senderPhoneController = PhoneController();
+  final senderPhoneController = PhoneController(
+    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  );
   final pickupDateController = DateInputController().obs;
   final pickupTimeController = TextEditingController().obs;
   final pickupLocationController = TextEditingController().obs;
@@ -41,7 +43,9 @@ class DeliveryDashboardController extends GetxController {
   ///-----------------DropOff Details-----------------
   ///----1st-------
   final receiverNameController1 = TextEditingController().obs;
-  final receiverPhoneController1 = PhoneController();
+  final receiverPhoneController1 = PhoneController(
+    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  );
   final dropOffLocationController1 = TextEditingController().obs;
   final orderTypeController1 = TextEditingController().obs;
   final weightController1 = TextEditingController().obs;
@@ -52,7 +56,9 @@ class DeliveryDashboardController extends GetxController {
 
   ///----2nd-------
   final receiverNameController2 = TextEditingController().obs;
-  final receiverPhoneController2 = PhoneController();
+  final receiverPhoneController2 = PhoneController(
+    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  );
   final dropOffLocationController2 = TextEditingController().obs;
   final orderTypeController2 = TextEditingController().obs;
   final weightController2 = TextEditingController().obs;
@@ -72,6 +78,7 @@ class DeliveryDashboardController extends GetxController {
   //------------------------------ Rx Variables ----------------
   final vehicleList = <VehicleModel>[].obs;
   final subVehicleList = <TruckDetails>[].obs;
+  final RxList<OrderType> orderTypeList = <OrderType>[].obs;
 
   var selectedMainVehicleIndex = (-1).obs;
   var selectedSubVehicleIndex = (-1).obs;
@@ -156,10 +163,75 @@ class DeliveryDashboardController extends GetxController {
     dropOffList.clear();
   }
 
+  // --- Validation Getters ---
+
+  bool get isPickupValid {
+    return senderNameController.value.text.trim().isNotEmpty &&
+        senderPhoneController.value.nsn.trim().isNotEmpty &&
+        pickupDateController.value.textEditingController.text
+            .trim()
+            .isNotEmpty &&
+        pickupTimeController.value.text.trim().isNotEmpty &&
+        pickupLocationController.value.text.trim().isNotEmpty;
+  }
+
+  bool get isDropOff1Valid {
+    return receiverNameController1.value.text.trim().isNotEmpty &&
+        receiverPhoneController1.value.nsn.trim().isNotEmpty &&
+        dropOffLocationController1.value.text.trim().isNotEmpty &&
+        orderTypeController1.value.text.trim().isNotEmpty &&
+        weightController1.value.text.trim().isNotEmpty &&
+        lengthController1.value.text.trim().isNotEmpty &&
+        widthController1.value.text.trim().isNotEmpty &&
+        heightController1.value.text.trim().isNotEmpty;
+  }
+
+  bool get isDropOff2Valid {
+    if (dropOffList.isEmpty) return true;
+    return receiverNameController2.value.text.trim().isNotEmpty &&
+        receiverPhoneController2.value.nsn.trim().isNotEmpty &&
+        dropOffLocationController2.value.text.trim().isNotEmpty &&
+        orderTypeController2.value.text.trim().isNotEmpty &&
+        weightController2.value.text.trim().isNotEmpty &&
+        lengthController2.value.text.trim().isNotEmpty &&
+        widthController2.value.text.trim().isNotEmpty &&
+        heightController2.value.text.trim().isNotEmpty;
+  }
+
+  bool get isFormValid {
+    return isPickupValid &&
+        isDropOff1Valid &&
+        isDropOff2Valid &&
+        isVehicleConfirmed.value;
+  }
+
   // ************************ Api Services ************************
   final DeliveryDashRepo repo = DeliveryDashRepo();
 
   // ************************ Api Calls ************************
+  Future<void> getOrderTypes() async {
+    isLoading.value = true;
+    try {
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: await repo.getOrderTypes(),
+        onSuccess: (message, response) {
+          final List list = response.data is List ? response.data : [];
+          log("Order Types List: $list");
+
+          orderTypeList.assignAll(
+            list.map((e) => OrderType.fromJson(e)).toList(),
+          );
+        },
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   Future<void> getVehicleTypes() async {
     isLoading.value = true;
     try {
@@ -201,8 +273,10 @@ class DeliveryDashboardController extends GetxController {
 
       // Helper to map order type
       String mapOrderType(String displayType) {
-        if (displayType == L10n.tr.liquidProduct) return "liquid";
-        if (displayType == L10n.tr.physicsProduct) return "physical";
+        final orderType = orderTypeList.firstWhereOrNull(
+          (e) => e.label == displayType,
+        );
+        if (orderType != null) return orderType.value ?? displayType;
         return displayType.toLowerCase();
       }
 
@@ -282,6 +356,7 @@ class DeliveryDashboardController extends GetxController {
         },
         ApiParams.key.deliveryLocation: deliveryLocation,
       };
+      log("@@@@@@@@@@@@@@@@@@@@@@@@@@ ${body.toString()}");
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: true, // Show snackbar for better feedback
         successSnackbarHide: false,
@@ -308,6 +383,7 @@ class DeliveryDashboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    getOrderTypes();
     getVehicleTypes();
     loadTripId();
   }

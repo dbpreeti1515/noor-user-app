@@ -184,7 +184,7 @@
   "vtrEnterOtp": "يرجى إدخال رمز التحقق (OTP)",
   "vtrOtpLength": "يجب أن يتكون رمز التحقق من 4 أرقام",
   "vtrOtpInvalid": "يجب أن يحتوي رمز التحقق على أرقام فقط",
-  "vtrFieldRequired": "لا يمكن أن يكون الحقل فارغًا",
+  "vtrFieldRequired": "حقل مطلوب",
   "errNoInternet": "لا يوجد اتصال بالإنترنت",
   "errTimeout": "انتهت مهلة الطلب. يرجى المحاولة مرة أخرى لاحقًا.",
   "errUnexpected": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
@@ -359,5 +359,17 @@
   "subcategory":"الفئة الفرعية  ",
   "businessEmail": "بريد العمل",
   "enterBusinessEmail": "أدخل بريد العمل",
-  "notificationPermissionMessage": "الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات."
+  "notificationPermissionMessage": "الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات.",
+  "receiverLocation": "موقع المستلم",
+  "enterReceiverFullName": "أدخل الاسم الكامل للمستلم",
+  "pleaseAddALocation": "يرجى إضافة موقع",
+  "pleaseAddProductDetails": "يرجى إضافة تفاصيل المنتج",
+  "orderTypeIsRequired": "يرجى اختيار نوع الطلب",
+  "weightIsRequired": "يرجى إدخال الوزن",
+  "lengthIsRequired": "يرجى إدخال الطول",
+  "widthIsRequired": "يرجى إدخال العرض",
+  "heightIsRequired": "يرجى إدخال الارتفاع",
+  "descriptionIsRequired": "يرجى إدخال الوصف",
+  "locationIsRequired": "يرجى إدخال الموقع",
+  "nameIsRequired": "يرجى إدخال الاسم"
 }

@@ -1,14 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
-import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -25,8 +23,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
     final sizer = AppSizer(context);
     final deliveryController = Get.find<DeliveryDashboardController>();
     final mainIndex = deliveryController.selectedSubVehicleIndex.value;
-    final biddingController = Get.put(BiddingController());
-    final bottomBarController = Get.find<BottomBarController>();
+    Get.put(BiddingController());
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: SimpleAppbar(

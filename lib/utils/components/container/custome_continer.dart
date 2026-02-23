@@ -37,7 +37,7 @@
 //       //       (width ?? MediaQuery.of(context).size.width) * 0.025),
 //       //   boxShadow: [
 //       //     BoxShadow(
-//       //       color: Colors.grey.withOpacity(0.3),
+//       //       color: Colors.grey.withValues(alpha :0.3),
 //       //       spreadRadius: 0.5,
 //       //       blurRadius: 0.5,
 //       //       offset: Offset(0, 0),

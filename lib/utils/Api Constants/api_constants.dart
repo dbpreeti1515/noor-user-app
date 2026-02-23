@@ -28,6 +28,7 @@ class ApiEndPoints {
 
   // ************************* Book Your Delivery *************************
   final String vehicleTypes = "customer/vehicle";
+  final String orderType = "users/order-types";
 
   // ************************* Market Place *************************
   //home page category / pro list

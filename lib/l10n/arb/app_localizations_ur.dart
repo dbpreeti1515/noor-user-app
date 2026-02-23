@@ -583,7 +583,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vtrOtpInvalid => 'OTP میں صرف نمبر ہونے چاہئیں';
 
   @override
-  String get vtrFieldRequired => 'فیلڈ خالی نہیں ہو سکتی';
+  String get vtrFieldRequired => 'فیلڈ درکار ہے';
 
   @override
   String get errNoInternet => 'انٹرنیٹ کنکشن نہیں ہے';
@@ -1122,4 +1122,40 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get notificationPermissionMessage =>
       'اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔';
+
+  @override
+  String get receiverLocation => 'موصول کنندہ کا مقام';
+
+  @override
+  String get enterReceiverFullName => 'موصول کنندہ کا پورا نام درج کریں';
+
+  @override
+  String get pleaseAddALocation => 'براہ کرم ایک مقام شامل کریں';
+
+  @override
+  String get pleaseAddProductDetails => 'براہ کرم پروڈکٹ کی تفصیلات شامل کریں';
+
+  @override
+  String get orderTypeIsRequired => 'براہ کرم آرڈر کی قسم منتخب کریں';
+
+  @override
+  String get weightIsRequired => 'براہ کرم وزن درج کریں';
+
+  @override
+  String get lengthIsRequired => 'براہ کرم لمبائی درج کریں';
+
+  @override
+  String get widthIsRequired => 'براہ کرم چوڑائی درج کریں';
+
+  @override
+  String get heightIsRequired => 'براہ کرم اونچائی درج کریں';
+
+  @override
+  String get descriptionIsRequired => 'براہ کرم تفصیل درج کریں';
+
+  @override
+  String get locationIsRequired => 'براہ کرم مقام درج کریں';
+
+  @override
+  String get nameIsRequired => 'براہ کرم نام درج کریں';
 }

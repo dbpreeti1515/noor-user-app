@@ -6,7 +6,9 @@ import 'package:go_router/go_router.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
+import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/trip_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
@@ -17,6 +19,9 @@ import 'package:seer_app/utils/components/dateFormater/date_input_controller.dar
 class DeliveryDashboardController extends GetxController {
   final biddingController = Get.put(BiddingController());
   final bottomBarController = Get.put(BottomBarController());
+  final UserPreferences userPreferences = UserPreferences();
+
+  TripModel tripModel = TripModel();
 
   ///------Rebuild-----------
   RxInt rebuildTrigger = 0.obs;
@@ -55,6 +60,14 @@ class DeliveryDashboardController extends GetxController {
   final widthController2 = TextEditingController().obs;
   final heightController2 = TextEditingController().obs;
   final descriptionController2 = TextEditingController().obs;
+
+  ///---------------------get trip--------------
+  RxString savedTripId = ''.obs;
+
+  Future<void> loadTripId() async {
+    final id = await userPreferences.getTripId();
+    savedTripId.value = id ?? '';
+  }
 
   //------------------------------ Rx Variables ----------------
   final vehicleList = <VehicleModel>[].obs;
@@ -139,7 +152,7 @@ class DeliveryDashboardController extends GetxController {
     receiverNameController2.value.clear();
     receiverPhoneController2.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
     dropOffLocationController2.value.clear();
-    // changeVehicle();     isko uncomment krna hai 
+    // changeVehicle();     isko uncomment krna hai
     dropOffList.clear();
   }
 
@@ -273,7 +286,8 @@ class DeliveryDashboardController extends GetxController {
         shouldShowSnackbar: true, // Show snackbar for better feedback
         successSnackbarHide: false,
         response: await repo.createTrip(body: body),
-        onSuccess: (message, response) {
+        onSuccess: (message, response) async {
+          await userPreferences.setTripId(response.data['_id']);
           log("Trip Created Success: ${response.data}");
           clearControllers();
           biddingController.isBiddingAvailable.value = true;
@@ -295,5 +309,6 @@ class DeliveryDashboardController extends GetxController {
   void onInit() {
     super.onInit();
     getVehicleTypes();
+    loadTripId();
   }
 }

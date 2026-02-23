@@ -29,7 +29,7 @@ class BiddingScreen extends StatelessWidget {
       appBar: SimpleAppbar(title: L10n.tr.bidding),
       body: Center(
         child: Obx(() {
-          if (controller.isBiddingAvailable.value) {
+          if (deliveryController.savedTripId.value.isNotEmpty) {
             return SingleChildScrollView(
               child: Padding(
                 padding: EdgeInsets.all(sizer.w(17)),

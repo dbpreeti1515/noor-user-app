@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
-import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_list_screen.dart';
+// import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_list_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/screens/bidding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/order_screen.dart';
@@ -20,7 +20,7 @@ class BottomBarScreen extends StatelessWidget {
     DeliveryDashboard(),
     OrderScreen(),
     BiddingScreen(),
-    ChatListScreen(),
+    // ChatListScreen(),
   ];
 
   BottomBarScreen({super.key});
@@ -97,14 +97,14 @@ class BottomBarScreen extends StatelessWidget {
                 ),
                 label: L10n.tr.bidding,
               ),
-              BottomNavigationBarItem(
-                icon: SvgPicture.asset(
-                  controller.selectedIndex.value == 4
-                      ? AppSvg.greenChat
-                      : AppSvg.blackChat,
-                ),
-                label: L10n.tr.chatting,
-              ),
+              // BottomNavigationBarItem(
+              //   icon: SvgPicture.asset(
+              //     controller.selectedIndex.value == 4
+              //         ? AppSvg.greenChat
+              //         : AppSvg.blackChat,
+              //   ),
+              //   label: L10n.tr.chatting,
+              // ),
             ],
           ),
         ),

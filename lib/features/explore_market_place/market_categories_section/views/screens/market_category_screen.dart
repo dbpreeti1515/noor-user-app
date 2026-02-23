@@ -249,12 +249,6 @@ class MarketCategoryScreen extends StatelessWidget {
                                                     'name': group.name,
                                                   },
                                                 );
-                                                print(
-                                                  "categoryId++++++++++++++++++++++++:😁😁😀😋😏 ${group.Id}",
-                                                );
-                                                print(
-                                                  "subCategoryId: ${group.subCategories![subIndex].sId}",
-                                                );
                                               },
                                             );
                                           }

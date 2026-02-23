@@ -41,25 +41,30 @@ class SubcategoryScreen extends StatelessWidget {
         },
       ),
 
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: sizer.h(20)),
-            MyMontserratText(
-              text: categoryName,
-              fontSize: sizer.w(18),
-              color: AppColor.greenText,
-              fontWeight: FontWeight.w700,
-            ),
-            SizedBox(height: sizer.h(10)),
-            Expanded(
-              child: Obx(() {
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: sizer.h(20)),
+              MyMontserratText(
+                text: categoryName,
+                fontSize: sizer.w(18),
+                color: AppColor.greenText,
+                fontWeight: FontWeight.w700,
+              ),
+              SizedBox(height: sizer.h(10)),
+              Obx(() {
                 if (controller.isSubCategoryLoading.value &&
                     controller.subCategoryList.isEmpty) {
                   return const Center(
-                    child: CircularProgressIndicator(color: AppColor.greenText),
+                    child: Padding(
+                      padding: EdgeInsets.only(top: 50.0),
+                      child: CircularProgressIndicator(
+                        color: AppColor.greenText,
+                      ),
+                    ),
                   );
                 }
 
@@ -74,7 +79,8 @@ class SubcategoryScreen extends StatelessWidget {
                 }
 
                 return ListView.separated(
-                  controller: controller.scrollController,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
                   itemCount:
                       controller.subCategoryList.length +
                       (controller.isMoreLoading.value ? 1 : 0),
@@ -133,8 +139,8 @@ class SubcategoryScreen extends StatelessWidget {
                   },
                 );
               }),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

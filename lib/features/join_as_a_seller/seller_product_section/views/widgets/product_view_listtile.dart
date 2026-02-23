@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -8,6 +9,7 @@ import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/components/image/app_cache_image.dart';
 
@@ -38,7 +40,16 @@ class ProductViewListtile extends StatelessWidget {
                     height: sizer.w(56),
                     fit: BoxFit.cover,
                   )
-                  : Container(color: Colors.grey.shade200),
+                  : Container(
+                    color: AppColor.grey.withAlpha((0.1 * 255).round()),
+                    child: Center(
+                      child: SvgPicture.asset(
+                        AppSvg.emptyProduct,
+                        width: sizer.w(30),
+                        height: sizer.w(30),
+                      ),
+                    ),
+                  ),
         ),
         title: MyMontserratText(
           text: product.name ?? '',

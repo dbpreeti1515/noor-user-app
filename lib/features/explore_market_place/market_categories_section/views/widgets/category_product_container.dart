@@ -23,13 +23,13 @@ class CategoryProductContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: SizedBox(
-        height: sizer.w(129),
-        width: sizer.w(90),
+        // height: sizer.w(129),
+        // width: sizer.w(90),
         child: Column(
           children: [
             Container(
               width: sizer.w(95),
-              height: sizer.w(90),
+              height: sizer.h(80),
               decoration: BoxDecoration(
                 color: AppColor.greenText.withAlpha((.05 * 255).round()),
                 borderRadius: BorderRadius.circular(sizer.w(13)),

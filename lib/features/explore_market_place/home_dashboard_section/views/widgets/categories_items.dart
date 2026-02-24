@@ -28,7 +28,7 @@ class CategoryListView extends StatelessWidget {
           return AppShimerEffect.buildCategoryListShimmer(context);
         }
 
-        if (controller.categories.isEmpty) {
+        if (controller.categories.isEmpty || controller.categories == null) {
           return const CategoryEmptyState();
         }
 
@@ -39,8 +39,8 @@ class CategoryListView extends StatelessWidget {
           itemBuilder: (context, index) {
             final item = controller.categories[index];
             return CategoryItem(
-              iconPath: item.icon ?? '',
-              label: item.name ?? '',
+              iconPath: item.icon!,
+              label: item.name!,
               onTap: () {
                 context.push(
                   AppRoutes.marketSubCategory,

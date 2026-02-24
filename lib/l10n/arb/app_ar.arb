@@ -360,6 +360,8 @@
   "businessEmail": "بريد العمل",
   "enterBusinessEmail": "أدخل بريد العمل",
   "notificationPermissionMessage": "الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات.",
+  "noNotification": "لا توجد إشعارات",
+  "noNotificationDescription": "ليس لديك أي إشعارات"
   "receiverLocation": "موقع المستلم",
   "enterReceiverFullName": "أدخل الاسم الكامل للمستلم",
   "pleaseAddALocation": "يرجى إضافة موقع",

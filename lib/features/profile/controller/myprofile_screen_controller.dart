@@ -105,4 +105,12 @@ class MyProfileScreenController extends GetxController {
       profileImagePath.value = currentUser.profilePicture ?? "";
     }
   }
+
+  void clearUserData() {
+    nameController.clear();
+    phoneController.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    emailController.clear();
+    profileImagePath.value = '';
+    pickedImage = null;
+  }
 }

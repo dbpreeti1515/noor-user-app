@@ -247,7 +247,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         ),
                         Switch(
                           value: controller.isAvailable.value,
-                          activeColor: AppColor.greenText,
+                          activeThumbColor: AppColor.greenText,
                           onChanged: (value) {
                             controller.isAvailable.value = value;
                           },

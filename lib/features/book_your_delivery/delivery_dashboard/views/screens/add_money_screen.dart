@@ -109,7 +109,7 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
                   Container(
                     width: sizer.w(200),
                     height: 1,
-                    color: AppColor.borderColor.withOpacity(0.3),
+                    color: AppColor.borderColor.withValues(alpha: 0.3),
                     margin: EdgeInsets.symmetric(vertical: sizer.h(10)),
                   ),
                   MyMontserratText(

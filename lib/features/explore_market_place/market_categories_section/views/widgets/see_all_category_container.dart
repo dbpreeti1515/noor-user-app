@@ -25,7 +25,7 @@ class SeeAllCategoryContainer extends StatelessWidget {
                 color: AppColor.greenText.withAlpha((.05 * 255).round()),
                 borderRadius: BorderRadius.circular(sizer.w(13)),
                 border: Border.all(
-                  color: AppColor.greenText.withOpacity(0.3),
+                  color: AppColor.greenText.withValues(alpha: 0.3),
                   width: 1,
                 ),
               ),

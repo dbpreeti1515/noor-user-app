@@ -92,21 +92,31 @@ class TransparentAppBar extends StatelessWidget {
                           ),
                         ),
                         clipBehavior: Clip.antiAlias,
-                        child: Image.network(
-                          profilePic ?? '',
-                          fit: BoxFit.cover,
-                          errorBuilder: (context, error, stackTrace) {
-                            return Padding(
-                              padding: EdgeInsets.all(sizer.w(8)),
-                              child: SvgPicture.asset(
-                                AppSvg.profileLogo,
-                                colorFilter: ColorFilter.mode(
-                                  profileColor ?? AppColor.borderColor,
-                                  BlendMode.srcIn,
-                                ),
-                              ),
-                            );
-                          },
+                        child: ClipOval(
+                          child:
+                              profilePic != null
+                                  ? Image.network(
+                                    profilePic ?? '',
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Padding(
+                                        padding: EdgeInsets.all(sizer.w(8)),
+                                        child: SvgPicture.asset(
+                                          AppSvg.profileLogo,
+                                          colorFilter: ColorFilter.mode(
+                                            profileColor ??
+                                                AppColor.borderColor,
+                                            BlendMode.srcIn,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  )
+                                  : SvgPicture.asset(
+                                    AppSvg.profileLogo,
+                                    fit: BoxFit.scaleDown,
+                                    height: sizer.h(40),
+                                  ),
                         ),
                       ),
                     ),

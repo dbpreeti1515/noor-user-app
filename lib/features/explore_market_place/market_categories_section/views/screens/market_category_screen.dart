@@ -290,8 +290,8 @@ class MarketCategoryScreen extends StatelessWidget {
                                           vertical: sizer.h(20),
                                         ),
                                         decoration: BoxDecoration(
-                                          color: AppColor.grey.withOpacity(
-                                            0.05,
+                                          color: AppColor.grey.withValues(
+                                            alpha: 0.05,
                                           ),
                                           borderRadius: BorderRadius.circular(
                                             sizer.w(10),

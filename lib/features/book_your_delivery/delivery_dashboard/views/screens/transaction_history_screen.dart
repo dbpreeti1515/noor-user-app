@@ -63,7 +63,7 @@ class TransactionHistoryScreen extends StatelessWidget {
                         (controller.hasMore.value ? 1 : 0),
                     separatorBuilder:
                         (context, index) => Divider(
-                          color: AppColor.borderColor.withOpacity(0.2),
+                          color: AppColor.borderColor.withValues(alpha: 0.2),
                         ),
                     itemBuilder: (context, index) {
                       if (index == controller.allTransactions.length) {
@@ -144,7 +144,7 @@ class TransactionHistoryScreen extends StatelessWidget {
                 MyMontserratText(
                   text: tx.date,
                   fontSize: sizer.w(12),
-                  color: AppColor.textGrey.withOpacity(0.6),
+                  color: AppColor.textGrey.withValues(alpha: 0.6),
                 ),
               ],
             ),

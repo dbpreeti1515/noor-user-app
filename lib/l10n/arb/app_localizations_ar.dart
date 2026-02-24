@@ -585,7 +585,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vtrOtpInvalid => 'يجب أن يحتوي رمز التحقق على أرقام فقط';
 
   @override
-  String get vtrFieldRequired => 'لا يمكن أن يكون الحقل فارغًا';
+  String get vtrFieldRequired => 'حقل مطلوب';
 
   @override
   String get errNoInternet => 'لا يوجد اتصال بالإنترنت';
@@ -1131,4 +1131,40 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationPermissionMessage =>
       'الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات.';
+
+  @override
+  String get receiverLocation => 'موقع المستلم';
+
+  @override
+  String get enterReceiverFullName => 'أدخل الاسم الكامل للمستلم';
+
+  @override
+  String get pleaseAddALocation => 'يرجى إضافة موقع';
+
+  @override
+  String get pleaseAddProductDetails => 'يرجى إضافة تفاصيل المنتج';
+
+  @override
+  String get orderTypeIsRequired => 'يرجى اختيار نوع الطلب';
+
+  @override
+  String get weightIsRequired => 'يرجى إدخال الوزن';
+
+  @override
+  String get lengthIsRequired => 'يرجى إدخال الطول';
+
+  @override
+  String get widthIsRequired => 'يرجى إدخال العرض';
+
+  @override
+  String get heightIsRequired => 'يرجى إدخال الارتفاع';
+
+  @override
+  String get descriptionIsRequired => 'يرجى إدخال الوصف';
+
+  @override
+  String get locationIsRequired => 'يرجى إدخال الموقع';
+
+  @override
+  String get nameIsRequired => 'يرجى إدخال الاسم';
 }

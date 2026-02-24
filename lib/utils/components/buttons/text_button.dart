@@ -5,7 +5,7 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class ReusableButton extends StatelessWidget {
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final double? height;
   final double? width;
   final String text;
@@ -21,7 +21,7 @@ class ReusableButton extends StatelessWidget {
 
   const ReusableButton({
     super.key,
-    required this.onTap,
+    this.onTap,
     this.height,
     this.width,
     required this.text,
@@ -40,7 +40,7 @@ class ReusableButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
     return GestureDetector(
-      onTap: !isLoading ? onTap : null,
+      onTap: (!isLoading && onTap != null) ? onTap : null,
       child: Container(
         alignment: Alignment.center,
         height: height ?? sizer.h(48),

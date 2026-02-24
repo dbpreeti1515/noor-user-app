@@ -5,6 +5,8 @@ import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
+import 'package:seer_app/features/profile/controller/myprofile_screen_controller.dart';
 
 class LogoutController extends GetxController {
   final UserPreferences _userPreferences = UserPreferences();
@@ -38,6 +40,11 @@ class LogoutController extends GetxController {
         shouldShowSnackbar: true,
         onSuccess: (message, response) async {
           await _userPreferences.clearAll();
+
+          // Delete controllers to ensure fresh state upon re-login
+          await Get.delete<CurrentUserController>(force: true);
+          await Get.delete<MyProfileScreenController>(force: true);
+
           debugPrint("Logout successful -----------------------😎😎😎 ");
 
           if (context.mounted) {

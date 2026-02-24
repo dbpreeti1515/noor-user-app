@@ -45,6 +45,9 @@ class MarketDashboardController extends GetxController {
     try {
       isLoading.value = true;
       final ApiResponse response = await repo.getCategories();
+      log(
+        "categories data-------------------------- ${response.data.toString()}",
+      );
 
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: false,

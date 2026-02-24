@@ -1135,6 +1135,12 @@ class AppLocalizationsEn extends AppLocalizations {
       'Notifications are disabled. Enable notification permission to receive alerts';
 
   @override
+  String get noNotification => 'No notification';
+
+  @override
+  String get noNotificationDescription => 'You have no notification';
+
+  @override
   String get receiverLocation => 'Receiver Location';
 
   @override

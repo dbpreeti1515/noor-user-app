@@ -28,8 +28,8 @@ class ProductCard extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: sizer.w(138),
-        padding: EdgeInsets.all(sizer.w(9)),
+        width: sizer.w(140),
+        padding: EdgeInsets.all(sizer.w(11)),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(sizer.w(16)),
           border: Border.all(width: 1, color: AppColor.border2),
@@ -42,7 +42,7 @@ class ProductCard extends StatelessWidget {
             Container(
               alignment: Alignment.center,
               // width: sizer.w(116),
-              height: sizer.h(100),
+              height: sizer.h(75),
               padding: EdgeInsets.all(sizer.w(9)),
               decoration: BoxDecoration(
                 // color: AppColor.containerColor2.withAlpha((.05 * 255).round()),

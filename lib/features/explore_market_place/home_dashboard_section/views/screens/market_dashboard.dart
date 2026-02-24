@@ -29,170 +29,223 @@ class MarketDashboard extends StatelessWidget {
     final productController = Get.put(MarketDashboardController());
     final detailController = Get.put(MarketProductDetailController());
     final sizer = AppSizer(context);
-    return Scaffold(
-      backgroundColor: AppColor.containerColor2.withAlpha((.001 * 255).round()),
-      appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
-        child: TransparentAppBar(
-          iconColor: AppColor.greenText,
-          profileColor: AppColor.greenText,
-          notificationIcon: false,
-          profileTap: () {
-            context.push(AppRoutes.profile);
-          },
+    return SafeArea(
+      child: Scaffold(
+        backgroundColor: AppColor.containerColor2.withAlpha(
+          (.001 * 255).round(),
         ),
-      ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
-        child: Column(
-          children: [
-            CustomTextField(
-              onTap: () {
-                context.push(AppRoutes.searchProduct);
-              },
-              readOnly: true,
-              textFieldColor: AppColor.textFieldColor4,
-              cursorWidth: 1,
-              cursorColor: AppColor.grey,
-              cursorHeight: sizer.w(21),
-              hintText: L10n.tr.findSearchProduct,
-              hintWeight: FontWeight.w600,
-              hintTextColor: AppColor.borderColor,
-              hintSize: sizer.w(14),
-              borderRadius: sizer.w(9),
-              prefixIcon: SvgPicture.asset(
-                AppSvg.searchIcon,
-                fit: BoxFit.scaleDown,
+        body: NestedScrollView(
+          headerSliverBuilder: (context, innerBoxIsScrolled) {
+            return [
+              SliverToBoxAdapter(child: SizedBox(height: sizer.h(20))),
+              SliverAppBar(
+                floating: true,
+                snap: true,
+                elevation: 0,
+                backgroundColor: Colors.transparent,
+                automaticallyImplyLeading: false,
+                toolbarHeight: kToolbarHeight,
+                flexibleSpace: TransparentAppBar(
+                  iconColor: AppColor.greenText,
+                  profileColor: AppColor.greenText,
+                  notificationIcon: false,
+                  profileTap: () {
+                    context.push(AppRoutes.profile);
+                  },
+                ),
               ),
-            ),
-            SizedBox(height: sizer.h(10)),
-            Expanded(
-              child: Obx(() {
-                if (productController.isFirstLoad.value) {
-                  return Center(
-                    child: LottieBuilder.asset(
-                      AppJson.trolleyLoading,
-                      height: sizer.w(80),
+              SliverToBoxAdapter(child: SizedBox(height: sizer.h(10))),
+              SliverPersistentHeader(
+                pinned: true,
+                delegate: _SliverSearchDelegate(
+                  child: Container(
+                    color: AppColor.bgColor,
+                    padding: EdgeInsets.symmetric(
+                      horizontal: sizer.w(21),
+                      vertical: sizer.h(4),
                     ),
-                  );
-                }
-
-                return RefreshIndicator(
-                  color: AppColor.greenText,
-                  onRefresh: productController.refreshDashboard,
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: sizer.h(10),
-                        ), // Added top spacing for scrolling content
-                        MyMontserratText(
-                          text: L10n.tr.categories,
-                          fontSize: sizer.w(16),
-                          color: AppColor.black,
-                          fontWeight: FontWeight.w700,
-                        ),
-                        SizedBox(height: sizer.h(14)),
-                        CategoryListView(),
-                        SizedBox(height: sizer.h(205), child: ImageSliding()),
-                        SizedBox(height: sizer.h(10)),
-                        MyMontserratText(
-                          text: L10n.tr.allProducts,
-                          fontSize: sizer.w(16),
-                          color: AppColor.black,
-                          fontWeight: FontWeight.w700,
-                        ),
-
-                        SizedBox(height: sizer.h(10)),
-                        SizedBox(
-                          height: sizer.h(227),
-                          child: Obx(() {
-                            if (productController.isProductListLoading.value) {
-                              return ListView.separated(
-                                scrollDirection: Axis.horizontal,
-                                separatorBuilder:
-                                    (_, __) => SizedBox(width: sizer.w(21)),
-                                itemCount: 3,
-                                itemBuilder: (context, index) {
-                                  return AppShimerEffect.buildProductListShimmer(
-                                    context,
-                                  );
-                                },
-                              );
-                            }
-
-                            if (productController.productList.isEmpty) {
-                              return const CategoryEmptyState(
-                                title: "There is no product",
-                              );
-                            }
-                            return ListView.separated(
-                              controller:
-                                  productController.productListController,
-                              scrollDirection: Axis.horizontal,
-                              separatorBuilder:
-                                  (_, __) => SizedBox(width: sizer.w(21)),
-                              itemCount:
-                                  productController.productList.length +
-                                  (productController
-                                          .isMoreProductListLoading
-                                          .value
-                                      ? 1
-                                      : 0),
-                              itemBuilder: (context, index) {
-                                if (index ==
-                                    productController.productList.length) {
-                                  return Center(
-                                    child: Padding(
-                                      padding: const EdgeInsets.all(8.0),
-                                      child: CircularProgressIndicator(
-                                        color: AppColor.greenText,
-                                        strokeWidth: 3,
-                                      ),
-                                    ),
-                                  );
-                                }
-                                final product =
-                                    productController.productList[index];
-                                return ProductCard(
-                                  onTap:
-                                      () => detailController.getProductDetail(
-                                        context,
-                                        product.sId ?? '',
-                                      ),
-                                  imageUrl: product.images?.first ?? '',
-                                  inStock: product.inStock ?? false,
-                                  productName: product.name ?? '',
-                                  price:
-                                      product.price?.toStringAsFixed(2) ?? '',
-                                );
-                              },
-                            );
-                          }),
-                        ),
-                        SizedBox(height: sizer.h(28)),
-                        Align(
-                          alignment: Alignment.bottomCenter,
-                          child: Padding(
-                            padding: EdgeInsets.only(bottom: sizer.h(9)),
-                            child: SvgPicture.asset(
-                              AppSvg.transparentBg,
-                              fit: BoxFit.contain,
-                            ),
-                          ),
-                        ),
-                        SizedBox(height: sizer.h(28)),
-                      ],
+                    child: CustomTextField(
+                      onTap: () {
+                        context.push(AppRoutes.searchProduct);
+                      },
+                      readOnly: true,
+                      textFieldColor: AppColor.textFieldColor4,
+                      cursorWidth: 1,
+                      cursorColor: AppColor.grey,
+                      cursorHeight: sizer.w(21),
+                      hintText: L10n.tr.findSearchProduct,
+                      hintWeight: FontWeight.w600,
+                      hintTextColor: AppColor.borderColor,
+                      hintSize: sizer.w(14),
+                      borderRadius: sizer.w(9),
+                      prefixIcon: SvgPicture.asset(
+                        AppSvg.searchIcon,
+                        fit: BoxFit.scaleDown,
+                      ),
                     ),
                   ),
-                );
-              }),
-            ),
-          ],
+                  maxHeight: sizer.h(75),
+                  minHeight: sizer.h(75),
+                ),
+              ),
+            ];
+          },
+          body: Obx(() {
+            if (productController.isFirstLoad.value) {
+              return Center(
+                child: LottieBuilder.asset(
+                  AppJson.trolleyLoading,
+                  height: sizer.w(80),
+                ),
+              );
+            }
+
+            return RefreshIndicator(
+              color: AppColor.greenText,
+              onRefresh: productController.refreshDashboard,
+              child: SingleChildScrollView(
+                padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(height: sizer.h(10)),
+                    MyMontserratText(
+                      text: L10n.tr.categories,
+                      fontSize: sizer.w(16),
+                      color: AppColor.black,
+                      fontWeight: FontWeight.w700,
+                    ),
+                    SizedBox(height: sizer.h(14)),
+                    CategoryListView(),
+                    SizedBox(height: sizer.h(205), child: ImageSliding()),
+                    SizedBox(height: sizer.h(10)),
+                    MyMontserratText(
+                      text: L10n.tr.allProducts,
+                      fontSize: sizer.w(16),
+                      color: AppColor.black,
+                      fontWeight: FontWeight.w700,
+                    ),
+
+                    SizedBox(height: sizer.h(10)),
+                    SizedBox(
+                      height: sizer.h(227),
+                      child: Obx(() {
+                        if (productController.isProductListLoading.value) {
+                          return ListView.separated(
+                            scrollDirection: Axis.horizontal,
+                            separatorBuilder:
+                                (_, __) => SizedBox(width: sizer.w(21)),
+                            itemCount: 3,
+                            itemBuilder: (context, index) {
+                              return AppShimerEffect.buildProductListShimmer(
+                                context,
+                              );
+                            },
+                          );
+                        }
+
+                        if (productController.productList.isEmpty) {
+                          return const CategoryEmptyState(
+                            title: "There is no product",
+                          );
+                        }
+                        return ListView.separated(
+                          controller: productController.productListController,
+                          scrollDirection: Axis.horizontal,
+                          separatorBuilder:
+                              (_, __) => SizedBox(width: sizer.w(21)),
+                          itemCount:
+                              productController.productList.length +
+                              (productController.isMoreProductListLoading.value
+                                  ? 1
+                                  : 0),
+                          itemBuilder: (context, index) {
+                            if (index == productController.productList.length) {
+                              return Center(
+                                child: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: CircularProgressIndicator(
+                                    color: AppColor.greenText,
+                                    strokeWidth: 3,
+                                  ),
+                                ),
+                              );
+                            }
+                            final product =
+                                productController.productList[index];
+                            return ProductCard(
+                              onTap:
+                                  () => detailController.getProductDetail(
+                                    context,
+                                    product.sId ?? '',
+                                  ),
+                              imageUrl:
+                                  (product.images != null &&
+                                          product.images!.isNotEmpty)
+                                      ? product.images!.first
+                                      : '',
+                              inStock: product.inStock ?? false,
+                              productName: product.name ?? '',
+                              price: product.price?.toStringAsFixed(2) ?? '',
+                            );
+                          },
+                        );
+                      }),
+                    ),
+                    SizedBox(height: sizer.h(28)),
+                    Align(
+                      alignment: Alignment.bottomCenter,
+                      child: Padding(
+                        padding: EdgeInsets.only(bottom: sizer.h(9)),
+                        child: SvgPicture.asset(
+                          AppSvg.transparentBg,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
+                    SizedBox(height: sizer.h(28)),
+                  ],
+                ),
+              ),
+            );
+          }),
         ),
       ),
     );
+  }
+}
+
+class _SliverSearchDelegate extends SliverPersistentHeaderDelegate {
+  final Widget child;
+  final double minHeight;
+  final double maxHeight;
+
+  _SliverSearchDelegate({
+    required this.child,
+    required this.minHeight,
+    required this.maxHeight,
+  });
+
+  @override
+  Widget build(
+    BuildContext context,
+    double shrinkOffset,
+    bool overlapsContent,
+  ) {
+    return SizedBox.expand(child: child);
+  }
+
+  @override
+  double get maxExtent => maxHeight;
+
+  @override
+  double get minExtent => minHeight;
+
+  @override
+  bool shouldRebuild(_SliverSearchDelegate oldDelegate) {
+    return maxHeight != oldDelegate.maxHeight ||
+        minHeight != oldDelegate.minHeight ||
+        child != oldDelegate.child;
   }
 }

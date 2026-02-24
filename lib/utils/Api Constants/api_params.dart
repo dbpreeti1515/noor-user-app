@@ -52,6 +52,7 @@ class _Key {
   final String productImages = "productImages";
   final String oldImages = "oldImages";
   final String inStock = "inStock";
+  final String productId = "productId";
 
   //-----------Create Trip Keys----------------
   final String vehicleType = "vehicleType";

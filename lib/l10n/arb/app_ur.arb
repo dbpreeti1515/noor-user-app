@@ -358,6 +358,8 @@
   "businessEmail": "کاروبار کا ای میل",
   "enterBusinessEmail": "کاروبار کا ای میل درج کریں",
   "notificationPermissionMessage": "اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔",
+  "noNotification": "کوئی نوٹیفکیشن نہیں ہے",
+  "noNotificationDescription": "آپ کے پاس کوئی نوٹیفکیشن نہیں ہے",
   "receiverLocation": "موصول کنندہ کا مقام",
   "enterReceiverFullName": "موصول کنندہ کا پورا نام درج کریں",
   "pleaseAddALocation": "براہ کرم ایک مقام شامل کریں",

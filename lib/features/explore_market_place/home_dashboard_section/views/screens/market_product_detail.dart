@@ -245,13 +245,22 @@ class MarketProductDetail extends StatelessWidget {
                   ],
                 ),
                 ReusableButton(
-                  onTap: () {
-                    context.push(AppRoutes.chatDetails);
-                  },
+                  onTap:
+                      controller.productDetail.value.inStock == true
+                          ? () {
+                            context.push(AppRoutes.chatDetails);
+                          }
+                          : null,
                   borderRadius: sizer.w(25),
                   width: sizer.w(200),
-                  text: L10n.tr.buyNow,
-                  backgroundColor: AppColor.greenText,
+                  text:
+                      controller.productDetail.value.inStock == true
+                          ? L10n.tr.buyNow
+                          : "Out of Stock",
+                  backgroundColor:
+                      controller.productDetail.value.inStock == true
+                          ? AppColor.greenText
+                          : AppColor.grey,
                   textColor: AppColor.white,
                 ),
               ],

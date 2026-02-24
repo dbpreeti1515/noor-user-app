@@ -193,15 +193,23 @@ class NetworkApiServices {
       if (entry.value != null) {
         if (entry.value is List) {
           for (var file in entry.value) {
-            request.files.add(
-              await http.MultipartFile.fromPath(
-                entry.key,
-                file.path,
-                filename: file.path.split('/').last,
-                contentType: MediaType('image', 'jpeg'),
-              ),
-            );
+            if (file is String) {
+              request.files.add(http.MultipartFile.fromString(entry.key, file));
+            } else {
+              request.files.add(
+                await http.MultipartFile.fromPath(
+                  entry.key,
+                  file.path,
+                  filename: file.path.split('/').last,
+                  contentType: MediaType('image', 'jpeg'),
+                ),
+              );
+            }
           }
+        } else if (entry.value is String) {
+          request.files.add(
+            http.MultipartFile.fromString(entry.key, entry.value as String),
+          );
         } else {
           request.files.add(
             await http.MultipartFile.fromPath(

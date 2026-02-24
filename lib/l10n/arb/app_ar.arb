@@ -359,5 +359,7 @@
   "subcategory":"الفئة الفرعية  ",
   "businessEmail": "بريد العمل",
   "enterBusinessEmail": "أدخل بريد العمل",
-  "notificationPermissionMessage": "الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات."
+  "notificationPermissionMessage": "الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات.",
+  "noNotification": "لا توجد إشعارات",
+  "noNotificationDescription": "ليس لديك أي إشعارات"
 }

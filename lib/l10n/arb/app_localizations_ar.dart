@@ -1131,4 +1131,10 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get notificationPermissionMessage =>
       'الإشعارات معطّلة. يرجى تفعيل إذن الإشعارات لتلقي التنبيهات.';
+
+  @override
+  String get noNotification => 'لا توجد إشعارات';
+
+  @override
+  String get noNotificationDescription => 'ليس لديك أي إشعارات';
 }

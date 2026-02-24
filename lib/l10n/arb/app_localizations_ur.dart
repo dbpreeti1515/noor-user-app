@@ -1122,4 +1122,10 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get notificationPermissionMessage =>
       'اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔';
+
+  @override
+  String get noNotification => 'کوئی نوٹیفکیشن نہیں ہے';
+
+  @override
+  String get noNotificationDescription => 'آپ کے پاس کوئی نوٹیفکیشن نہیں ہے';
 }

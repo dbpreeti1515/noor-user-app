@@ -2255,6 +2255,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Notifications are disabled. Enable notification permission to receive alerts'**
   String get notificationPermissionMessage;
+
+  /// No description provided for @noNotification.
+  ///
+  /// In en, this message translates to:
+  /// **'No notification'**
+  String get noNotification;
+
+  /// No description provided for @noNotificationDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no notification'**
+  String get noNotificationDescription;
 }
 
 class _AppLocalizationsDelegate

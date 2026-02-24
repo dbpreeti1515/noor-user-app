@@ -357,5 +357,7 @@
   "subcategory":"Sub Category",
   "businessEmail": "Business Email",
   "enterBusinessEmail": "Enter Business Email",
-  "notificationPermissionMessage": "Notifications are disabled. Enable notification permission to receive alerts"
+  "notificationPermissionMessage": "Notifications are disabled. Enable notification permission to receive alerts",
+  "noNotification": "No notification",
+  "noNotificationDescription": "You have no notification"
 }

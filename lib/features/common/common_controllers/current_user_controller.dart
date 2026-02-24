@@ -32,6 +32,10 @@ class CurrentUserController extends GetxController {
     }
   }
 
+  void clearUserData() {
+    userModel.value = null;
+  }
+
   // ************************ LifeCycle ************************
   @override
   void onInit() {

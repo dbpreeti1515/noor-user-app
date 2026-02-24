@@ -81,7 +81,7 @@ class AppShimerEffect {
             ),
 
             SizedBox(height: sizer.h(6)),
-
+  
             Container(
               height: sizer.h(12),
               width: sizer.w(60),
@@ -343,6 +343,76 @@ class AppShimerEffect {
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  static Widget buildNotificationShimmer(BuildContext context) {
+    final sizer = AppSizer(context);
+    return Shimmer.fromColors(
+      baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+      highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+      child: ListView.separated(
+        padding: EdgeInsets.all(sizer.w(16)),
+        itemCount: 8,
+        separatorBuilder: (_, __) => SizedBox(height: sizer.h(12)),
+        itemBuilder: (_, __) {
+          return Container(
+            padding: EdgeInsets.all(sizer.w(12)),
+            decoration: BoxDecoration(
+              color: AppColor.white,
+              borderRadius: BorderRadius.circular(sizer.w(12)),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Container(
+                  width: sizer.w(44),
+                  height: sizer.w(44),
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                SizedBox(width: sizer.w(12)),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Container(
+                            height: sizer.h(14),
+                            width: sizer.w(150),
+                            color: Colors.white,
+                          ),
+                          Container(
+                            height: sizer.h(10),
+                            width: sizer.w(40),
+                            color: Colors.white,
+                          ),
+                        ],
+                      ),
+                      SizedBox(height: sizer.h(8)),
+                      Container(
+                        height: sizer.h(12),
+                        width: double.infinity,
+                        color: Colors.white,
+                      ),
+                      SizedBox(height: sizer.h(4)),
+                      Container(
+                        height: sizer.h(12),
+                        width: sizer.w(200),
+                        color: Colors.white,
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
   }

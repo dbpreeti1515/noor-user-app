@@ -1137,6 +1137,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noNotificationDescription => 'ليس لديك أي إشعارات';
+
+  @override
   String get receiverLocation => 'موقع المستلم';
 
   @override

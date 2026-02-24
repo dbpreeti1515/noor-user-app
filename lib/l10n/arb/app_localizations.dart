@@ -2267,6 +2267,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no notification'**
   String get noNotificationDescription;
+
   /// No description provided for @receiverLocation.
   ///
   /// In en, this message translates to:

@@ -359,7 +359,7 @@
   "enterBusinessEmail": "Enter Business Email",
   "notificationPermissionMessage": "Notifications are disabled. Enable notification permission to receive alerts",
   "noNotification": "No notification",
-  "noNotificationDescription": "You have no notification"
+  "noNotificationDescription": "You have no notification",
   "receiverLocation": "Receiver Location",
   "enterReceiverFullName": "Enter Receiver's Full Name",
   "pleaseAddALocation": "Please add a location",

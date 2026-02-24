@@ -1139,6 +1139,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noNotificationDescription => 'You have no notification';
+
+  @override
   String get receiverLocation => 'Receiver Location';
 
   @override

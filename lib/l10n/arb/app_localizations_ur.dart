@@ -1128,6 +1128,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noNotificationDescription => 'آپ کے پاس کوئی نوٹیفکیشن نہیں ہے';
+
+  @override
   String get receiverLocation => 'موصول کنندہ کا مقام';
 
   @override

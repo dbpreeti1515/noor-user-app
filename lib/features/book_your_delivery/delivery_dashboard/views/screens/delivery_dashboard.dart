@@ -255,10 +255,11 @@ class DeliveryDashboard extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Obx(() {
-                                final isVehicleSelected =
-                                    deliveryController.isVehicleConfirmed.value;
+                                deliveryController.rebuildTrigger.value;
+                                final isFormValid =
+                                    deliveryController.isFormValid;
                                 return ReusableButton2(
-                                  isEnable: isVehicleSelected,
+                                  isEnable: isFormValid,
                                   onTap: () {
                                     context.pushNamed(
                                       RouteConstants.homeReviewBooking,

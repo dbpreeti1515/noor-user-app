@@ -16,9 +16,9 @@
 //       ),
 //       margin: margin ?? EdgeInsets.symmetric(horizontal: AppSizer.horizontal15),
 //       decoration: BoxDecoration(
-//         color: const Color(0xFFC0C0C0).withOpacity(0.12),
+//         color: const Color(0xFFC0C0C0).withValues(alpha :0.12),
 //         border: Border.all(
-//           color: const Color(0xFFC0C0C0).withOpacity(0.5),
+//           color: const Color(0xFFC0C0C0).withValues(alpha :0.5),
 //           width: 2,
 //         ),
 //         borderRadius: BorderRadius.circular(10),

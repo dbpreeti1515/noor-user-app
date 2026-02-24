@@ -10,6 +10,7 @@ import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/textfields/custom_unit_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
 class AddProductBottomsheet {
   //location bottom sheet
@@ -17,6 +18,7 @@ class AddProductBottomsheet {
     BuildContext context, {
     bool isSecond = false,
   }) {
+    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
     final DeliveryDashboardController controller =
         Get.find<DeliveryDashboardController>();
     final ExpandedDropdownController dropdownController =
@@ -40,123 +42,166 @@ class AddProductBottomsheet {
           padding: MediaQuery.of(context).viewInsets,
           child: StatefulBuilder(
             builder: (context, setState) {
-              return SingleChildScrollView(
-                child: Padding(
-                  padding: EdgeInsets.all(sizer.w(21)),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      SizedBox(height: sizer.h(23)),
-                      CustomExpandedDropdown(
-                        controller: dropdownController,
-                        buttonWidth: sizer.w(392),
-                        buttonHeight: sizer.h(56),
-                        listOfItems: [
-                          L10n.tr.liquidProduct,
-                          L10n.tr.physicsProduct,
-                        ],
-                        title: L10n.tr.orderType,
-                      ),
-                      SizedBox(height: sizer.h(16)),
-                      CustomUnitTextField(
-                        controller:
-                            isSecond
-                                ? controller.weightController2.value
-                                : controller.weightController1.value,
-                        hintText: L10n.tr.enterWeightOfPackageInKgs,
-                        unit: L10n.tr.kg,
-                        labalText: L10n.tr.approximateWeight,
-                      ),
-                      SizedBox(height: sizer.h(8)),
-
-                      MyMontserratText(
-                        text: L10n.tr.minWeightNote,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.textGrey,
-                      ),
-                      SizedBox(height: sizer.h(16)),
-                      MyMontserratText(
-                        text: L10n.tr.packageDimensions,
-                        fontSize: sizer.w(14),
-                        fontWeight: FontWeight.w600,
-                        color: AppColor.shelterBlack,
-                      ),
-                      SizedBox(height: sizer.h(4)),
-
-                      IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: CustomUnitTextField(
-                                controller:
-                                    isSecond
-                                        ? controller.lengthController2.value
-                                        : controller.lengthController1.value,
-                                hintText: L10n.tr.l,
-                                unit: L10n.tr.cm,
-                                labalText: L10n.tr.length,
-                              ),
-                            ),
-
-                            _baselineIcon(sizer),
-                            Expanded(
-                              child: CustomUnitTextField(
-                                controller:
-                                    isSecond
-                                        ? controller.widthController2.value
-                                        : controller.widthController1.value,
-                                hintText: L10n.tr.w,
-                                unit: L10n.tr.cm,
-                                labalText: L10n.tr.width,
-                              ),
-                            ),
-
-                            _baselineIcon(sizer),
-
-                            Expanded(
-                              child: CustomUnitTextField(
-                                controller:
-                                    isSecond
-                                        ? controller.heightController2.value
-                                        : controller.heightController1.value,
-                                hintText: L10n.tr.h,
-                                unit: L10n.tr.cm,
-                                labalText: L10n.tr.height,
-                              ),
-                            ),
-                          ],
+              return Form(
+                key: formKey,
+                child: SingleChildScrollView(
+                  child: Padding(
+                    padding: EdgeInsets.all(sizer.w(21)),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        SizedBox(height: sizer.h(23)),
+                        Obx(
+                          () => CustomExpandedDropdown(
+                            controller: dropdownController,
+                            buttonWidth: sizer.w(392),
+                            buttonHeight: sizer.h(56),
+                            listOfItems:
+                                controller.orderTypeList
+                                    .map((e) => e.label ?? "")
+                                    .toList(),
+                            title: L10n.tr.orderType,
+                            validator:
+                                (value) => Validator.nullValidator(
+                                  value,
+                                  messege: L10n.tr.orderTypeIsRequired,
+                                ),
+                          ),
                         ),
-                      ),
-                      SizedBox(height: sizer.h(16)),
+                        SizedBox(height: sizer.h(16)),
+                        CustomUnitTextField(
+                          controller:
+                              isSecond
+                                  ? controller.weightController2.value
+                                  : controller.weightController1.value,
+                          hintText: L10n.tr.enterWeightOfPackageInKgs,
+                          unit: L10n.tr.kg,
+                          labalText: L10n.tr.approximateWeight,
+                          keyboardType: TextInputType.number,
+                          validator:
+                              (value) => Validator.nullValidator(
+                                value,
+                                messege: L10n.tr.weightIsRequired,
+                              ),
+                        ),
+                        SizedBox(height: sizer.h(8)),
 
-                      CustomTextField(
-                        controller:
-                            isSecond
-                                ? controller.descriptionController2.value
-                                : controller.descriptionController1.value,
-                        labalText: L10n.tr.deliveryProductDescription,
-                        hintText: L10n.tr.enterProductDescription,
-                        maxLines: 4,
-                        isNotesField: true,
-                      ),
-                      SizedBox(height: sizer.h(30)),
-                      ReusableButton(
-                        onTap: () {
-                          orderTypeController.text =
-                              dropdownController.valueSelected.value;
-                          context.pop();
-                        },
-                        width: sizer.w(430),
-                        text: L10n.tr.confirmAndProceed,
-                        backgroundColor: AppColor.greenText,
-                        textColor: AppColor.bgColor,
-                      ),
-                      SizedBox(height: sizer.h(28)),
-                    ],
+                        MyMontserratText(
+                          text: L10n.tr.minWeightNote,
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.textGrey,
+                        ),
+                        SizedBox(height: sizer.h(16)),
+                        MyMontserratText(
+                          text: L10n.tr.packageDimensions,
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w600,
+                          color: AppColor.shelterBlack,
+                        ),
+                        SizedBox(height: sizer.h(4)),
+
+                        IntrinsicHeight(
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              Expanded(
+                                child: CustomUnitTextField(
+                                  controller:
+                                      isSecond
+                                          ? controller.lengthController2.value
+                                          : controller.lengthController1.value,
+                                  hintText: L10n.tr.l,
+                                  unit: L10n.tr.cm,
+                                  labalText: L10n.tr.length,
+                                  keyboardType: TextInputType.number,
+                                  validator:
+                                      (value) => Validator.nullValidator(
+                                        value,
+                                        messege: L10n.tr.lengthIsRequired,
+                                      ),
+                                ),
+                              ),
+
+                              _baselineIcon(sizer),
+                              Expanded(
+                                child: CustomUnitTextField(
+                                  controller:
+                                      isSecond
+                                          ? controller.widthController2.value
+                                          : controller.widthController1.value,
+                                  hintText: L10n.tr.w,
+                                  unit: L10n.tr.cm,
+                                  labalText: L10n.tr.width,
+                                  keyboardType: TextInputType.number,
+                                  validator:
+                                      (value) => Validator.nullValidator(
+                                        value,
+                                        messege: L10n.tr.widthIsRequired,
+                                      ),
+                                ),
+                              ),
+
+                              _baselineIcon(sizer),
+
+                              Expanded(
+                                child: CustomUnitTextField(
+                                  controller:
+                                      isSecond
+                                          ? controller.heightController2.value
+                                          : controller.heightController1.value,
+                                  hintText: L10n.tr.h,
+                                  unit: L10n.tr.cm,
+                                  labalText: L10n.tr.height,
+                                  keyboardType: TextInputType.number,
+                                  validator:
+                                      (value) => Validator.nullValidator(
+                                        value,
+                                        messege: L10n.tr.heightIsRequired,
+                                      ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        SizedBox(height: sizer.h(16)),
+
+                        CustomTextField(
+                          controller:
+                              isSecond
+                                  ? controller.descriptionController2.value
+                                  : controller.descriptionController1.value,
+                          labalText: L10n.tr.deliveryProductDescription,
+                          hintText: L10n.tr.enterProductDescription,
+                          maxLines: 4,
+                          isNotesField: true,
+                          validator:
+                              (value) => Validator.nullValidator(
+                                value,
+                                messege: L10n.tr.descriptionIsRequired,
+                              ),
+                        ),
+                        SizedBox(height: sizer.h(30)),
+                        ReusableButton(
+                          onTap: () {
+                            if (formKey.currentState!.validate()) {
+                              orderTypeController.text =
+                                  dropdownController.valueSelected.value;
+                              controller
+                                  .forceRebuild(); // Trigger rebuild for dashboard button
+                              context.pop();
+                            }
+                          },
+                          width: sizer.w(430),
+                          text: L10n.tr.confirmAndProceed,
+                          backgroundColor: AppColor.greenText,
+                          textColor: AppColor.bgColor,
+                        ),
+                        SizedBox(height: sizer.h(28)),
+                      ],
+                    ),
                   ),
                 ),
               );

@@ -29,7 +29,7 @@ class SubcategoryController extends GetxController {
   void setCategory(String? categoryId, String? subCategoryId, String? name) {
     this.categoryId = categoryId;
     this.subCategoryId = subCategoryId;
-    this.categoryName = name;
+    categoryName = name;
     isProductMode = true;
     _page = 1;
     _hasMore = true;
@@ -48,7 +48,7 @@ class SubcategoryController extends GetxController {
     if (isSubCategoryLoading.value || isMoreLoading.value) return;
     if (!isInitial && !_hasMore) return;
 
-    this.categoryId = parentId;
+    categoryId = parentId;
 
     if (isInitial) {
       isSubCategoryLoading.value = true;

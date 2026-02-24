@@ -589,7 +589,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vtrOtpInvalid => 'OTP must contain only numbers';
 
   @override
-  String get vtrFieldRequired => 'Field cannot be empty';
+  String get vtrFieldRequired => 'Required field';
 
   @override
   String get errNoInternet => 'No Internet Connection';
@@ -1139,4 +1139,38 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noNotificationDescription => 'You have no notification';
+  String get receiverLocation => 'Receiver Location';
+
+  @override
+  String get enterReceiverFullName => 'Enter Receiver\'s Full Name';
+
+  @override
+  String get pleaseAddALocation => 'Please add a location';
+
+  @override
+  String get pleaseAddProductDetails => 'Please add product details';
+
+  @override
+  String get orderTypeIsRequired => 'Order type is required';
+
+  @override
+  String get weightIsRequired => 'Weight is required';
+
+  @override
+  String get lengthIsRequired => 'Length is required';
+
+  @override
+  String get widthIsRequired => 'Width is required';
+
+  @override
+  String get heightIsRequired => 'Height is required';
+
+  @override
+  String get descriptionIsRequired => 'Description is required';
+
+  @override
+  String get locationIsRequired => 'Location is required';
+
+  @override
+  String get nameIsRequired => 'Name is required';
 }

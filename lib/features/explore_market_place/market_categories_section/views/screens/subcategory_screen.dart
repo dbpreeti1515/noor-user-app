@@ -86,7 +86,7 @@ class SubcategoryScreen extends StatelessWidget {
                       (controller.isMoreLoading.value ? 1 : 0),
                   separatorBuilder:
                       (context, index) => Divider(
-                        color: AppColor.grey.withOpacity(0.2),
+                        color: AppColor.grey.withValues(alpha: 0.2),
                         height: sizer.h(1),
                       ),
                   itemBuilder: (context, index) {

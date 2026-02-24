@@ -183,7 +183,7 @@
   "vtrEnterOtp": "براہِ کرم OTP درج کریں",
   "vtrOtpLength": "OTP 4 ہندسوں کا ہونا چاہیے",
   "vtrOtpInvalid": "OTP میں صرف نمبر ہونے چاہئیں",
-  "vtrFieldRequired": "فیلڈ خالی نہیں ہو سکتی",
+  "vtrFieldRequired": "فیلڈ درکار ہے",
   "errNoInternet": "انٹرنیٹ کنکشن نہیں ہے",
   "errTimeout": "درخواست کا وقت ختم ہو گیا",
   "errUnexpected": "ایک غیر متوقع خرابی پیش آئی",
@@ -360,4 +360,16 @@
   "notificationPermissionMessage": "اطلاعات بند ہیں۔ الرٹس موصول کرنے کے لیے نوٹیفکیشن کی اجازت فعال کریں۔",
   "noNotification": "کوئی نوٹیفکیشن نہیں ہے",
   "noNotificationDescription": "آپ کے پاس کوئی نوٹیفکیشن نہیں ہے"
+  "receiverLocation": "موصول کنندہ کا مقام",
+  "enterReceiverFullName": "موصول کنندہ کا پورا نام درج کریں",
+  "pleaseAddALocation": "براہ کرم ایک مقام شامل کریں",
+  "pleaseAddProductDetails": "براہ کرم پروڈکٹ کی تفصیلات شامل کریں",
+  "orderTypeIsRequired": "براہ کرم آرڈر کی قسم منتخب کریں",
+  "weightIsRequired": "براہ کرم وزن درج کریں",
+  "lengthIsRequired": "براہ کرم لمبائی درج کریں",
+  "widthIsRequired": "براہ کرم چوڑائی درج کریں",
+  "heightIsRequired": "براہ کرم اونچائی درج کریں",
+  "descriptionIsRequired": "براہ کرم تفصیل درج کریں",
+  "locationIsRequired": "براہ کرم مقام درج کریں",
+  "nameIsRequired": "براہ کرم نام درج کریں"
 }

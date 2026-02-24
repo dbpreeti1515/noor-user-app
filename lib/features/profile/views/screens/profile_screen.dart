@@ -72,16 +72,25 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                       clipBehavior: Clip.antiAlias,
-                      child: Image.network(
-                        user?.profilePicture ?? '',
-                        fit: BoxFit.cover,
-                        errorBuilder: (context, error, stackTrace) {
-                          return SvgPicture.asset(
-                            AppSvg.profileLogo,
-                            fit: BoxFit.scaleDown,
-                            height: sizer.h(40),
-                          );
-                        },
+                      child: ClipOval(
+                        child:
+                            user?.profilePicture != null
+                                ? Image.network(
+                                  user?.profilePicture ?? '',
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return SvgPicture.asset(
+                                      AppSvg.profileLogo,
+                                      fit: BoxFit.scaleDown,
+                                      height: sizer.h(40),
+                                    );
+                                  },
+                                )
+                                : SvgPicture.asset(
+                                  AppSvg.profileLogo,
+                                  fit: BoxFit.scaleDown,
+                                  height: sizer.h(40),
+                                ),
                       ),
                     ),
                     SizedBox(width: sizer.w(10)),

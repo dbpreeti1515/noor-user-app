@@ -29,13 +29,13 @@ class LoginDataModel {
 
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = this.sId;
-    data['fullName'] = this.fullName;
-    data['email'] = this.email;
-    data['phoneNumber'] = this.phoneNumber;
-    data['role'] = this.role;
-    data['profilePicture'] = this.profilePicture;
-    data['isVerified'] = this.isVerified;
+    data['_id'] = sId;
+    data['fullName'] = fullName;
+    data['email'] = email;
+    data['phoneNumber'] = phoneNumber;
+    data['role'] = role;
+    data['profilePicture'] = profilePicture;
+    data['isVerified'] = isVerified;
     return data;
   }
 }

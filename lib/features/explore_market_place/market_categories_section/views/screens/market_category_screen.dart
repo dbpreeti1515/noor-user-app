@@ -314,6 +314,39 @@ class MarketCategoryScreen extends StatelessWidget {
                         },
                       );
                     },
+                                      )
+                                    else
+                                      Container(
+                                        width: double.infinity,
+                                        padding: EdgeInsets.symmetric(
+                                          vertical: sizer.h(20),
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppColor.grey.withValues(
+                                            alpha: 0.05,
+                                          ),
+                                          borderRadius: BorderRadius.circular(
+                                            sizer.w(10),
+                                          ),
+                                        ),
+                                        child: Center(
+                                          child: MyMontserratText(
+                                            text:
+                                                "No items in ${group.name ?? 'this category'}",
+                                            fontSize: sizer.w(12),
+                                            color: AppColor.grey,
+                                            fontWeight: FontWeight.w500,
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                );
+                              },
+                            );
+                          },
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

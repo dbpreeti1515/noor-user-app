@@ -1207,7 +1207,7 @@ abstract class AppLocalizations {
   /// No description provided for @vtrFieldRequired.
   ///
   /// In en, this message translates to:
-  /// **'Field cannot be empty'**
+  /// **'Required field'**
   String get vtrFieldRequired;
 
   /// No description provided for @errNoInternet.
@@ -2267,6 +2267,77 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have no notification'**
   String get noNotificationDescription;
+  /// No description provided for @receiverLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver Location'**
+  String get receiverLocation;
+
+  /// No description provided for @enterReceiverFullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter Receiver\'s Full Name'**
+  String get enterReceiverFullName;
+
+  /// No description provided for @pleaseAddALocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add a location'**
+  String get pleaseAddALocation;
+
+  /// No description provided for @pleaseAddProductDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Please add product details'**
+  String get pleaseAddProductDetails;
+
+  /// No description provided for @orderTypeIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Order type is required'**
+  String get orderTypeIsRequired;
+
+  /// No description provided for @weightIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight is required'**
+  String get weightIsRequired;
+
+  /// No description provided for @lengthIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Length is required'**
+  String get lengthIsRequired;
+
+  /// No description provided for @widthIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Width is required'**
+  String get widthIsRequired;
+
+  /// No description provided for @heightIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Height is required'**
+  String get heightIsRequired;
+
+  /// No description provided for @descriptionIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Description is required'**
+  String get descriptionIsRequired;
+
+  /// No description provided for @locationIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Location is required'**
+  String get locationIsRequired;
+
+  /// No description provided for @nameIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Name is required'**
+  String get nameIsRequired;
 }
 
 class _AppLocalizationsDelegate

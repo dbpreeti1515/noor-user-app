@@ -134,7 +134,14 @@ class NetworkApiServices {
       url = url.replace(path: '${url.path}/$id');
     }
     if (queryParams != null && queryParams.isNotEmpty) {
-      url = url.replace(queryParameters: queryParams);
+      // Uri.replace queryParameters expects Map<String, dynamic> where values are String or Iterable<String>
+      final stringParams = queryParams.map((key, value) {
+        if (value is Iterable) {
+          return MapEntry(key, value.map((v) => v.toString()).toList());
+        }
+        return MapEntry(key, value?.toString());
+      });
+      url = url.replace(queryParameters: stringParams);
     }
     return url;
   }

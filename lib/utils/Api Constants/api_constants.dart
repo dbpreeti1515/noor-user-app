@@ -31,6 +31,7 @@ class ApiEndPoints {
   //-----------------delivery list----------------
   final String deliveryList = "customer/delivery";
   final String orderType = "users/order-types";
+  final String orderDetail = "customer/delivery";
 
   // ************************* Market Place *************************
   //home page category / pro list

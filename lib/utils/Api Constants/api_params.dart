@@ -75,6 +75,7 @@ class _Key {
   final String length = "length";
   final String width = "width";
   final String height = "height";
+  final String status = "status";
 }
 
 class ApiHeaders {

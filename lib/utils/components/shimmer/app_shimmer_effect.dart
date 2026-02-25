@@ -81,7 +81,7 @@ class AppShimerEffect {
             ),
 
             SizedBox(height: sizer.h(6)),
-  
+
             Container(
               height: sizer.h(12),
               width: sizer.w(60),
@@ -493,6 +493,9 @@ class AppShimerEffect {
           ),
         );
       },
+    );
+  }
+
   static Widget buildNotificationShimmer(BuildContext context) {
     final sizer = AppSizer(context);
     return Shimmer.fromColors(

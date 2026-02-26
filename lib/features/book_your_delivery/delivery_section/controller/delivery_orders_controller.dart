@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/delivery_model.dart';
@@ -7,8 +6,10 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/repositori
 import 'package:seer_app/utils/constants/enum.dart';
 
 class DeliveryOrdersController extends GetxController {
+  // ******************************* Dependencies ******************************
   final DeliveryRepo deliveryRepo = DeliveryRepo();
 
+  // ******************************* Rx Variables ******************************
   final RxBool isLoading = false.obs;
   final RxBool isMoreLoading = false.obs;
 
@@ -25,6 +26,7 @@ class DeliveryOrdersController extends GetxController {
   bool _hasNextCompleted = true;
   bool _hasNextCancelled = true;
 
+  // ******************************* API Methods *******************************
   Future<void> getActiveOrders({bool isRefresh = true}) async {
     if (isRefresh) {
       _activePage = 1;
@@ -38,18 +40,12 @@ class DeliveryOrdersController extends GetxController {
     }
 
     try {
-      bool activeHasNext = await _fetchDeliveryList(
+      _hasNextActive = await _fetchDeliveryList(
         OrderStatus.active,
         activeOrders,
         _activePage,
       );
       log(_activePage.toString());
-      bool pendingHasNext = await _fetchDeliveryList(
-        OrderStatus.pending,
-        activeOrders,
-        _activePage,
-      );
-      _hasNextActive = activeHasNext || pendingHasNext;
     } finally {
       isLoading.value = false;
       isMoreLoading.value = false;
@@ -152,5 +148,12 @@ class DeliveryOrdersController extends GetxController {
       log(stackTrace.toString());
     }
     return hasNext;
+  }
+
+  // ******************************* LifeCycle *******************************
+  @override
+  void onInit() {
+    super.onInit();
+    getActiveOrders();
   }
 }

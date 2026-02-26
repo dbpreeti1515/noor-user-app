@@ -1,12 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/delivery_orders_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/review_booking_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/delivery_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/order_card.dart';
+import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
-import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/app_svg.dart';
 
 class ActiveOrderScreen extends StatelessWidget {
   final RxList<DelivertyStatusData> orders;
@@ -22,6 +27,10 @@ class ActiveOrderScreen extends StatelessWidget {
 
   final DeliveryOrdersController deliveryOrdersController =
       Get.find<DeliveryOrdersController>();
+  final RefreshController refreshController = RefreshController(
+    initialRefresh: false,
+  );
+  final ScrollController scrollController = ScrollController();
   final ReviewBookingScreenController reviewBookingScreenController = Get.put(
     ReviewBookingScreenController(),
   );
@@ -29,82 +38,86 @@ class ActiveOrderScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppSizer sizer = AppSizer(context);
-    return RefreshIndicator(
-      onRefresh: onRefresh,
-      color: AppColor.primaryColor2,
-      child: Obx(() {
-        if (deliveryOrdersController.isLoading.value) {
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            child: AppShimerEffect.buildOrderListShimmer(context),
-          );
-        }
 
-        if (orders.isEmpty) {
-          return ListView(
-            shrinkWrap: true,
-            physics: const AlwaysScrollableScrollPhysics(),
-            children: [
-              SizedBox(
-                height: sizer.h(600),
-                child: Center(
-                  child: Text(
-                    'No orders found',
-                    style: TextStyle(
-                      color: AppColor.primaryColor2,
-                      fontSize: sizer.h(16),
-                    ),
-                  ),
-                ),
-              ),
-            ],
-          );
-        }
-
-        return NotificationListener<ScrollNotification>(
-          onNotification: (ScrollNotification scrollInfo) {
-            if (scrollInfo.metrics.pixels >=
-                scrollInfo.metrics.maxScrollExtent - 200) {
-              onLoadMore();
-            }
-            return false;
-          },
-          child: ListView.builder(
-            physics: const AlwaysScrollableScrollPhysics(),
-            itemCount: orders.length + 1,
-            padding: const EdgeInsets.symmetric(horizontal: 10),
-            itemBuilder: (context, index) {
-              if (index == orders.length) {
-                return Obx(() {
-                  return deliveryOrdersController.isMoreLoading.value
-                      ? const Padding(
-                        padding: EdgeInsets.symmetric(vertical: 20),
-                        child: Center(child: CircularProgressIndicator()),
-                      )
-                      : const SizedBox.shrink();
-                });
-              }
-              final order = orders[index];
-              return OrderCard(
-                orderId: order.tripuuid ?? 'N/A',
-                pickupAddress: order.pickupLocation?.location ?? 'N/A',
-                pickupName: order.pickupLocation?.name ?? 'N/A',
-                pickupPhone: order.pickupLocation?.phoneNumber ?? 'N/A',
-                deliveryLocations: order.deliveryLocation ?? [],
-                statusValue: _getStatusValue(order.status),
-                onTap: () {
-                  reviewBookingScreenController.getOrderDetail(
-                    context,
-                    order.sId ?? '',
-                  );
-                  // context.push(AppRoutes.reviewBooking);
-                },
-              );
-            },
-          ),
+    return Obx(() {
+      if (deliveryOrdersController.isLoading.value) {
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          child: AppShimerEffect.buildOrderListShimmer(context),
         );
-      }),
-    );
+      }
+
+      return SmartRefresher(
+        controller: refreshController,
+        enablePullDown: true,
+        enablePullUp: true,
+        header: CustomHeader(
+          height: 90,
+          builder: (_, __) {
+            return Center(
+              child: Lottie.asset(AppJson.refreshTruck, height: 70),
+            );
+          },
+        ),
+        // footer: ClassicFooter(
+        //   loadStyle: LoadStyle.ShowWhenLoading,
+        //   idleText: L10n.tr.pullUpLoadMore,
+        //   canLoadingText: L10n.tr.releaseToLoadMore,
+        //   loadingText: L10n.tr.loading,
+        //   noDataText: L10n.tr.noMoreOrders,
+        //   failedText: L10n.tr.loadFailed,
+        // ),
+        onRefresh: () async {
+          await onRefresh();
+          refreshController.refreshCompleted();
+        },
+        onLoading: () async {
+          if (!deliveryOrdersController.isMoreLoading.value) {
+            await onLoadMore();
+          }
+          refreshController.loadComplete();
+        },
+        child:
+            orders.isEmpty
+                ? ListView(
+                  children: [
+                    SizedBox(
+                      height: sizer.h(600),
+                      child: Center(
+                        child: EmptyStateWidget(
+                          iconPath: AppSvg.noProduct,
+                          title: L10n.tr.noOrdersFound,
+                          description: L10n.tr.noOrdersFoundDescription,
+                        ),
+                      ),
+                    ),
+                  ],
+                )
+                : ListView.builder(
+                  controller: scrollController,
+                  itemCount: orders.length,
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  itemBuilder: (context, index) {
+                    final order = orders[index];
+                    return OrderCard(
+                      orderId: order.tripuuid ?? 'N/A',
+                      pickupAddress: order.pickupLocation?.location ?? 'N/A',
+                      pickupName: order.pickupLocation?.name ?? 'N/A',
+                      pickupPhone: order.pickupLocation?.phoneNumber ?? 'N/A',
+                      deliveryLocations: order.deliveryLocation ?? [],
+                      statusValue: _getStatusValue(order.status),
+
+                      onTap: () {
+                        reviewBookingScreenController.getOrderDetail(
+                          context,
+                          order.sId ?? '',
+                        );
+                      },
+                    );
+                  },
+                ),
+      );
+    });
   }
 
   int _getStatusValue(String? status) {

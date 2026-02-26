@@ -258,20 +258,16 @@ class DeliveryDashboardController extends GetxController {
   Future<void> createTrip(BuildContext context) async {
     isLoading.value = true;
     try {
-      // 1. Convert Date from DD-MM-YYYY to YYYY-MM-DD
       String apiDate = pickupDateController.value.textEditingController.text;
       if (apiDate.isNotEmpty) {
         final dateParts = apiDate.split('-');
         if (dateParts.length == 3) {
-          // Assuming format is DD-MM-YYYY
           apiDate = "${dateParts[2]}-${dateParts[1]}-${dateParts[0]}";
         }
       }
 
-      // 2. Prepare Delivery Locations
       final List<MapSD> deliveryLocation = [];
 
-      // Helper to map order type
       String mapOrderType(String displayType) {
         final orderType = orderTypeList.firstWhereOrNull(
           (e) => e.label == displayType,
@@ -283,14 +279,14 @@ class DeliveryDashboardController extends GetxController {
       final MapSD drop1 = {
         ApiParams.key.location: dropOffLocationController1.value.text,
         ApiParams.key.coordinates: {
-          ApiParams.key.type: "Point",
-          ApiParams.key.coordinates: [75.8839, 22.7244],
+          ApiParams.key.lat: "75.8839",
+          ApiParams.key.long: "22.7244",
         },
         ApiParams.key.name: receiverNameController1.value.text,
         ApiParams.key.phoneNumber: receiverPhoneController1.value.international,
         ApiParams.key.orderType: mapOrderType(orderTypeController1.value.text),
         ApiParams.key.approximateWeight:
-            num.tryParse(weightController1.value.text) ?? 0,
+            num.tryParse(weightController1.value.text) ?? 0.0,
         ApiParams.key.dimensions: {
           ApiParams.key.length: num.tryParse(lengthController1.value.text) ?? 0,
           ApiParams.key.width: num.tryParse(widthController1.value.text) ?? 0,
@@ -307,8 +303,8 @@ class DeliveryDashboardController extends GetxController {
         final MapSD drop2 = {
           ApiParams.key.location: dropOffLocationController2.value.text,
           ApiParams.key.coordinates: {
-            ApiParams.key.type: "Point",
-            ApiParams.key.coordinates: [75.8647, 22.6926],
+            ApiParams.key.lat: "75.8647",
+            ApiParams.key.long: "22.6926",
           },
           ApiParams.key.name: receiverNameController2.value.text,
           ApiParams.key.phoneNumber:
@@ -317,7 +313,7 @@ class DeliveryDashboardController extends GetxController {
             orderTypeController2.value.text,
           ),
           ApiParams.key.approximateWeight:
-              num.tryParse(weightController2.value.text) ?? 0,
+              num.tryParse(weightController2.value.text) ?? 0.0,
           ApiParams.key.dimensions: {
             ApiParams.key.length:
                 num.tryParse(lengthController2.value.text) ?? 0,
@@ -338,16 +334,16 @@ class DeliveryDashboardController extends GetxController {
 
       final MapSD body = {
         ApiParams.key.vehicleType: selectedVehicleType,
-        ApiParams.key.description: "tripDescription",
-        ApiParams.key.currency: "﷼",
-        ApiParams.key.totalDistance: 15.5,
+        ApiParams.key.description: "Delivery of furniture to two locations",
+        ApiParams.key.currency: "SAR",
+        ApiParams.key.totalDistance: 5.5,
         ApiParams.key.bidAmount:
             num.tryParse(bidAmountController.value.text) ?? 0,
         ApiParams.key.pickupLocation: {
           ApiParams.key.location: pickupLocationController.value.text,
           ApiParams.key.coordinates: {
-            ApiParams.key.type: "Point",
-            ApiParams.key.coordinates: [75.8937, 22.7533],
+            ApiParams.key.lat: "75.8937",
+            ApiParams.key.long: "22.7533",
           },
           ApiParams.key.name: senderNameController.value.text,
           ApiParams.key.phoneNumber: senderPhoneController.value.international,
@@ -358,7 +354,7 @@ class DeliveryDashboardController extends GetxController {
       };
       log("@@@@@@@@@@@@@@@@@@@@@@@@@@ ${body.toString()}");
       ApiResponseHandler.handleResponse(
-        shouldShowSnackbar: true, // Show snackbar for better feedback
+        shouldShowSnackbar: true,
         successSnackbarHide: false,
         response: await repo.createTrip(body: body),
         onSuccess: (message, response) async {
@@ -367,9 +363,12 @@ class DeliveryDashboardController extends GetxController {
           clearControllers();
           biddingController.isBiddingAvailable.value = true;
           bottomBarController.changeIndex(3);
-          biddingController.startTimer(context);
-          context.pop();
-          // Optionally clear controllers or navigate away
+          if (context.mounted) {
+            biddingController.startTimer(context);
+          }
+          if (context.mounted) {
+            context.pop();
+          }
         },
       );
     } catch (e) {

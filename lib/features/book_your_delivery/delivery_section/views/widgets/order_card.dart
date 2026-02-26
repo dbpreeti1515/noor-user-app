@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/order_card_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/delivery_model.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
@@ -104,7 +105,7 @@ class OrderCard extends StatelessWidget {
                               // Use a fixed gap or sizedbox between items if spacing is not supported in the flutter version
                               children: [
                                 MyMontserratText(
-                                  text: 'Pick-Up',
+                                  text: L10n.tr.pickUp,
                                   fontSize: sizer.w(14),
                                   fontWeight: FontWeight.w600,
                                   color: AppColor.greenText2,
@@ -161,7 +162,7 @@ class OrderCard extends StatelessWidget {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     MyMontserratText(
-                                      text: 'Drop-Off',
+                                      text: L10n.tr.dropOff,
                                       fontSize: sizer.w(14),
                                       fontWeight: FontWeight.w600,
                                       color: AppColor.texthighlight.withAlpha(
@@ -222,7 +223,7 @@ class OrderCard extends StatelessWidget {
                       SvgPicture.asset(AppSvg.trackIcon),
                       SizedBox(width: sizer.w(6)),
                       MyMontserratText(
-                        text: 'Track',
+                        text: L10n.tr.track,
                         fontSize: sizer.w(16),
                         color: AppColor.bgColor,
                         fontWeight: FontWeight.w600,

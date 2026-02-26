@@ -371,5 +371,11 @@
   "heightIsRequired": "براہ کرم اونچائی درج کریں",
   "descriptionIsRequired": "براہ کرم تفصیل درج کریں",
   "locationIsRequired": "براہ کرم مقام درج کریں",
-  "nameIsRequired": "براہ کرم نام درج کریں"
+  "nameIsRequired": "براہ کرم نام درج کریں",
+  "cancelBooking": "کنسل بکنگ",
+  "noOrdersFound": "کوئی آرڈر نہیں ملا",
+  "noOrdersFoundDescription": "فی الحال کوئی آرڈر دستیاب نہیں ہے",
+  "track": "ٹریک",
+  "somethingWentWrong": "کچھ غلط ہو گیا۔",
+  "bookingDetailNotFound": "بکنگ کی تفصیلات نہیں ملیں۔"
 }

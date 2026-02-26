@@ -1173,4 +1173,22 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get nameIsRequired => 'يرجى إدخال الاسم';
+
+  @override
+  String get cancelBooking => 'إلغاء الحجز';
+
+  @override
+  String get noOrdersFound => 'لا توجد طلبات';
+
+  @override
+  String get noOrdersFoundDescription => 'لا توجد طلبات متاحة في الوقت الحالي';
+
+  @override
+  String get track => 'تتبع';
+
+  @override
+  String get somethingWentWrong => 'حدث خطأ ما.';
+
+  @override
+  String get bookingDetailNotFound => 'لم يتم العثور على تفاصيل الحجز.';
 }

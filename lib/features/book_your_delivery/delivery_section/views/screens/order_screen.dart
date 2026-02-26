@@ -22,9 +22,9 @@ class _OrderScreenState extends State<OrderScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      deliveryOrdersController.getActiveOrders();
-    });
+    // WidgetsBinding.instance.addPostFrameCallback((_) {
+    //   deliveryOrdersController.getActiveOrders();
+    // });
 
     _tabWorker = ever(tabBarController.selectedIndex, (index) {
       if (index == 0 && deliveryOrdersController.activeOrders.isEmpty) {

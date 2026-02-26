@@ -17,6 +17,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final Function()? profileTap;
   final Function()? trailingTap;
   final Function()? leadingTap;
+  final Widget? trailingWidget;
 
   const SimpleAppbar({
     super.key,
@@ -30,6 +31,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.trailingIcon,
     this.trailingTap,
     this.leadingTap,
+    this.trailingWidget,
   });
 
   @override
@@ -75,7 +77,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
               padding: EdgeInsets.all(sizer.w(21)),
               child: InkWell(onTap: trailingTap, child: trailingIcon),
             )
-            : SizedBox.shrink(),
+            : trailingWidget ?? SizedBox.shrink(),
       ],
       shadowColor: AppColor.borderColor,
       shape: RoundedRectangleBorder(

@@ -380,5 +380,11 @@
   "therearenocategoriesavailableatthemoment": "There are no categories available at the moment.",
   "thereisnoprodDesc": "There are no products in this subcategory yet.",
   "noSubCategoriesFound":"No Sub Categories Found",
-  "therearenoSubCategoriesavailableatthemoment":"There are no sub categories available at the moment."
-}
+  "therearenoSubCategoriesavailableatthemoment":"There are no sub categories available at the moment.",
+  "cancelBooking": "Cancel Booking",
+  "noOrdersFound": "No Orders Found",
+  "noOrdersFoundDescription": "There are no orders available at the moment",
+  "track": "Track",
+  "somethingWentWrong": "Something went wrong.",
+  "bookingDetailNotFound": "Booking details not found."
+} 

@@ -382,5 +382,11 @@
   "therearenocategoriesavailableatthemoment": "کوئی کیٹیگری دستیاب نہیں ہے۔",
   "thereisnoprodDesc":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن.",
   "noSubCategoriesFound":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن.",
-  "therearenoSubCategoriesavailableatthemoment":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن."
-  }
+  "therearenoSubCategoriesavailableatthemoment":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن.",
+  "cancelBooking": "إلغاء الحجز",
+  "noOrdersFound": "لا توجد طلبات",
+  "noOrdersFoundDescription": "لا توجد طلبات متاحة في الوقت الحالي",
+  "track": "تتبع",
+  "somethingWentWrong": "حدث خطأ ما.",
+  "bookingDetailNotFound": "لم يتم العثور على تفاصيل الحجز."
+}

@@ -184,20 +184,22 @@ class AddProductBottomsheet {
                               ),
                         ),
                         SizedBox(height: sizer.h(30)),
-                        ReusableButton(
-                          onTap: () {
-                            if (formKey.currentState!.validate()) {
-                              orderTypeController.text =
-                                  dropdownController.valueSelected.value;
-                              controller
-                                  .forceRebuild(); // Trigger rebuild for dashboard button
-                              context.pop();
-                            }
-                          },
-                          width: sizer.w(430),
-                          text: L10n.tr.confirmAndProceed,
-                          backgroundColor: AppColor.greenText,
-                          textColor: AppColor.bgColor,
+                        SafeArea(
+                          child: ReusableButton(
+                            onTap: () {
+                              if (formKey.currentState!.validate()) {
+                                orderTypeController.text =
+                                    dropdownController.valueSelected.value;
+                                controller
+                                    .forceRebuild(); // Trigger rebuild for dashboard button
+                                context.pop();
+                              }
+                            },
+                            width: sizer.w(430),
+                            text: L10n.tr.confirmAndProceed,
+                            backgroundColor: AppColor.greenText,
+                            textColor: AppColor.bgColor,
+                          ),
                         ),
                         SizedBox(height: sizer.h(28)),
                       ],

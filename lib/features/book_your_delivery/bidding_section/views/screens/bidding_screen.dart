@@ -8,8 +8,8 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_detail_bottomsheet.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
+import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
-import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -22,11 +22,25 @@ class BiddingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.put(BiddingController());
+    Get.put(BiddingController());
     final deliveryController = Get.find<DeliveryDashboardController>();
-    final mainIndex = deliveryController.selectedSubVehicleIndex.value;
+    // final mainIndex = deliveryController.selectedSubVehicleIndex.value;
     return Scaffold(
-      appBar: SimpleAppbar(title: L10n.tr.bidding),
+      appBar: SimpleAppbar(
+        title: L10n.tr.bidding,
+        trailingWidget: Padding(
+          padding: EdgeInsets.only(right: sizer.w(16)),
+          child: ReusableButton2(
+            width: sizer.w(132),
+            height: sizer.h(34),
+            onTap: () {},
+            fontSize: sizer.w(14),
+            text: L10n.tr.cancelBooking,
+            textColor: AppColor.white,
+            buttonColor: AppColor.redIcon,
+          ),
+        ),
+      ),
       body: Center(
         child: Obx(() {
           if (deliveryController.savedTripId.value.isNotEmpty) {
@@ -64,11 +78,11 @@ class BiddingScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          SelectedVehicleContainer(
-                            deliveryController: deliveryController,
-                            mainIndex: mainIndex,
-                            isBidding: true,
-                          ),
+                          // SelectedVehicleContainer(
+                          //   deliveryController: deliveryController,
+                          //   mainIndex: mainIndex,
+                          //   isBidding: true,
+                          // ),
                           SizedBox(height: sizer.h(14)),
                           Divider(
                             color: AppColor.borderColor.withValues(alpha: .5),

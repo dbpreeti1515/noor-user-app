@@ -1,107 +1,94 @@
-import 'dart:convert';
+class DelivertyStatusModel {
+  String? status;
+  List<DelivertyStatusData>? data;
+  Pagination? pagination;
+  String? message;
 
-DeliveryModel deliveryModelFromJson(String str) =>
-    DeliveryModel.fromJson(json.decode(str));
+  DelivertyStatusModel({this.status, this.data, this.pagination, this.message});
 
-String deliveryModelToJson(DeliveryModel data) => json.encode(data.toJson());
+  DelivertyStatusModel.fromJson(Map<String, dynamic> json) {
+    status = json['status'];
+    if (json['data'] != null) {
+      data = <DelivertyStatusData>[];
+      json['data'].forEach((v) {
+        data!.add(DelivertyStatusData.fromJson(v));
+      });
+    }
+    pagination =
+        json['pagination'] != null
+            ? Pagination.fromJson(json['pagination'])
+            : null;
+    message = json['message'];
+  }
 
-class DeliveryModel {
-  final String? status;
-  final List<Data>? data;
-  final Pagination? pagination;
-  final String? message;
-
-  DeliveryModel({this.status, this.data, this.pagination, this.message});
-
-  factory DeliveryModel.fromJson(Map<String, dynamic> json) => DeliveryModel(
-    status: json["status"],
-    data:
-        json["data"] == null
-            ? []
-            : List<Data>.from(json["data"]!.map((x) => Data.fromJson(x))),
-    pagination:
-        json["pagination"] == null
-            ? null
-            : Pagination.fromJson(json["pagination"]),
-    message: json["message"],
-  );
-
-  Map<String, dynamic> toJson() => {
-    "status": status,
-    "data":
-        data == null ? [] : List<dynamic>.from(data!.map((x) => x.toJson())),
-    "pagination": pagination?.toJson(),
-    "message": message,
-  };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['status'] = status;
+    if (this.data != null) {
+      data['data'] = this.data!.map((v) => v.toJson()).toList();
+    }
+    if (pagination != null) {
+      data['pagination'] = pagination!.toJson();
+    }
+    data['message'] = message;
+    return data;
+  }
 }
 
-class Data {
-  final String? id;
-  final String? status;
-  final PickupLocation? pickupLocation;
-  final List<DeliveryLocation>? deliveryLocation;
+class DelivertyStatusData {
+  String? sId;
+  String? status;
+  PickupLocation? pickupLocation;
+  String? tripuuid;
+  List<DeliveryLocation>? deliveryLocation;
 
-  Data({this.id, this.status, this.pickupLocation, this.deliveryLocation});
+  DelivertyStatusData({
+    this.sId,
+    this.status,
+    this.pickupLocation,
+    this.tripuuid,
+    this.deliveryLocation,
+  });
 
-  factory Data.fromJson(Map<String, dynamic> json) => Data(
-    id: json["_id"],
-    status: json["status"],
-    pickupLocation:
-        json["pickupLocation"] == null
-            ? null
-            : PickupLocation.fromJson(json["pickupLocation"]),
-    deliveryLocation:
-        json["deliveryLocation"] == null
-            ? []
-            : List<DeliveryLocation>.from(
-              json["deliveryLocation"]!.map(
-                (x) => DeliveryLocation.fromJson(x),
-              ),
-            ),
-  );
+  DelivertyStatusData.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    status = json['status'];
+    pickupLocation =
+        json['pickupLocation'] != null
+            ? PickupLocation.fromJson(json['pickupLocation'])
+            : null;
+    tripuuid = json['tripuuid'];
+    if (json['deliveryLocation'] != null) {
+      deliveryLocation = <DeliveryLocation>[];
+      json['deliveryLocation'].forEach((v) {
+        deliveryLocation!.add(DeliveryLocation.fromJson(v));
+      });
+    }
+  }
 
-  Map<String, dynamic> toJson() => {
-    "_id": id,
-    "status": status,
-    "pickupLocation": pickupLocation?.toJson(),
-    "deliveryLocation":
-        deliveryLocation == null
-            ? []
-            : List<dynamic>.from(deliveryLocation!.map((x) => x.toJson())),
-  };
-}
-
-class DeliveryLocation {
-  final String? location;
-  final String? name;
-  final String? phoneNumber;
-  final String? status;
-
-  DeliveryLocation({this.location, this.name, this.phoneNumber, this.status});
-
-  factory DeliveryLocation.fromJson(Map<String, dynamic> json) =>
-      DeliveryLocation(
-        location: json["location"],
-        name: json["name"],
-        phoneNumber: json["phoneNumber"],
-        status: json["status"],
-      );
-
-  Map<String, dynamic> toJson() => {
-    "location": location,
-    "name": name,
-    "phoneNumber": phoneNumber,
-    "status": status,
-  };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['_id'] = sId;
+    data['status'] = status;
+    if (pickupLocation != null) {
+      data['pickupLocation'] = pickupLocation!.toJson();
+    }
+    data['tripuuid'] = tripuuid;
+    if (deliveryLocation != null) {
+      data['deliveryLocation'] =
+          deliveryLocation!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
 }
 
 class PickupLocation {
-  final String? location;
-  final String? name;
-  final String? phoneNumber;
-  final DateTime? date;
-  final String? time;
-  final String? status;
+  String? location;
+  String? name;
+  String? phoneNumber;
+  String? date;
+  String? time;
+  String? status;
 
   PickupLocation({
     this.location,
@@ -112,30 +99,66 @@ class PickupLocation {
     this.status,
   });
 
-  factory PickupLocation.fromJson(Map<String, dynamic> json) => PickupLocation(
-    location: json["location"],
-    name: json["name"],
-    phoneNumber: json["phoneNumber"],
-    date: json["date"] == null ? null : DateTime.parse(json["date"]),
-    time: json["time"],
-    status: json["status"],
-  );
+  PickupLocation.fromJson(Map<String, dynamic> json) {
+    location = json['location'];
+    name = json['name'];
+    phoneNumber = json['phoneNumber'];
+    date = json['date'];
+    time = json['time'];
+    status = json['status'];
+  }
 
-  Map<String, dynamic> toJson() => {
-    "location": location,
-    "name": name,
-    "phoneNumber": phoneNumber,
-    "date": date?.toIso8601String(),
-    "time": time,
-    "status": status,
-  };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['location'] = location;
+    data['name'] = name;
+    data['phoneNumber'] = phoneNumber;
+    data['date'] = date;
+    data['time'] = time;
+    data['status'] = status;
+    return data;
+  }
+}
+
+class DeliveryLocation {
+  String? location;
+  String? name;
+  String? phoneNumber;
+  String? status;
+  String? productDescription;
+
+  DeliveryLocation({
+    this.location,
+    this.name,
+    this.phoneNumber,
+    this.status,
+    this.productDescription,
+  });
+
+  DeliveryLocation.fromJson(Map<String, dynamic> json) {
+    location = json['location'];
+    name = json['name'];
+    phoneNumber = json['phoneNumber'];
+    status = json['status'];
+    productDescription = json['productDescription'];
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['location'] = location;
+    data['name'] = name;
+    data['phoneNumber'] = phoneNumber;
+    data['status'] = status;
+    data['productDescription'] = productDescription;
+    return data;
+  }
 }
 
 class Pagination {
-  final int? currentPage;
-  final int? totalPages;
-  final int? totalItems;
-  final int? itemsPerPage;
+  int? currentPage;
+  int? totalPages;
+  int? totalItems;
+  int? itemsPerPage;
 
   Pagination({
     this.currentPage,
@@ -144,17 +167,19 @@ class Pagination {
     this.itemsPerPage,
   });
 
-  factory Pagination.fromJson(Map<String, dynamic> json) => Pagination(
-    currentPage: json["currentPage"],
-    totalPages: json["totalPages"],
-    totalItems: json["totalItems"],
-    itemsPerPage: json["itemsPerPage"],
-  );
+  Pagination.fromJson(Map<String, dynamic> json) {
+    currentPage = json['currentPage'];
+    totalPages = json['totalPages'];
+    totalItems = json['totalItems'];
+    itemsPerPage = json['itemsPerPage'];
+  }
 
-  Map<String, dynamic> toJson() => {
-    "currentPage": currentPage,
-    "totalPages": totalPages,
-    "totalItems": totalItems,
-    "itemsPerPage": itemsPerPage,
-  };
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    data['currentPage'] = currentPage;
+    data['totalPages'] = totalPages;
+    data['totalItems'] = totalItems;
+    data['itemsPerPage'] = itemsPerPage;
+    return data;
+  }
 }

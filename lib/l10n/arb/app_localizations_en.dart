@@ -1207,4 +1207,21 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get therearenoSubCategoriesavailableatthemoment =>
       'There are no sub categories available at the moment.';
+  String get cancelBooking => 'Cancel Booking';
+
+  @override
+  String get noOrdersFound => 'No Orders Found';
+
+  @override
+  String get noOrdersFoundDescription =>
+      'There are no orders available at the moment';
+
+  @override
+  String get track => 'Track';
+
+  @override
+  String get somethingWentWrong => 'Something went wrong.';
+
+  @override
+  String get bookingDetailNotFound => 'Booking details not found.';
 }

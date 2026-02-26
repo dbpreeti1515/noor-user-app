@@ -262,6 +262,7 @@ class PickupDetailCard extends StatelessWidget {
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       SizedBox(height: sizer.h(5)),
                       if (pickupDetails != null) ...[
@@ -270,12 +271,11 @@ class PickupDetailCard extends StatelessWidget {
                               '${pickupDetails!.name} • ${pickupDetails!.phone}',
                           fontSize: sizer.w(13),
                           fontWeight: FontWeight.w600,
-                          color: AppColor.textBlackColor,
+                          color: AppColor.textColor,
                         ),
-                        SizedBox(height: sizer.h(7)),
                         MyMontserratText(
                           text: pickupDetails!.address,
-                          fontSize: sizer.w(12),
+                          fontSize: sizer.w(13),
                           color: AppColor.textGreyColor,
                           fontWeight: FontWeight.w500,
                         ),

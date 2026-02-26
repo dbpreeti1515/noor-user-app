@@ -380,8 +380,11 @@
   "therearenocategoriesavailableatthemoment": "کوئی کیٹیگری دستیاب نہیں ہے۔",
   "thereisnoprodDesc": "لا توجد منتجات في هذه الفئة الفرعية حتى الآن",
   "noSubCategoriesFound":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن",
-  "therearenoSubCategoriesavailableatthemoment":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن"
-
-
-
+  "therearenoSubCategoriesavailableatthemoment":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن",
+  "cancelBooking": "کنسل بکنگ",
+  "noOrdersFound": "کوئی آرڈر نہیں ملا",
+  "noOrdersFoundDescription": "فی الحال کوئی آرڈر دستیاب نہیں ہے",
+  "track": "ٹریک",
+  "somethingWentWrong": "کچھ غلط ہو گیا۔",
+  "bookingDetailNotFound": "بکنگ کی تفصیلات نہیں ملیں۔"
 }

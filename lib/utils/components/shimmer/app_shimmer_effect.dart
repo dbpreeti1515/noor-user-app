@@ -81,7 +81,7 @@ class AppShimerEffect {
             ),
 
             SizedBox(height: sizer.h(6)),
-  
+
             Container(
               height: sizer.h(12),
               width: sizer.w(60),
@@ -344,6 +344,155 @@ class AppShimerEffect {
           ],
         ),
       ),
+    );
+  }
+
+  static Widget buildOrderListShimmer(BuildContext context) {
+    final sizer = AppSizer(context);
+    return ListView.builder(
+      itemCount: 5,
+      padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(vertical: sizer.w(9)),
+          child: Shimmer.fromColors(
+            baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+            highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+            child: Container(
+              width: sizer.w(390),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(16),
+              ),
+
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.all(sizer.w(21)),
+                    child: Column(
+                      children: [
+                        Row(
+                          children: [
+                            Container(
+                              height: sizer.w(49),
+                              width: sizer.w(49),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(17)),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  height: sizer.h(12),
+                                  width: sizer.w(40),
+                                  color: Colors.white,
+                                ),
+                                SizedBox(height: sizer.h(5)),
+                                Container(
+                                  height: sizer.h(12),
+                                  width: sizer.w(100),
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
+                            const Spacer(),
+                            Container(
+                              height: sizer.h(25),
+                              width: sizer.w(80),
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(sizer.w(5)),
+                              ),
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: sizer.h(19)),
+                        // Pickup
+                        Row(
+                          children: [
+                            Container(
+                              height: sizer.w(47),
+                              width: sizer.w(47),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(9)),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  height: sizer.h(14),
+                                  width: sizer.w(60),
+                                  color: Colors.white,
+                                ),
+                                SizedBox(height: sizer.h(4)),
+                                Container(
+                                  height: sizer.h(14),
+                                  width: sizer.w(150),
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                        SizedBox(height: sizer.h(9)),
+                        // Drop
+                        Row(
+                          children: [
+                            Container(
+                              height: sizer.w(47),
+                              width: sizer.w(47),
+                              decoration: const BoxDecoration(
+                                shape: BoxShape.circle,
+                                color: Colors.white,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(9)),
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Container(
+                                  height: sizer.h(14),
+                                  width: sizer.w(60),
+                                  color: Colors.white,
+                                ),
+                                SizedBox(height: sizer.h(4)),
+                                Container(
+                                  height: sizer.h(14),
+                                  width: sizer.w(150),
+                                  color: Colors.white,
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                  Container(
+                    height: sizer.h(90),
+                    width: double.infinity,
+                    decoration: const BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.vertical(
+                        bottom: Radius.circular(16),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
     );
   }
 

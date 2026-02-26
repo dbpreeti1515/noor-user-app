@@ -28,7 +28,7 @@ class CategoryListView extends StatelessWidget {
           return AppShimerEffect.buildCategoryListShimmer(context);
         }
 
-        if (controller.categories.isEmpty || controller.categories == null) {
+        if (controller.categories.isEmpty) {
           return const CategoryEmptyState();
         }
 

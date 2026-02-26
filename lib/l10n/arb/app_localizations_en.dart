@@ -1207,6 +1207,8 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get therearenoSubCategoriesavailableatthemoment =>
       'There are no sub categories available at the moment.';
+
+  @override
   String get cancelBooking => 'Cancel Booking';
 
   @override
@@ -1224,4 +1226,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bookingDetailNotFound => 'Booking details not found.';
+
+  @override
+  String get pullDownToRefresh => 'Pull down to refresh';
 }

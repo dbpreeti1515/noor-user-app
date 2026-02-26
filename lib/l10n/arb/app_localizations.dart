@@ -2393,6 +2393,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are no sub categories available at the moment.'**
   String get therearenoSubCategoriesavailableatthemoment;
+
   /// No description provided for @cancelBooking.
   ///
   /// In en, this message translates to:
@@ -2428,6 +2429,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Booking details not found.'**
   String get bookingDetailNotFound;
+
+  /// No description provided for @pullDownToRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Pull down to refresh'**
+  String get pullDownToRefresh;
 }
 
 class _AppLocalizationsDelegate

@@ -386,5 +386,6 @@
   "noOrdersFoundDescription": "فی الحال کوئی آرڈر دستیاب نہیں ہے",
   "track": "ٹریک",
   "somethingWentWrong": "کچھ غلط ہو گیا۔",
-  "bookingDetailNotFound": "بکنگ کی تفصیلات نہیں ملیں۔"
+  "bookingDetailNotFound": "بکنگ کی تفصیلات نہیں ملیں۔",
+  "pullDownToRefresh": "ڈاکٹر کو دکھائیں"
 }

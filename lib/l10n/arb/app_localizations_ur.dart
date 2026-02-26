@@ -1197,6 +1197,8 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get therearenoSubCategoriesavailableatthemoment =>
       'لا توجد منتجات في هذه الفئة الفرعية حتى الآن';
+
+  @override
   String get cancelBooking => 'کنسل بکنگ';
 
   @override
@@ -1213,4 +1215,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get bookingDetailNotFound => 'بکنگ کی تفصیلات نہیں ملیں۔';
+
+  @override
+  String get pullDownToRefresh => 'ڈاکٹر کو دکھائیں';
 }

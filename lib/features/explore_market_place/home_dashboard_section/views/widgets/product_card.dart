@@ -87,7 +87,7 @@ class ProductCard extends StatelessWidget {
             SizedBox(height: sizer.h(3)),
 
             MyMontserratText(
-              text: inStock == true ? "Available" : "Out of Stock",
+              text: inStock == true ? L10n.tr.available : L10n.tr.outOfStock,
               fontSize: sizer.w(12),
               maxLines: 2,
               color: inStock == true ? AppColor.greenText : AppColor.redIcon,

@@ -12,6 +12,7 @@ class SingleImagePickerFormField extends StatelessWidget {
   final VoidCallback onRemoveImage;
   final String? Function(File?)? validator;
   final double? size;
+  final String? imageUrl;
 
   const SingleImagePickerFormField({
     super.key,
@@ -20,6 +21,7 @@ class SingleImagePickerFormField extends StatelessWidget {
     required this.onRemoveImage,
     this.validator,
     this.size,
+    this.imageUrl,
   });
 
   @override
@@ -35,7 +37,7 @@ class SingleImagePickerFormField extends StatelessWidget {
           children: [
             Obx(
               () =>
-                  image.value == null
+                  image.value == null && (imageUrl == null || imageUrl!.isEmpty)
                       // ================= PICK IMAGE =================
                       ? GestureDetector(
                         onTap: () async {
@@ -67,12 +69,23 @@ class SingleImagePickerFormField extends StatelessWidget {
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(sizer.w(17)),
-                            child: Image.file(
-                              image.value!,
-                              width: boxSize,
-                              height: boxSize,
-                              fit: BoxFit.cover,
-                            ),
+                            child:
+                                image.value != null
+                                    ? Image.file(
+                                      image.value!,
+                                      width: boxSize,
+                                      height: boxSize,
+                                      fit: BoxFit.cover,
+                                    )
+                                    : Image.network(
+                                      imageUrl!,
+                                      width: boxSize,
+                                      height: boxSize,
+                                      fit: BoxFit.cover,
+                                      errorBuilder:
+                                          (context, error, stackTrace) =>
+                                              const Icon(Icons.error),
+                                    ),
                           ),
 
                           // ❌ Remove icon

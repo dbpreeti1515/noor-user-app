@@ -158,8 +158,8 @@ class MarketProductDetail extends StatelessWidget {
                     MyMontserratText(
                       text:
                           controller.productDetail.value.inStock == true
-                              ? "In Stock"
-                              : "Out of Stock",
+                              ? L10n.tr.inStock
+                              : L10n.tr.outOfStock,
                       fontSize: sizer.w(14),
 
                       maxLines: 2,
@@ -256,7 +256,7 @@ class MarketProductDetail extends StatelessWidget {
                   text:
                       controller.productDetail.value.inStock == true
                           ? L10n.tr.buyNow
-                          : "Out of Stock",
+                          : L10n.tr.outOfStock,
                   backgroundColor:
                       controller.productDetail.value.inStock == true
                           ? AppColor.greenText

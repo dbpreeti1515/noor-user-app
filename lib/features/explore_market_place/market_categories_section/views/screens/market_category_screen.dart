@@ -201,9 +201,9 @@ class MarketCategoryScreen extends StatelessWidget {
 
                       if (controller.categoryGroups.isEmpty) {
                         return EmptyStateWidget(
-                          title: "No Categories Found",
+                          title: L10n.tr.noCategoriesFound,
                           description:
-                              "There are no categories available at the moment.",
+                              L10n.tr.therearenocategoriesavailableatthemoment,
                           iconPath: AppSvg.noProduct,
                           height: sizer.h(440),
                         );

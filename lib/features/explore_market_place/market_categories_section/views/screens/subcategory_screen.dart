@@ -70,9 +70,9 @@ class SubcategoryScreen extends StatelessWidget {
 
                 if (controller.subCategoryList.isEmpty) {
                   return EmptyStateWidget(
-                    title: "No Sub Categories Found",
+                    title: L10n.tr.noSubCategoriesFound,
                     description:
-                        "There are no sub categories available at the moment.",
+                        L10n.tr.therearenoSubCategoriesavailableatthemoment,
                     iconPath: AppSvg.noProduct,
                     height: sizer.h(440),
                   );

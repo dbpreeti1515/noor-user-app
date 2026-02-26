@@ -146,8 +146,8 @@ class MarketDashboard extends StatelessWidget {
                         }
 
                         if (productController.productList.isEmpty) {
-                          return const CategoryEmptyState(
-                            title: "There is no product",
+                          return CategoryEmptyState(
+                            title: L10n.tr.thereisnoprod,
                           );
                         }
                         return ListView.separated(

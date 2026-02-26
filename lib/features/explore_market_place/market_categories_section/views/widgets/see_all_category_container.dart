@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -38,7 +39,7 @@ class SeeAllCategoryContainer extends StatelessWidget {
               ),
             ),
             MyMontserratText(
-              text: "See All",
+              text: L10n.tr.seeAll,
               fontSize: sizer.w(12),
               color: AppColor.greenText,
               fontWeight: FontWeight.w600,

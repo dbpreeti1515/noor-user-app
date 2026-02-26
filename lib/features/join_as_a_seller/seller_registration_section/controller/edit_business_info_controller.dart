@@ -1,18 +1,11 @@
-import 'dart:developer';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phone_form_field/phone_form_field.dart';
-import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
-import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
-import 'package:seer_app/utils/routes/route_constant.dart';
-import '../repository/seller_registration_repo.dart';
 
 class EditBusinessInfoController extends GetxController {
   // ************************* TextEditingControllers *************************
@@ -86,65 +79,7 @@ class EditBusinessInfoController extends GetxController {
   }
 
   // ************************* Repo *************************
-  final SellerRegistrationRepo _repo = SellerRegistrationRepo();
+  // final SellerRegistrationRepo _repo = SellerRegistrationRepo();
 
   // ************************* Api Call *************************
-
-  Future<void> submitSellerRegistration(BuildContext context) async {
-    try {
-      FullScreenLoader.show();
-      // Format Date: dd-MM-yyyy to yyyy-MM-dd
-      String dob = dateController.textEditingController.text;
-      if (dob.isNotEmpty) {
-        List<String> parts = dob.split('-');
-        if (parts.length == 3) {
-          dob = "${parts[2]}-${parts[1]}-${parts[0]}";
-        }
-      }
-
-      final Map<String, dynamic> data = {
-        ApiParams.key.businessEmail: businessEmailController.text,
-        ApiParams.key.dateOfBirth: dob,
-        ApiParams.key.bussinessShopName: shopNameController.text,
-        ApiParams.key.bussinessType: dropdownController.valueSelected.value,
-        ApiParams.key.vatRegistrationNumber:
-            vatRegistrationNumberController.text,
-        ApiParams.key.city: cityController.text,
-        ApiParams.key.street: streetController.text,
-        ApiParams.key.postalCode: postCodeController.text,
-        ApiParams.key.bussinessPhoneNumber: phoneNumberController.value.nsn,
-        ApiParams.key.nationalId: nationalIdController.text,
-        ApiParams.key.taxIdentificationNumber:
-            taxIdentificationNumberController.text,
-        ApiParams.key.termsAndConditions: isChecked.value.toString(),
-      };
-
-      log(data.toString());
-
-      Map<String, File> files = {};
-      if (businessLogo.value != null) {
-        files[ApiParams.key.businessLogo] = businessLogo.value!;
-      }
-      if (identityImages.value != null) {
-        files[ApiParams.key.nationalIdImage] = identityImages.value!;
-      }
-
-      final response = await _repo.sellerRegistration(data, files: files);
-      if (context.mounted) {
-        ApiResponseHandler.handleResponse(
-          response: response,
-          shouldShowSnackbar: true,
-          context: context,
-          onSuccess: (messege, response) {
-            log(response.toString());
-            context.goNamed(RouteConstants.sellerBottomBar);
-          },
-        );
-      }
-    } catch (e) {
-      debugPrint("Error in Seller Registration: $e");
-    } finally {
-      FullScreenLoader.stopLoading();
-    }
-  }
 }

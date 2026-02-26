@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -39,7 +40,7 @@ class CategoryEmptyState extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               MyMontserratText(
-                text: title ?? "Oops! We couldn't find any categories.",
+                text: title ?? L10n.tr.oopsWeCouldntFindAnyCategories,
                 fontSize: sizer.w(17),
                 fontWeight: FontWeight.w700,
                 color: AppColor.black,
@@ -47,8 +48,7 @@ class CategoryEmptyState extends StatelessWidget {
               SizedBox(height: sizer.h(2)),
               MyMontserratText(
                 text:
-                    description ??
-                    "Please try again later or browse all items.",
+                    description ?? L10n.tr.pleaseTryAgainLaterOrBrowseAllItems,
                 fontSize: sizer.w(13),
                 fontWeight: FontWeight.w400,
                 color: AppColor.black,

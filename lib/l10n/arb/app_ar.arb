@@ -373,5 +373,14 @@
   "heightIsRequired": "يرجى إدخال الارتفاع",
   "descriptionIsRequired": "يرجى إدخال الوصف",
   "locationIsRequired": "يرجى إدخال الموقع",
-  "nameIsRequired": "يرجى إدخال الاسم"
-}
+  "nameIsRequired": "يرجى إدخال الاسم",
+  "thereisnoprod":"کوئی پروڈکٹ نہیں",
+  "searchforproducts": "کوئی پروڈکٹ نہیں",
+  "oopsWeCouldntFindAnyCategories": "اوپس! ہمیں کوئی کیٹیگری نہیں ملی۔",
+  "pleaseTryAgainLaterOrBrowseAllItems": "براہ کرم بعد میں دوبارہ کوشش کریں یا تمام آئٹمز براؤز کریں۔",
+  "available": "دستیاب",
+  "therearenocategoriesavailableatthemoment": "کوئی کیٹیگری دستیاب نہیں ہے۔",
+  "thereisnoprodDesc":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن.",
+  "noSubCategoriesFound":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن.",
+  "therearenoSubCategoriesavailableatthemoment":"لا توجد منتجات في هذه الفئة الفرعية حتى الآن."
+  }

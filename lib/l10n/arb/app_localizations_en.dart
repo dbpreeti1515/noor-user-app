@@ -1175,4 +1175,36 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get nameIsRequired => 'Name is required';
+
+  @override
+  String get thereisnoprod => 'There is no product';
+
+  @override
+  String get searchforproducts => 'Search for products';
+
+  @override
+  String get oopsWeCouldntFindAnyCategories =>
+      'Oops! We couldn\'t find any categories.';
+
+  @override
+  String get pleaseTryAgainLaterOrBrowseAllItems =>
+      'Please try again later or browse all items.';
+
+  @override
+  String get available => 'Available';
+
+  @override
+  String get therearenocategoriesavailableatthemoment =>
+      'There are no categories available at the moment.';
+
+  @override
+  String get thereisnoprodDesc =>
+      'There are no products in this subcategory yet.';
+
+  @override
+  String get noSubCategoriesFound => 'No Sub Categories Found';
+
+  @override
+  String get therearenoSubCategoriesavailableatthemoment =>
+      'There are no sub categories available at the moment.';
 }

@@ -79,31 +79,3 @@ class SellerCard extends StatelessWidget {
     );
   }
 }
-// ListTile(
-//       contentPadding: EdgeInsets.symmetric(horizontal: mq.width * .015),
-      // leading: Container(
-      //   alignment: Alignment.center,
-      //   height: mq.width * 0.15,
-      //   decoration: BoxDecoration(shape: BoxShape.circle),
-      //   clipBehavior: Clip.antiAlias,
-      //   child:
-      //       imageUrl != null
-      //           ? Image.network(
-      //             imageUrl.toString(),
-      //             fit: BoxFit.cover,
-      //             height: mq.width * 0.15,
-      //           )
-      //           : Icon(Icons.person),
-      // ),
-      // title: MyMontserratText(
-      //   text: name.toString(),
-      //   color: AppColor.black,
-      //   fontSize: mq.width * .037,
-      // ),
-      // subtitle: MyMontserratText(
-      //   text: subtitle.toString(),
-      //   color: AppColor.textGrey,
-      //   fontSize: mq.width * .032,
-      //   fontWeight: FontWeight.w500,
-      // ),
-//     );

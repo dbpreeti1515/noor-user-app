@@ -371,5 +371,14 @@
   "heightIsRequired": "Height is required",
   "descriptionIsRequired": "Description is required",
   "locationIsRequired": "Location is required",
-  "nameIsRequired" : "Name is required"
+  "nameIsRequired" : "Name is required",
+  "thereisnoprod":"There is no product",
+  "searchforproducts": "Search for products",
+  "oopsWeCouldntFindAnyCategories": "Oops! We couldn't find any categories.",
+  "pleaseTryAgainLaterOrBrowseAllItems": "Please try again later or browse all items.",
+  "available": "Available",
+  "therearenocategoriesavailableatthemoment": "There are no categories available at the moment.",
+  "thereisnoprodDesc": "There are no products in this subcategory yet.",
+  "noSubCategoriesFound":"No Sub Categories Found",
+  "therearenoSubCategoriesavailableatthemoment":"There are no sub categories available at the moment."
 }

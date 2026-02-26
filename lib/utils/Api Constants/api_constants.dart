@@ -48,6 +48,7 @@ class ApiEndPoints {
   final String getProducts = "seller/products";
   final String addProduct = "seller/products";
   final String updateProduct = "seller/products";
+  final String sellerProfile = "seller/profile";
 
   // ************************* Book Your Delivery *************************
   final String createTrip = "customer/trip";

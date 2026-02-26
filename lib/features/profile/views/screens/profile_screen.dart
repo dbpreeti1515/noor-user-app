@@ -186,6 +186,7 @@ class ProfileScreen extends StatelessWidget {
                         ProfileMenuItem(
                           title: L10n.tr.businessInformation,
                           icon: AppSvg.businessInformation,
+
                           onTap: () {
                             context.pushNamed(
                               RouteConstants.editBusinessInformation,

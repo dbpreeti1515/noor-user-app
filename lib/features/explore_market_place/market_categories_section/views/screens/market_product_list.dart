@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/subcategory_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
@@ -70,7 +71,7 @@ class MarketProductList extends StatelessWidget {
 
                 if (controller.productList.isEmpty) {
                   return EmptyStateWidget(
-                    title: "No products found",
+                    title: L10n.tr.thereisnoprod,
                     description:
                         "There are no products in this subcategory yet.",
                     iconPath: AppSvg.noProduct,

@@ -2339,6 +2339,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name is required'**
   String get nameIsRequired;
+
+  /// No description provided for @thereisnoprod.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no product'**
+  String get thereisnoprod;
+
+  /// No description provided for @searchforproducts.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for products'**
+  String get searchforproducts;
+
+  /// No description provided for @oopsWeCouldntFindAnyCategories.
+  ///
+  /// In en, this message translates to:
+  /// **'Oops! We couldn\'t find any categories.'**
+  String get oopsWeCouldntFindAnyCategories;
+
+  /// No description provided for @pleaseTryAgainLaterOrBrowseAllItems.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again later or browse all items.'**
+  String get pleaseTryAgainLaterOrBrowseAllItems;
+
+  /// No description provided for @available.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get available;
+
+  /// No description provided for @therearenocategoriesavailableatthemoment.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no categories available at the moment.'**
+  String get therearenocategoriesavailableatthemoment;
+
+  /// No description provided for @thereisnoprodDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no products in this subcategory yet.'**
+  String get thereisnoprodDesc;
+
+  /// No description provided for @noSubCategoriesFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Sub Categories Found'**
+  String get noSubCategoriesFound;
+
+  /// No description provided for @therearenoSubCategoriesavailableatthemoment.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no sub categories available at the moment.'**
+  String get therearenoSubCategoriesavailableatthemoment;
 }
 
 class _AppLocalizationsDelegate

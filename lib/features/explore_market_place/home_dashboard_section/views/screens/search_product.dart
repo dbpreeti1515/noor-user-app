@@ -88,7 +88,7 @@ class SearchProduct extends StatelessWidget {
                 if (controller.productList.isEmpty &&
                     controller.searchController.text.isNotEmpty) {
                   return EmptyStateWidget(
-                    title: "No products found",
+                    title: L10n.tr.thereisnoprod,
                     description: "",
                     iconPath: AppSvg.noProduct,
                   );
@@ -97,7 +97,7 @@ class SearchProduct extends StatelessWidget {
                 if (controller.productList.isEmpty) {
                   return Center(
                     child: MyMontserratText(
-                      text: "Search for products",
+                      text: L10n.tr.searchforproducts,
                       fontSize: sizer.w(16),
                       color: AppColor.grey,
                       fontWeight: FontWeight.w500,

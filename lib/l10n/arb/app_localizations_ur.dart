@@ -1164,4 +1164,37 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get nameIsRequired => 'براہ کرم نام درج کریں';
+
+  @override
+  String get thereisnoprod => 'کوئی پروڈکٹ نہیں';
+
+  @override
+  String get searchforproducts => 'کوئی پروڈکٹ نہیں';
+
+  @override
+  String get oopsWeCouldntFindAnyCategories =>
+      'اوپس! ہمیں کوئی کیٹیگری نہیں ملی۔';
+
+  @override
+  String get pleaseTryAgainLaterOrBrowseAllItems =>
+      'براہ کرم بعد میں دوبارہ کوشش کریں یا تمام آئٹمز براؤز کریں۔';
+
+  @override
+  String get available => 'دستیاب';
+
+  @override
+  String get therearenocategoriesavailableatthemoment =>
+      'کوئی کیٹیگری دستیاب نہیں ہے۔';
+
+  @override
+  String get thereisnoprodDesc =>
+      'لا توجد منتجات في هذه الفئة الفرعية حتى الآن';
+
+  @override
+  String get noSubCategoriesFound =>
+      'لا توجد منتجات في هذه الفئة الفرعية حتى الآن';
+
+  @override
+  String get therearenoSubCategoriesavailableatthemoment =>
+      'لا توجد منتجات في هذه الفئة الفرعية حتى الآن';
 }

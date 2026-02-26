@@ -373,5 +373,11 @@
   "heightIsRequired": "يرجى إدخال الارتفاع",
   "descriptionIsRequired": "يرجى إدخال الوصف",
   "locationIsRequired": "يرجى إدخال الموقع",
-  "nameIsRequired": "يرجى إدخال الاسم"
+  "nameIsRequired": "يرجى إدخال الاسم",
+  "cancelBooking": "إلغاء الحجز",
+  "noOrdersFound": "لا توجد طلبات",
+  "noOrdersFoundDescription": "لا توجد طلبات متاحة في الوقت الحالي",
+  "track": "تتبع",
+  "somethingWentWrong": "حدث خطأ ما.",
+  "bookingDetailNotFound": "لم يتم العثور على تفاصيل الحجز."
 }

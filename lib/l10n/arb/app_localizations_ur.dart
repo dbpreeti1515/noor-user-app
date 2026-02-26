@@ -1164,4 +1164,22 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get nameIsRequired => 'براہ کرم نام درج کریں';
+
+  @override
+  String get cancelBooking => 'کنسل بکنگ';
+
+  @override
+  String get noOrdersFound => 'کوئی آرڈر نہیں ملا';
+
+  @override
+  String get noOrdersFoundDescription => 'فی الحال کوئی آرڈر دستیاب نہیں ہے';
+
+  @override
+  String get track => 'ٹریک';
+
+  @override
+  String get somethingWentWrong => 'کچھ غلط ہو گیا۔';
+
+  @override
+  String get bookingDetailNotFound => 'بکنگ کی تفصیلات نہیں ملیں۔';
 }

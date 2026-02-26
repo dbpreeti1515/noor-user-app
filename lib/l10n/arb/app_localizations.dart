@@ -2339,6 +2339,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Name is required'**
   String get nameIsRequired;
+
+  /// No description provided for @cancelBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Booking'**
+  String get cancelBooking;
+
+  /// No description provided for @noOrdersFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Orders Found'**
+  String get noOrdersFound;
+
+  /// No description provided for @noOrdersFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no orders available at the moment'**
+  String get noOrdersFoundDescription;
+
+  /// No description provided for @track.
+  ///
+  /// In en, this message translates to:
+  /// **'Track'**
+  String get track;
+
+  /// No description provided for @somethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong.'**
+  String get somethingWentWrong;
+
+  /// No description provided for @bookingDetailNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Booking details not found.'**
+  String get bookingDetailNotFound;
 }
 
 class _AppLocalizationsDelegate

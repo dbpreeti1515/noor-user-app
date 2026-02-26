@@ -326,17 +326,18 @@ class HomeBottomSheets {
                               ),
                         ),
                         SizedBox(height: sizer.h(605)),
-                        ReusableButton(
-                          onTap: () {
-                            if (formKey.currentState!.validate()) {
-                              context.pop();
-                            }
-                          },
-                          text: L10n.tr.confirmAndProceed,
-                          backgroundColor: AppColor.greenText,
-                          textColor: AppColor.bgColor,
+                        SafeArea(
+                          child: ReusableButton(
+                            onTap: () {
+                              if (formKey.currentState!.validate()) {
+                                context.pop();
+                              }
+                            },
+                            text: L10n.tr.confirmAndProceed,
+                            backgroundColor: AppColor.greenText,
+                            textColor: AppColor.bgColor,
+                          ),
                         ),
-                        SizedBox(height: sizer.h(28)),
                       ],
                     ),
                   ),

@@ -371,5 +371,11 @@
   "heightIsRequired": "Height is required",
   "descriptionIsRequired": "Description is required",
   "locationIsRequired": "Location is required",
-  "nameIsRequired" : "Name is required"
-}
+  "nameIsRequired" : "Name is required",
+  "cancelBooking": "Cancel Booking",
+  "noOrdersFound": "No Orders Found",
+  "noOrdersFoundDescription": "There are no orders available at the moment",
+  "track": "Track",
+  "somethingWentWrong": "Something went wrong.",
+  "bookingDetailNotFound": "Booking details not found."
+} 

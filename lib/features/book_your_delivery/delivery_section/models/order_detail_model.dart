@@ -7,6 +7,7 @@ class OrderDetailModel {
   PickupLocation? pickupLocation;
   double? totalDistance;
   String? tripuuid;
+  SelectedBid? selectedBid;
   List<DeliveryLocation>? deliveryLocation;
 
   OrderDetailModel({
@@ -18,6 +19,7 @@ class OrderDetailModel {
     this.pickupLocation,
     this.totalDistance,
     this.tripuuid,
+    this.selectedBid,
     this.deliveryLocation,
   });
 
@@ -27,37 +29,101 @@ class OrderDetailModel {
     vehicleType = json['vehicleType'];
     description = json['description'];
     status = json['status'];
+
     pickupLocation =
         json['pickupLocation'] != null
             ? PickupLocation.fromJson(json['pickupLocation'])
             : null;
+
     totalDistance = json['totalDistance']?.toDouble();
     tripuuid = json['tripuuid'];
+
+    /// ✅ Selected Bid
+    selectedBid =
+        json['selectedBid'] != null
+            ? SelectedBid.fromJson(json['selectedBid'])
+            : null;
+
     if (json['deliveryLocation'] != null) {
-      deliveryLocation = <DeliveryLocation>[];
-      json['deliveryLocation'].forEach((v) {
-        deliveryLocation!.add(DeliveryLocation.fromJson(v));
-      });
+      deliveryLocation =
+          (json['deliveryLocation'] as List)
+              .map((e) => DeliveryLocation.fromJson(e))
+              .toList();
     }
   }
 
   Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
+    final data = <String, dynamic>{};
+
     data['_id'] = sId;
     data['userId'] = userId;
     data['vehicleType'] = vehicleType;
     data['description'] = description;
     data['status'] = status;
+
     if (pickupLocation != null) {
       data['pickupLocation'] = pickupLocation!.toJson();
     }
+
+    if (selectedBid != null) {
+      data['selectedBid'] = selectedBid!.toJson();
+    }
+
     data['totalDistance'] = totalDistance;
     data['tripuuid'] = tripuuid;
+
     if (deliveryLocation != null) {
       data['deliveryLocation'] =
-          deliveryLocation!.map((v) => v.toJson()).toList();
+          deliveryLocation!.map((e) => e.toJson()).toList();
     }
+
     return data;
+  }
+}
+
+class SelectedBid {
+  String? sId;
+  String? bidderId;
+  String? status;
+  String? bidTime;
+  double? finalAmount;
+  String? currency;
+  String? bidderName;
+  String? bidderProfilePicture;
+
+  SelectedBid({
+    this.sId,
+    this.bidderId,
+    this.status,
+    this.bidTime,
+    this.finalAmount,
+    this.currency,
+    this.bidderName,
+    this.bidderProfilePicture,
+  });
+
+  SelectedBid.fromJson(Map<String, dynamic> json) {
+    sId = json['_id'];
+    bidderId = json['bidderId'];
+    status = json['status'];
+    bidTime = json['bidTime'];
+    finalAmount = json['finalAmount']?.toDouble();
+    currency = json['currency'];
+    bidderName = json['bidderName'];
+    bidderProfilePicture = json['bidderProfilePicture'];
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      '_id': sId,
+      'bidderId': bidderId,
+      'status': status,
+      'bidTime': bidTime,
+      'finalAmount': finalAmount,
+      'currency': currency,
+      'bidderName': bidderName,
+      'bidderProfilePicture': bidderProfilePicture,
+    };
   }
 }
 
@@ -67,7 +133,6 @@ class PickupLocation {
   String? phoneNumber;
   String? date;
   String? time;
-
   PickupLocation({
     this.location,
     this.name,
@@ -75,7 +140,6 @@ class PickupLocation {
     this.date,
     this.time,
   });
-
   PickupLocation.fromJson(Map<String, dynamic> json) {
     location = json['location'];
     name = json['name'];
@@ -83,7 +147,6 @@ class PickupLocation {
     date = json['date'];
     time = json['time'];
   }
-
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['location'] = location;
@@ -103,7 +166,6 @@ class DeliveryLocation {
   double? approximateWeight;
   String? dimensions;
   String? productDescription;
-
   DeliveryLocation({
     this.location,
     this.name,
@@ -113,7 +175,6 @@ class DeliveryLocation {
     this.dimensions,
     this.productDescription,
   });
-
   DeliveryLocation.fromJson(Map<String, dynamic> json) {
     location = json['location'];
     name = json['name'];
@@ -123,7 +184,6 @@ class DeliveryLocation {
     dimensions = json['dimensions'];
     productDescription = json['productDescription'];
   }
-
   Map<String, dynamic> toJson() {
     final Map<String, dynamic> data = <String, dynamic>{};
     data['location'] = location;

@@ -27,6 +27,9 @@ class ProfileWithRating extends StatelessWidget {
                       imageUrl.toString(),
                       fit: BoxFit.cover,
                       height: sizer.w(65),
+                      errorBuilder: (context, error, stackTrace) {
+                        return Icon(Icons.person);
+                      },
                     )
                     : Icon(Icons.person),
           ),

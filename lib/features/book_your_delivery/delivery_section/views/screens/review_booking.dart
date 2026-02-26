@@ -8,12 +8,13 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/views/widg
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
+import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
+import 'package:seer_app/utils/components/shimmer/review_booking_shimmer.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/delivery_data_formatter.dart';
 import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
-
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
@@ -32,13 +33,34 @@ class ReviewBookingScreen extends StatelessWidget {
         title: L10n.tr.reviewBooking,
         leadingWidth: sizer.w(21),
         leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: sizer.w(24)),
+        trailingWidget: Padding(
+          padding: EdgeInsets.only(right: sizer.w(16)),
+          child: ReusableButton2(
+            width: sizer.w(132),
+            height: sizer.h(34),
+            onTap: () {},
+            fontSize: sizer.w(14),
+            text: L10n.tr.cancelBooking,
+            textColor: AppColor.white,
+            buttonColor: AppColor.redIcon,
+          ),
+        ),
       ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Obx(() {
             final orderDetail = controller.orderDetail.value;
             if (controller.isLoading.value) {
-              return Center(child: CircularProgressIndicator());
+              return Center(child: ReviewBookingShimmer());
+            }
+            if (orderDetail == null) {
+              return Center(
+                child: EmptyStateWidget(
+                  iconPath: AppSvg.noProduct,
+                  title: L10n.tr.somethingWentWrong,
+                  description: L10n.tr.bookingDetailNotFound,
+                ),
+              );
             }
             return Column(
               children: [
@@ -51,80 +73,100 @@ class ReviewBookingScreen extends StatelessWidget {
                     ),
                     child: Column(
                       children: [
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: sizer.w(77),
-                              height: sizer.w(77),
-                              child: Stack(
-                                children: [
-                                  Obx(() {
-                                    return controller.shouldShowFeedbackButton()
-                                        ? Container(
-                                          height: sizer.w(65),
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                          ),
-                                          clipBehavior: Clip.antiAlias,
-                                          child: Image.network(
-                                            'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                                            fit: BoxFit.cover,
-                                            height: sizer.w(65),
-                                          ),
-                                        )
-                                        : ProfileWithRating(
-                                          rating: '4.3',
-                                          imageUrl:
-                                              'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                                        );
-                                  }),
-                                ],
-                              ),
-                            ),
-                            SizedBox(width: sizer.w(13)),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                        orderDetail.selectedBid != null
+                            ? Row(
+                              mainAxisAlignment: MainAxisAlignment.start,
                               children: [
-                                MyMontserratText(
-                                  text: "Esther Howard",
-                                  color: AppColor.black,
-                                  fontWeight: FontWeight.w500,
-                                  fontSize: sizer.w(17),
+                                SizedBox(
+                                  width: sizer.w(77),
+                                  height: sizer.w(77),
+                                  child: Stack(
+                                    children: [
+                                      Obx(() {
+                                        return controller
+                                                .shouldShowFeedbackButton()
+                                            ? Container(
+                                              height: sizer.w(65),
+                                              decoration: BoxDecoration(
+                                                shape: BoxShape.circle,
+                                              ),
+                                              clipBehavior: Clip.antiAlias,
+                                              child: Image.network(
+                                                orderDetail
+                                                        .selectedBid
+                                                        ?.bidderProfilePicture ??
+                                                    '',
+                                                fit: BoxFit.cover,
+                                                height: sizer.w(65),
+                                              ),
+                                            )
+                                            : ProfileWithRating(
+                                              rating: '4.3',
+                                              imageUrl:
+                                                  orderDetail
+                                                      .selectedBid
+                                                      ?.bidderProfilePicture ??
+                                                  '',
+                                            );
+                                      }),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(width: sizer.w(13)),
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyMontserratText(
+                                      text:
+                                          orderDetail.selectedBid?.bidderName ??
+                                          '',
+                                      color: AppColor.black,
+                                      fontWeight: FontWeight.w500,
+                                      fontSize: sizer.w(17),
+                                    ),
+                                  ],
+                                ),
+                                Spacer(),
+                                GestureDetector(
+                                  onTap: () {
+                                    context.pushNamed(
+                                      RouteConstants.chatDetails,
+                                    );
+                                  },
+                                  child: SvgPicture.asset(
+                                    AppSvg.chatFrame,
+                                    width: sizer.w(44),
+                                  ),
                                 ),
                               ],
-                            ),
-                            Spacer(),
-                            GestureDetector(
-                              onTap: () {
-                                context.pushNamed(RouteConstants.chatDetails);
-                              },
-                              child: SvgPicture.asset(
-                                AppSvg.chatFrame,
-                                width: sizer.w(44),
-                              ),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: sizer.h(9)),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            MyMontserratText(
-                              text: "${L10n.tr.finalizeAmount} :",
-                              color: AppColor.primaryBlack,
-                              fontWeight: FontWeight.w500,
-                              fontSize: sizer.w(14),
-                            ),
-                            MyMontserratText(
-                              text: "110﷼",
-                              color: AppColor.greenText,
-                              fontSize: sizer.w(22),
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: sizer.h(9)),
+                            )
+                            : SizedBox.shrink(),
+                        orderDetail.selectedBid != null
+                            ? SizedBox(height: sizer.h(9))
+                            : SizedBox.shrink(),
+                        orderDetail.selectedBid != null
+                            ? Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                MyMontserratText(
+                                  text: "${L10n.tr.finalizeAmount} :",
+                                  color: AppColor.primaryBlack,
+                                  fontWeight: FontWeight.w500,
+                                  fontSize: sizer.w(14),
+                                ),
+                                MyMontserratText(
+                                  text:
+                                      "${orderDetail.selectedBid?.finalAmount ?? ''}﷼",
+                                  color: AppColor.greenText,
+                                  fontSize: sizer.w(22),
+                                ),
+                              ],
+                            )
+                            : SizedBox.shrink(),
+                        orderDetail.selectedBid != null
+                            ? SizedBox(height: sizer.h(9))
+                            : SizedBox.shrink(),
 
                         // Delivery Details
                         Align(
@@ -152,6 +194,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                   Row(
                                     mainAxisAlignment:
                                         MainAxisAlignment.spaceBetween,
+                                    crossAxisAlignment: CrossAxisAlignment.end,
                                     children: [
                                       MyMontserratText(
                                         text: L10n.tr.pickUp,
@@ -178,7 +221,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                   SizedBox(height: sizer.w(4)),
                                   MyMontserratText(
                                     text:
-                                        orderDetail?.pickupLocation?.location ??
+                                        orderDetail.pickupLocation?.location ??
                                         '',
                                     color: AppColor.borderColor,
                                     fontWeight: FontWeight.w500,
@@ -191,18 +234,18 @@ class ReviewBookingScreen extends StatelessWidget {
                                       iconPath: AppSvg.pickUp,
                                       isPickUp: true,
                                       senderName:
-                                          orderDetail?.pickupLocation?.name ??
+                                          orderDetail.pickupLocation?.name ??
                                           '',
                                       phoneNumber:
                                           orderDetail
-                                              ?.pickupLocation
+                                              .pickupLocation
                                               ?.phoneNumber ??
                                           '',
                                       pickupDate: TFormatter.getFormattedDate(
-                                        orderDetail?.pickupLocation?.date ?? '',
+                                        orderDetail.pickupLocation?.date ?? '',
                                       ),
                                       pickupTime:
-                                          orderDetail?.pickupLocation?.time ??
+                                          orderDetail.pickupLocation?.time ??
                                           '',
                                     ),
                                   ),
@@ -215,82 +258,90 @@ class ReviewBookingScreen extends StatelessWidget {
                         SizedBox(height: sizer.h(9)),
 
                         // Drop-Off Info
-                        Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SvgPicture.asset(
-                              AppSvg.dropOff,
-                              width: sizer.w(47),
+                        ...(orderDetail.deliveryLocation ?? []).map((location) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(
+                              vertical: sizer.h(15),
                             ),
-                            SizedBox(width: sizer.w(11)),
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                SvgPicture.asset(
+                                  AppSvg.dropOff,
+                                  width: sizer.w(47),
+                                ),
+                                SizedBox(width: sizer.w(11)),
+                                Expanded(
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
-                                      MyMontserratText(
-                                        text: L10n.tr.dropOff,
-                                        fontSize: sizer.w(14),
-                                        fontWeight: FontWeight.w700,
-                                        color: AppColor.textColor,
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+
+                                        children: [
+                                          MyMontserratText(
+                                            text: L10n.tr.dropOff,
+                                            fontSize: sizer.w(14),
+                                            fontWeight: FontWeight.w700,
+                                            color: AppColor.textColor,
+                                          ),
+                                          Obx(
+                                            () => StatusContainer(
+                                              containerColor: controller
+                                                  .getStatusColor(
+                                                    controller
+                                                        .dropOffStatus
+                                                        .value,
+                                                  ),
+                                              textColor: controller
+                                                  .getStatusTextColor(
+                                                    controller
+                                                        .dropOffStatus
+                                                        .value,
+                                                  ),
+                                              title:
+                                                  controller
+                                                      .getDropOffStatusText(),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                      Obx(
-                                        () => StatusContainer(
-                                          containerColor: controller
-                                              .getStatusColor(
-                                                controller.dropOffStatus.value,
-                                              ),
-                                          textColor: controller
-                                              .getStatusTextColor(
-                                                controller.dropOffStatus.value,
-                                              ),
-                                          title:
-                                              controller.getDropOffStatusText(),
+                                      SizedBox(height: sizer.w(6)),
+                                      MyMontserratText(
+                                        text: location.location ?? '',
+                                        color: AppColor.borderColor,
+                                        fontWeight: FontWeight.w500,
+                                        maxLines: 1,
+                                        fontSize: sizer.w(12),
+                                      ),
+
+                                      DeliveryDataFormatter(
+                                        data: DeliveryDetailItemData(
+                                          iconPath: AppSvg.dropOff,
+                                          isPickUp: false,
+                                          receiverName: location.name ?? '',
+                                          receiverNumber:
+                                              location.phoneNumber ?? '',
+                                          orderType: location.orderType ?? '',
+                                          approximateWeight:
+                                              "${location.approximateWeight} ${L10n.tr.kg}",
+                                          dimensions:
+                                              "${location.dimensions.toString()} ${L10n.tr.cm}",
+                                          description:
+                                              orderDetail.description ?? '',
                                         ),
                                       ),
                                     ],
                                   ),
-                                  SizedBox(height: sizer.w(6)),
-                                  MyMontserratText(
-                                    text:
-                                        orderDetail
-                                            ?.deliveryLocation?[0]
-                                            .location ??
-                                        '',
-                                    color: AppColor.borderColor,
-                                    fontWeight: FontWeight.w500,
-                                    maxLines: 1,
-                                    fontSize: sizer.w(12),
-                                  ),
-                                  ...(orderDetail?.deliveryLocation ?? []).map((
-                                    location,
-                                  ) {
-                                    return DeliveryDataFormatter(
-                                      data: DeliveryDetailItemData(
-                                        iconPath: AppSvg.dropOff,
-                                        isPickUp: false,
-                                        receiverName: location.name ?? '',
-                                        receiverNumber:
-                                            location.phoneNumber ?? '',
-                                        orderType: location.orderType ?? '',
-                                        approximateWeight:
-                                            location.approximateWeight
-                                                ?.toString() ??
-                                            '',
-                                        dimensions: location.dimensions ?? '',
-                                        description:
-                                            orderDetail?.description ?? '',
-                                      ),
-                                    );
-                                  }),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
-                          ],
-                        ),
+                          );
+                        }),
                       ],
                     ),
                   ),

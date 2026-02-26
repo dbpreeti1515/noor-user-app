@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -9,6 +10,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/models/del
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/order_card.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -59,14 +61,18 @@ class ActiveOrderScreen extends StatelessWidget {
             );
           },
         ),
-        // footer: ClassicFooter(
-        //   loadStyle: LoadStyle.ShowWhenLoading,
-        //   idleText: L10n.tr.pullUpLoadMore,
-        //   canLoadingText: L10n.tr.releaseToLoadMore,
-        //   loadingText: L10n.tr.loading,
-        //   noDataText: L10n.tr.noMoreOrders,
-        //   failedText: L10n.tr.loadFailed,
-        // ),
+        footer: ClassicFooter(
+          canLoadingIcon: null,
+          failedIcon: null,
+          idleIcon: null,
+          loadingIcon: CircularProgressIndicator(color: AppColor.primaryColor2),
+          idleText: L10n.tr.pullDownToRefresh,
+          canLoadingText: "",
+          loadingText: L10n.tr.loading,
+          noDataText: "",
+          failedText: "",
+          textStyle: GoogleFonts.poppins(color: AppColor.textGrey),
+        ),
         onRefresh: () async {
           await onRefresh();
           refreshController.refreshCompleted();

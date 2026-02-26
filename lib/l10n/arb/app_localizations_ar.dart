@@ -1206,6 +1206,8 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get therearenoSubCategoriesavailableatthemoment =>
       'لا توجد منتجات في هذه الفئة الفرعية حتى الآن.';
+
+  @override
   String get cancelBooking => 'إلغاء الحجز';
 
   @override
@@ -1222,4 +1224,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get bookingDetailNotFound => 'لم يتم العثور على تفاصيل الحجز.';
+
+  @override
+  String get pullDownToRefresh => 'إسحب للإعادة تحميل';
 }

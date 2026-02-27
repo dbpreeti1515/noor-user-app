@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -9,13 +10,14 @@ class EmptyStateWidget extends StatelessWidget {
   final String? description;
   final String iconPath;
   final double? height;
-
+  final bool isLottie;
   const EmptyStateWidget({
     super.key,
     required this.title,
     this.description,
     required this.iconPath,
     this.height,
+    this.isLottie = false,
   });
 
   @override
@@ -27,11 +29,17 @@ class EmptyStateWidget extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            SvgPicture.asset(
-              iconPath,
-              height: sizer.w(150),
-              width: sizer.w(150),
-            ),
+            isLottie == true
+                ? Lottie.asset(
+                  iconPath,
+                  height: sizer.w(150),
+                  width: sizer.w(150),
+                )
+                : SvgPicture.asset(
+                  iconPath,
+                  height: sizer.w(150),
+                  width: sizer.w(150),
+                ),
             SizedBox(height: sizer.h(20)),
             MyMontserratText(
               text: title,

@@ -38,70 +38,72 @@ class Homescreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.h(28),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(AppImages.bgImage),
-              alignment: Alignment.bottomCenter,
+        child: SafeArea(
+          child: Container(
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage(AppImages.bgImage),
+                alignment: Alignment.bottomCenter,
+              ),
             ),
-          ),
-          child: Column(
-            spacing: 15,
-            children: [
-              CustomContainer(
-                onTap: () {
-                  context.go(AppRoutes.bottomBar);
-                },
-                title: L10n.tr.bookYour,
-                title2: L10n.tr.delivery,
-              ),
+            child: Column(
+              spacing: 15,
+              children: [
+                CustomContainer(
+                  onTap: () {
+                    context.go(AppRoutes.bottomBar);
+                  },
+                  title: L10n.tr.bookYour,
+                  title2: L10n.tr.delivery,
+                ),
 
-              CustomContainer(
-                onTap: () {
-                  context.go(AppRoutes.marketBottomBar);
-                },
-                title: L10n.tr.explore,
-                title2: L10n.tr.marketPlace,
-              ),
-              Obx(() {
-                return CustomContainer(
-                  onTap:
-                      controller.isLoading.value == true
-                          ? () {}
-                          : () {
-                            controller.userModel.value?.isSeller == true
-                                ? context.pushNamed(
-                                  RouteConstants.sellerBottomBar,
-                                )
-                                : context.pushNamed(
-                                  RouteConstants.sellerScreen,
-                                );
-                          },
-                  title: L10n.tr.joinAsA,
-                  title2: L10n.tr.seller,
-                );
-              }),
-              Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(sizer.w(10)),
-                  color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
+                CustomContainer(
+                  onTap: () {
+                    context.go(AppRoutes.marketBottomBar);
+                  },
+                  title: L10n.tr.explore,
+                  title2: L10n.tr.marketPlace,
                 ),
-                padding: EdgeInsets.symmetric(
-                  vertical: sizer.h(10),
-                  horizontal: sizer.w(4),
+                Obx(() {
+                  return CustomContainer(
+                    onTap:
+                        controller.isLoading.value == true
+                            ? () {}
+                            : () {
+                              controller.userModel.value?.isSeller == true
+                                  ? context.pushNamed(
+                                    RouteConstants.sellerBottomBar,
+                                  )
+                                  : context.pushNamed(
+                                    RouteConstants.sellerScreen,
+                                  );
+                            },
+                    title: L10n.tr.joinAsA,
+                    title2: L10n.tr.seller,
+                  );
+                }),
+                Container(
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(sizer.w(10)),
+                    color: AppColor.borderColor.withAlpha((0.2 * 255).round()),
+                  ),
+                  padding: EdgeInsets.symmetric(
+                    vertical: sizer.h(10),
+                    horizontal: sizer.w(4),
+                  ),
+                  alignment: Alignment.center,
+                  child: MyMontserratText(
+                    text: L10n.tr.joinSellerTitle,
+                    color: AppColor.textGrey,
+                    fontSize: sizer.w(12),
+                    fontWeight: FontWeight.w600,
+                    textAlign: TextAlign.center,
+                  ),
                 ),
-                alignment: Alignment.center,
-                child: MyMontserratText(
-                  text: L10n.tr.joinSellerTitle,
-                  color: AppColor.textGrey,
-                  fontSize: sizer.w(12),
-                  fontWeight: FontWeight.w600,
-                  textAlign: TextAlign.center,
-                ),
-              ),
-              SizedBox(height: sizer.h(19)),
-              SizedBox(height: sizer.h(205), child: ImageSliding()),
-            ],
+                SizedBox(height: sizer.h(19)),
+                SizedBox(height: sizer.h(205), child: ImageSliding()),
+              ],
+            ),
           ),
         ),
       ),

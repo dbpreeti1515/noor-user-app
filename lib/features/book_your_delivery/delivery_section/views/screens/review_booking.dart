@@ -15,6 +15,7 @@ import 'package:seer_app/features/common/common_models/delivery_data_model.dart'
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/delivery_data_formatter.dart';
 import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
@@ -54,11 +55,15 @@ class ReviewBookingScreen extends StatelessWidget {
               return Center(child: ReviewBookingShimmer());
             }
             if (orderDetail == null) {
-              return Center(
-                child: EmptyStateWidget(
-                  iconPath: AppSvg.noProduct,
-                  title: L10n.tr.somethingWentWrong,
-                  description: L10n.tr.bookingDetailNotFound,
+              return SizedBox(
+                height: sizer.h(700),
+                child: Center(
+                  child: EmptyStateWidget(
+                    iconPath: AppJson.noInternet,
+                    title: L10n.tr.somethingWentWrong,
+                    description: L10n.tr.bookingDetailNotFound,
+                    isLottie: true,
+                  ),
                 ),
               );
             }

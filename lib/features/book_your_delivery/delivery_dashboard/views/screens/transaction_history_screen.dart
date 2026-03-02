@@ -45,6 +45,9 @@ class TransactionHistoryScreen extends StatelessWidget {
           ),
           Expanded(
             child: Obx(() {
+              if (controller.isLoading.value) {
+                return Center(child: _buildShimmer(sizer));
+              }
               return NotificationListener<ScrollNotification>(
                 onNotification: (ScrollNotification scrollInfo) {
                   if (scrollInfo.metrics.pixels ==
@@ -127,7 +130,7 @@ class TransactionHistoryScreen extends StatelessWidget {
       child: Row(
         children: [
           Transform.rotate(
-            angle: 0, // Icons in image are diagonal
+            angle: 0,
             child: Icon(iconData, color: iconColor, size: sizer.w(20)),
           ),
           SizedBox(width: sizer.w(15)),
@@ -170,4 +173,20 @@ class TransactionHistoryScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+Widget _buildShimmer(AppSizer sizer) {
+  return ListView.separated(
+    padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+    itemCount: 10,
+    separatorBuilder: (context, index) => SizedBox(height: sizer.w(11)),
+    itemBuilder:
+        (context, index) => Container(
+          height: sizer.w(75),
+          decoration: BoxDecoration(
+            color: Colors.grey.shade200,
+            borderRadius: BorderRadius.circular(sizer.w(11)),
+          ),
+        ),
+  );
 }

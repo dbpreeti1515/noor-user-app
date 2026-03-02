@@ -40,7 +40,6 @@ import 'package:seer_app/features/profile/views/screens/notification_screen.dart
 import 'package:seer_app/features/profile/views/screens/privacy_policy_screen.dart';
 import 'package:seer_app/features/profile/views/screens/profile_screen.dart';
 import 'package:seer_app/features/profile/views/screens/terms_and_condition_screen.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration1_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
@@ -390,16 +389,16 @@ class AppRouter {
             (context, state) =>
                 _buildTransitionPage(context, state, SellerScreen()),
       ),
-      GoRoute(
-        name: RouteConstants.sellerregistration1,
-        path: AppRoutes.sellerregistration1,
-        pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              SellerRegistration1Screen(),
-            ),
-      ),
+      // GoRoute(
+      //   name: RouteConstants.sellerregistration1,
+      //   path: AppRoutes.sellerregistration1,
+      //   pageBuilder:
+      //       (context, state) => _buildTransitionPage(
+      //         context,
+      //         state,
+      //         SellerRegistration1Screen(),
+      //       ),
+      // ),
       GoRoute(
         name: RouteConstants.sellerregistration2,
         path: AppRoutes.sellerregistration2,

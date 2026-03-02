@@ -67,25 +67,47 @@ class SingleImagePickerFormField extends StatelessWidget {
                       // ================= IMAGE PREVIEW =================
                       : Stack(
                         children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(sizer.w(17)),
-                            child:
-                                image.value != null
-                                    ? Image.file(
-                                      image.value!,
-                                      width: boxSize,
-                                      height: boxSize,
-                                      fit: BoxFit.cover,
-                                    )
-                                    : Image.network(
-                                      imageUrl!,
-                                      width: boxSize,
-                                      height: boxSize,
-                                      fit: BoxFit.cover,
-                                      errorBuilder:
-                                          (context, error, stackTrace) =>
-                                              const Icon(Icons.error),
-                                    ),
+                          Container(
+                            width: boxSize,
+                            height: boxSize,
+                            decoration: BoxDecoration(
+                              color: AppColor.white,
+                              borderRadius: BorderRadius.circular(sizer.w(17)),
+                              border: Border.all(
+                                color:
+                                    field.hasError
+                                        ? AppColor.redIcon
+                                        : AppColor.textfieldColor,
+                                width: 1.5,
+                              ),
+                            ),
+                            child: ClipRRect(
+                              borderRadius: BorderRadius.circular(sizer.w(17)),
+                              child:
+                                  image.value != null
+                                      ? Image.file(
+                                        image.value!,
+                                        width: boxSize,
+                                        height: boxSize,
+                                        fit: BoxFit.cover,
+                                        errorBuilder: (
+                                          context,
+                                          error,
+                                          stackTrace,
+                                        ) {
+                                          return Icon(Icons.error);
+                                        },
+                                      )
+                                      : Image.network(
+                                        imageUrl!,
+                                        width: boxSize,
+                                        height: boxSize,
+                                        fit: BoxFit.cover,
+                                        errorBuilder:
+                                            (context, error, stackTrace) =>
+                                                const Icon(Icons.error),
+                                      ),
+                            ),
                           ),
 
                           // ❌ Remove icon

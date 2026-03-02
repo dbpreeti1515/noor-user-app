@@ -61,7 +61,7 @@ class Notifications extends StatelessWidget {
                   borderRadius: BorderRadius.circular(sizer.w(12)),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
+                      color: Colors.black.withValues(alpha: 0.05),
                       blurRadius: 10,
                       offset: const Offset(0, 4),
                     ),
@@ -73,7 +73,7 @@ class Notifications extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.all(sizer.w(10)),
                       decoration: BoxDecoration(
-                        color: AppColor.primaryColor1.withOpacity(0.1),
+                        color: AppColor.primaryColor1.withValues(alpha: 0.1),
                         shape: BoxShape.circle,
                       ),
                       child: SvgPicture.asset(

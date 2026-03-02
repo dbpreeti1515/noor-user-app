@@ -159,7 +159,7 @@ class DeliveryDashboardController extends GetxController {
     receiverNameController2.value.clear();
     receiverPhoneController2.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
     dropOffLocationController2.value.clear();
-    // changeVehicle();     isko uncomment krna hai
+    changeVehicle();
     dropOffList.clear();
   }
 

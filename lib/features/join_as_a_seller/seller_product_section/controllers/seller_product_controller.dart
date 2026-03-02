@@ -1,6 +1,7 @@
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
@@ -9,6 +10,9 @@ class SellerProductController extends GetxController {
   final productList = <SellerProductModel>[].obs;
   final isLoading = false.obs;
   final isMoreLoading = false.obs;
+  final RefreshController refreshController = RefreshController(
+    initialRefresh: false,
+  );
 
   int _page = 1;
   final int _limit = 10;
@@ -21,7 +25,12 @@ class SellerProductController extends GetxController {
   }
 
   Future<void> onRefresh() async {
-    await getProducts(isInitial: true);
+    try {
+      await getProducts(isInitial: true);
+      refreshController.refreshCompleted();
+    } catch (e) {
+      refreshController.refreshFailed();
+    }
   }
 
   // NOTE: These methods might need adjustment if used with AddProductModel

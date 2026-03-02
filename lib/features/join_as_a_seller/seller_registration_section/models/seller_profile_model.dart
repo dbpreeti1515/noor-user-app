@@ -1,4 +1,4 @@
-class SellerProfileModel {
+class SellerModel {
   String? sellerId;
   String? businessLogo;
   String? businessEmail;
@@ -13,7 +13,7 @@ class SellerProfileModel {
   String? taxIdentificationNumber;
   List<String>? nationalIdImage;
 
-  SellerProfileModel({
+  SellerModel({
     this.sellerId,
     this.businessLogo,
     this.businessEmail,
@@ -29,7 +29,7 @@ class SellerProfileModel {
     this.nationalIdImage,
   });
 
-  SellerProfileModel.fromJson(Map<String, dynamic> json) {
+  SellerModel.fromJson(Map<String, dynamic> json) {
     sellerId = json['sellerId'];
     businessLogo = json['businessLogo'];
     businessEmail = json['businessEmail'];
@@ -42,7 +42,7 @@ class SellerProfileModel {
     businessPhoneNumber = json['businessPhoneNumber'];
     nationalId = json['nationalId'];
     taxIdentificationNumber = json['taxIdentificationNumber'];
-    nationalIdImage = json['nationalIdImage']?.cast<String>();
+    nationalIdImage = json['nationalIdImage'].cast<String>();
   }
 
   Map<String, dynamic> toJson() {

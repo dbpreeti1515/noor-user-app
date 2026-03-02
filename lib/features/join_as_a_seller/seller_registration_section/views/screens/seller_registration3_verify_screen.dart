@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/widgets/seller_registration_appbar.dart';
-import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/edit_business_info_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_registration_section/controller/business_info_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/image/single_image_picker_component.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -27,7 +27,7 @@ class _SellerRegistration3VerifyScreenState
   Widget build(BuildContext context) {
     final formKey = GlobalKey<FormState>();
     final sizer = AppSizer(context);
-    final controller = Get.find<EditBusinessInfoController>();
+    final controller = Get.find<BusinessInfoController>();
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: const SellerRegistrationAppbar(currentIndex: 1),

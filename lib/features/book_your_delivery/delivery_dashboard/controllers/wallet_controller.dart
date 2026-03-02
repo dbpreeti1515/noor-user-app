@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 
 class WalletController extends GetxController {
   var balance = 110.00.obs;
-
+  final RefreshController refreshController = RefreshController(
+    initialRefresh: false,
+  );
   var transactions =
       <TransactionModel>[
         TransactionModel(
@@ -107,11 +110,14 @@ class WalletController extends GetxController {
   }
 
   Future<void> refreshWallet() async {
-    // Simulate API delay
-    await Future.delayed(Duration(seconds: 1));
-    // In a real app, you would fetch updated balance and transactions here
-    balance.refresh();
-    transactions.refresh();
+    try {
+      await Future.delayed(Duration(seconds: 1));
+      balance.refresh();
+      transactions.refresh();
+      refreshController.refreshCompleted();
+    } catch (e) {
+      refreshController.refreshFailed();
+    }
   }
 }
 

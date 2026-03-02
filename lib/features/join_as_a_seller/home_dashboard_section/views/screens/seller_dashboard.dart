@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
+import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -18,8 +19,8 @@ class SellerDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(SellerProfileController());
     final CurrentUserController controller = Get.find<CurrentUserController>();
-
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: AppBar(
@@ -40,23 +41,25 @@ class SellerDashboard extends StatelessWidget {
                     shape: BoxShape.circle,
                     border: Border.all(width: 1, color: AppColor.borderColor),
                   ),
-                  clipBehavior: Clip.antiAlias,
-                  child: Image.network(
-                    user?.profilePicture ?? '',
-                    fit: BoxFit.cover,
-                    errorBuilder: (context, error, stackTrace) {
-                      return Padding(
-                        padding: EdgeInsets.all(sizer.w(8)),
-                        child: SvgPicture.asset(
-                          AppSvg.profileLogo,
-                          fit: BoxFit.scaleDown,
-                          colorFilter: ColorFilter.mode(
-                            AppColor.borderColor,
-                            BlendMode.srcIn,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(sizer.w(52)),
+                    child: Image.network(
+                      user?.profilePicture ?? '',
+                      fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) {
+                        return Padding(
+                          padding: EdgeInsets.all(sizer.w(8)),
+                          child: SvgPicture.asset(
+                            AppSvg.profileLogo,
+                            fit: BoxFit.scaleDown,
+                            colorFilter: ColorFilter.mode(
+                              AppColor.borderColor,
+                              BlendMode.srcIn,
+                            ),
                           ),
-                        ),
-                      );
-                    },
+                        );
+                      },
+                    ),
                   ),
                 );
               }),

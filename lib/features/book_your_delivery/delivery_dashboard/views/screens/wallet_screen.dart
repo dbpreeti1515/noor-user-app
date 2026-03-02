@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/wallet_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -17,7 +20,6 @@ class WalletScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final walletController = Get.put(WalletController());
-
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: SimpleAppbar(
@@ -28,87 +30,94 @@ class WalletScreen extends StatelessWidget {
           size: sizer.w(24),
         ),
       ),
-      body: RefreshIndicator(
-        color: AppColor.primaryColor2,
+      body: SmartRefresher(
+        enablePullDown: true,
+        enablePullUp: false,
+        controller: walletController.refreshController,
+        header: CustomHeader(
+          height: 90,
+          builder: (_, __) {
+            return Center(
+              child: Lottie.asset(AppJson.refreshTruck, height: 70),
+            );
+          },
+        ),
         onRefresh: walletController.refreshWallet,
-        child: SingleChildScrollView(
-          physics: AlwaysScrollableScrollPhysics(),
+        child: ListView(
+          shrinkWrap: true,
           padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(height: sizer.h(20)),
-              _buildBalanceCard(sizer, walletController),
-              SizedBox(height: sizer.h(20)),
-              Row(
-                children: [
-                  Expanded(
-                    child: ReusableButton2(
-                      onTap: () {},
-                      text: L10n.tr.withdraw,
-                      textColor: AppColor.greenText,
-                      buttonColor: Color(0xFFE8F5E9),
-                      borderRadius: 10,
-                      height: sizer.h(46),
-                    ),
+          children: [
+            SizedBox(height: sizer.h(20)),
+            _buildBalanceCard(sizer, walletController),
+            SizedBox(height: sizer.h(20)),
+            Row(
+              children: [
+                Expanded(
+                  child: ReusableButton2(
+                    onTap: () {},
+                    text: L10n.tr.withdraw,
+                    textColor: AppColor.greenText,
+                    buttonColor: Color(0xFFE8F5E9),
+                    borderRadius: 10,
+                    height: sizer.h(46),
                   ),
-                  SizedBox(width: sizer.w(15)),
-                  Expanded(
-                    child: ReusableButton2(
-                      onTap: () {
-                        context.pushNamed(RouteConstants.addMoney);
-                      },
-                      text: L10n.tr.addMoney,
-                      textColor: AppColor.white,
-                      buttonColor: AppColor.greenText,
-                      borderRadius: 10,
-                      height: sizer.h(46),
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: sizer.h(30)),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  MyMontserratText(
-                    text: L10n.tr.transaction,
-                    fontSize: sizer.w(16),
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.black,
-                  ),
-                  GestureDetector(
-                    onTap: () {
-                      context.pushNamed(RouteConstants.seeAllTransactions);
-                    },
-                    child: MyMontserratText(
-                      text: L10n.tr.seeAll,
-                      fontSize: sizer.w(14),
-                      fontWeight: FontWeight.w500,
-                      color: AppColor.greenText,
-                    ),
-                  ),
-                ],
-              ),
-              SizedBox(height: sizer.h(15)),
-              Obx(
-                () => ListView.separated(
-                  shrinkWrap: true,
-                  physics: NeverScrollableScrollPhysics(),
-                  itemCount: walletController.transactions.length,
-                  separatorBuilder:
-                      (context, index) => Divider(
-                        color: AppColor.borderColor.withValues(alpha: 0.2),
-                      ),
-                  itemBuilder: (context, index) {
-                    final tx = walletController.transactions[index];
-                    return _buildTransactionItem(sizer, tx);
-                  },
                 ),
+                SizedBox(width: sizer.w(15)),
+                Expanded(
+                  child: ReusableButton2(
+                    onTap: () {
+                      context.pushNamed(RouteConstants.addMoney);
+                    },
+                    text: L10n.tr.addMoney,
+                    textColor: AppColor.white,
+                    buttonColor: AppColor.greenText,
+                    borderRadius: 10,
+                    height: sizer.h(46),
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: sizer.h(30)),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                MyMontserratText(
+                  text: L10n.tr.transaction,
+                  fontSize: sizer.w(16),
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.black,
+                ),
+                GestureDetector(
+                  onTap: () {
+                    context.pushNamed(RouteConstants.seeAllTransactions);
+                  },
+                  child: MyMontserratText(
+                    text: L10n.tr.seeAll,
+                    fontSize: sizer.w(14),
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.greenText,
+                  ),
+                ),
+              ],
+            ),
+            SizedBox(height: sizer.h(15)),
+            Obx(
+              () => ListView.separated(
+                shrinkWrap: true,
+                physics: NeverScrollableScrollPhysics(),
+                itemCount: walletController.transactions.length,
+                separatorBuilder:
+                    (context, index) => Divider(
+                      color: AppColor.borderColor.withValues(alpha: 0.2),
+                    ),
+                itemBuilder: (context, index) {
+                  final tx = walletController.transactions[index];
+                  return _buildTransactionItem(sizer, tx);
+                },
               ),
-              SizedBox(height: sizer.h(20)),
-            ],
-          ),
+            ),
+            SizedBox(height: sizer.h(20)),
+          ],
         ),
       ),
     );

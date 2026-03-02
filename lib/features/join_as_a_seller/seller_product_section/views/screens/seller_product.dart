@@ -2,12 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/widgets/product_view_listtile.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -63,14 +66,35 @@ class _SellerProductState extends State<SellerProduct> {
           return _buildShimmer(sizer);
         }
         if (controller.productList.isEmpty) {
-          return RefreshIndicator(
+          return SmartRefresher(
             onRefresh: controller.onRefresh,
+            controller: controller.refreshController,
+            enablePullDown: true,
+            enablePullUp: false,
+            header: CustomHeader(
+              height: 90,
+              builder: (_, __) {
+                return Center(
+                  child: Lottie.asset(AppJson.refreshTruck, height: 70),
+                );
+              },
+            ),
             child: Stack(children: [ListView(), _buildEmptyState(sizer)]),
           );
         }
-        return RefreshIndicator(
-          color: AppColor.greenText,
+        return SmartRefresher(
+          controller: controller.refreshController,
           onRefresh: controller.onRefresh,
+          enablePullDown: true,
+          enablePullUp: false,
+          header: CustomHeader(
+            height: 90,
+            builder: (_, __) {
+              return Center(
+                child: Lottie.asset(AppJson.refreshTruck, height: 70),
+              );
+            },
+          ),
           child: ListView.separated(
             controller: _scrollController,
             physics: const AlwaysScrollableScrollPhysics(),

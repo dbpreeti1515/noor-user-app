@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/categories_model.dart';
@@ -18,7 +19,9 @@ class MarketDashboardController extends GetxController {
   RxBool isFirstLoad = true.obs;
 
   final ScrollController productListController = ScrollController();
-
+  final RefreshController refreshController = RefreshController(
+    initialRefresh: false,
+  );
   int _page = 1;
   final int _limit = 10;
   bool _hasMore = true;
@@ -140,12 +143,26 @@ class MarketDashboardController extends GetxController {
 
   /// Refreshes the dashboard by reloading categories and products.
   Future<void> refreshDashboard() async {
-    isFirstLoad.value = true;
-    await Future.delayed(Duration(seconds: 2));
-    isFirstLoad.value = false;
-    getCategories();
-    await getProductList(isInitial: true);
+    try {
+      isFirstLoad.value = true;
+      await Future.delayed(Duration(seconds: 2));
+      isFirstLoad.value = false;
+      getCategories();
+      await getProductList(isInitial: true);
+      refreshController.refreshCompleted();
+    } catch (e) {
+      refreshController.refreshFailed();
+    }
   }
+
+  // Future<void> onRefresh() async {
+  //   try {
+  //     await getProducts(isInitial: true);
+  //     refreshController.refreshCompleted();
+  //   } catch (e) {
+  //     refreshController.refreshFailed();
+  //   }
+  // }
 
   @override
   void onInit() {

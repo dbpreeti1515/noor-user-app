@@ -198,23 +198,21 @@ class HomeReviewBookingScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.w(21),
         ),
-        child: SafeArea(
-          child: ReusableButton2(
-            onTap: () {
-              deliveryController.createTrip(context);
-              // biddingController.isBiddingAvailable.value = true;
-              // bottomBarController.changeIndex(3);
-              // biddingController.startTimer(context);
-              // context.pop();
-            },
-            height: sizer.h(47),
-            width: sizer.w(430),
-            text: L10n.tr.createBid,
-            isEnable: true,
-            textColor: AppColor.bgColor,
-            borderRadius: 10,
-          ),
-        ),
+        child: Obx(() {
+          return SafeArea(
+            child: ReusableButton2(
+              onTap: () {
+                deliveryController.createTrip(context);
+              },
+              height: sizer.h(47),
+              width: sizer.w(430),
+              text: L10n.tr.createBid,
+              isLoading: deliveryController.isLoading.value,
+              textColor: AppColor.bgColor,
+              borderRadius: 10,
+            ),
+          );
+        }),
       ),
     );
   }

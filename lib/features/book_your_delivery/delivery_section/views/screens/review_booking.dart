@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -5,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/controller/review_booking_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/feedback_bottomsheet.dart';
+import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
@@ -39,7 +42,29 @@ class ReviewBookingScreen extends StatelessWidget {
           child: ReusableButton2(
             width: sizer.w(132),
             height: sizer.h(34),
-            onTap: () {},
+            onTap: () {
+              CustomAlertPopup.showCustomAlertPopup(
+                context: context,
+                title: L10n.tr.cancelBooking,
+                description: L10n.tr.cancleDescription,
+                cancelText: L10n.tr.cancel,
+                onTapText: L10n.tr.submit,
+                titleColor: AppColor.redIcon,
+                controller: controller.cancelController,
+                hintText: L10n.tr.additionalComment,
+                insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+                onTap: () {
+                  log(
+                    "1111111211111111${controller.cancelController.toString()}",
+                  );
+                  context.pop();
+                },
+                cancelTap: () {
+                  controller.cancelController.clear();
+                  context.pop();
+                },
+              );
+            },
             fontSize: sizer.w(14),
             text: L10n.tr.cancelBooking,
             textColor: AppColor.white,
@@ -209,16 +234,25 @@ class ReviewBookingScreen extends StatelessWidget {
                                       ),
                                       Obx(
                                         () => StatusContainer(
-                                          containerColor: controller
-                                              .getStatusColor(
-                                                controller.pickUpStatus.value,
-                                              ),
-                                          textColor: controller
-                                              .getStatusTextColor(
-                                                controller.pickUpStatus.value,
-                                              ),
+                                          containerColor:
+                                              controller.pickUpStatus.value == 1
+                                                  ? AppColor.greenText
+                                                      .withAlpha(
+                                                        (0.1 * 255).round(),
+                                                      )
+                                                  : AppColor.texthighlight
+                                                      .withAlpha(
+                                                        (0.1 * 255).round(),
+                                                      ),
+                                          textColor:
+                                              controller.pickUpStatus.value == 1
+                                                  ? AppColor.greenText
+                                                  : AppColor.texthighlight,
+
                                           title:
-                                              controller.getPickUpStatusText(),
+                                              controller.pickUpStatus.value == 1
+                                                  ? L10n.tr.pickUp
+                                                  : L10n.tr.loading,
                                         ),
                                       ),
                                     ],
@@ -296,21 +330,33 @@ class ReviewBookingScreen extends StatelessWidget {
                                           ),
                                           Obx(
                                             () => StatusContainer(
-                                              containerColor: controller
-                                                  .getStatusColor(
-                                                    controller
-                                                        .dropOffStatus
-                                                        .value,
-                                                  ),
-                                              textColor: controller
-                                                  .getStatusTextColor(
-                                                    controller
-                                                        .dropOffStatus
-                                                        .value,
-                                                  ),
+                                              containerColor:
+                                                  controller
+                                                              .dropOffStatus
+                                                              .value ==
+                                                          1
+                                                      ? AppColor.greenText
+                                                          .withAlpha(
+                                                            (0.1 * 255).round(),
+                                                          )
+                                                      : AppColor.texthighlight
+                                                          .withAlpha(
+                                                            (0.1 * 255).round(),
+                                                          ),
+                                              textColor:
+                                                  controller
+                                                              .dropOffStatus
+                                                              .value ==
+                                                          1
+                                                      ? AppColor.greenText
+                                                      : AppColor.texthighlight,
                                               title:
                                                   controller
-                                                      .getDropOffStatusText(),
+                                                              .dropOffStatus
+                                                              .value ==
+                                                          1
+                                                      ? L10n.tr.deliver
+                                                      : L10n.tr.pending,
                                             ),
                                           ),
                                         ],
@@ -357,7 +403,15 @@ class ReviewBookingScreen extends StatelessWidget {
                   return controller.shouldShowFeedbackButton()
                       ? InkWell(
                         onTap: () {
-                          showFeedbackBottomSheet(context);
+                          showCustomBottomSheet(
+                            context,
+                            onSendTap: () => controller.submitFeedback(context),
+                            initialRating: controller.rating.value,
+                            controller: controller.feedbackController,
+                            onRatingUpdate: (value) {
+                              controller.rating.value = value;
+                            },
+                          );
                         },
                         child: MyMontserratText(
                           text: L10n.tr.giveFeedback,

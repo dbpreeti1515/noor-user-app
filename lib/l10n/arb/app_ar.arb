@@ -389,5 +389,16 @@
   "track": "تتبع",
   "somethingWentWrong": "حدث خطأ ما.",
   "bookingDetailNotFound": "لم يتم العثور على تفاصيل الحجز.",
-  "pullDownToRefresh": "إسحب للإعادة تحميل"
+  "pullDownToRefresh": "إسحب للإعادة تحميل",
+  "shareYourFeedback": "شاركنا رأيك",
+  "pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver": "يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق",
+  "writeFeedback": "اكتب ملاحظاتك",
+  "feedbackDriver": "ملاحظات السائق",
+  "send": "إرسال",
+  "noItemsIn": "لا توجد عناصر في",
+  "thisCategory": "هذه الفئة",
+  "deliver": "توصيل",
+  "pending": "معلق",
+  "additionalComment": "تعليق إضافي",
+  "cancleDescription": "يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق"
 }

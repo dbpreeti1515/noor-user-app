@@ -13,8 +13,23 @@ import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class WalletScreen extends StatelessWidget {
+class WalletScreen extends StatefulWidget {
   const WalletScreen({super.key});
+
+  @override
+  State<WalletScreen> createState() => _WalletScreenState();
+}
+
+class _WalletScreenState extends State<WalletScreen> {
+  final RefreshController _refreshController = RefreshController(
+    initialRefresh: false,
+  );
+
+  @override
+  void dispose() {
+    _refreshController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +48,7 @@ class WalletScreen extends StatelessWidget {
       body: SmartRefresher(
         enablePullDown: true,
         enablePullUp: false,
-        controller: walletController.refreshController,
+        controller: _refreshController,
         header: CustomHeader(
           height: 90,
           builder: (_, __) {
@@ -42,7 +57,14 @@ class WalletScreen extends StatelessWidget {
             );
           },
         ),
-        onRefresh: walletController.refreshWallet,
+        onRefresh: () async {
+          bool success = await walletController.refreshWallet();
+          if (success) {
+            _refreshController.refreshCompleted();
+          } else {
+            _refreshController.refreshFailed();
+          }
+        },
         child: ListView(
           shrinkWrap: true,
           padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),

@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/book_your_delivery/delivery_section/controller/order_card_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/delivery_model.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/utils.dart';
 
 class OrderCard extends StatelessWidget {
   final String orderId;
@@ -33,7 +32,6 @@ class OrderCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    var controller = OrderCardController(statusValue: statusValue);
     return GestureDetector(
       onTap: onTap,
       child: Padding(
@@ -66,7 +64,7 @@ class OrderCard extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               MyMontserratText(
-                                text: 'Order',
+                                text: L10n.tr.order,
                                 color: AppColor.textGreyColor,
                                 fontWeight: FontWeight.w500,
                                 fontSize: sizer.w(12),
@@ -81,13 +79,11 @@ class OrderCard extends StatelessWidget {
                             ],
                           ),
                           const Spacer(),
-                          Obx(() {
-                            return StatusContainer(
-                              containerColor: controller.getStatusColor(),
-                              textColor: controller.getStatusTextColor(),
-                              title: controller.getStatusText(),
-                            );
-                          }),
+                          StatusContainer(
+                            containerColor: Utils.getStatusColor(statusValue),
+                            textColor: Utils.getStatusTextColor(statusValue),
+                            title: Utils.getStatusText(statusValue),
+                          ),
                         ],
                       ),
 

@@ -1,15 +1,31 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/transaction_history_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/wallet_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
-class TransactionHistoryScreen extends StatelessWidget {
+class TransactionHistoryScreen extends StatefulWidget {
   const TransactionHistoryScreen({super.key});
+
+  @override
+  State<TransactionHistoryScreen> createState() =>
+      _TransactionHistoryScreenState();
+}
+
+class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
+  final RefreshController _refreshController = RefreshController();
+  @override
+  void dispose() {
+    _refreshController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -56,9 +72,26 @@ class TransactionHistoryScreen extends StatelessWidget {
                   }
                   return true;
                 },
-                child: RefreshIndicator(
-                  color: AppColor.primaryColor2,
-                  onRefresh: controller.refreshTransactions,
+                child: SmartRefresher(
+                  controller: _refreshController,
+                  enablePullDown: true,
+                  enablePullUp: false,
+                  header: CustomHeader(
+                    height: 90,
+                    builder: (context, mode) {
+                      return Center(
+                        child: Lottie.asset(AppJson.refreshTruck, height: 70),
+                      );
+                    },
+                  ),
+                  onRefresh: () async {
+                    final success = await controller.refreshTransactions();
+                    if (success) {
+                      _refreshController.refreshCompleted();
+                    } else {
+                      _refreshController.refreshFailed();
+                    }
+                  },
                   child: ListView.separated(
                     padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
                     itemCount:

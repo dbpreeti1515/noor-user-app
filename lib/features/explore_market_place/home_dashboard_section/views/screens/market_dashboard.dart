@@ -22,8 +22,23 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 
 import '../../../../../utils/components/appbar/transparent_app_bar.dart';
 
-class MarketDashboard extends StatelessWidget {
+class MarketDashboard extends StatefulWidget {
   const MarketDashboard({super.key});
+
+  @override
+  State<MarketDashboard> createState() => _MarketDashboardState();
+}
+
+class _MarketDashboardState extends State<MarketDashboard> {
+  final RefreshController _refreshController = RefreshController(
+    initialRefresh: false,
+  );
+
+  @override
+  void dispose() {
+    _refreshController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -60,11 +75,12 @@ class MarketDashboard extends StatelessWidget {
                 pinned: true,
                 delegate: _SliverSearchDelegate(
                   child: Container(
-                    color: AppColor.bgColor,
+                    color: Colors.transparent,
                     padding: EdgeInsets.symmetric(
                       horizontal: sizer.w(21),
                       vertical: sizer.h(4),
                     ),
+
                     child: CustomTextField(
                       onTap: () {
                         context.push(AppRoutes.searchProduct);
@@ -112,8 +128,15 @@ class MarketDashboard extends StatelessWidget {
                   );
                 },
               ),
-              controller: productController.refreshController,
-              onRefresh: productController.refreshDashboard,
+              controller: _refreshController,
+              onRefresh: () async {
+                bool success = await productController.refreshDashboard();
+                if (success) {
+                  _refreshController.refreshCompleted();
+                } else {
+                  _refreshController.refreshFailed();
+                }
+              },
               child: ListView(
                 padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
                 physics: const AlwaysScrollableScrollPhysics(),

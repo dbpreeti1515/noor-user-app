@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
+import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
@@ -18,14 +19,21 @@ class CustomAlertPopup {
     bool isSingle = false,
     String? cancelText,
     RxBool? isLoading,
+    Color? titleColor,
+    bool? barrierDismissible,
+    TextEditingController? controller,
+    String? hintText,
+    EdgeInsets? insetPadding,
+    VoidCallback? cancelTap,
   }) {
     final sizer = AppSizer(context);
 
     showDialog(
       context: context,
-      barrierDismissible: true,
+      barrierDismissible: barrierDismissible ?? true,
       builder: (_) {
         return Dialog(
+          insetPadding: insetPadding,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(sizer.w(16)),
           ),
@@ -39,26 +47,30 @@ class CustomAlertPopup {
               mainAxisSize: MainAxisSize.min,
               children: [
                 // Icon
-                Container(
-                  padding: EdgeInsets.all(sizer.w(16)),
-                  decoration: BoxDecoration(
-                    color: AppColor.redIcon.withAlpha((0.1 * 255).round()),
-                    borderRadius: BorderRadius.circular(sizer.w(50)),
-                  ),
-                  child: Icon(
-                    icon ?? Icons.logout,
-                    size: sizer.w(32),
-                    color: AppColor.redIcon,
-                  ),
-                ),
+                icon != null
+                    ? Container(
+                      padding: EdgeInsets.all(sizer.w(16)),
+                      decoration: BoxDecoration(
+                        color: AppColor.redIcon.withAlpha((0.1 * 255).round()),
+                        borderRadius: BorderRadius.circular(sizer.w(50)),
+                      ),
+                      child: Icon(
+                        icon,
+                        size: sizer.w(32),
+                        color: AppColor.redIcon,
+                      ),
+                    )
+                    : SizedBox.shrink(),
 
-                SizedBox(height: sizer.h(16)),
+                icon != null
+                    ? SizedBox(height: sizer.h(16))
+                    : SizedBox.shrink(),
 
                 // Title
                 MyMontserratText(
                   text: title ?? L10n.tr.alert,
                   fontWeight: FontWeight.w700,
-                  color: AppColor.black,
+                  color: titleColor ?? AppColor.black,
                   fontSize: sizer.w(20),
                 ),
 
@@ -73,6 +85,18 @@ class CustomAlertPopup {
                   textAlign: TextAlign.center,
                   maxLines: 5,
                 ),
+                controller != null
+                    ? SizedBox(height: sizer.h(9))
+                    : SizedBox.shrink(),
+                controller != null
+                    ? CustomTextField(
+                      controller: controller,
+                      hintText: hintText ?? L10n.tr.additionalComment,
+                      isNotesField: true,
+                      labalFontWeight: FontWeight.w500,
+                      maxLines: 4,
+                    )
+                    : SizedBox.shrink(),
 
                 SizedBox(height: sizer.h(24)),
 
@@ -84,18 +108,14 @@ class CustomAlertPopup {
                         : Expanded(
                           child: ReusableButton2(
                             text: cancelText ?? L10n.tr.cancel,
-                            buttonColor: AppColor.textGreyColor.withAlpha(
-                              (0.1 * 255).round(),
-                            ),
-                            textColor: AppColor.textGreyColor,
+                            buttonColor: AppColor.white,
+                            textColor: AppColor.greenText,
                             fontSize: sizer.w(14),
                             fontWeight: FontWeight.w600,
                             borderRadius: sizer.w(8),
-                            borderColor: AppColor.textGreyColor.withAlpha(
-                              (0.3 * 255).round(),
-                            ),
+                            borderColor: AppColor.greenText,
                             height: sizer.h(44),
-                            onTap: () => context.pop(),
+                            onTap: cancelTap ?? () => context.pop(),
                           ),
                         ),
                     SizedBox(width: sizer.w(12)),

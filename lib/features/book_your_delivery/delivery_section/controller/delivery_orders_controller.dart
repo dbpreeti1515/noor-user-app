@@ -13,10 +13,9 @@ class DeliveryOrdersController extends GetxController {
   final RxBool isLoading = false.obs;
   final RxBool isMoreLoading = false.obs;
 
-  final RxList<DelivertyStatusData> activeOrders = <DelivertyStatusData>[].obs;
-  final RxList<DelivertyStatusData> completedOrders =
-      <DelivertyStatusData>[].obs;
-  final RxList<DelivertyStatusData> cancelOrders = <DelivertyStatusData>[].obs;
+  final RxList<DeliveryStatusData> activeOrders = <DeliveryStatusData>[].obs;
+  final RxList<DeliveryStatusData> completedOrders = <DeliveryStatusData>[].obs;
+  final RxList<DeliveryStatusData> cancelOrders = <DeliveryStatusData>[].obs;
 
   int _activePage = 1;
   int _completedPage = 1;
@@ -108,7 +107,7 @@ class DeliveryOrdersController extends GetxController {
 
   Future<bool> _fetchDeliveryList(
     OrderStatus status,
-    RxList<DelivertyStatusData> targetList,
+    RxList<DeliveryStatusData> targetList,
     int page,
   ) async {
     bool hasNext = false;
@@ -148,6 +147,35 @@ class DeliveryOrdersController extends GetxController {
       log(stackTrace.toString());
     }
     return hasNext;
+  }
+
+  // Temp method
+
+  final RxList<DeliveryStatusData> pendingOrders = <DeliveryStatusData>[].obs;
+
+  Future<void> getPendingOrders({bool isRefresh = true}) async {
+    if (isRefresh) {
+      _activePage = 1;
+      _hasNextActive = true;
+      pendingOrders.clear();
+      isLoading.value = true;
+    } else {
+      if (!_hasNextActive || isMoreLoading.value) return;
+      _activePage++;
+      isMoreLoading.value = true;
+    }
+
+    try {
+      _hasNextActive = await _fetchDeliveryList(
+        OrderStatus.pending,
+        pendingOrders,
+        _activePage,
+      );
+      log(_activePage.toString());
+    } finally {
+      isLoading.value = false;
+      isMoreLoading.value = false;
+    }
   }
 
   // ******************************* LifeCycle *******************************

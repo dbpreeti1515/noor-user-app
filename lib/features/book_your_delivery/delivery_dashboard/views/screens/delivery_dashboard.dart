@@ -33,6 +33,10 @@ class DeliveryDashboard extends StatelessWidget {
       context: context,
       isScrollControlled: true,
       backgroundColor: Colors.transparent,
+      sheetAnimationStyle: AnimationStyle(
+        duration: Duration(milliseconds: 500),
+        reverseDuration: Duration(milliseconds: 500),
+      ),
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),

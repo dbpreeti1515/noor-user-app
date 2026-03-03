@@ -1227,4 +1227,40 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pullDownToRefresh => 'إسحب للإعادة تحميل';
+
+  @override
+  String get shareYourFeedback => 'شاركنا رأيك';
+
+  @override
+  String
+  get pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver =>
+      'يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق';
+
+  @override
+  String get writeFeedback => 'اكتب ملاحظاتك';
+
+  @override
+  String get feedbackDriver => 'ملاحظات السائق';
+
+  @override
+  String get send => 'إرسال';
+
+  @override
+  String get noItemsIn => 'لا توجد عناصر في';
+
+  @override
+  String get thisCategory => 'هذه الفئة';
+
+  @override
+  String get deliver => 'توصيل';
+
+  @override
+  String get pending => 'معلق';
+
+  @override
+  String get additionalComment => 'تعليق إضافي';
+
+  @override
+  String get cancleDescription =>
+      'يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق';
 }

@@ -36,6 +36,10 @@ class AddProductBottomsheet {
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
+      sheetAnimationStyle: AnimationStyle(
+        duration: Duration(milliseconds: 500),
+        reverseDuration: Duration(milliseconds: 500),
+      ),
       builder: (context) {
         final sizer = AppSizer(context);
         return Padding(

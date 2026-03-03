@@ -14,28 +14,41 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/utils.dart';
 
-class ActiveOrderScreen extends StatelessWidget {
-  final RxList<DelivertyStatusData> orders;
+class ActiveOrderScreen extends StatefulWidget {
+  final RxList<DeliveryStatusData> orders;
   final Future<void> Function() onRefresh;
   final Future<void> Function() onLoadMore;
 
-  ActiveOrderScreen({
+  const ActiveOrderScreen({
     super.key,
     required this.orders,
     required this.onRefresh,
     required this.onLoadMore,
   });
 
+  @override
+  State<ActiveOrderScreen> createState() => _ActiveOrderScreenState();
+}
+
+class _ActiveOrderScreenState extends State<ActiveOrderScreen> {
   final DeliveryOrdersController deliveryOrdersController =
       Get.find<DeliveryOrdersController>();
-  final RefreshController refreshController = RefreshController(
+  final RefreshController _refreshController = RefreshController(
     initialRefresh: false,
   );
-  final ScrollController scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
   final ReviewBookingScreenController reviewBookingScreenController = Get.put(
     ReviewBookingScreenController(),
   );
+
+  @override
+  void dispose() {
+    _refreshController.dispose();
+    _scrollController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +63,7 @@ class ActiveOrderScreen extends StatelessWidget {
       }
 
       return SmartRefresher(
-        controller: refreshController,
+        controller: _refreshController,
         enablePullDown: true,
         enablePullUp: true,
         header: CustomHeader(
@@ -74,17 +87,17 @@ class ActiveOrderScreen extends StatelessWidget {
           textStyle: GoogleFonts.poppins(color: AppColor.textGrey),
         ),
         onRefresh: () async {
-          await onRefresh();
-          refreshController.refreshCompleted();
+          await widget.onRefresh();
+          _refreshController.refreshCompleted();
         },
         onLoading: () async {
           if (!deliveryOrdersController.isMoreLoading.value) {
-            await onLoadMore();
+            await widget.onLoadMore();
           }
-          refreshController.loadComplete();
+          _refreshController.loadComplete();
         },
         child:
-            orders.isEmpty
+            widget.orders.isEmpty
                 ? ListView(
                   children: [
                     SizedBox(
@@ -100,19 +113,18 @@ class ActiveOrderScreen extends StatelessWidget {
                   ],
                 )
                 : ListView.builder(
-                  controller: scrollController,
-                  itemCount: orders.length,
+                  controller: _scrollController,
+                  itemCount: widget.orders.length,
                   padding: const EdgeInsets.symmetric(horizontal: 10),
                   itemBuilder: (context, index) {
-                    final order = orders[index];
+                    final order = widget.orders[index];
                     return OrderCard(
                       orderId: order.tripuuid ?? 'N/A',
                       pickupAddress: order.pickupLocation?.location ?? 'N/A',
                       pickupName: order.pickupLocation?.name ?? 'N/A',
                       pickupPhone: order.pickupLocation?.phoneNumber ?? 'N/A',
                       deliveryLocations: order.deliveryLocation ?? [],
-                      statusValue: _getStatusValue(order.status),
-
+                      statusValue: Utils.getStatusValue(order.status),
                       onTap: () {
                         reviewBookingScreenController.getOrderDetail(
                           context,
@@ -124,22 +136,5 @@ class ActiveOrderScreen extends StatelessWidget {
                 ),
       );
     });
-  }
-
-  int _getStatusValue(String? status) {
-    switch (status?.toLowerCase()) {
-      case 'active':
-        return 0;
-      case 'pending':
-        return 1;
-      case 'completed':
-        return 2;
-      case 'cancelled':
-        return 3;
-      case 'expired':
-        return 4;
-      default:
-        return 0;
-    }
   }
 }

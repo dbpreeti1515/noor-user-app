@@ -4,6 +4,10 @@ import 'package:get/get.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
 
 class BiddingController extends GetxController {
+  // ************************ Controllers ************************
+  final TextEditingController cancelController = TextEditingController();
+
+  // ************************ Rx Variables ************************
   var isBiddingAvailable = false.obs;
   RxInt minutes = 20.obs;
   RxInt seconds = 59.obs;

@@ -1,6 +1,9 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
@@ -8,6 +11,7 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_detail_bottomsheet.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
+import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -22,7 +26,7 @@ class BiddingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    Get.put(BiddingController());
+    final controller = Get.put(BiddingController());
     final deliveryController = Get.find<DeliveryDashboardController>();
     // final mainIndex = deliveryController.selectedSubVehicleIndex.value;
     return Scaffold(
@@ -33,7 +37,28 @@ class BiddingScreen extends StatelessWidget {
           child: ReusableButton2(
             width: sizer.w(132),
             height: sizer.h(34),
-            onTap: () {},
+            onTap: () {
+              CustomAlertPopup.showCustomAlertPopup(
+                context: context,
+                title: L10n.tr.cancelBooking,
+                description: L10n.tr.cancleDescription,
+                cancelText: L10n.tr.cancel,
+                onTapText: L10n.tr.submit,
+                titleColor: AppColor.redIcon,
+                controller: controller.cancelController,
+                hintText: L10n.tr.additionalComment,
+                insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+                onTap: () {
+                  log("1111111211111111${controller.cancelController.text}");
+                  controller.cancelController.clear();
+                  context.pop();
+                },
+                cancelTap: () {
+                  controller.cancelController.clear();
+                  context.pop();
+                },
+              );
+            },
             fontSize: sizer.w(14),
             text: L10n.tr.cancelBooking,
             textColor: AppColor.white,

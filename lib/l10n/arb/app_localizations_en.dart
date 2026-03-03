@@ -1229,4 +1229,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pullDownToRefresh => 'Pull down to refresh';
+
+  @override
+  String get shareYourFeedback => 'Share Your Feedback';
+
+  @override
+  String
+  get pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver =>
+      'Please take a moment to rate your experience\nand provide feedback about the Driver';
+
+  @override
+  String get writeFeedback => 'Write Feedback';
+
+  @override
+  String get feedbackDriver => 'Feedback Driver';
+
+  @override
+  String get send => 'Send';
+
+  @override
+  String get noItemsIn => 'No items in';
+
+  @override
+  String get thisCategory => 'this category';
+
+  @override
+  String get deliver => 'Deliver';
+
+  @override
+  String get pending => 'Pending';
+
+  @override
+  String get additionalComment => 'Additional Comment';
+
+  @override
+  String get cancleDescription =>
+      'Select the type of emergency you\'re facing. Our team will be notified immediately and provide assistance.';
 }

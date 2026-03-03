@@ -19,8 +19,23 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/widgets/see_all_category_container.dart';
 
-class MarketCategoryScreen extends StatelessWidget {
+class MarketCategoryScreen extends StatefulWidget {
   const MarketCategoryScreen({super.key});
+
+  @override
+  State<MarketCategoryScreen> createState() => _MarketCategoryScreenState();
+}
+
+class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
+  final RefreshController _refreshController = RefreshController(
+    initialRefresh: false,
+  );
+
+  @override
+  void dispose() {
+    _refreshController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -88,7 +103,7 @@ class MarketCategoryScreen extends StatelessWidget {
             ];
           },
           body: SmartRefresher(
-            controller: controller.refreshController,
+            controller: _refreshController,
             enablePullDown: true,
             enablePullUp: true,
             header: CustomHeader(
@@ -101,7 +116,7 @@ class MarketCategoryScreen extends StatelessWidget {
             ),
             onRefresh: () async {
               await controller.getCategoryGroups();
-              controller.refreshController.refreshCompleted();
+              _refreshController.refreshCompleted();
             },
             child: ListView(
               padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
@@ -313,7 +328,7 @@ class MarketCategoryScreen extends StatelessWidget {
                                 child: Center(
                                   child: MyMontserratText(
                                     text:
-                                        "No items in ${group.name ?? 'this category'}",
+                                        "${L10n.tr.noItemsIn} ${group.name} ?? ${L10n.tr.thisCategory}",
                                     fontSize: sizer.w(12),
                                     color: AppColor.grey,
                                     fontWeight: FontWeight.w500,

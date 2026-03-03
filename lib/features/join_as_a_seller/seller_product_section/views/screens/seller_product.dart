@@ -25,6 +25,9 @@ class SellerProduct extends StatefulWidget {
 class _SellerProductState extends State<SellerProduct> {
   final SellerProductController controller = Get.put(SellerProductController());
   final ScrollController _scrollController = ScrollController();
+  final RefreshController _refreshController = RefreshController(
+    initialRefresh: false,
+  );
 
   @override
   void initState() {
@@ -40,6 +43,7 @@ class _SellerProductState extends State<SellerProduct> {
   @override
   void dispose() {
     _scrollController.dispose();
+    _refreshController.dispose();
     super.dispose();
   }
 
@@ -56,7 +60,12 @@ class _SellerProductState extends State<SellerProduct> {
         onPressed: () async {
           final result = await context.push(AppRoutes.addProduct);
           if (result != null) {
-            controller.onRefresh();
+            bool success = await controller.onRefresh();
+            if (success) {
+              _refreshController.refreshCompleted();
+            } else {
+              _refreshController.refreshFailed();
+            }
           }
         },
         child: Icon(Icons.add, size: sizer.w(34)),
@@ -67,8 +76,15 @@ class _SellerProductState extends State<SellerProduct> {
         }
         if (controller.productList.isEmpty) {
           return SmartRefresher(
-            onRefresh: controller.onRefresh,
-            controller: controller.refreshController,
+            onRefresh: () async {
+              bool success = await controller.onRefresh();
+              if (success) {
+                _refreshController.refreshCompleted();
+              } else {
+                _refreshController.refreshFailed();
+              }
+            },
+            controller: _refreshController,
             enablePullDown: true,
             enablePullUp: false,
             header: CustomHeader(
@@ -83,8 +99,15 @@ class _SellerProductState extends State<SellerProduct> {
           );
         }
         return SmartRefresher(
-          controller: controller.refreshController,
-          onRefresh: controller.onRefresh,
+          controller: _refreshController,
+          onRefresh: () async {
+            bool success = await controller.onRefresh();
+            if (success) {
+              _refreshController.refreshCompleted();
+            } else {
+              _refreshController.refreshFailed();
+            }
+          },
           enablePullDown: true,
           enablePullUp: false,
           header: CustomHeader(

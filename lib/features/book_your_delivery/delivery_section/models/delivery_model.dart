@@ -1,6 +1,6 @@
 class DelivertyStatusModel {
   String? status;
-  List<DelivertyStatusData>? data;
+  List<DeliveryStatusData>? data;
   Pagination? pagination;
   String? message;
 
@@ -9,9 +9,9 @@ class DelivertyStatusModel {
   DelivertyStatusModel.fromJson(Map<String, dynamic> json) {
     status = json['status'];
     if (json['data'] != null) {
-      data = <DelivertyStatusData>[];
+      data = <DeliveryStatusData>[];
       json['data'].forEach((v) {
-        data!.add(DelivertyStatusData.fromJson(v));
+        data!.add(DeliveryStatusData.fromJson(v));
       });
     }
     pagination =
@@ -35,14 +35,14 @@ class DelivertyStatusModel {
   }
 }
 
-class DelivertyStatusData {
+class DeliveryStatusData {
   String? sId;
   String? status;
   PickupLocation? pickupLocation;
   String? tripuuid;
   List<DeliveryLocation>? deliveryLocation;
 
-  DelivertyStatusData({
+  DeliveryStatusData({
     this.sId,
     this.status,
     this.pickupLocation,
@@ -50,7 +50,7 @@ class DelivertyStatusData {
     this.deliveryLocation,
   });
 
-  DelivertyStatusData.fromJson(Map<String, dynamic> json) {
+  DeliveryStatusData.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     status = json['status'];
     pickupLocation =

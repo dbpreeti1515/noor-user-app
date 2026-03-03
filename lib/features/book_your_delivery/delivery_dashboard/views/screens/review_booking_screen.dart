@@ -68,7 +68,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                     child: DeliveryDetailCard(
                       items: [
                         DeliveryDetailItemData(
-                          title: "Pick Up",
+                          title: L10n.tr.pickUp,
                           address:
                               deliveryController
                                   .pickupLocationController
@@ -100,7 +100,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           initiallyExpanded: false,
                         ),
                         DeliveryDetailItemData(
-                          title: "Drop Off",
+                          title: L10n.tr.dropOff,
                           address:
                               deliveryController
                                   .dropOffLocationController1
@@ -137,7 +137,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                         if (deliveryController.dropOffList.isNotEmpty &&
                             deliveryController.hasSecondDropOffDetails())
                           DeliveryDetailItemData(
-                            title: "Drop Off",
+                            title: L10n.tr.dropOff,
                             address:
                                 deliveryController
                                     .dropOffLocationController2
@@ -174,19 +174,6 @@ class HomeReviewBookingScreen extends StatelessWidget {
                       ],
                     ),
                   ),
-
-                  SizedBox(height: sizer.h(19)),
-                  MyMontserratText(
-                    text: L10n.tr.addBidAmount,
-                    color: AppColor.textBlackColor,
-                    fontSize: sizer.w(14),
-                    fontWeight: FontWeight.w600,
-                  ),
-                  CustomTextField(
-                    controller: deliveryController.bidAmountController.value,
-                    hintText: L10n.tr.enterBidAmmount,
-                    hintSize: sizer.w(14),
-                  ),
                 ],
               ),
             ),
@@ -198,21 +185,40 @@ class HomeReviewBookingScreen extends StatelessWidget {
           horizontal: sizer.w(21),
           vertical: sizer.w(21),
         ),
-        child: Obx(() {
-          return SafeArea(
-            child: ReusableButton2(
-              onTap: () {
-                deliveryController.createTrip(context);
-              },
-              height: sizer.h(47),
-              width: sizer.w(430),
-              text: L10n.tr.createBid,
-              isLoading: deliveryController.isLoading.value,
-              textColor: AppColor.bgColor,
-              borderRadius: 10,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MyMontserratText(
+              text: L10n.tr.addBidAmount,
+              color: AppColor.textBlackColor,
+              fontSize: sizer.w(14),
+              fontWeight: FontWeight.w600,
             ),
-          );
-        }),
+            CustomTextField(
+              controller: deliveryController.bidAmountController.value,
+              hintText: L10n.tr.enterBidAmmount,
+              hintSize: sizer.w(14),
+            ),
+            SizedBox(height: sizer.h(20)),
+
+            Obx(() {
+              return SafeArea(
+                child: ReusableButton2(
+                  onTap: () {
+                    deliveryController.createTrip(context);
+                  },
+                  height: sizer.h(47),
+                  width: sizer.w(430),
+                  text: L10n.tr.createBid,
+                  isLoading: deliveryController.isLoading.value,
+                  textColor: AppColor.bgColor,
+                  borderRadius: 10,
+                ),
+              );
+            }),
+          ],
+        ),
       ),
     );
   }

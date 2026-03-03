@@ -1218,4 +1218,40 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get pullDownToRefresh => 'ڈاکٹر کو دکھائیں';
+
+  @override
+  String get shareYourFeedback => 'اپنی رائے کا اظہار کریں';
+
+  @override
+  String
+  get pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver =>
+      'براہ کرم اپنی تجربے کی درجہ بندی کرنے اور ڈرائیور کے بارے میں رائے فراہم کرنے کے لیے کچھ وقت نکالیں۔';
+
+  @override
+  String get writeFeedback => 'رائے لکھیں';
+
+  @override
+  String get feedbackDriver => 'ڈرائیور کی رائے';
+
+  @override
+  String get send => 'بھیجیں';
+
+  @override
+  String get noItemsIn => 'کوئی آئٹمز موجود نہیں';
+
+  @override
+  String get thisCategory => 'اس زمرے میں';
+
+  @override
+  String get deliver => 'ڈلیور';
+
+  @override
+  String get pending => 'پینڈنگ';
+
+  @override
+  String get additionalComment => 'اضافی تبصرہ';
+
+  @override
+  String get cancleDescription =>
+      'براہ کرم اپنی تجربے کی درجہ بندی کرنے اور ڈرائیور کے بارے میں رائے فراہم کرنے کے لیے کچھ وقت نکالیں۔';
 }

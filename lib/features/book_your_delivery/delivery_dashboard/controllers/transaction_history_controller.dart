@@ -114,10 +114,15 @@ class TransactionHistoryController extends GetxController {
     });
   }
 
-  Future<void> refreshTransactions() async {
-    allTransactions.clear();
-    currentPage = 1;
-    hasMore.value = true;
-    await loadTransactions();
+  Future<bool> refreshTransactions() async {
+    try {
+      allTransactions.clear();
+      currentPage = 1;
+      hasMore.value = true;
+      await loadTransactions();
+      return true;
+    } catch (e) {
+      return false;
+    }
   }
 }

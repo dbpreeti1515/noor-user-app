@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/book_your_delivery/delivery_section/controller/feedback_bottomsheet_controller.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
@@ -11,16 +9,25 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
-void showFeedbackBottomSheet(BuildContext context) {
-  final controller = Get.put(FeedbackController());
+void showCustomBottomSheet(
+  BuildContext context, {
+  required TextEditingController controller,
+  double initialRating = 0.0,
+  Function(double)? onRatingUpdate,
+  Function()? onSendTap,
+}) {
   final sizer = AppSizer(context);
 
   showModalBottomSheet(
     context: context,
-    isScrollControlled: true, // Important!
+    isScrollControlled: true,
     backgroundColor: Colors.white,
     shape: RoundedRectangleBorder(
       borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(32))),
+    ),
+    sheetAnimationStyle: AnimationStyle(
+      duration: Duration(milliseconds: 500),
+      reverseDuration: Duration(milliseconds: 500),
     ),
     builder: (context) {
       final sizer = AppSizer(context);
@@ -40,7 +47,7 @@ void showFeedbackBottomSheet(BuildContext context) {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   MyMontserratText(
-                    text: 'Share Your Feedback',
+                    text: L10n.tr.shareYourFeedback,
                     fontSize: sizer.w(20),
                     color: AppColor.black,
                     textAlign: TextAlign.center,
@@ -49,7 +56,9 @@ void showFeedbackBottomSheet(BuildContext context) {
 
                   MyMontserratText(
                     text:
-                        "Please take a moment to rate your experience\nand provide feedback about the Driver",
+                        L10n
+                            .tr
+                            .pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver,
                     fontSize: sizer.w(14),
                     color: AppColor.textGreyColor2,
                     textAlign: TextAlign.center,
@@ -57,53 +66,46 @@ void showFeedbackBottomSheet(BuildContext context) {
                   ),
                   SizedBox(height: sizer.h(19)),
 
-                  Obx(
-                    () => RatingBar.builder(
-                      initialRating: controller.rating.value,
-                      minRating: 1,
-                      itemPadding: EdgeInsets.all(sizer.w(6)),
-                      direction: Axis.horizontal,
-                      allowHalfRating: false,
-                      itemCount: 5,
-                      unratedColor: AppColor.ratingIcon,
-                      itemBuilder:
-                          (context, _) => SvgPicture.asset(
-                            AppSvg.ratingStar,
-                            colorFilter: ColorFilter.mode(
-                              AppColor.hightlightIcon,
-                              BlendMode.srcIn,
-                            ),
-                            height: sizer.w(40),
+                  RatingBar.builder(
+                    initialRating: initialRating,
+                    minRating: 1,
+                    itemPadding: EdgeInsets.all(sizer.w(6)),
+                    direction: Axis.horizontal,
+                    allowHalfRating: false,
+                    itemCount: 5,
+                    unratedColor: AppColor.ratingIcon,
+                    itemBuilder:
+                        (context, _) => SvgPicture.asset(
+                          AppSvg.ratingStar,
+                          colorFilter: ColorFilter.mode(
+                            AppColor.hightlightIcon,
+                            BlendMode.srcIn,
                           ),
-                      onRatingUpdate: (value) {
-                        controller.rating.value = value;
-                      },
-                    ),
+                          height: sizer.w(40),
+                        ),
+                    onRatingUpdate: (value) {
+                      onRatingUpdate?.call(value);
+                    },
                   ),
 
                   SizedBox(height: sizer.h(9)),
                   CustomTextField(
-                    controller: controller.feedbackTextController,
-                    hintText: 'Write Feedback',
+                    controller: controller,
+                    hintText: L10n.tr.writeFeedback,
                     isNotesField: true,
                     labalFontWeight: FontWeight.w500,
-                    labalText: 'Feedback Driver',
+                    labalText: L10n.tr.feedbackDriver,
                     maxLines: 4,
                   ),
                   SizedBox(height: sizer.h(14)),
 
                   ReusableButton2(
-                    onTap: () {
-                      debugPrint(controller.feedbackTextController.text);
-                      debugPrint(controller.rating.value.toString());
-                      context.pop();
-                    },
+                    onTap: onSendTap,
                     height: sizer.h(56),
                     width: sizer.w(430),
-                    text: 'Send',
+                    text: L10n.tr.send,
                     isEnable: true,
                     textColor: AppColor.bgColor,
-                    borderRadius: 10,
                   ),
                 ],
               ),

@@ -2435,6 +2435,73 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pull down to refresh'**
   String get pullDownToRefresh;
+
+  /// No description provided for @shareYourFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Share Your Feedback'**
+  String get shareYourFeedback;
+
+  /// No description provided for @pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Please take a moment to rate your experience\nand provide feedback about the Driver'**
+  String
+  get pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver;
+
+  /// No description provided for @writeFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Write Feedback'**
+  String get writeFeedback;
+
+  /// No description provided for @feedbackDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback Driver'**
+  String get feedbackDriver;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
+
+  /// No description provided for @noItemsIn.
+  ///
+  /// In en, this message translates to:
+  /// **'No items in'**
+  String get noItemsIn;
+
+  /// No description provided for @thisCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'this category'**
+  String get thisCategory;
+
+  /// No description provided for @deliver.
+  ///
+  /// In en, this message translates to:
+  /// **'Deliver'**
+  String get deliver;
+
+  /// No description provided for @pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get pending;
+
+  /// No description provided for @additionalComment.
+  ///
+  /// In en, this message translates to:
+  /// **'Additional Comment'**
+  String get additionalComment;
+
+  /// No description provided for @cancleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Select the type of emergency you\'re facing. Our team will be notified immediately and provide assistance.'**
+  String get cancleDescription;
 }
 
 class _AppLocalizationsDelegate

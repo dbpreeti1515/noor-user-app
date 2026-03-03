@@ -38,7 +38,7 @@ class VehicleContainer extends StatelessWidget {
           Container(
             height: sizer.h(121),
             width: double.infinity,
-            padding: EdgeInsets.all(sizer.w(30)),
+            padding: EdgeInsets.all(sizer.w(5)),
             decoration: BoxDecoration(
               color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
               borderRadius: BorderRadius.circular(5),

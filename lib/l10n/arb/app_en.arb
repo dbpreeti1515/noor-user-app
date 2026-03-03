@@ -387,5 +387,16 @@
   "track": "Track",
   "somethingWentWrong": "Something went wrong.",
   "bookingDetailNotFound": "Booking details not found.",
-  "pullDownToRefresh": "Pull down to refresh"
+  "pullDownToRefresh": "Pull down to refresh",
+  "shareYourFeedback": "Share Your Feedback",
+  "pleaseTakeAMomentToRateYourExperienceAndProvideFeedbackAboutTheDriver": "Please take a moment to rate your experience\nand provide feedback about the Driver",
+  "writeFeedback": "Write Feedback",
+  "feedbackDriver": "Feedback Driver",
+  "send": "Send",
+  "noItemsIn": "No items in",
+  "thisCategory": "this category",
+  "deliver": "Deliver",
+  "pending": "Pending",
+  "additionalComment": "Additional Comment",
+  "cancleDescription": "Select the type of emergency you're facing. Our team will be notified immediately and provide assistance."
 } 

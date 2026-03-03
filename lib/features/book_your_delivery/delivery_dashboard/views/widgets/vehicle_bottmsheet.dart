@@ -145,17 +145,13 @@ class SelectVehicleBottomSheet extends StatelessWidget {
                 final isSelected =
                     controller.selectedSubVehicleIndex.value != -1;
 
-                return ReusableButton(
-                  onTap:
-                      isSelected
-                          ? () {
-                            controller.confirmVehicle();
-                            context.pop();
-                          }
-                          : () {},
+                return ReusableButton2(
+                  onTap: () {
+                    controller.confirmVehicle();
+                    context.pop();
+                  },
                   text: L10n.tr.confirm,
-                  backgroundColor:
-                      isSelected ? AppColor.primaryColor2 : Colors.grey[400]!,
+                  isEnable: isSelected,
                   textColor: Colors.white,
                 );
               }),
@@ -210,7 +206,7 @@ class VehicleOptionCard extends StatelessWidget {
               Container(
                 height: sizer.h(93),
                 width: sizer.w(129),
-                padding: EdgeInsets.all(sizer.w(30)),
+                padding: EdgeInsets.all(sizer.w(5)),
                 decoration: BoxDecoration(
                   color: AppColor.textGreyColor.withAlpha((.1 * 255).round()),
                   borderRadius: BorderRadius.circular(10),
@@ -219,7 +215,7 @@ class VehicleOptionCard extends StatelessWidget {
                     imagePath != null
                         ? Image.network(
                           imagePath.toString(),
-                          fit: BoxFit.cover,
+                          fit: BoxFit.contain,
                           errorBuilder: (context, error, stackTrace) {
                             return Padding(
                               padding: EdgeInsets.all(sizer.w(8)),

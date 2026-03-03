@@ -83,6 +83,7 @@ class CustomTextField extends StatelessWidget {
     final AppSizer sizer = AppSizer(context);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
       children: [
         labalText != null
             ? MyMontserratText(
@@ -178,6 +179,7 @@ class CustomTextField extends StatelessWidget {
                   width: 1.4,
                 ),
               ),
+
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(borderRadius ?? sizer.w(8)),
                 borderSide: BorderSide(

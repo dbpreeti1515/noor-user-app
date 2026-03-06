@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/image_sliding_controller.dart';
@@ -30,7 +31,7 @@ class ImageSliding extends StatelessWidget {
                 ),
                 width: sizer.w(150),
                 child: SvgPicture.asset(controller.imageAssets[index]),
-              );
+              ).animate().fade(duration: 500.ms).slideY(begin: 0.1, end: 0);
             },
           ),
         ),

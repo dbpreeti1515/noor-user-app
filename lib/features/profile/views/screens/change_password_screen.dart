@@ -149,20 +149,20 @@ class ChangePasswordScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: sizer.h(9)),
-                      Row(
-                        children: [
-                          const Spacer(),
-                          InkWell(
-                            onTap: () {},
-                            child: MyMontserratText(
-                              text: L10n.tr.forgotpass,
-                              color: AppColor.textGrey,
-                              fontSize: sizer.w(13),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
+                      // Row(
+                      //   children: [
+                      //     const Spacer(),
+                      //     InkWell(
+                      //       onTap: () {},
+                      //       child: MyMontserratText(
+                      //         text: L10n.tr.forgotpass,
+                      //         color: AppColor.textGrey,
+                      //         fontSize: sizer.w(13),
+                      //         fontWeight: FontWeight.w600,
+                      //       ),
+                      //     ),
+                      //   ],
+                      // ),
                     ],
                   ),
                 ),

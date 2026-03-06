@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:lottie/lottie.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -13,7 +14,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/vi
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
+import 'package:seer_app/utils/components/textfields/animated_search_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -53,7 +54,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
         body: NestedScrollView(
           headerSliverBuilder: (context, innerBoxIsScrolled) {
             return [
-              SliverToBoxAdapter(child: SizedBox(height: sizer.h(20))),
+              SliverToBoxAdapter(child: SizedBox(height: sizer.h(10))),
               SliverAppBar(
                 floating: true,
                 snap: true,
@@ -75,22 +76,24 @@ class _MarketDashboardState extends State<MarketDashboard> {
                 pinned: true,
                 delegate: _SliverSearchDelegate(
                   child: Container(
-                    color: Colors.transparent,
+                    color: AppColor.white,
                     padding: EdgeInsets.symmetric(
                       horizontal: sizer.w(21),
-                      vertical: sizer.h(4),
+                      vertical: sizer.h(1),
                     ),
 
-                    child: CustomTextField(
+                    child: AnimatedSearchField(
                       onTap: () {
                         context.push(AppRoutes.searchProduct);
                       },
-                      readOnly: true,
-                      textFieldColor: AppColor.textFieldColor4,
-                      cursorWidth: 1,
-                      cursorColor: AppColor.grey,
-                      cursorHeight: sizer.w(21),
-                      hintText: L10n.tr.findSearchProduct,
+                      hintTexts: [
+                        L10n.tr.findSearchProduct,
+                        "Search for \"Oil Rage\"",
+                        "Search for \"Engine & Transmit\"",
+                        "Search for \"New Solvent\"",
+                        "Search for \"Recycled Oil\"",
+                      ],
+                      fillColor: AppColor.white,
                       hintWeight: FontWeight.w600,
                       hintTextColor: AppColor.borderColor,
                       hintSize: sizer.w(14),
@@ -101,8 +104,8 @@ class _MarketDashboardState extends State<MarketDashboard> {
                       ),
                     ),
                   ),
-                  maxHeight: sizer.h(75),
-                  minHeight: sizer.h(75),
+                  maxHeight: sizer.h(55),
+                  minHeight: sizer.h(55),
                 ),
               ),
             ];
@@ -148,17 +151,23 @@ class _MarketDashboardState extends State<MarketDashboard> {
                     fontSize: sizer.w(16),
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
-                  ),
+                  ).animate().fade().slideX(begin: -0.1),
                   SizedBox(height: sizer.h(14)),
-                  CategoryListView(),
-                  SizedBox(height: sizer.h(205), child: ImageSliding()),
+                  CategoryListView()
+                      .animate()
+                      .fade(delay: 100.ms)
+                      .slideX(begin: 0.1),
+                  SizedBox(
+                    height: sizer.h(205),
+                    child: ImageSliding(),
+                  ).animate().fade(delay: 200.ms).slideY(begin: 0.1),
                   SizedBox(height: sizer.h(10)),
                   MyMontserratText(
                     text: L10n.tr.allProducts,
                     fontSize: sizer.w(16),
                     color: AppColor.black,
                     fontWeight: FontWeight.w700,
-                  ),
+                  ).animate().fade(delay: 300.ms).slideX(begin: -0.1),
 
                   SizedBox(height: sizer.h(10)),
                   SizedBox(

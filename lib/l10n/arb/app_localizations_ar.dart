@@ -1263,4 +1263,26 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get cancleDescription =>
       'يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق';
+
+  @override
+  String get termsAndConditionsNotFound => 'الشروط والأحكام غير موجودة';
+
+  @override
+  String get privacyPolicyNotFound => 'سياسة الخصوصية غير موجودة';
+
+  @override
+  String get deleteAccountDescription =>
+      'حذف حسابك سيؤدي إلى إزالة جميع بياناتك ومعلوماتك بشكل دائم. لا يمكن التراجع عن هذا الإجراء.';
+
+  @override
+  String get accepted => 'مقبول';
+
+  @override
+  String get inDelivery => 'قيد التوصيل';
+
+  @override
+  String get cancelled => 'ملغى';
+
+  @override
+  String get expired => 'منتهي الصلاحية';
 }

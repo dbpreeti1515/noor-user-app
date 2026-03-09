@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -69,6 +68,9 @@ class MyApp extends StatelessWidget {
         supportedLocales: const [Locale('en'), Locale('ar'), Locale('ur')],
         theme: ThemeData(
           scaffoldBackgroundColor: AppColor.primaryColor1,
+          progressIndicatorTheme: ProgressIndicatorThemeData(
+            color: AppColor.greenText,
+          ),
           colorScheme: const ColorScheme.light(
             primary: AppColor.primaryColor1,
             onPrimary: Colors.white,

@@ -16,14 +16,6 @@ class LogoutController extends GetxController {
   Future<void> logout(BuildContext context) async {
     try {
       isLoading.value = true;
-      // await _userPreferences.clearAll();
-      // debugPrint("Logout successful -----------------------😎😎😎 ");
-
-      // if (context.mounted) {
-      //   context.goNamed(RouteConstants.login);
-      // }
-
-      //---api callig
       String? userId = await _userPreferences.getUserId();
 
       if (userId == null) {
@@ -57,6 +49,24 @@ class LogoutController extends GetxController {
       );
     } catch (e) {
       debugPrint("Logout error: $e");
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> deleteAccount(BuildContext context) async {
+    try {
+      isLoading.value = true;
+      await Get.delete<CurrentUserController>(force: true);
+      await Get.delete<MyProfileScreenController>(force: true);
+      await _userPreferences.clearAll();
+      Get.deleteAll();
+      if (context.mounted) {
+        context.goNamed(RouteConstants.signup);
+      }
+      debugPrint("Delete account successful -----------------------😎😎😎 ");
+    } catch (e) {
+      debugPrint("Delete account error: $e");
     } finally {
       isLoading.value = false;
     }

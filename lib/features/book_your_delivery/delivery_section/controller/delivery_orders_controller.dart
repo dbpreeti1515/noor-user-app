@@ -40,7 +40,7 @@ class DeliveryOrdersController extends GetxController {
 
     try {
       _hasNextActive = await _fetchDeliveryList(
-        OrderStatus.active,
+        OrderStatus.inDelivery,
         activeOrders,
         _activePage,
       );

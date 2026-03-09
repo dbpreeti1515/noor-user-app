@@ -1254,4 +1254,26 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get cancleDescription =>
       'براہ کرم اپنی تجربے کی درجہ بندی کرنے اور ڈرائیور کے بارے میں رائے فراہم کرنے کے لیے کچھ وقت نکالیں۔';
+
+  @override
+  String get termsAndConditionsNotFound => 'شرائط و ضوابط نہیں ملیں';
+
+  @override
+  String get privacyPolicyNotFound => 'رازداری کی پالیسی نہیں ملی';
+
+  @override
+  String get deleteAccountDescription =>
+      'حذف کرنے سے آپ کا اکاؤنٹ مستقل طور پر حذف ہو جائے گا اور تمام ڈیٹا ضائع ہو جائے گا۔';
+
+  @override
+  String get accepted => 'قبول کر لیا';
+
+  @override
+  String get inDelivery => 'ترسیل میں';
+
+  @override
+  String get cancelled => 'منسوخ';
+
+  @override
+  String get expired => 'میعاد ختم';
 }

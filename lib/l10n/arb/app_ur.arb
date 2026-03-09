@@ -393,10 +393,17 @@
   "writeFeedback": "رائے لکھیں",
   "feedbackDriver": "ڈرائیور کی رائے",
   "send": "بھیجیں",
-  "noItemsIn": "کوئی آئٹمز موجود نہیں",
+  "noItemsIn": "کوئی آئٹمز موجود نہیں", 
   "thisCategory": "اس زمرے میں",
   "deliver": "ڈلیور",
   "pending": "پینڈنگ",
   "additionalComment": "اضافی تبصرہ",
-  "cancleDescription": "براہ کرم اپنی تجربے کی درجہ بندی کرنے اور ڈرائیور کے بارے میں رائے فراہم کرنے کے لیے کچھ وقت نکالیں۔"
+  "cancleDescription": "براہ کرم اپنی تجربے کی درجہ بندی کرنے اور ڈرائیور کے بارے میں رائے فراہم کرنے کے لیے کچھ وقت نکالیں۔",
+  "termsAndConditionsNotFound": "شرائط و ضوابط نہیں ملیں",
+  "privacyPolicyNotFound": "رازداری کی پالیسی نہیں ملی",
+  "deleteAccountDescription": "حذف کرنے سے آپ کا اکاؤنٹ مستقل طور پر حذف ہو جائے گا اور تمام ڈیٹا ضائع ہو جائے گا۔",
+  "accepted": "قبول کر لیا",
+  "inDelivery": "ترسیل میں",
+  "cancelled": "منسوخ",
+  "expired": "میعاد ختم"
 }

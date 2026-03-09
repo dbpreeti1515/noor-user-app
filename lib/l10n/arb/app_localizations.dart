@@ -2502,6 +2502,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select the type of emergency you\'re facing. Our team will be notified immediately and provide assistance.'**
   String get cancleDescription;
+
+  /// No description provided for @termsAndConditionsNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and conditions not found'**
+  String get termsAndConditionsNotFound;
+
+  /// No description provided for @privacyPolicyNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy not found'**
+  String get privacyPolicyNotFound;
+
+  /// No description provided for @deleteAccountDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting your account will permanently remove all your data and information. This action cannot be undone.'**
+  String get deleteAccountDescription;
+
+  /// No description provided for @accepted.
+  ///
+  /// In en, this message translates to:
+  /// **'Accepted'**
+  String get accepted;
+
+  /// No description provided for @inDelivery.
+  ///
+  /// In en, this message translates to:
+  /// **'In Delivery'**
+  String get inDelivery;
+
+  /// No description provided for @cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get cancelled;
+
+  /// No description provided for @expired.
+  ///
+  /// In en, this message translates to:
+  /// **'Expired'**
+  String get expired;
 }
 
 class _AppLocalizationsDelegate

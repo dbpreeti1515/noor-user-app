@@ -400,5 +400,12 @@
   "deliver": "توصيل",
   "pending": "معلق",
   "additionalComment": "تعليق إضافي",
-  "cancleDescription": "يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق"
+  "cancleDescription": "يرجى أخذ لحظة لتقييم تجربتك وتقديم ملاحظات حول السائق",
+  "termsAndConditionsNotFound": "الشروط والأحكام غير موجودة",
+  "privacyPolicyNotFound": "سياسة الخصوصية غير موجودة",
+  "deleteAccountDescription": "حذف حسابك سيؤدي إلى إزالة جميع بياناتك ومعلوماتك بشكل دائم. لا يمكن التراجع عن هذا الإجراء.",
+  "accepted": "مقبول",
+  "inDelivery": "قيد التوصيل",
+  "cancelled": "ملغى",
+  "expired": "منتهي الصلاحية"
 }

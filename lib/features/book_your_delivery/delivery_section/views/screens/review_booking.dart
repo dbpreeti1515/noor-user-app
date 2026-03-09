@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -23,9 +22,11 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/utils/utils.dart';
 
 class ReviewBookingScreen extends StatelessWidget {
   const ReviewBookingScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
@@ -112,33 +113,30 @@ class ReviewBookingScreen extends StatelessWidget {
                                   height: sizer.w(77),
                                   child: Stack(
                                     children: [
-                                      Obx(() {
-                                        return controller
-                                                .shouldShowFeedbackButton()
-                                            ? Container(
-                                              height: sizer.w(65),
-                                              decoration: BoxDecoration(
-                                                shape: BoxShape.circle,
-                                              ),
-                                              clipBehavior: Clip.antiAlias,
-                                              child: Image.network(
+                                      orderDetail.status == "completed"
+                                          ? ProfileWithRating(
+                                            rating: '4.3',
+                                            imageUrl:
                                                 orderDetail
-                                                        .selectedBid
-                                                        ?.bidderProfilePicture ??
-                                                    '',
-                                                fit: BoxFit.cover,
-                                                height: sizer.w(65),
-                                              ),
-                                            )
-                                            : ProfileWithRating(
-                                              rating: '4.3',
-                                              imageUrl:
-                                                  orderDetail
+                                                    .selectedBid
+                                                    ?.bidderProfilePicture ??
+                                                '',
+                                          )
+                                          : Container(
+                                            height: sizer.w(65),
+                                            decoration: BoxDecoration(
+                                              shape: BoxShape.circle,
+                                            ),
+                                            clipBehavior: Clip.antiAlias,
+                                            child: Image.network(
+                                              orderDetail
                                                       .selectedBid
                                                       ?.bidderProfilePicture ??
                                                   '',
-                                            );
-                                      }),
+                                              fit: BoxFit.cover,
+                                              height: sizer.w(65),
+                                            ),
+                                          ),
                                     ],
                                   ),
                                 ),
@@ -232,27 +230,30 @@ class ReviewBookingScreen extends StatelessWidget {
                                         fontWeight: FontWeight.w700,
                                         color: AppColor.textColor,
                                       ),
-                                      Obx(
-                                        () => StatusContainer(
-                                          containerColor:
-                                              controller.pickUpStatus.value == 1
-                                                  ? AppColor.greenText
-                                                      .withAlpha(
-                                                        (0.1 * 255).round(),
-                                                      )
-                                                  : AppColor.texthighlight
-                                                      .withAlpha(
-                                                        (0.1 * 255).round(),
-                                                      ),
-                                          textColor:
-                                              controller.pickUpStatus.value == 1
-                                                  ? AppColor.greenText
-                                                  : AppColor.texthighlight,
-
-                                          title:
-                                              controller.pickUpStatus.value == 1
-                                                  ? L10n.tr.pickUp
-                                                  : L10n.tr.loading,
+                                      StatusContainer(
+                                        containerColor:
+                                            OrderDetailUtils.isHighlightColor(
+                                                  orderDetail
+                                                      .pickupLocation
+                                                      ?.status,
+                                                )
+                                                ? AppColor.texthighlight
+                                                    .withAlpha(
+                                                      (0.1 * 255).round(),
+                                                    )
+                                                : AppColor.greenText.withAlpha(
+                                                  (0.1 * 255).round(),
+                                                ),
+                                        textColor:
+                                            OrderDetailUtils.isHighlightColor(
+                                                  orderDetail
+                                                      .pickupLocation
+                                                      ?.status,
+                                                )
+                                                ? AppColor.texthighlight
+                                                : AppColor.greenText,
+                                        title: OrderDetailUtils.getStatusTitle(
+                                          orderDetail.pickupLocation?.status,
                                         ),
                                       ),
                                     ],
@@ -328,36 +329,29 @@ class ReviewBookingScreen extends StatelessWidget {
                                             fontWeight: FontWeight.w700,
                                             color: AppColor.textColor,
                                           ),
-                                          Obx(
-                                            () => StatusContainer(
-                                              containerColor:
-                                                  controller
-                                                              .dropOffStatus
-                                                              .value ==
-                                                          1
-                                                      ? AppColor.greenText
-                                                          .withAlpha(
-                                                            (0.1 * 255).round(),
-                                                          )
-                                                      : AppColor.texthighlight
-                                                          .withAlpha(
-                                                            (0.1 * 255).round(),
-                                                          ),
-                                              textColor:
-                                                  controller
-                                                              .dropOffStatus
-                                                              .value ==
-                                                          1
-                                                      ? AppColor.greenText
-                                                      : AppColor.texthighlight,
-                                              title:
-                                                  controller
-                                                              .dropOffStatus
-                                                              .value ==
-                                                          1
-                                                      ? L10n.tr.deliver
-                                                      : L10n.tr.pending,
-                                            ),
+                                          StatusContainer(
+                                            containerColor:
+                                                OrderDetailUtils.isHighlightColor(
+                                                      location.status,
+                                                    )
+                                                    ? AppColor.texthighlight
+                                                        .withAlpha(
+                                                          (0.1 * 255).round(),
+                                                        )
+                                                    : AppColor.greenText
+                                                        .withAlpha(
+                                                          (0.1 * 255).round(),
+                                                        ),
+                                            textColor:
+                                                OrderDetailUtils.isHighlightColor(
+                                                      location.status,
+                                                    )
+                                                    ? AppColor.texthighlight
+                                                    : AppColor.greenText,
+                                            title:
+                                                OrderDetailUtils.getStatusTitle(
+                                                  location.status,
+                                                ),
                                           ),
                                         ],
                                       ),
@@ -381,7 +375,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                           approximateWeight:
                                               "${location.approximateWeight} ${L10n.tr.kg}",
                                           dimensions:
-                                              "${location.dimensions.toString()} ${L10n.tr.cm}",
+                                              "${location.dimensions?.length?.toStringAsFixed(2)} X ${location.dimensions?.width?.toStringAsFixed(2)} X ${location.dimensions?.height?.toStringAsFixed(2)} ${L10n.tr.cm}",
                                           description:
                                               orderDetail.description ?? '',
                                         ),
@@ -399,38 +393,36 @@ class ReviewBookingScreen extends StatelessWidget {
                 ),
 
                 SizedBox(height: sizer.w(21)),
-                Obx(() {
-                  return controller.shouldShowFeedbackButton()
-                      ? InkWell(
-                        onTap: () {
-                          showCustomBottomSheet(
-                            context,
-                            onSendTap: () => controller.submitFeedback(context),
-                            initialRating: controller.rating.value,
-                            controller: controller.feedbackController,
-                            onRatingUpdate: (value) {
-                              controller.rating.value = value;
-                            },
-                          );
-                        },
-                        child: MyMontserratText(
-                          text: L10n.tr.giveFeedback,
-                          fontSize: sizer.w(16),
-                          color: AppColor.greenText,
-                          fontWeight: FontWeight.bold,
-                          textDecoration: TextDecoration.underline,
-                        ),
-                      )
-                      : SizedBox.shrink();
-                }),
+                orderDetail.status == "completed"
+                    ? InkWell(
+                      onTap: () {
+                        showCustomBottomSheet(
+                          context,
+                          onSendTap: () => controller.submitFeedback(context),
+                          initialRating: controller.rating.value,
+                          controller: controller.feedbackController,
+                          onRatingUpdate: (value) {
+                            controller.rating.value = value;
+                          },
+                        );
+                      },
+                      child: MyMontserratText(
+                        text: L10n.tr.giveFeedback,
+                        fontSize: sizer.w(16),
+                        color: AppColor.greenText,
+                        fontWeight: FontWeight.bold,
+                        textDecoration: TextDecoration.underline,
+                      ),
+                    )
+                    : SizedBox.shrink(),
                 // Spacer(),
                 SizedBox(height: sizer.w(21)),
                 Padding(
                   padding: EdgeInsets.all(sizer.w(21)),
                   child: ReusableButton2(
                     onTap: () {},
-                    text: '${L10n.tr.pay} 110 ﷼',
-                    isEnable: controller.shouldShowFeedbackButton(),
+                    text:
+                        '${L10n.tr.pay} ${orderDetail.selectedBid?.finalAmount} ﷼',
                     textColor: AppColor.bgColor,
                     borderRadius: 10,
                   ),

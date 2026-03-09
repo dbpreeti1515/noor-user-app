@@ -6,4 +6,20 @@ enum UserType { customer, driver, company }
 
 enum DeliveryStopType { pickup, drop1, drop2 }
 
-enum OrderStatus { completed, pending, cancelled, active, expired }
+enum OrderStatus {
+  pending,
+  accepted,
+  inDelivery,
+  completed,
+  cancelled,
+  expired,
+}
+
+enum OrderLocationStatus {
+  pending,
+  arrived,
+  loading,
+  pickup,
+  delivered,
+  completed,
+}

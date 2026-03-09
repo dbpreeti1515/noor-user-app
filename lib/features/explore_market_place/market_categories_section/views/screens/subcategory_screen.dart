@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/subcategory_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
+import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -53,19 +55,34 @@ class SubcategoryScreen extends StatelessWidget {
                 fontSize: sizer.w(18),
                 color: AppColor.greenText,
                 fontWeight: FontWeight.w700,
-              ),
+              ).animate().fade().slideX(begin: -0.1),
               SizedBox(height: sizer.h(10)),
               Obx(() {
-                if (controller.isSubCategoryLoading.value &&
-                    controller.subCategoryList.isEmpty) {
-                  return const Center(
-                    child: Padding(
-                      padding: EdgeInsets.only(top: 50.0),
-                      child: CircularProgressIndicator(
-                        color: AppColor.greenText,
-                      ),
-                    ),
-                  );
+                if (controller.isSubCategoryLoading.value) {
+                  return ListView.separated(
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemCount: 10,
+                    separatorBuilder:
+                        (context, index) => Divider(
+                          color: AppColor.grey.withValues(alpha: 0.2),
+                          height: sizer.h(1),
+                        ),
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        contentPadding: EdgeInsets.zero,
+                        title: AppShimerEffect.buildDefaultShimmer(
+                          width: sizer.w(150),
+                          height: sizer.h(15),
+                        ),
+                        trailing: AppShimerEffect.buildDefaultShimmer(
+                          width: sizer.w(20),
+                          height: sizer.w(20),
+                          radius: 5,
+                        ),
+                      );
+                    },
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 if (controller.subCategoryList.isEmpty) {
@@ -75,7 +92,7 @@ class SubcategoryScreen extends StatelessWidget {
                         L10n.tr.therearenoSubCategoriesavailableatthemoment,
                     iconPath: AppSvg.noProduct,
                     height: sizer.h(440),
-                  );
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 return ListView.separated(
@@ -135,7 +152,7 @@ class SubcategoryScreen extends StatelessWidget {
                           "name: ${controller.subCategoryList[index].name}",
                         );
                       },
-                    );
+                    ).animate().fade(delay: (index * 2).ms).slideX(begin: 0.1);
                   },
                 );
               }),

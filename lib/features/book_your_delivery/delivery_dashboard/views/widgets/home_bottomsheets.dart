@@ -59,6 +59,7 @@ class HomeBottomSheets {
                     vertical: sizer.h(19),
                   ),
                   child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SizedBox(height: sizer.h(19)),
@@ -135,7 +136,14 @@ class HomeBottomSheets {
                             ),
                       ),
                       SizedBox(height: sizer.h(9)),
-
+                      MyMontserratText(
+                        color: Colors.black,
+                        fontSize: sizer.w(14),
+                        fontWeight: FontWeight.w500,
+                        textAlign: TextAlign.start,
+                        text: L10n.tr.sendersPhone,
+                      ),
+                      SizedBox(height: sizer.h(6)),
                       PhoneInputField(
                         controller:
                             isPickup

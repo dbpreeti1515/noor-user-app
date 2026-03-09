@@ -101,7 +101,10 @@ class Homescreen extends StatelessWidget {
                   ),
                 ),
                 SizedBox(height: sizer.h(19)),
-                SizedBox(height: sizer.h(205), child: ImageSliding()),
+                SizedBox(
+                  height: sizer.h(205),
+                  child: ImageSliding(tag: 'home_slider'),
+                ),
               ],
             ),
           ),

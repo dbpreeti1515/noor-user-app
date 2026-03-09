@@ -20,13 +20,16 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
+import 'package:intl/intl.dart';
+
 class BiddingScreen extends StatelessWidget {
   const BiddingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.put(BiddingController());
+    final controller = Get.find<BiddingController>();
+    // final controller = Get.put(BiddingController());
     final deliveryController = Get.find<DeliveryDashboardController>();
     // final mainIndex = deliveryController.selectedSubVehicleIndex.value;
     return Scaffold(
@@ -66,163 +69,35 @@ class BiddingScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: Center(
-        child: Obx(() {
-          if (deliveryController.savedTripId.value.isNotEmpty) {
-            return SingleChildScrollView(
-              child: Padding(
-                padding: EdgeInsets.all(sizer.w(17)),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    BidTimerWidget(
-                      amount: 100,
-                      minutes: 20.obs,
-                      seconds: 59.obs,
-                    ),
-                    SizedBox(height: sizer.h(14)),
-                    Container(
-                      width: double.infinity,
-                      padding: EdgeInsets.all(sizer.w(20)),
-                      decoration: BoxDecoration(
-                        color: AppColor.white,
-                        borderRadius: BorderRadius.circular(sizer.w(10)),
-                        border: Border.all(
-                          color: AppColor.black.withAlpha((.05 * 255).round()),
-                          width: 1,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withAlpha((0.02 * 255).round()),
-                            blurRadius: 10,
-                            spreadRadius: 0,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          // SelectedVehicleContainer(
-                          //   deliveryController: deliveryController,
-                          //   mainIndex: mainIndex,
-                          //   isBidding: true,
-                          // ),
-                          SizedBox(height: sizer.h(14)),
-                          Divider(
-                            color: AppColor.borderColor.withValues(alpha: .5),
-                          ),
-                          MyMontserratText(
-                            text: L10n.tr.bidPlacedOn,
-                            fontSize: sizer.w(14),
-                            color: AppColor.textColor,
-                            fontWeight: FontWeight.w600,
-                          ),
-                          MyMontserratText(
-                            text: 'Date: 15-05-2025  Time : 05:00pm',
-                            fontSize: sizer.w(12),
-                            color: AppColor.sheltenGrey,
-                            fontWeight: FontWeight.w500,
-                          ),
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(
+            child: CircularProgressIndicator(color: AppColor.primaryColor1),
+          );
+        }
 
-                          SizedBox(height: sizer.h(24)),
-
-                          DeliveryDetailCard(
-                            items: [
-                              DeliveryDetailItemData(
-                                title: "Pick Up",
-                                address:
-                                    "2972 Westheimer Rd. Santa Ana, Illinois 85486",
-                                iconPath: AppSvg.pickUp,
-                                isPickUp: true,
-                                senderName: "Abdullah Noor",
-                                phoneNumber: "123 123 1234",
-                                pickupDate: "20/07/2025",
-                                pickupTime: "03:00 PM",
-                                initiallyExpanded: false,
-                              ),
-                              DeliveryDetailItemData(
-                                title: "Drop Off",
-                                address:
-                                    "1901 Thornridge Cir. Shiloh, Hawaii 81063",
-                                iconPath: AppSvg.dropOff,
-                                isPickUp: false,
-                                receiverName: "Prashant Kushwaha",
-                                receiverNumber: "999 399 9257",
-                                orderType: "Liquid Product",
-                                approximateWeight: "40 Kg",
-                                dimensions: "30 X 20 X 10 cm",
-                                description:
-                                    "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
-                                initiallyExpanded: false,
-                              ),
-                              DeliveryDetailItemData(
-                                title: "Drop Off",
-                                address:
-                                    "1901 Thornridge Cir. Shiloh, Hawaii 81063",
-                                iconPath: AppSvg.dropOff,
-                                isPickUp: false,
-                                receiverName: "Prashant Kushwaha",
-                                receiverNumber: "999 399 9257",
-                                orderType: "Liquid Product",
-                                approximateWeight: "40 Kg",
-                                dimensions: "30 X 20 X 10 cm",
-                                description:
-                                    "A stylish and comfortable sofa set featuring high-quality velvet fabric and dense foam cushions.",
-                                initiallyExpanded: false,
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
-                    SizedBox(height: sizer.h(14)),
-                    SizedBox(
-                      width: sizer.w(387),
-                      child: Card(
-                        child: Padding(
-                          padding: EdgeInsets.all(sizer.w(6)),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              SizedBox(height: sizer.h(9)),
-                              MyMontserratText(
-                                text: L10n.tr.driverBids,
-                                color: AppColor.black,
-                                fontSize: sizer.w(14),
-                                fontWeight: FontWeight.w600,
-                              ),
-                              SizedBox(height: sizer.h(9)),
-                              ListView.builder(
-                                shrinkWrap: true,
-                                physics: NeverScrollableScrollPhysics(),
-                                itemCount: 5,
-                                itemBuilder: (context, index) {
-                                  return DriverBidsTile(
-                                    imageUrl:
-                                        'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                                    name: 'Esther Howard',
-                                    rate: "110﷼",
-                                    rating: '4.8',
-                                    onTap: () {
-                                      showDriverDetailBottomSheet(context);
-                                    },
-                                  );
-                                },
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ],
+        if (deliveryController.savedTripId.value.isNotEmpty &&
+            controller.tripData.value == null) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CircularProgressIndicator(color: AppColor.primaryColor1),
+                SizedBox(height: sizer.h(10)),
+                MyMontserratText(
+                  text: "Fetching trip details...",
+                  fontSize: sizer.w(14),
+                  color: AppColor.grey,
                 ),
-              ),
-            );
-          } else {
-            return Column(
+              ],
+            ),
+          );
+        }
+
+        if (deliveryController.savedTripId.value.isEmpty ||
+            controller.tripData.value == null) {
+          return Center(
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -237,10 +112,188 @@ class BiddingScreen extends StatelessWidget {
                   textAlign: TextAlign.center,
                 ),
               ],
+            ),
+          );
+        }
+
+        final trip = controller.tripData.value!;
+        final pickup = trip.pickupLocation;
+
+        List<DeliveryDetailItemData> deliveryItems = [];
+
+        // Add Pickup
+        if (pickup != null) {
+          deliveryItems.add(
+            DeliveryDetailItemData(
+              title: L10n.tr.pickUp,
+              address: pickup.location,
+              iconPath: AppSvg.pickUp,
+              isPickUp: true,
+              senderName: pickup.name,
+              phoneNumber: pickup.phoneNumber,
+              pickupDate:
+                  pickup.date != null
+                      ? DateFormat('dd/MM/yyyy').format(pickup.date!)
+                      : "",
+              pickupTime: pickup.time,
+              initiallyExpanded: true,
+            ),
+          );
+        }
+
+        // Add Drop Offs
+        if (trip.deliveryLocation != null) {
+          for (var item in trip.deliveryLocation!) {
+            deliveryItems.add(
+              DeliveryDetailItemData(
+                title: L10n.tr.dropOff,
+                address: item.location,
+                iconPath: AppSvg.dropOff,
+                isPickUp: false,
+                receiverName: item.name,
+                receiverNumber: item.phoneNumber,
+                orderType: item.orderType,
+                approximateWeight: "${item.approximateWeight} Kg",
+                dimensions:
+                    "${item.dimensions?.length} X ${item.dimensions?.width} X ${item.dimensions?.height} cm",
+                description: item.productDescription?.en ?? "",
+                initiallyExpanded: false,
+              ),
             );
           }
-        }),
-      ),
+        }
+
+        return SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.all(sizer.w(17)),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                BidTimerWidget(
+                  amount: trip.bidAmount?.toDouble() ?? 0,
+                  minutes: controller.minutes,
+                  seconds: controller.seconds,
+                ),
+                SizedBox(height: sizer.h(14)),
+                Container(
+                  width: double.infinity,
+                  padding: EdgeInsets.all(sizer.w(20)),
+                  decoration: BoxDecoration(
+                    color: AppColor.white,
+                    borderRadius: BorderRadius.circular(sizer.w(10)),
+                    border: Border.all(
+                      color: AppColor.black.withAlpha((.05 * 255).round()),
+                      width: 1,
+                    ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withAlpha((0.02 * 255).round()),
+                        blurRadius: 10,
+                        spreadRadius: 0,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      // SelectedVehicleContainer(
+                      //   deliveryController: deliveryController,
+                      //   mainIndex: mainIndex,
+                      //   isBidding: true,
+                      // ),
+                      SizedBox(height: sizer.h(14)),
+                      Divider(
+                        color: AppColor.borderColor.withValues(alpha: .5),
+                      ),
+                      MyMontserratText(
+                        text: L10n.tr.bidPlacedOn,
+                        fontSize: sizer.w(14),
+                        color: AppColor.textColor,
+                        fontWeight: FontWeight.w600,
+                      ),
+                      MyMontserratText(
+                        text:
+                            'Date: ${trip.createdAt != null ? DateFormat('dd-MM-yyyy').format(trip.createdAt!) : ""}  Time: ${trip.createdAt != null ? DateFormat('hh:mm a').format(trip.createdAt!) : ""}',
+                        fontSize: sizer.w(12),
+                        color: AppColor.sheltenGrey,
+                        fontWeight: FontWeight.w500,
+                      ),
+
+                      SizedBox(height: sizer.h(24)),
+
+                      DeliveryDetailCard(items: deliveryItems),
+                    ],
+                  ),
+                ),
+                SizedBox(height: sizer.h(14)),
+                SizedBox(
+                  width: sizer.w(387),
+                  child: Card(
+                    child: Padding(
+                      padding: EdgeInsets.all(sizer.w(6)),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SizedBox(height: sizer.h(9)),
+                          MyMontserratText(
+                            text: L10n.tr.driverBids,
+                            color: AppColor.black,
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w600,
+                          ),
+                          SizedBox(height: sizer.h(9)),
+                          Obx(() {
+                            if (controller.driverBids.isEmpty) {
+                              return Padding(
+                                padding: EdgeInsets.symmetric(
+                                  vertical: sizer.h(20),
+                                ),
+                                child: Center(
+                                  child: MyMontserratText(
+                                    text: "Waiting for driver bids...",
+                                    fontSize: sizer.w(14),
+                                    color: AppColor.grey,
+                                  ),
+                                ),
+                              );
+                            }
+                            return ListView.builder(
+                              shrinkWrap: true,
+                              physics: NeverScrollableScrollPhysics(),
+                              itemCount: controller.driverBids.length,
+                              itemBuilder: (context, index) {
+                                final bid = controller.driverBids[index];
+                                final driver = bid.driver;
+                                return DriverBidsTile(
+                                  imageUrl:
+                                      driver?.personalimage ??
+                                      'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
+                                  name: driver?.fullName ?? 'Unknown Driver',
+                                  rate:
+                                      "${bid.bidAmount}${trip.currency ?? '﷼'}",
+                                  rating:
+                                      driver?.ratings?.toStringAsFixed(1) ??
+                                      '0.0',
+                                  onTap: () {
+                                    showDriverDetailBottomSheet(context);
+                                  },
+                                );
+                              },
+                            );
+                          }),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }),
     );
   }
 }

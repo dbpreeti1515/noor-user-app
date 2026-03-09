@@ -8,11 +8,12 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 class ImageSliding extends StatelessWidget {
-  const ImageSliding({super.key});
+  final String? tag;
+  const ImageSliding({super.key, this.tag});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(ImageSlidingController());
+    final controller = Get.put(ImageSlidingController(), tag: tag);
     final sizer = AppSizer(context);
 
     return Column(

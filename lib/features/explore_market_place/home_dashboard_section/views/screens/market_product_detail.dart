@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -25,7 +26,9 @@ class MarketProductDetail extends StatelessWidget {
     return Scaffold(
       body: Obx(() {
         if (controller.isLoading.value) {
-          return AppShimerEffect.buildProductDetailShimmer(context);
+          return AppShimerEffect.buildProductDetailShimmer(
+            context,
+          ).animate().fade().slideY(begin: 0.1);
         }
         return SingleChildScrollView(
           child: Padding(
@@ -80,7 +83,7 @@ class MarketProductDetail extends StatelessWidget {
                       ),
                     ),
                   ],
-                ),
+                ).animate().fade().slideY(begin: 0.1),
                 SizedBox(height: sizer.h(1)),
                 Obx(
                   () => Row(
@@ -105,7 +108,7 @@ class MarketProductDetail extends StatelessWidget {
                       },
                     ),
                   ),
-                ),
+                ).animate().fade().slideY(begin: 0.1),
 
                 SizedBox(height: sizer.h(25)),
                 MyMontserratText(
@@ -114,7 +117,7 @@ class MarketProductDetail extends StatelessWidget {
                   maxLines: 3,
                   color: AppColor.greenText,
                   fontWeight: FontWeight.w600,
-                ),
+                ).animate().fade(delay: 100.ms).slideX(begin: -0.1),
                 SizedBox(height: sizer.h(5)),
                 Container(
                   padding: EdgeInsets.symmetric(
@@ -132,7 +135,7 @@ class MarketProductDetail extends StatelessWidget {
                     color: AppColor.white,
                     fontWeight: FontWeight.w500,
                   ),
-                ),
+                ).animate().fade(delay: 150.ms).slideX(begin: 0.1),
                 SizedBox(height: sizer.h(15)),
                 MyMontserratText(
                   text: controller.productDetail.value.description ?? "",
@@ -140,7 +143,7 @@ class MarketProductDetail extends StatelessWidget {
                   maxLines: 100,
                   color: AppColor.textColor,
                   fontWeight: FontWeight.w400,
-                ),
+                ).animate().fade(delay: 200.ms).slideY(begin: 0.1),
                 SizedBox(height: sizer.h(10)),
                 Row(
                   children: [
@@ -170,14 +173,14 @@ class MarketProductDetail extends StatelessWidget {
                       fontWeight: FontWeight.w500,
                     ),
                   ],
-                ),
+                ).animate().fade(delay: 250.ms).slideY(begin: 0.1),
                 SizedBox(height: sizer.h(25)),
                 MyMontserratText(
                   text: L10n.tr.seller,
                   fontSize: sizer.w(16),
                   color: AppColor.black,
                   fontWeight: FontWeight.w600,
-                ),
+                ).animate().fade(delay: 300.ms).slideX(begin: -0.1),
                 SizedBox(height: sizer.h(4)),
 
                 SellerCard(
@@ -188,7 +191,7 @@ class MarketProductDetail extends StatelessWidget {
                   subtitle:
                       controller.productDetail.value.sellerId?.bussinesname ??
                       "NA",
-                ),
+                ).animate().fade(delay: 350.ms).slideY(begin: 0.1),
                 SizedBox(height: sizer.h(18)),
               ],
             ),
@@ -197,7 +200,9 @@ class MarketProductDetail extends StatelessWidget {
       }),
       bottomNavigationBar: Obx(() {
         if (controller.isLoading.value) {
-          return AppShimerEffect.buildProductBottomShimmer(context);
+          return AppShimerEffect.buildProductBottomShimmer(
+            context,
+          ).animate().fade().slideY(begin: 0.1, duration: 300.ms);
         }
         return Container(
           padding: EdgeInsets.symmetric(vertical: sizer.w(15)),
@@ -266,7 +271,7 @@ class MarketProductDetail extends StatelessWidget {
               ],
             ),
           ),
-        );
+        ).animate().fade().slideY(begin: 0.1, duration: 400.ms);
       }),
     );
   }

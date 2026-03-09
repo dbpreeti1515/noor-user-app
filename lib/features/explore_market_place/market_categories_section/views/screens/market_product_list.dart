@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -66,7 +67,7 @@ class MarketProductList extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return AppShimerEffect.buildProductListShimmer(context);
                     },
-                  );
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 if (controller.productList.isEmpty) {
@@ -75,7 +76,7 @@ class MarketProductList extends StatelessWidget {
                     description:
                         "There are no products in this subcategory yet.",
                     iconPath: AppSvg.noProduct,
-                  );
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 return GridView.builder(
@@ -109,7 +110,7 @@ class MarketProductList extends StatelessWidget {
                       inStock: product.inStock ?? false,
                       productName: product.name ?? '',
                       price: product.price?.toStringAsFixed(2) ?? '',
-                    );
+                    ).animate().fade(delay: (index * 2).ms).slideX(begin: 0.1);
                   },
                 );
               }),

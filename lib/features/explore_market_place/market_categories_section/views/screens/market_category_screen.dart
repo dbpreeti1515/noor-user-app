@@ -10,7 +10,7 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/utils/components/appbar/transparent_app_bar.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
+import 'package:seer_app/utils/components/textfields/animated_search_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -49,7 +49,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
         body: NestedScrollView(
           headerSliverBuilder: (context, innerBoxIsScrolled) {
             return [
-              SliverToBoxAdapter(child: SizedBox(height: sizer.h(20))),
+              SliverToBoxAdapter(child: SizedBox(height: sizer.h(10))),
               SliverAppBar(
                 floating: true,
                 snap: true,
@@ -71,24 +71,27 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                 pinned: true,
                 delegate: _SliverSearchDelegate(
                   child: Container(
-                    color: AppColor.bgColor,
+                    color: AppColor.white,
                     padding: EdgeInsets.symmetric(
                       horizontal: sizer.w(21),
-                      vertical: sizer.h(4),
+                      vertical: sizer.h(1),
                     ),
-                    child: CustomTextField(
+
+                    child: AnimatedSearchField(
                       onTap: () {
                         context.push(AppRoutes.searchProduct);
                       },
-                      readOnly: true,
-                      textFieldColor: AppColor.textFieldColor4,
-                      cursorWidth: 1,
-                      cursorColor: AppColor.grey,
-                      cursorHeight: sizer.w(21),
-                      hintText: L10n.tr.findTheBestDeals,
-                      hintSize: sizer.w(14),
+                      hintTexts: [
+                        L10n.tr.findSearchProduct,
+                        "Search for \"Oil Rage\"",
+                        "Search for \"Engine & Transmit\"",
+                        "Search for \"New Solvent\"",
+                        "Search for \"Recycled Oil\"",
+                      ],
+                      fillColor: AppColor.white,
                       hintWeight: FontWeight.w600,
                       hintTextColor: AppColor.borderColor,
+                      hintSize: sizer.w(14),
                       borderRadius: sizer.w(9),
                       prefixIcon: SvgPicture.asset(
                         AppSvg.searchIcon,
@@ -96,10 +99,43 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                       ),
                     ),
                   ),
-                  maxHeight: sizer.h(75),
-                  minHeight: sizer.h(75),
+                  maxHeight: sizer.h(55),
+                  minHeight: sizer.h(55),
                 ),
               ),
+              // SliverPersistentHeader(
+              //   pinned: true,
+              //   delegate: _SliverSearchDelegate(
+              //     child: Container(
+              //       color: AppColor.bgColor,
+              //       padding: EdgeInsets.symmetric(
+              //         horizontal: sizer.w(21),
+              //         vertical: sizer.h(1),
+              //       ),
+              //       child: CustomTextField(
+              //         onTap: () {
+              //           context.push(AppRoutes.searchProduct);
+              //         },
+              //         readOnly: true,
+              //         textFieldColor: AppColor.textFieldColor4,
+              //         cursorWidth: 1,
+              //         cursorColor: AppColor.grey,
+              //         cursorHeight: sizer.w(21),
+              //         hintText: L10n.tr.findTheBestDeals,
+              //         hintSize: sizer.w(14),
+              //         hintWeight: FontWeight.w600,
+              //         hintTextColor: AppColor.borderColor,
+              //         borderRadius: sizer.w(9),
+              //         prefixIcon: SvgPicture.asset(
+              //           AppSvg.searchIcon,
+              //           fit: BoxFit.scaleDown,
+              //         ),
+              //       ),
+              //     ),
+              //     maxHeight: sizer.h(75),
+              //     minHeight: sizer.h(75),
+              //   ),
+              // ),
             ];
           },
           body: SmartRefresher(

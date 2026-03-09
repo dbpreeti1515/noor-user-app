@@ -124,7 +124,7 @@ class _ActiveOrderScreenState extends State<ActiveOrderScreen> {
                       pickupName: order.pickupLocation?.name ?? 'N/A',
                       pickupPhone: order.pickupLocation?.phoneNumber ?? 'N/A',
                       deliveryLocations: order.deliveryLocation ?? [],
-                      statusValue: Utils.getStatusValue(order.status),
+                      statusValue: OrderUtils.getStatusValue(order.status),
                       onTap: () {
                         reviewBookingScreenController.getOrderDetail(
                           context,

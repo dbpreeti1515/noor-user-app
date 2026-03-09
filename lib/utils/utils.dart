@@ -1,72 +1,92 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 
-class Utils {
-  static int getStatusValue(String? status) {
-    switch (status?.toLowerCase()) {
-      case 'active':
-        return 0;
-      case 'pending':
-        return 1;
-      case 'completed':
-        return 2;
-      case 'cancelled':
-        return 3;
-      case 'expired':
-        return 4;
-      default:
-        return 0;
-    }
+class OrderUtils {
+  static OrderStatus getStatusValue(String? status) {
+    if (status == null) return OrderStatus.pending;
+    return OrderStatus.values.firstWhere(
+      (e) => e.name.toLowerCase() == status.replaceAll('_', '').toLowerCase(),
+      orElse: () => OrderStatus.pending,
+    );
   }
 
-  static Color getStatusColor(int status) {
+  static Color getStatusColor(OrderStatus status) {
     switch (status) {
-      case 0:
+      case OrderStatus.completed:
+      case OrderStatus.accepted:
+      case OrderStatus.inDelivery:
         return AppColor.greenText.withAlpha((0.1 * 255).round());
-      case 1:
+      case OrderStatus.pending:
         return AppColor.texthighlight.withAlpha((0.1 * 255).round());
-      case 2:
-        return AppColor.greenText.withAlpha((0.1 * 255).round());
-      case 3:
+      case OrderStatus.cancelled:
+      case OrderStatus.expired:
         return AppColor.redIcon.withAlpha((0.1 * 255).round());
-      case 4:
-        return AppColor.redIcon.withAlpha((0.1 * 255).round());
-      default:
-        return AppColor.greenText.withAlpha((0.1 * 255).round());
     }
   }
 
-  static Color getStatusTextColor(int status) {
+  static Color getStatusTextColor(OrderStatus status) {
     switch (status) {
-      case 0:
+      case OrderStatus.completed:
+      case OrderStatus.accepted:
+      case OrderStatus.inDelivery:
         return AppColor.greenText;
-      case 1:
+      case OrderStatus.pending:
         return AppColor.texthighlight;
-      case 2:
-        return AppColor.greenText;
-      case 3:
+      case OrderStatus.cancelled:
+      case OrderStatus.expired:
         return AppColor.redIcon;
-      case 4:
-        return AppColor.redIcon;
-      default:
-        return AppColor.greenText;
     }
   }
 
-  static String getStatusText(int status) {
+  static String getStatusText(OrderStatus status) {
     switch (status) {
-      case 0:
-        return "In Delivery";
-      case 1:
-        return "Pending";
-      case 2:
-        return "Delivered";
-      case 3:
-        return "Cancelled";
-      case 4:
-        return "Expired";
+      case OrderStatus.pending:
+        return L10n.tr.pending;
+      case OrderStatus.accepted:
+        return L10n.tr.accepted;
+      case OrderStatus.inDelivery:
+        return L10n.tr.inDelivery;
+      case OrderStatus.completed:
+        return L10n.tr.completed;
+      case OrderStatus.cancelled:
+        return L10n.tr.cancelled;
+      case OrderStatus.expired:
+        return L10n.tr.expired;
+    }
+  }
+}
+
+class OrderDetailUtils {
+  static OrderLocationStatus getEnumStatus(String? status) {
+    if (status == null) return OrderLocationStatus.pending;
+    return OrderLocationStatus.values.firstWhere(
+      (e) => e.name.toLowerCase() == status.toLowerCase(),
+      orElse: () => OrderLocationStatus.pending,
+    );
+  }
+
+  static bool isHighlightColor(String? status) {
+    final enumStatus = getEnumStatus(status);
+    return enumStatus == OrderLocationStatus.pending ||
+        enumStatus == OrderLocationStatus.loading;
+  }
+
+  static String getStatusTitle(String? status) {
+    final enumStatus = getEnumStatus(status);
+    switch (enumStatus) {
+      case OrderLocationStatus.pending:
+        return L10n.tr.pending;
+      case OrderLocationStatus.loading:
+        return L10n.tr.loading;
+      case OrderLocationStatus.pickup:
+        return L10n.tr.pickUp;
+      case OrderLocationStatus.delivered:
+        return L10n.tr.deliver;
       default:
-        return "In Delivery";
+        return (status ?? '').capitalizeFirst ?? status ?? '';
     }
   }
 }

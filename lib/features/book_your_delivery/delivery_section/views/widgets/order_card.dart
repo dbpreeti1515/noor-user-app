@@ -8,6 +8,7 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/utils.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 
 class OrderCard extends StatelessWidget {
   final String orderId;
@@ -15,7 +16,7 @@ class OrderCard extends StatelessWidget {
   final String pickupName;
   final String pickupPhone;
   final List<DeliveryLocation> deliveryLocations;
-  final int statusValue;
+  final OrderStatus statusValue;
   final void Function() onTap;
 
   const OrderCard({
@@ -80,9 +81,13 @@ class OrderCard extends StatelessWidget {
                           ),
                           const Spacer(),
                           StatusContainer(
-                            containerColor: Utils.getStatusColor(statusValue),
-                            textColor: Utils.getStatusTextColor(statusValue),
-                            title: Utils.getStatusText(statusValue),
+                            containerColor: OrderUtils.getStatusColor(
+                              statusValue,
+                            ),
+                            textColor: OrderUtils.getStatusTextColor(
+                              statusValue,
+                            ),
+                            title: OrderUtils.getStatusText(statusValue),
                           ),
                         ],
                       ),

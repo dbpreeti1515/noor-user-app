@@ -5,7 +5,8 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/profile/views/widget/profile_menu.dart';
-import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
+import 'package:seer_app/utils/components/image/full_screen_image_viewer.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -61,36 +62,84 @@ class ProfileScreen extends StatelessWidget {
                   mainAxisAlignment: MainAxisAlignment.start,
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Container(
-                      width: sizer.w(52),
-                      height: sizer.w(52),
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        border: Border.all(
-                          width: 1,
-                          color: AppColor.borderColor,
+                    GestureDetector(
+                      onTap: () {
+                        ImageView.showImageView(
+                          context: context,
+                          image: user?.profilePicture ?? "",
+                        );
+                      },
+                      child: Container(
+                        width: sizer.w(52),
+                        height: sizer.w(52),
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          border: Border.all(
+                            width: 1,
+                            color: AppColor.borderColor,
+                          ),
                         ),
-                      ),
-                      clipBehavior: Clip.antiAlias,
-                      child: ClipOval(
-                        child:
-                            user?.profilePicture != null
-                                ? Image.network(
-                                  user?.profilePicture ?? '',
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return SvgPicture.asset(
-                                      AppSvg.profileLogo,
-                                      fit: BoxFit.scaleDown,
-                                      height: sizer.h(40),
-                                    );
-                                  },
-                                )
-                                : SvgPicture.asset(
-                                  AppSvg.profileLogo,
-                                  fit: BoxFit.scaleDown,
-                                  height: sizer.h(40),
-                                ),
+                        clipBehavior: Clip.antiAlias,
+                        child: ClipOval(
+                          child:
+                              user?.profilePicture != null
+                                  ? Image.network(
+                                    user?.profilePicture ?? '',
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return SvgPicture.asset(
+                                        AppSvg.profileLogo,
+                                        fit: BoxFit.scaleDown,
+                                        height: sizer.h(40),
+                                      );
+                                    },
+                                    loadingBuilder: (
+                                      context,
+                                      child,
+                                      loadingProgress,
+                                    ) {
+                                      if (loadingProgress == null) {
+                                        return child;
+                                      }
+
+                                      return Center(
+                                        child: Container(
+                                          width: sizer.w(52),
+                                          height: sizer.w(52),
+                                          padding: EdgeInsets.all(sizer.w(10)),
+                                          decoration: BoxDecoration(
+                                            color: Colors.transparent,
+                                            border: Border.all(
+                                              width: 1,
+                                              color: AppColor.black,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              100,
+                                            ),
+                                          ),
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 1.5,
+                                            color: AppColor.containerColor2,
+                                            value:
+                                                loadingProgress
+                                                            .expectedTotalBytes !=
+                                                        null
+                                                    ? loadingProgress
+                                                            .cumulativeBytesLoaded /
+                                                        loadingProgress
+                                                            .expectedTotalBytes!
+                                                    : null,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                  )
+                                  : SvgPicture.asset(
+                                    AppSvg.profileLogo,
+                                    fit: BoxFit.scaleDown,
+                                    height: sizer.h(40),
+                                  ),
+                        ),
                       ),
                     ),
                     SizedBox(width: sizer.w(10)),
@@ -234,9 +283,10 @@ class ProfileScreen extends StatelessWidget {
                         title: L10n.tr.logout,
                         icon: AppSvg.logout,
                         onTap: () {
-                          LogoutAlertPopup.showLogoutAlertPopup(
+                          CustomAlertPopup.showCustomAlertPopup(
                             context: context,
                             title: L10n.tr.logout,
+                            icon: Icons.logout,
                             description: L10n.tr.areYouSureLogout,
                             isLoading: logoutController.isLoading,
                             onTap: () => logoutController.logout(context),
@@ -246,7 +296,14 @@ class ProfileScreen extends StatelessWidget {
                     ],
                     footer: GestureDetector(
                       onTap: () {
-                        // DELETE ACCOUNT LOGIC
+                        CustomAlertPopup.showCustomAlertPopup(
+                          context: context,
+                          title: L10n.tr.deleteAccount,
+                          icon: Icons.delete,
+                          description: L10n.tr.deleteAccountDescription,
+                          isLoading: logoutController.isLoading,
+                          onTap: () => logoutController.deleteAccount(context),
+                        );
                       },
                       child: Padding(
                         padding: EdgeInsets.symmetric(vertical: sizer.h(8)),
@@ -291,121 +348,4 @@ Widget buildSectionDivider(String title, AppSizer sizer) {
       color: AppColor.black,
     ),
   );
-}
-
-class LogoutAlertPopup {
-  static void showLogoutAlertPopup({
-    required BuildContext context,
-    IconData? icon,
-    String? title,
-    String? description,
-    String? onTapText,
-    VoidCallback? onTap,
-    bool isSingle = false,
-    RxBool? isLoading,
-  }) {
-    final sizer = AppSizer(context);
-
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return Dialog(
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(sizer.w(16)),
-          ),
-          child: Container(
-            padding: EdgeInsets.all(sizer.w(24)),
-            decoration: BoxDecoration(
-              color: AppColor.white,
-              borderRadius: BorderRadius.circular(sizer.w(16)),
-            ),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // Icon
-                Container(
-                  padding: EdgeInsets.all(sizer.w(16)),
-                  decoration: BoxDecoration(
-                    color: AppColor.redIcon.withAlpha((0.1 * 255).round()),
-                    borderRadius: BorderRadius.circular(sizer.w(50)),
-                  ),
-                  child: Icon(
-                    icon ?? Icons.logout,
-                    size: sizer.w(32),
-                    color: AppColor.redIcon,
-                  ),
-                ),
-
-                SizedBox(height: sizer.h(16)),
-
-                // Title
-                MyMontserratText(
-                  text: title ?? "Alert",
-                  fontWeight: FontWeight.w700,
-                  color: AppColor.black,
-                  fontSize: sizer.w(20),
-                ),
-
-                SizedBox(height: sizer.h(8)),
-
-                // Description
-                MyMontserratText(
-                  text: description ?? "",
-                  fontWeight: FontWeight.w400,
-                  color: AppColor.textGreyColor,
-                  fontSize: sizer.w(14),
-                  textAlign: TextAlign.center,
-                  maxLines: 5,
-                ),
-
-                SizedBox(height: sizer.h(24)),
-
-                // Buttons
-                Row(
-                  children: [
-                    isSingle
-                        ? SizedBox.shrink()
-                        : Expanded(
-                          child: ReusableButton2(
-                            text: L10n.tr.cancel,
-                            buttonColor: AppColor.textGreyColor.withAlpha(
-                              (0.1 * 255).round(),
-                            ),
-                            textColor: AppColor.textGreyColor,
-                            fontSize: sizer.w(14),
-                            fontWeight: FontWeight.w600,
-                            borderRadius: sizer.w(8),
-                            borderColor: AppColor.textGreyColor.withAlpha(
-                              (0.3 * 255).round(),
-                            ),
-                            height: sizer.h(44),
-                            onTap: () => context.pop(),
-                          ),
-                        ),
-                    SizedBox(width: sizer.w(12)),
-                    Expanded(
-                      child: Obx(
-                        () => ReusableButton2(
-                          isLoading: isLoading?.value ?? false,
-                          text: onTapText ?? L10n.tr.yes,
-                          buttonColor: AppColor.primaryColor2,
-                          textColor: AppColor.white,
-                          fontSize: sizer.w(14),
-                          fontWeight: FontWeight.w600,
-                          borderRadius: sizer.w(8),
-                          height: sizer.h(44),
-                          onTap: onTap,
-                        ),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        );
-      },
-    );
-  }
 }

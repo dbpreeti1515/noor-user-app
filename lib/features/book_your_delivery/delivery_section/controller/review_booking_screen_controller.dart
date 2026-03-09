@@ -32,10 +32,6 @@ class ReviewBookingScreenController extends GetxController {
     context.pop();
   }
 
-  bool shouldShowFeedbackButton() {
-    return pickUpStatus.value == 1 && dropOffStatus.value == 1;
-  }
-
   // ************************* Api Methods *************************
   final DeliveryRepo deliveryRepo = DeliveryRepo();
 

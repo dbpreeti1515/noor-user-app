@@ -3,4 +3,5 @@ class AppJson {
   static const String noInternet = "assets/lotties/no_internet.json";
   static const String trolleyLoading = "assets/lotties/trolley_loding.json";
   static const String refreshTruck = "assets/lotties/refresh_truck.json";
+  static const String noData = "assets/lotties/no_data.json";
 }

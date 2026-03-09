@@ -1,5 +1,3 @@
-// ignore_for_file: deprecated_member_use
-
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -90,11 +88,10 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   }
 
   @override
-  // Size get preferredSize =>  Size.fromHeight(kToolbarHeight + 6);
   Size get preferredSize {
-    final screenHeight =
-        WidgetsBinding.instance.window.physicalSize.height /
-        WidgetsBinding.instance.window.devicePixelRatio;
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final screenHeight = view.physicalSize.height / view.devicePixelRatio;
+
     return Size.fromHeight(screenHeight * 0.08);
   }
 }

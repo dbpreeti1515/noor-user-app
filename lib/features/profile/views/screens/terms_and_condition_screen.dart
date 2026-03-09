@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_html/flutter_html.dart';
+import 'package:get/get.dart';
+import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/profile/controller/cms_controller.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class TermsAndConditionScreen extends StatelessWidget {
@@ -10,6 +15,7 @@ class TermsAndConditionScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(CmsController());
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
@@ -18,40 +24,49 @@ class TermsAndConditionScreen extends StatelessWidget {
 
         leadingIcon: Icon(Icons.arrow_back),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(height: sizer.h(28)),
-            Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(26),
-                vertical: sizer.h(9),
-              ),
-              child: SingleChildScrollView(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    MyMontserratText(
-                      text: L10n.tr.loremIpsumTitle,
-                      fontSize: sizer.w(17),
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.textBlackColor,
-                    ),
-                    SizedBox(height: sizer.h(28)),
-                    MyMontserratText(
-                      maxLines: 20,
-                      text: L10n.tr.loremIpsumContent,
-                      fontSize: sizer.w(13),
-                      fontWeight: FontWeight.w600,
-                      color: AppColor.textGreyColor,
-                    ),
-                  ],
+      body: Obx(() {
+        if (controller.isLoading.value) {
+          return Center(
+            child: CircularProgressIndicator(color: AppColor.greenText),
+          );
+        }
+        if (controller.cmsTermsAndConditionData.value.isEmpty) {
+          return Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Lottie.asset(AppJson.noData, height: sizer.w(300)),
+                MyMontserratText(
+                  text: L10n.tr.termsAndConditionsNotFound,
+                  fontSize: sizer.w(17),
+                  fontWeight: FontWeight.w500,
+                  color: AppColor.textBlackColor,
                 ),
-              ),
+                GestureDetector(
+                  onTap: () {
+                    controller.loadTermAndCondition();
+                  },
+                  child: MyMontserratText(
+                    text: L10n.tr.retry,
+                    fontSize: sizer.w(17),
+                    fontWeight: FontWeight.w600,
+                    color: AppColor.greenText,
+                  ),
+                ),
+              ],
             ),
-          ],
-        ),
-      ),
+          );
+        }
+        return SingleChildScrollView(
+          padding: EdgeInsets.symmetric(
+            horizontal: sizer.w(15),
+            vertical: sizer.h(16),
+          ),
+          child: Html(data: controller.cmsTermsAndConditionData.value),
+        );
+      }),
     );
   }
 }

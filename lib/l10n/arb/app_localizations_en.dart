@@ -1265,4 +1265,26 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get cancleDescription =>
       'Select the type of emergency you\'re facing. Our team will be notified immediately and provide assistance.';
+
+  @override
+  String get termsAndConditionsNotFound => 'Terms and conditions not found';
+
+  @override
+  String get privacyPolicyNotFound => 'Privacy policy not found';
+
+  @override
+  String get deleteAccountDescription =>
+      'Deleting your account will permanently remove all your data and information. This action cannot be undone.';
+
+  @override
+  String get accepted => 'Accepted';
+
+  @override
+  String get inDelivery => 'In Delivery';
+
+  @override
+  String get cancelled => 'Cancelled';
+
+  @override
+  String get expired => 'Expired';
 }

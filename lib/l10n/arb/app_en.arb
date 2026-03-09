@@ -398,5 +398,12 @@
   "deliver": "Deliver",
   "pending": "Pending",
   "additionalComment": "Additional Comment",
-  "cancleDescription": "Select the type of emergency you're facing. Our team will be notified immediately and provide assistance."
+  "cancleDescription": "Select the type of emergency you're facing. Our team will be notified immediately and provide assistance.",
+  "termsAndConditionsNotFound": "Terms and conditions not found",
+  "privacyPolicyNotFound": "Privacy policy not found",
+  "deleteAccountDescription": "Deleting your account will permanently remove all your data and information. This action cannot be undone.",
+  "accepted": "Accepted",
+  "inDelivery": "In Delivery",
+  "cancelled": "Cancelled",
+  "expired": "Expired"
 } 

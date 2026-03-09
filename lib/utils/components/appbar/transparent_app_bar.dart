@@ -111,6 +111,46 @@ class TransparentAppBar extends StatelessWidget {
                                         ),
                                       );
                                     },
+                                    loadingBuilder: (
+                                      context,
+                                      child,
+                                      loadingProgress,
+                                    ) {
+                                      if (loadingProgress == null) {
+                                        return child;
+                                      }
+
+                                      return Center(
+                                        child: Container(
+                                          width: sizer.w(52),
+                                          height: sizer.w(52),
+                                          padding: EdgeInsets.all(sizer.w(10)),
+                                          decoration: BoxDecoration(
+                                            color: Colors.transparent,
+                                            border: Border.all(
+                                              width: 1,
+                                              color: AppColor.black,
+                                            ),
+                                            borderRadius: BorderRadius.circular(
+                                              100,
+                                            ),
+                                          ),
+                                          child: CircularProgressIndicator(
+                                            strokeWidth: 1.5,
+                                            color: AppColor.containerColor2,
+                                            value:
+                                                loadingProgress
+                                                            .expectedTotalBytes !=
+                                                        null
+                                                    ? loadingProgress
+                                                            .cumulativeBytesLoaded /
+                                                        loadingProgress
+                                                            .expectedTotalBytes!
+                                                    : null,
+                                          ),
+                                        ),
+                                      );
+                                    },
                                   )
                                   : SvgPicture.asset(
                                     AppSvg.profileLogo,

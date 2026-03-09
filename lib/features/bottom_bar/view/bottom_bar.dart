@@ -4,7 +4,9 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 // import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_list_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
+import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/screens/bidding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/order_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -15,6 +17,10 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 
 class BottomBarScreen extends StatelessWidget {
   final BottomBarController controller = Get.put(BottomBarController());
+  final DeliveryDashboardController deliveryController = Get.put(
+    DeliveryDashboardController(),
+  );
+  final BiddingController biddingController = Get.put(BiddingController());
 
   final List<Widget> pages = [
     DeliveryDashboard(),

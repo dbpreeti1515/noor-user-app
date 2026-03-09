@@ -17,8 +17,6 @@ import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 
 class DeliveryDashboardController extends GetxController {
-  final biddingController = Get.put(BiddingController());
-  final bottomBarController = Get.put(BottomBarController());
   final UserPreferences userPreferences = UserPreferences();
 
   TripModel tripModel = TripModel();
@@ -292,8 +290,15 @@ class DeliveryDashboardController extends GetxController {
           ApiParams.key.width: num.tryParse(widthController1.value.text) ?? 0,
           ApiParams.key.height: num.tryParse(heightController1.value.text) ?? 0,
         },
-        ApiParams.key.productDescription: descriptionController1.value.text,
+        ApiParams.key.productDescription: {
+          "en": descriptionController1.value.text,
+          "ar": descriptionController1.value.text,
+          "ur": descriptionController1.value.text,
+        },
       };
+      log(
+        "@@@@@@@@@@@@@@@@@@@@@@@@@@11111111111111111111111111111111111111 ${drop1.toString()}",
+      );
       deliveryLocation.add(drop1);
 
       final bool shouldSendSecondDropOff =
@@ -321,8 +326,15 @@ class DeliveryDashboardController extends GetxController {
             ApiParams.key.height:
                 num.tryParse(heightController2.value.text) ?? 0,
           },
-          ApiParams.key.productDescription: descriptionController2.value.text,
+          ApiParams.key.productDescription: {
+            "en": descriptionController2.value.text,
+            "ar": descriptionController2.value.text,
+            "ur": descriptionController2.value.text,
+          },
         };
+        log(
+          "@@@@@@@@@@@@@@@@@@@@@@@@@@22222222222222222222222222222222222222 ${drop2.toString()}",
+        );
         deliveryLocation.add(drop2);
       }
 
@@ -358,10 +370,17 @@ class DeliveryDashboardController extends GetxController {
         successSnackbarHide: false,
         response: await repo.createTrip(body: body),
         onSuccess: (message, response) async {
-          await userPreferences.setTripId(response.data['_id']);
+          final tripId = response.data['_id'];
+          await userPreferences.setTripId(tripId);
+          savedTripId.value = tripId;
           log("Trip Created Success: ${response.data}");
           clearControllers();
+
+          final biddingController = Get.find<BiddingController>();
+          final bottomBarController = Get.find<BottomBarController>();
+
           biddingController.isBiddingAvailable.value = true;
+          biddingController.getTripDetails(tripId);
           bottomBarController.changeIndex(3);
           if (context.mounted) {
             biddingController.startTimer(context);

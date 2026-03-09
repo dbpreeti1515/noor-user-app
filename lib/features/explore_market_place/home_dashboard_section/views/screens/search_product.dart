@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -58,14 +59,10 @@ class SearchProduct extends StatelessWidget {
                       AppSvg.searchIcon,
                       fit: BoxFit.scaleDown,
                     ),
-                    // suffixIcon: SvgPicture.asset(
-                    //   AppSvg.filter,
-                    //   fit: BoxFit.scaleDown,
-                    // ),
                   ),
                 ),
               ],
-            ),
+            ).animate().fade().slideX(begin: -0.1),
             SizedBox(height: sizer.h(15)),
             Expanded(
               child: Obx(() {
@@ -82,7 +79,7 @@ class SearchProduct extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return AppShimerEffect.buildProductListShimmer(context);
                     },
-                  );
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 if (controller.productList.isEmpty &&
@@ -91,7 +88,7 @@ class SearchProduct extends StatelessWidget {
                     title: L10n.tr.thereisnoprod,
                     description: "",
                     iconPath: AppSvg.noProduct,
-                  );
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 if (controller.productList.isEmpty) {
@@ -102,7 +99,7 @@ class SearchProduct extends StatelessWidget {
                       color: AppColor.grey,
                       fontWeight: FontWeight.w500,
                     ),
-                  );
+                  ).animate().fade().slideY(begin: 0.1);
                 }
 
                 return GridView.builder(
@@ -136,21 +133,7 @@ class SearchProduct extends StatelessWidget {
                       inStock: product.inStock ?? false,
                       productName: product.name ?? '',
                       price: product.price?.toStringAsFixed(2) ?? '',
-                    );
-                    // FilterProductCard(
-                    //   imageUrl:
-                    //       (product.images != null && product.images!.isNotEmpty)
-                    //           ? product.images!.first
-                    //           : null,
-                    //   productName: product.name ?? '',
-                    //   price: product.price?.toString() ?? '',
-                    //   onTap: () {
-                    //     // detailController.getProductDetail(
-                    //     //   context,
-                    //     //   product.sId ?? '',
-                    //     // );
-                    //   },
-                    // );
+                    ).animate().fade(delay: (index * 2).ms).slideX(begin: 0.1);
                   },
                 );
               }),

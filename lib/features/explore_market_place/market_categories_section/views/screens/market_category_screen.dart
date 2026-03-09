@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -164,7 +165,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                   fontSize: sizer.w(20),
                   color: AppColor.black,
                   fontWeight: FontWeight.w700,
-                ),
+                ).animate().fade().slideX(begin: -0.1),
                 SizedBox(height: sizer.h(5)),
                 GetBuilder<MarketCategoryController>(
                   builder: (controller) {
@@ -259,7 +260,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                             ],
                           );
                         },
-                      );
+                      ).animate().fade().slideX(begin: 0.1);
                     }
 
                     if (controller.categoryGroups.isEmpty) {
@@ -269,7 +270,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                             L10n.tr.therearenocategoriesavailableatthemoment,
                         iconPath: AppSvg.noProduct,
                         height: sizer.h(440),
-                      );
+                      ).animate().fade().slideX(begin: 0.1);
                     }
 
                     return ListView.separated(
@@ -288,7 +289,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                               fontSize: sizer.w(14),
                               color: AppColor.black,
                               fontWeight: FontWeight.w600,
-                            ),
+                            ).animate().fade().slideX(begin: -0.1),
                             SizedBox(height: sizer.h(18)),
                             if (group.subCategories != null &&
                                 group.subCategories!.isNotEmpty)
@@ -325,7 +326,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                           },
                                         );
                                       },
-                                    );
+                                    ).animate().fade().slideX(begin: 0.1);
                                   }
 
                                   final subCategory =
@@ -346,7 +347,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                         "navighate direct to product list: categoryId: ${group.Id}, subCategoryId: ${subCategory.sId}",
                                       );
                                     },
-                                  );
+                                  ).animate().fade().slideX(begin: 0.1);
                                 },
                               )
                             else
@@ -370,7 +371,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                     fontWeight: FontWeight.w500,
                                   ),
                                 ),
-                              ),
+                              ).animate().fade().slideX(begin: 0.1),
                           ],
                         );
                       },

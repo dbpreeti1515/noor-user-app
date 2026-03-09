@@ -50,4 +50,5 @@ class ApiEndPoints {
 
   // ************************* Book Your Delivery *************************
   final String createTrip = "customer/trip";
+  final String getTripDetails = "customer/trip/";
 }

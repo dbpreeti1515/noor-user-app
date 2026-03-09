@@ -57,9 +57,11 @@ class DeliveryDashboard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final DeliveryDashboardController deliveryController = Get.put(
-      DeliveryDashboardController(),
-    );
+    final DeliveryDashboardController deliveryController =
+        Get.find<DeliveryDashboardController>();
+    // final DeliveryDashboardController deliveryController = Get.put(
+    //   DeliveryDashboardController(),
+    // );
 
     return Scaffold(
       backgroundColor: AppColor.bgColor,

@@ -159,7 +159,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
                       .slideX(begin: 0.1),
                   SizedBox(
                     height: sizer.h(205),
-                    child: ImageSliding(),
+                    child: ImageSliding(tag: 'market_slider'),
                   ).animate().fade(delay: 200.ms).slideY(begin: 0.1),
                   SizedBox(height: sizer.h(10)),
                   MyMontserratText(
@@ -231,7 +231,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
                         },
                       );
                     }),
-                  ),
+                  ).animate().fade(delay: 300.ms).slideX(begin: 0.1),
                   SizedBox(height: sizer.h(28)),
                   Align(
                     alignment: Alignment.bottomCenter,

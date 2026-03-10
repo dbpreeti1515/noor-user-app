@@ -21,7 +21,6 @@ import 'package:seer_app/features/explore_market_place/market_categories_section
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/subcategory_screen.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/search_product.dart';
-import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chatting_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
@@ -33,7 +32,6 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/views/scre
 import 'package:seer_app/features/profile/views/screens/change_language_screen.dart';
 import 'package:seer_app/features/profile/views/screens/change_password_screen.dart';
 import 'package:seer_app/features/profile/views/screens/edit_business_information.dart';
-import 'package:seer_app/features/profile/views/screens/feedback_screen.dart';
 import 'package:seer_app/features/profile/views/screens/help_support_screen.dart';
 import 'package:seer_app/features/profile/views/screens/my_profile_screen.dart';
 import 'package:seer_app/features/profile/views/screens/notification_screen.dart';
@@ -62,26 +60,30 @@ class AppRouter {
   ) {
     return CustomTransitionPage(
       key: state.pageKey,
-
+      transitionDuration: const Duration(milliseconds: 350),
       child: _wrapWithBackButtonHandler(child),
-
       transitionsBuilder: (context, animation, secondaryAnimation, child) {
         final curvedAnimation = CurvedAnimation(
           parent: animation,
-          curve: Curves.decelerate,
+          curve: Curves.easeOutCubic,
         );
 
-        final fade = FadeTransition(opacity: curvedAnimation, child: child);
-
-        final slide = SlideTransition(
-          position: Tween<Offset>(
-            begin: const Offset(0.0, 0.0),
-            end: Offset.zero,
-          ).animate(curvedAnimation),
-          child: fade,
+        return FadeTransition(
+          opacity: curvedAnimation,
+          child: SlideTransition(
+            position: Tween<Offset>(
+              begin: const Offset(0.08, 0.0), // slide from right
+              end: Offset.zero,
+            ).animate(curvedAnimation),
+            child: ScaleTransition(
+              scale: Tween<double>(
+                begin: 0.96,
+                end: 1.0,
+              ).animate(curvedAnimation),
+              child: child,
+            ),
+          ),
         );
-
-        return slide;
       },
     );
   }
@@ -270,13 +272,6 @@ class AppRouter {
                 _buildTransitionPage(context, state, HelpSupportScreen()),
       ),
       GoRoute(
-        name: RouteConstants.feedback,
-        path: AppRoutes.feedback,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, FeedbackScreen()),
-      ),
-      GoRoute(
         name: RouteConstants.chatDetails,
         path: AppRoutes.chatDetails,
         pageBuilder:
@@ -327,13 +322,6 @@ class AppRouter {
             SubcategoryScreen(categoryId: id, categoryName: name),
           );
         },
-      ),
-      GoRoute(
-        name: RouteConstants.marketChatting,
-        path: AppRoutes.marketChatting,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, MarketChattingScreen()),
       ),
       GoRoute(
         name: RouteConstants.searchProduct,

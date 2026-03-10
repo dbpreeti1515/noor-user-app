@@ -1287,4 +1287,26 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get expired => 'Expired';
+
+  @override
+  String get oilRage => 'Oil Rage';
+
+  @override
+  String get engineAndTransmit => 'Engine & Transmit';
+
+  @override
+  String get newSolvent => 'New Solvent';
+
+  @override
+  String get recycledOil => 'Recycled Oil';
+
+  @override
+  String get searchFor => 'Search for';
+
+  @override
+  String get noCategoryName => 'No Category Name';
+
+  @override
+  String get thereAreNoProductsInThisSubcategoryYet =>
+      'There are no products in this subcategory yet.';
 }

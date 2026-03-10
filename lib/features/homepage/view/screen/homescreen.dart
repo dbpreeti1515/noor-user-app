@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
@@ -55,7 +56,7 @@ class Homescreen extends StatelessWidget {
                   },
                   title: L10n.tr.bookYour,
                   title2: L10n.tr.delivery,
-                ),
+                ).animate().fade(delay: 200.ms).slideX(begin: 0.1),
 
                 CustomContainer(
                   onTap: () {
@@ -63,7 +64,7 @@ class Homescreen extends StatelessWidget {
                   },
                   title: L10n.tr.explore,
                   title2: L10n.tr.marketPlace,
-                ),
+                ).animate().fade(delay: 200.ms).slideX(begin: 0.1),
                 Obx(() {
                   return CustomContainer(
                     onTap:
@@ -81,7 +82,7 @@ class Homescreen extends StatelessWidget {
                     title: L10n.tr.joinAsA,
                     title2: L10n.tr.seller,
                   );
-                }),
+                }).animate().fade(delay: 200.ms).slideX(begin: 0.1),
                 Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(sizer.w(10)),
@@ -99,11 +100,13 @@ class Homescreen extends StatelessWidget {
                     fontWeight: FontWeight.w600,
                     textAlign: TextAlign.center,
                   ),
-                ),
+                ).animate().fade(delay: 200.ms).slideX(begin: 0.1),
                 SizedBox(height: sizer.h(19)),
                 SizedBox(
                   height: sizer.h(205),
-                  child: ImageSliding(tag: 'home_slider'),
+                  child: ImageSliding(
+                    tag: 'home_slider',
+                  ).animate().fade(delay: 200.ms).slideX(begin: 0.1),
                 ),
               ],
             ),

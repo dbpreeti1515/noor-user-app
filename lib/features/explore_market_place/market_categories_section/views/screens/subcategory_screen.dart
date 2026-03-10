@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
@@ -142,15 +144,13 @@ class SubcategoryScreen extends StatelessWidget {
                             'name': controller.subCategoryList[index].name,
                           },
                         );
-                        print(
+                        log(
                           "navighate------------++++++++++++++++++++++++:😋 ${controller.categoryId}",
                         );
-                        print(
+                        log(
                           "subCategoryId: ${controller.subCategoryList[index].sId}",
                         );
-                        print(
-                          "name: ${controller.subCategoryList[index].name}",
-                        );
+                        log("name: ${controller.subCategoryList[index].name}");
                       },
                     ).animate().fade(delay: (index * 2).ms).slideX(begin: 0.1);
                   },

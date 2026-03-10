@@ -405,5 +405,12 @@
   "accepted": "Accepted",
   "inDelivery": "In Delivery",
   "cancelled": "Cancelled",
-  "expired": "Expired"
+  "expired": "Expired",
+  "oilRage": "Oil Rage",
+  "engineAndTransmit": "Engine & Transmit",
+  "newSolvent": "New Solvent",
+  "recycledOil": "Recycled Oil",
+  "searchFor": "Search for",
+  "noCategoryName": "No Category Name",
+  "thereAreNoProductsInThisSubcategoryYet": "There are no products in this subcategory yet."
 } 

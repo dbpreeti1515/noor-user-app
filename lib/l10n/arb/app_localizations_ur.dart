@@ -1276,4 +1276,26 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get expired => 'میعاد ختم';
+
+  @override
+  String get oilRage => 'آئل رائج';
+
+  @override
+  String get engineAndTransmit => 'انجین اور ٹرانسمٹ';
+
+  @override
+  String get newSolvent => 'نیا سالوینٹ';
+
+  @override
+  String get recycledOil => 'ری سائیکل شدہ آئل';
+
+  @override
+  String get searchFor => 'تلاش کریں';
+
+  @override
+  String get noCategoryName => 'کوئی کیٹیگری نہیں';
+
+  @override
+  String get thereAreNoProductsInThisSubcategoryYet =>
+      'کوئی کیٹیگری دستیاب نہیں ہے۔';
 }

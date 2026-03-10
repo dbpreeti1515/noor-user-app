@@ -180,10 +180,12 @@ class ForgetOtpVerificationScreen extends StatelessWidget {
                           phoneNumber,
                         );
                         if (success) {
-                          context.goNamed(
-                            RouteConstants.createPassword,
-                            extra: {'number': phoneNumber},
-                          );
+                          if (context.mounted) {
+                            context.goNamed(
+                              RouteConstants.createPassword,
+                              extra: {'number': phoneNumber},
+                            );
+                          }
                         }
                       }
                     },

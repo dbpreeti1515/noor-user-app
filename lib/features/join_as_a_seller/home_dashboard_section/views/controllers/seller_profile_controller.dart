@@ -5,6 +5,10 @@ import 'package:seer_app/features/join_as_a_seller/seller_registration_section/m
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/repository/seller_registration_repo.dart';
 
 class SellerProfileController extends GetxController {
+  // ************************* Variables ********************
+  final RxInt totalDelivery = 50.obs;
+  final RxInt totalProducts = 10.obs;
+
   // ************************* Repo *************************
   final SellerRegistrationRepo _repo = SellerRegistrationRepo();
 

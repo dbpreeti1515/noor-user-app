@@ -32,6 +32,8 @@ class EditSellerDetailController extends GetxController {
   final isChecked = false.obs;
   final Rx<File?> identityImages = Rx<File?>(null);
   final Rx<File?> businessLogo = Rx<File?>(null);
+  final RxString businessLogoUrl = ''.obs;
+  final RxString identityImageUrl = ''.obs;
 
   // ************************* Functions *************************
   Future<void> pickImage() async {
@@ -60,6 +62,7 @@ class EditSellerDetailController extends GetxController {
 
   void removeBusinessLogoImage() {
     businessLogo.value = null;
+    businessLogoUrl.value = '';
   }
 
   // ************************* Widget Life Cycle *************************
@@ -82,12 +85,12 @@ class EditSellerDetailController extends GetxController {
         nationalIdController.text = seller.nationalId ?? "";
         taxIdentificationNumberController.text =
             seller.taxIdentificationNumber ?? "";
-        dropdownController.valueSelected.value = seller.street ?? "";
+        dropdownController.valueSelected.value = seller.businessType ?? "";
         if (seller.nationalIdImage != null &&
             seller.nationalIdImage!.isNotEmpty) {
-          identityImages.value = File(seller.nationalIdImage!.first);
+          identityImageUrl.value = seller.nationalIdImage!.first;
         }
-        businessLogo.value = File(seller.businessLogo ?? "");
+        businessLogoUrl.value = seller.businessLogo ?? "";
       }
     });
   }
@@ -107,12 +110,12 @@ class EditSellerDetailController extends GetxController {
       nationalIdController.text = seller.nationalId ?? "";
       taxIdentificationNumberController.text =
           seller.taxIdentificationNumber ?? "";
-      dropdownController.valueSelected.value = seller.street ?? "";
+      dropdownController.valueSelected.value = seller.businessType ?? "";
       if (seller.nationalIdImage != null &&
           seller.nationalIdImage!.isNotEmpty) {
-        identityImages.value = File(seller.nationalIdImage!.first);
+        identityImageUrl.value = seller.nationalIdImage!.first;
       }
-      businessLogo.value = File(seller.businessLogo ?? "");
+      businessLogoUrl.value = seller.businessLogo ?? "";
     }
   }
 }

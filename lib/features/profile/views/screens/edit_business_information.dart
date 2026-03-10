@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -55,6 +56,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
                 /// Image Picker with Validation
                 SingleImagePickerFormField(
                   image: controller.businessLogo,
+                  imageUrl: controller.businessLogoUrl.value,
                   onPickImage: controller.pickbusinessLogo,
                   onRemoveImage: controller.removeBusinessLogoImage,
                   validator: (image) {
@@ -165,6 +167,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
 
                 SingleImagePickerFormField(
                   image: controller.identityImages,
+                  imageUrl: controller.identityImageUrl.value,
                   onPickImage: controller.pickImage,
                   onRemoveImage: controller.removeImage,
                 ),
@@ -189,7 +192,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
                 ),
                 SizedBox(height: sizer.h(20)),
               ],
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ),
       ),
@@ -203,7 +206,7 @@ class EditBusinessInformationScreen extends StatelessWidget {
             text: L10n.tr.update,
             backgroundColor: AppColor.greenText,
             textColor: AppColor.white,
-          ),
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
       ),
     );

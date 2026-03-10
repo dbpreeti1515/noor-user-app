@@ -7,6 +7,7 @@ enum UserType { customer, driver, company }
 enum DeliveryStopType { pickup, drop1, drop2 }
 
 enum OrderStatus {
+  active,
   pending,
   accepted,
   inDelivery,

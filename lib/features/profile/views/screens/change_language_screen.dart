@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -30,7 +31,7 @@ class ChangeLanguageScreen extends StatelessWidget {
               fontSize: sizer.w(16),
               fontWeight: FontWeight.w600,
               color: AppColor.black,
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
             SizedBox(height: sizer.h(20)),
             Column(
               children: List.generate(
@@ -38,7 +39,7 @@ class ChangeLanguageScreen extends StatelessWidget {
                 (index) =>
                     _languageTile(controller.languages[index], index, context),
               ),
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ],
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -149,22 +150,8 @@ class ChangePasswordScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: sizer.h(9)),
-                      // Row(
-                      //   children: [
-                      //     const Spacer(),
-                      //     InkWell(
-                      //       onTap: () {},
-                      //       child: MyMontserratText(
-                      //         text: L10n.tr.forgotpass,
-                      //         color: AppColor.textGrey,
-                      //         fontSize: sizer.w(13),
-                      //         fontWeight: FontWeight.w600,
-                      //       ),
-                      //     ),
-                      //   ],
-                      // ),
                     ],
-                  ),
+                  ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
                 ),
               ),
             ],
@@ -184,7 +171,7 @@ class ChangePasswordScreen extends StatelessWidget {
               text: L10n.tr.submit,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ),
       ),

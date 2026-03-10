@@ -1,5 +1,5 @@
 import 'dart:developer';
-import 'package:socket_io_client/socket_io_client.dart' as IO;
+import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 
 class SocketService {
@@ -7,9 +7,9 @@ class SocketService {
   factory SocketService() => _instance;
   SocketService._internal();
 
-  IO.Socket? _socket;
+  io.Socket? _socket;
 
-  IO.Socket? get socket => _socket;
+  io.Socket? get socket => _socket;
 
   // Initialize socket connection
   Future<void> initSocket(String baseUrl, {Function? onConnect}) async {
@@ -18,9 +18,9 @@ class SocketService {
     final token = await UserPreferences().getAccessToken();
     log("Initializing Socket at: $baseUrl with token: $token");
 
-    _socket = IO.io(
+    _socket = io.io(
       baseUrl,
-      IO.OptionBuilder()
+      io.OptionBuilder()
           .setTransports(['websocket']) // Required for better stability
           .setExtraHeaders({
             if (token != null) 'Authorization': 'Bearer $token',

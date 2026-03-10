@@ -15,6 +15,7 @@ class OrderUtils {
 
   static Color getStatusColor(OrderStatus status) {
     switch (status) {
+      case OrderStatus.active:
       case OrderStatus.completed:
       case OrderStatus.accepted:
       case OrderStatus.inDelivery:
@@ -29,6 +30,7 @@ class OrderUtils {
 
   static Color getStatusTextColor(OrderStatus status) {
     switch (status) {
+      case OrderStatus.active:
       case OrderStatus.completed:
       case OrderStatus.accepted:
       case OrderStatus.inDelivery:
@@ -45,6 +47,7 @@ class OrderUtils {
     switch (status) {
       case OrderStatus.pending:
         return L10n.tr.pending;
+      case OrderStatus.active:
       case OrderStatus.accepted:
         return L10n.tr.accepted;
       case OrderStatus.inDelivery:

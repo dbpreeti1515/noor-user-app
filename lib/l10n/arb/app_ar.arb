@@ -407,5 +407,12 @@
   "accepted": "مقبول",
   "inDelivery": "قيد التوصيل",
   "cancelled": "ملغى",
-  "expired": "منتهي الصلاحية"
+  "expired": "منتهي الصلاحية",
+  "oilRage": "زيت رايج",
+  "engineAndTransmit": "محرك وناقل",
+  "newSolvent": "مذيب جديد",
+  "recycledOil": "زيت معاد تدويره",
+  "searchFor": "بحث عن",
+  "noCategoryName": "لا يوجد اسم فئة",
+  "thereAreNoProductsInThisSubcategoryYet": "لا توجد منتجات في هذه الفئة الفرعية حتى الآن." 
 }

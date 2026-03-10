@@ -92,13 +92,18 @@ class ForgotPassScreen extends StatelessWidget {
                     onTap: () async {
                       bool success = await controller.sendOtp(context);
                       if (success) {
-                        context.pushNamed(
-                          RouteConstants.forgetOtpVerification,
-                          extra: {
-                            'number':
-                                controller.phoneController.value.international,
-                          },
-                        );
+                        if (context.mounted) {
+                          context.pushNamed(
+                            RouteConstants.forgetOtpVerification,
+                            extra: {
+                              'number':
+                                  controller
+                                      .phoneController
+                                      .value
+                                      .international,
+                            },
+                          );
+                        }
                         controller.clearController();
                       }
                     },

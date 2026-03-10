@@ -84,11 +84,9 @@ class SellerRegistrationAppbar extends StatelessWidget
 
   @override
   Size get preferredSize {
-    final screenHeight =
-        WidgetsBinding.instance.window.physicalSize.height /
-        WidgetsBinding.instance.window.devicePixelRatio;
-    return Size.fromHeight(
-      screenHeight * 0.12,
-    ); // Slightly larger than SimpleAppbar for dots
+    final view = WidgetsBinding.instance.platformDispatcher.views.first;
+    final screenHeight = view.physicalSize.height / view.devicePixelRatio;
+
+    return Size.fromHeight(screenHeight * 0.08);
   }
 }

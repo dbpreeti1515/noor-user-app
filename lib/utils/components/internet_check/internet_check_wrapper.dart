@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/features/common/common_controllers/connectivity_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -101,81 +101,93 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
       return Stack(
         children: [
           widget.child,
-          if (widget.showOverlay && !connectivityController.isConnected.value)
-            FadeTransition(
-              opacity: _fadeAnimation,
-              child: SlideTransition(
-                position: _slideAnimation,
-                child: Container(
-                  color: AppColor.white,
-                  child: SafeArea(
-                    child: Center(
-                      child: Padding(
-                        padding: EdgeInsets.all(sizer.w(24)),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            // Animated WiFi Off Icon
-                            TweenAnimationBuilder<double>(
-                              tween: Tween(begin: 0.0, end: 1.0),
-                              duration: const Duration(milliseconds: 800),
-                              curve: Curves.elasticOut,
-                              builder: (context, value, child) {
-                                return Transform.scale(
-                                  scale: value,
-                                  child: Container(
-                                    width: sizer.w(120),
-                                    height: sizer.w(120),
-                                    decoration: BoxDecoration(
-                                      color: AppColor.greenText.withValues(
-                                        alpha: 0.1,
-                                      ),
-                                      shape: BoxShape.circle,
+          if (widget.showOverlay)
+            AnimatedBuilder(
+              animation: _animationController,
+              builder: (context, child) {
+                if (_animationController.isDismissed &&
+                    connectivityController.isConnected.value) {
+                  return const SizedBox.shrink();
+                }
+                return FadeTransition(
+                  opacity: _fadeAnimation,
+                  child: SlideTransition(
+                    position: _slideAnimation,
+                    child: child,
+                  ),
+                );
+              },
+              child: Container(
+                color: AppColor.white,
+                child: SafeArea(
+                  child: Center(
+                    child: Padding(
+                      padding: EdgeInsets.all(sizer.w(24)),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          // Animated WiFi Off Icon
+                          TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0.0, end: 1.0),
+                            duration: const Duration(milliseconds: 800),
+                            curve: Curves.elasticOut,
+                            builder: (context, value, child) {
+                              return Transform.scale(
+                                scale: value,
+                                child: Container(
+                                  width: sizer.w(120),
+                                  height: sizer.w(120),
+                                  decoration: BoxDecoration(
+                                    color: AppColor.greenText.withValues(
+                                      alpha: 0.1,
                                     ),
-                                    child: Lottie.asset(
-                                      AppJson.noInternet,
-                                      alignment: Alignment.center,
-                                    ),
+                                    shape: BoxShape.circle,
                                   ),
-                                );
-                              },
-                            ),
-                            SizedBox(height: sizer.h(32)),
-                            // Title
-                            MyMontserratText(
-                              text: L10n.tr.noInternetConnection,
-                              fontSize: sizer.w(24),
-                              fontWeight: FontWeight.bold,
-                              color: AppColor.black,
-                              textAlign: TextAlign.center,
-                            ),
-                            SizedBox(height: sizer.h(16)),
-                            // Description
-                            MyMontserratText(
-                              text:
-                                  L10n
-                                      .tr
-                                      .pleaseCheckYourInternetConnectionAndTryAgain,
-                              fontSize: sizer.w(16),
-                              color: AppColor.textGrey,
-                              textAlign: TextAlign.center,
-                              maxLines: 2,
-                            ),
-                            SizedBox(height: sizer.h(40)),
+                                  child: Lottie.asset(
+                                    AppJson.noInternet,
+                                    alignment: Alignment.center,
+                                  ),
+                                ),
+                              );
+                            },
+                          ),
+                          SizedBox(height: sizer.h(32)),
+                          // Title
+                          MyMontserratText(
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                )!.noInternetConnection,
+                            fontSize: sizer.w(24),
+                            fontWeight: FontWeight.bold,
+                            color: AppColor.black,
+                            textAlign: TextAlign.center,
+                          ),
+                          SizedBox(height: sizer.h(16)),
+                          // Description
+                          MyMontserratText(
+                            text:
+                                AppLocalizations.of(
+                                  context,
+                                )!.pleaseCheckYourInternetConnectionAndTryAgain,
+                            fontSize: sizer.w(16),
+                            color: AppColor.textGrey,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                          ),
+                          SizedBox(height: sizer.h(40)),
 
-                            ReusableButton(
-                              width: sizer.w(200),
-                              onTap:
-                                  () => _handleRefresh(connectivityController),
-                              iconData: Icons.refresh,
-                              iconColor: AppColor.white,
-                              text: L10n.tr.retry,
+                          ReusableButton(
+                            width: sizer.w(200),
+                            onTap: () => _handleRefresh(connectivityController),
+                            iconData: Icons.refresh,
+                            iconColor: AppColor.white,
+                            text: AppLocalizations.of(context)!.retry,
 
-                              backgroundColor: AppColor.greenText,
-                              textColor: AppColor.white,
-                            ),
-                          ],
-                        ),
+                            backgroundColor: AppColor.greenText,
+                            textColor: AppColor.white,
+                          ),
+                        ],
                       ),
                     ),
                   ),

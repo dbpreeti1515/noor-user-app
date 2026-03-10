@@ -10,7 +10,10 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_bids_tile.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_detail_bottomsheet.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
+
 import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
@@ -95,7 +98,8 @@ class BiddingScreen extends StatelessWidget {
         }
 
         if (deliveryController.savedTripId.value.isEmpty ||
-            controller.tripData.value == null) {
+            controller.tripData.value == null ||
+            !controller.isBiddingAvailable.value) {
           return Center(
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
@@ -163,6 +167,20 @@ class BiddingScreen extends StatelessWidget {
           }
         }
 
+        // Find truck details
+        TruckDetails? matchedTruck;
+        if (trip.vehicleType != null) {
+          for (var vehicle in deliveryController.vehicleList) {
+            final found = vehicle.truckDetails?.firstWhereOrNull(
+              (t) => t.name == trip.vehicleType,
+            );
+            if (found != null) {
+              matchedTruck = found;
+              break;
+            }
+          }
+        }
+
         return SingleChildScrollView(
           child: Padding(
             padding: EdgeInsets.all(sizer.w(17)),
@@ -197,11 +215,11 @@ class BiddingScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      // SelectedVehicleContainer(
-                      //   deliveryController: deliveryController,
-                      //   mainIndex: mainIndex,
-                      //   isBidding: true,
-                      // ),
+                      SelectedVehicleContainer(
+                        truckDetails: matchedTruck,
+                        isBidding: true,
+                      ),
+
                       SizedBox(height: sizer.h(14)),
                       Divider(
                         color: AppColor.borderColor.withValues(alpha: .5),

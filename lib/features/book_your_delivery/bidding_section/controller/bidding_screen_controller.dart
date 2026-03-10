@@ -21,8 +21,9 @@ class BiddingController extends GetxController {
   // ************************ Rx Variables ************************
   var isBiddingAvailable = false.obs;
   var isLoading = false.obs;
-  RxInt minutes = 20.obs;
+  RxInt minutes = 10.obs;
   RxInt seconds = 59.obs;
+
   Timer? _timer;
 
   // Trip and Bids
@@ -140,7 +141,7 @@ class BiddingController extends GetxController {
     _timer = Timer.periodic(Duration(seconds: 1), (_) {
       if (minutes.value == 0 && seconds.value == 0) {
         _timer?.cancel();
-        setBiddingAvailable();
+        isBiddingAvailable.value = false;
         showTimerEndedBottomSheet(context);
       } else {
         if (seconds.value == 0) {

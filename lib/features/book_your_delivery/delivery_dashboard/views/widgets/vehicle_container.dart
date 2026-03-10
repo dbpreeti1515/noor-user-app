@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -80,19 +81,54 @@ class VehicleContainer extends StatelessWidget {
 }
 
 class SelectedVehicleContainer extends StatelessWidget {
-  final DeliveryDashboardController deliveryController;
-  final int mainIndex;
+  final TruckDetails? truckDetails;
+  final int? mainIndex;
   final bool isBidding;
+
   const SelectedVehicleContainer({
     super.key,
-    required this.deliveryController,
-    required this.mainIndex,
+    this.truckDetails,
+    this.mainIndex,
     this.isBidding = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final DeliveryDashboardController deliveryController = Get.find();
+
+    // Determine target index either from passed parameter or controller state
+    final int targetIndex =
+        mainIndex ?? deliveryController.selectedSubVehicleIndex.value;
+
+    // Extract data from truckDetails or fallback to controller list
+    final String? imagePath =
+        truckDetails?.imagePath ??
+        (targetIndex != -1 &&
+                targetIndex < deliveryController.subVehicleList.length
+            ? deliveryController.subVehicleList[targetIndex].imagePath
+            : null);
+
+    final String name =
+        truckDetails?.name ??
+        (targetIndex != -1 &&
+                targetIndex < deliveryController.subVehicleList.length
+            ? deliveryController.subVehicleList[targetIndex].name ?? ''
+            : '');
+
+    final String maximumLoad =
+        truckDetails?.maximumLoad ??
+        (targetIndex != -1 &&
+                targetIndex < deliveryController.subVehicleList.length
+            ? deliveryController.subVehicleList[targetIndex].maximumLoad ?? ''
+            : '');
+
+    final String size =
+        truckDetails?.size ??
+        (targetIndex != -1 &&
+                targetIndex < deliveryController.subVehicleList.length
+            ? deliveryController.subVehicleList[targetIndex].size ?? ''
+            : '');
 
     return Container(
       padding: isBidding ? EdgeInsets.zero : EdgeInsets.all(sizer.w(17)),
@@ -115,10 +151,9 @@ class SelectedVehicleContainer extends StatelessWidget {
               borderRadius: BorderRadius.circular(sizer.w(10)),
             ),
             child:
-                deliveryController.subVehicleList[mainIndex].imagePath != null
+                imagePath != null
                     ? Image.network(
-                      deliveryController.subVehicleList[mainIndex].imagePath ??
-                          '',
+                      imagePath,
                       fit: BoxFit.contain,
                       errorBuilder: (context, error, stackTrace) {
                         return Padding(
@@ -140,23 +175,20 @@ class SelectedVehicleContainer extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               MyMontserratText(
-                text: deliveryController.subVehicleList[mainIndex].name ?? '',
+                text: name,
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: AppColor.textColor,
               ),
               SizedBox(height: 4),
-
               MyMontserratText(
-                text:
-                    "${L10n.tr.capacity} : ${deliveryController.subVehicleList[mainIndex].maximumLoad}",
+                text: "${L10n.tr.capacity} : $maximumLoad",
                 fontSize: sizer.w(12),
                 color: AppColor.textGreyColor,
                 fontWeight: FontWeight.w500,
               ),
               MyMontserratText(
-                text:
-                    "${L10n.tr.size} : ${deliveryController.subVehicleList[mainIndex].size}",
+                text: "${L10n.tr.size} : $size",
                 fontSize: sizer.w(12),
                 color: AppColor.textGreyColor,
                 fontWeight: FontWeight.w500,

@@ -30,6 +30,9 @@ class DeliveryDashboardController extends GetxController {
 
   ///-----------------Pickup Details-----------------
   final bidAmountController = TextEditingController().obs;
+  final selectedCurrency = "SAR".obs;
+  final List<String> currencyList = ["SAR", "AED", "USD", "INR", "KWD"];
+
   final senderNameController = TextEditingController().obs;
   final senderPhoneController = PhoneController(
     initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
@@ -347,8 +350,9 @@ class DeliveryDashboardController extends GetxController {
       final MapSD body = {
         ApiParams.key.vehicleType: selectedVehicleType,
         ApiParams.key.description: "Delivery of furniture to two locations",
-        ApiParams.key.currency: "SAR",
+        ApiParams.key.currency: selectedCurrency.value,
         ApiParams.key.totalDistance: 5.5,
+
         ApiParams.key.bidAmount:
             num.tryParse(bidAmountController.value.text) ?? 0,
         ApiParams.key.pickupLocation: {

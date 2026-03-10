@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
@@ -84,10 +85,10 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                       },
                       hintTexts: [
                         L10n.tr.findSearchProduct,
-                        "Search for \"Oil Rage\"",
-                        "Search for \"Engine & Transmit\"",
-                        "Search for \"New Solvent\"",
-                        "Search for \"Recycled Oil\"",
+                        "${L10n.tr.searchFor} \"${L10n.tr.oilRage}\"",
+                        "${L10n.tr.searchFor} \"${L10n.tr.engineAndTransmit}\"",
+                        "${L10n.tr.searchFor} \"${L10n.tr.newSolvent}\"",
+                        "${L10n.tr.searchFor} \"${L10n.tr.recycledOil}\"",
                       ],
                       fillColor: AppColor.white,
                       hintWeight: FontWeight.w600,
@@ -104,45 +105,12 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                   minHeight: sizer.h(55),
                 ),
               ),
-              // SliverPersistentHeader(
-              //   pinned: true,
-              //   delegate: _SliverSearchDelegate(
-              //     child: Container(
-              //       color: AppColor.bgColor,
-              //       padding: EdgeInsets.symmetric(
-              //         horizontal: sizer.w(21),
-              //         vertical: sizer.h(1),
-              //       ),
-              //       child: CustomTextField(
-              //         onTap: () {
-              //           context.push(AppRoutes.searchProduct);
-              //         },
-              //         readOnly: true,
-              //         textFieldColor: AppColor.textFieldColor4,
-              //         cursorWidth: 1,
-              //         cursorColor: AppColor.grey,
-              //         cursorHeight: sizer.w(21),
-              //         hintText: L10n.tr.findTheBestDeals,
-              //         hintSize: sizer.w(14),
-              //         hintWeight: FontWeight.w600,
-              //         hintTextColor: AppColor.borderColor,
-              //         borderRadius: sizer.w(9),
-              //         prefixIcon: SvgPicture.asset(
-              //           AppSvg.searchIcon,
-              //           fit: BoxFit.scaleDown,
-              //         ),
-              //       ),
-              //     ),
-              //     maxHeight: sizer.h(75),
-              //     minHeight: sizer.h(75),
-              //   ),
-              // ),
             ];
           },
           body: SmartRefresher(
             controller: _refreshController,
             enablePullDown: true,
-            enablePullUp: true,
+            enablePullUp: false,
             header: CustomHeader(
               height: 90,
               builder: (_, __) {
@@ -321,7 +289,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                         context.push(
                                           AppRoutes.marketSubCategory,
                                           extra: {
-                                            'categoryId': group.Id,
+                                            'categoryId': group.id,
                                             'name': group.name,
                                           },
                                         );
@@ -338,13 +306,13 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                       context.pushNamed(
                                         RouteConstants.marketProductList,
                                         extra: {
-                                          'categoryId': group.Id,
+                                          'categoryId': group.id,
                                           'subCategoryId': subCategory.sId,
                                           'name': subCategory.name,
                                         },
                                       );
-                                      print(
-                                        "navighate direct to product list: categoryId: ${group.Id}, subCategoryId: ${subCategory.sId}",
+                                      log(
+                                        "navighate direct to product list: categoryId: ${group.id}, subCategoryId: ${subCategory.sId}",
                                       );
                                     },
                                   ).animate().fade().slideX(begin: 0.1);

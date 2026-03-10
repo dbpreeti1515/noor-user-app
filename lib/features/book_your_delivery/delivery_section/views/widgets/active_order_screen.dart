@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
@@ -131,7 +132,7 @@ class _ActiveOrderScreenState extends State<ActiveOrderScreen> {
                           order.sId ?? '',
                         );
                       },
-                    );
+                    ).animate().fade(delay: 100.ms).moveY(begin: 100, end: 0);
                   },
                 ),
       );

@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -176,9 +177,9 @@ class AddProductScreenController extends GetxController {
         originalUrls.length != remainingUrls.length ||
         !originalUrls.every((url) => remainingUrls.contains(url));
 
-    print("update product body (filtered): ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
-    print("oldImages to keep: $remainingUrls");
-    print("new file images: ${fileImages.length}");
+    log("update product body (filtered): ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
+    log("oldImages to keep: $remainingUrls");
+    log("new file images: ${fileImages.length}");
 
     // If no changes at all, return
     if (body.isEmpty && !imagesChanged && fileImages.isEmpty) {
@@ -207,7 +208,7 @@ class AddProductScreenController extends GetxController {
       );
     } catch (e) {
       AppSnackBar.showToast(message: "Error updating product: $e");
-      debugPrint("Error updating product: $e");
+      log("Error updating product: $e");
     } finally {
       isAdding.value = false;
       update();
@@ -224,7 +225,7 @@ class AddProductScreenController extends GetxController {
       final response = await productRepo.deleteProduct(
         productId: product.id ?? "NA",
       );
-      print("delete product response:😃😃😃😃😃🤣 $response");
+      log("delete product response:😃😃😃😃😃🤣 $response");
       ApiResponseHandler.handleResponse(
         response: response,
         onSuccess: (message, data) {
@@ -383,7 +384,7 @@ class AddProductScreenController extends GetxController {
         },
       );
     } catch (e) {
-      debugPrint("Error fetching subcategories: $e");
+      log("Error fetching subcategories: $e");
     } finally {
       isSubCategoryLoading.value = false;
       isMoreSubCategoryLoading.value = false;
@@ -418,7 +419,7 @@ class AddProductScreenController extends GetxController {
       ApiParams.key.subCategory: selectedSubCategoryId.value,
       ApiParams.key.price: priceController.text,
     };
-    print("body ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠: $body");
+    log("body ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠: $body");
 
     try {
       final response = await productRepo.addProduct(body: body, images: images);
@@ -433,7 +434,7 @@ class AddProductScreenController extends GetxController {
       );
     } catch (e) {
       AppSnackBar.showToast(message: "Error adding product: $e");
-      debugPrint("Error adding product: $e");
+      log("Error adding product: $e");
     } finally {
       isAdding.value = false;
       update();

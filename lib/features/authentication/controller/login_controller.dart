@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/widgets.dart';
 import 'package:get/state_manager.dart';
 import 'package:phone_form_field/phone_form_field.dart';
@@ -42,7 +44,7 @@ class LoginController extends GetxController {
         ApiParams.key.role: UserType.customer.name,
         "deviceToken": "",
       };
-      debugPrint("data is -----------------login----------------$data");
+      log("data is -----------------login----------------$data");
       bool loginSuccess = false;
       loginSuccess = ApiResponseHandler.handleResponse(
         response: await _authRepository.login(data),
@@ -51,32 +53,32 @@ class LoginController extends GetxController {
           LoginDataModel authModel = LoginDataModel.fromJson(response.data);
           _userPreferences.setUserId(authModel.sId ?? '');
           _userPreferences.setUserName(authModel.fullName ?? '');
-          print(
+          log(
             "name is -----------------login---444---------${authModel.fullName}",
           );
-          print("id is -----------------login---444---------${authModel.sId}");
+          log("id is -----------------login---444---------${authModel.sId}");
           if (response.token != null) {
             _userPreferences.saveTokens(response.token!);
           }
 
           if (authModel.isVerified == true) {
-            print("home screen");
+            log("home screen");
             context.pushReplacementNamed(RouteConstants.homescreen);
           } else if (authModel.isVerified == false) {
-            print("otp screen");
+            log("otp screen");
             context.pushNamed(
               RouteConstants.otpVerification,
               extra: {'number': phoneController.value.international},
             );
           } else {
-            print("account not verified");
+            log("account not verified");
           }
           clearControllers();
         },
       );
       return loginSuccess;
     } catch (e) {
-      debugPrint("error is -----------------login----------------$e");
+      log("error is -----------------login----------------$e");
       return false;
     } finally {
       FullScreenLoader.stopLoading();

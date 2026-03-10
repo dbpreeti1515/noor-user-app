@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/profile/controller/help_support_controller.dart';
@@ -88,22 +89,25 @@ class HelpSupportScreen extends StatelessWidget {
                         validator: Validator.helpSupport,
                       ),
                     ),
-                    SizedBox(height: sizer.h(18)),
-
-                    ReusableButton(
-                      onTap: () {
-                        if (formKey.currentState!.validate()) {
-                          controller.submitHelpSupport(context);
-                        }
-                      },
-                      text: L10n.tr.submit,
-                      backgroundColor: AppColor.primaryColor2,
-                      textColor: AppColor.primaryColor1,
-                    ),
                   ],
                 ),
               ),
             ],
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
+        ),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.all(sizer.w(15)),
+          child: SafeArea(
+            child: ReusableButton(
+              onTap: () {
+                if (formKey.currentState!.validate()) {
+                  controller.submitHelpSupport(context);
+                }
+              },
+              text: L10n.tr.submit,
+              backgroundColor: AppColor.primaryColor2,
+              textColor: AppColor.primaryColor1,
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ),
       ),

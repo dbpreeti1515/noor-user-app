@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_switch/flutter_switch.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -52,7 +53,7 @@ class NotificationScreen extends StatelessWidget {
                     fontSize: sizer.w(12),
                     color: AppColor.shelterBlack,
                     fontWeight: FontWeight.w400,
-                  ),
+                  ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
                   SizedBox(height: sizer.h(8)),
                   GestureDetector(
                     onTap: controller.openNotificationSettings,
@@ -62,7 +63,7 @@ class NotificationScreen extends StatelessWidget {
                       fontWeight: FontWeight.w700,
                       color: AppColor.primaryColor2,
                     ),
-                  ),
+                  ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
                 ],
               ),
             );
@@ -78,7 +79,7 @@ class NotificationScreen extends StatelessWidget {
               },
               isLoading: controller.isUpdatingAllNotification.value,
               sizer: sizer,
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
 
           SizedBox(height: sizer.h(20)),
@@ -92,7 +93,7 @@ class NotificationScreen extends StatelessWidget {
                 controller.toggleChatNotification(value);
               },
               sizer: sizer,
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ],
       ),
@@ -138,7 +139,7 @@ class _NotificationTile extends StatelessWidget {
                   : const SizedBox.shrink(),
               subtitle != null
                   ? MyMontserratText(
-                    text: subtitle!,
+                    text: subtitle ?? '',
                     color: AppColor.grey,
                     fontSize: sizer.w(14),
                     fontWeight: FontWeight.w400,
@@ -161,12 +162,6 @@ class _NotificationTile extends StatelessWidget {
           onToggle: onChanged,
           showOnOff: false,
         ),
-        // Switch(
-        //   value: value,
-        //   onChanged: onChanged,
-        //   activeThumbColor: AppColor.primaryColor2,
-        //   padding: EdgeInsets.all(1.5),
-        // ),
       ],
     );
   }

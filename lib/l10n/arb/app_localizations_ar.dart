@@ -1285,4 +1285,26 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get expired => 'منتهي الصلاحية';
+
+  @override
+  String get oilRage => 'زيت رايج';
+
+  @override
+  String get engineAndTransmit => 'محرك وناقل';
+
+  @override
+  String get newSolvent => 'مذيب جديد';
+
+  @override
+  String get recycledOil => 'زيت معاد تدويره';
+
+  @override
+  String get searchFor => 'بحث عن';
+
+  @override
+  String get noCategoryName => 'لا يوجد اسم فئة';
+
+  @override
+  String get thereAreNoProductsInThisSubcategoryYet =>
+      'لا توجد منتجات في هذه الفئة الفرعية حتى الآن.';
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -72,7 +73,9 @@ class _SellerProductState extends State<SellerProduct> {
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return _buildShimmer(sizer);
+          return _buildShimmer(
+            sizer,
+          ).animate().fade(delay: 100.ms).slideX(begin: 0.1);
         }
         if (controller.productList.isEmpty) {
           return SmartRefresher(
@@ -135,7 +138,9 @@ class _SellerProductState extends State<SellerProduct> {
                     : const SizedBox.shrink();
               }
               final product = controller.productList[index];
-              return ProductViewListtile(product: product);
+              return ProductViewListtile(
+                product: product,
+              ).animate().fade(delay: 100.ms).slideX(begin: 0.1);
             },
           ),
         );

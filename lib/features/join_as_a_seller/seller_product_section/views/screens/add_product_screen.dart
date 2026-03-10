@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -308,7 +309,7 @@ class _AddProductScreenState extends State<AddProductScreen> {
                       ),
                     ),
               ],
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ),
       ),

@@ -21,8 +21,12 @@ class SplashScreenController extends GetxController {
       if (isFirstTime) {
         await _userPreferences.setIsFirstTime(false);
 
-        context.pushReplacementNamed(RouteConstants.animationOnboarding);
-        debugPrint("isFirstTime is -----------111111111111------$isFirstTime");
+        if (context.mounted) {
+          context.pushReplacementNamed(RouteConstants.animationOnboarding);
+          debugPrint(
+            "isFirstTime is -----------111111111111------$isFirstTime",
+          );
+        }
       } else if (userId != null && userId.isNotEmpty) {
         context.pushReplacementNamed(RouteConstants.homescreen);
         debugPrint("userId is ----------22222222222222222-------$userId");

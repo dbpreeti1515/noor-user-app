@@ -1,3 +1,4 @@
+import 'dart:developer';
 import 'dart:io';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
@@ -20,7 +21,7 @@ class ProductRepo {
       includeHeaders: true,
       files: {ApiParams.key.productImages: images},
     );
-    print("imageggggggggggggggggggggggg ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠: $response");
+    log("imageggggggggggggggggggggggg ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠: $response");
     return ApiResponse.fromJson(response, (d) => d);
   }
 
@@ -68,7 +69,7 @@ class ProductRepo {
       includeHeaders: true,
       files: files.isNotEmpty ? files : null,
     );
-    print("update product response:😎😎😎😎😎😎😎😎😎😎😎😎 $response");
+    log("update product response:😎😎😎😎😎😎😎😎😎😎😎😎 $response");
     return ApiResponse.fromJson(response, (d) => d);
   }
 

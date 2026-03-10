@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_html/flutter_html.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
@@ -55,7 +56,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
                   ),
                 ),
               ],
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           );
         }
         return SingleChildScrollView(
@@ -63,7 +64,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
             horizontal: sizer.w(15),
             vertical: sizer.h(16),
           ),
-          child: Html(data: controller.cmsPrivacyPolicyData.value),
+          child: Html(
+            data: controller.cmsPrivacyPolicyData.value,
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         );
       }),
     );

@@ -192,7 +192,9 @@ class OtpVerificationScreen extends StatelessWidget {
                         );
                         if (success) {
                           // context.goNamed(RouteConstants.accountVerification);
-                          context.goNamed(RouteConstants.homescreen);
+                          if (context.mounted) {
+                            context.goNamed(RouteConstants.homescreen);
+                          }
                           controller.otpController.clear();
                         }
                       }

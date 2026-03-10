@@ -1,17 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
-import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-
 import '../../../../../utils/routes/route_constant.dart';
 
 class SellerDashboard extends StatelessWidget {
@@ -19,8 +18,7 @@ class SellerDashboard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(SellerProfileController());
-    final CurrentUserController controller = Get.find<CurrentUserController>();
+    final controller = Get.put(SellerProfileController());
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: AppBar(
@@ -33,7 +31,7 @@ class SellerDashboard extends StatelessWidget {
           child: Row(
             children: [
               Obx(() {
-                final user = controller.userModel.value;
+                final seller = controller.sellerModel.value;
                 return Container(
                   width: sizer.w(52),
                   height: sizer.w(52),
@@ -44,7 +42,7 @@ class SellerDashboard extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(sizer.w(52)),
                     child: Image.network(
-                      user?.profilePicture ?? '',
+                      seller?.businessLogo ?? '',
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Padding(
@@ -101,7 +99,7 @@ class SellerDashboard extends StatelessWidget {
                 fontWeight: FontWeight.w700,
               ),
             ],
-          ),
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
         actionsPadding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
         actions: [
@@ -126,9 +124,10 @@ class SellerDashboard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Obx(() {
-                final user = controller.userModel.value;
+                final seller = controller.sellerModel.value;
                 return MyMontserratText(
-                  text: '${L10n.tr.welcomeBack}, ${user?.fullName ?? ''} !',
+                  text:
+                      '${L10n.tr.welcomeBack}, ${seller?.businessShopName ?? ''}!',
                   fontSize: sizer.w(20),
                   color: AppColor.black,
                   fontWeight: FontWeight.w600,
@@ -140,12 +139,18 @@ class SellerDashboard extends StatelessWidget {
                 children: [
                   CountContainer(
                     title: L10n.tr.totalDelivery,
-                    count: '05',
+                    count: controller.totalDelivery.value.toString().padLeft(
+                      2,
+                      '0',
+                    ),
                     color: AppColor.texthighlight.withAlpha((.1 * 255).round()),
                   ),
                   CountContainer(
                     title: L10n.tr.totalProduct,
-                    count: '10',
+                    count: controller.totalProducts.value.toString().padLeft(
+                      2,
+                      '0',
+                    ),
                     color: AppColor.primaryColor3.withAlpha((.1 * 255).round()),
                   ),
                 ],
@@ -199,7 +204,7 @@ class SellerDashboard extends StatelessWidget {
                 ),
               ),
             ],
-          ),
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
       ),
     );

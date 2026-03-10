@@ -40,7 +40,7 @@ class MarketProductList extends StatelessWidget {
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: SimpleAppbar(
-        title: subCategoryName ?? "No Category Name",
+        title: subCategoryName ?? L10n.tr.noCategoryName,
         leadingIcon: Icon(Icons.arrow_back),
         leadingTap: () {
           context.pop();
@@ -73,8 +73,7 @@ class MarketProductList extends StatelessWidget {
                 if (controller.productList.isEmpty) {
                   return EmptyStateWidget(
                     title: L10n.tr.thereisnoprod,
-                    description:
-                        "There are no products in this subcategory yet.",
+                    description: L10n.tr.thereAreNoProductsInThisSubcategoryYet,
                     iconPath: AppSvg.noProduct,
                   ).animate().fade().slideY(begin: 0.1);
                 }

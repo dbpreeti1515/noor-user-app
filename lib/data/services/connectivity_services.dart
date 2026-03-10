@@ -41,6 +41,10 @@ class ConnectivityService {
 
     // If connectivity says connected, verify with actual internet access
     if (isConnected) {
+      if (_isConnected != true) {
+        _isConnected = true;
+        _connectionController.add(_isConnected);
+      }
       _checkInternetAccess().then((hasInternet) {
         if (_isConnected != hasInternet) {
           _isConnected = hasInternet;

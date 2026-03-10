@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -197,7 +198,7 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 );
               }),
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0),
             Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: sizer.w(15),
@@ -243,8 +244,7 @@ class ProfileScreen extends StatelessWidget {
                           },
                         ),
                     ],
-                  ),
-
+                  ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0),
                   buildSectionDivider(L10n.tr.helpSupport, sizer),
 
                   ProfileMenuCard(
@@ -258,8 +258,7 @@ class ProfileScreen extends StatelessWidget {
                         },
                       ),
                     ],
-                  ),
-
+                  ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0),
                   buildSectionDivider(L10n.tr.setting, sizer),
 
                   ProfileMenuCard(
@@ -326,7 +325,7 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                  ),
+                  ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0),
                 ],
               ),
             ),
@@ -347,5 +346,5 @@ Widget buildSectionDivider(String title, AppSizer sizer) {
       fontWeight: FontWeight.w600,
       color: AppColor.black,
     ),
-  );
+  ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0);
 }

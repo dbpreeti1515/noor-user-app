@@ -405,5 +405,12 @@
   "accepted": "قبول کر لیا",
   "inDelivery": "ترسیل میں",
   "cancelled": "منسوخ",
-  "expired": "میعاد ختم"
+  "expired": "میعاد ختم",
+  "oilRage": "آئل رائج",
+  "engineAndTransmit": "انجین اور ٹرانسمٹ",
+  "newSolvent": "نیا سالوینٹ",
+  "recycledOil": "ری سائیکل شدہ آئل",
+  "searchFor": "تلاش کریں",
+  "noCategoryName": "کوئی کیٹیگری نہیں",
+  "thereAreNoProductsInThisSubcategoryYet": "کوئی کیٹیگری دستیاب نہیں ہے۔"
 }

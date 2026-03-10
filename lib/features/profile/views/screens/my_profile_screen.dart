@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -13,7 +14,6 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/validators/validators.dart';
-
 import '../../controller/myprofile_screen_controller.dart';
 
 class MyProfileScreen extends StatelessWidget {
@@ -174,7 +174,7 @@ class MyProfileScreen extends StatelessWidget {
                 ),
               ),
             ],
-          ),
+          ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
         ),
         bottomNavigationBar: Padding(
           padding: EdgeInsets.all(sizer.w(21)),
@@ -188,7 +188,7 @@ class MyProfileScreen extends StatelessWidget {
               text: L10n.tr.submit,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ),
       ),

@@ -2544,6 +2544,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expired'**
   String get expired;
+
+  /// No description provided for @oilRage.
+  ///
+  /// In en, this message translates to:
+  /// **'Oil Rage'**
+  String get oilRage;
+
+  /// No description provided for @engineAndTransmit.
+  ///
+  /// In en, this message translates to:
+  /// **'Engine & Transmit'**
+  String get engineAndTransmit;
+
+  /// No description provided for @newSolvent.
+  ///
+  /// In en, this message translates to:
+  /// **'New Solvent'**
+  String get newSolvent;
+
+  /// No description provided for @recycledOil.
+  ///
+  /// In en, this message translates to:
+  /// **'Recycled Oil'**
+  String get recycledOil;
+
+  /// No description provided for @searchFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Search for'**
+  String get searchFor;
+
+  /// No description provided for @noCategoryName.
+  ///
+  /// In en, this message translates to:
+  /// **'No Category Name'**
+  String get noCategoryName;
+
+  /// No description provided for @thereAreNoProductsInThisSubcategoryYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no products in this subcategory yet.'**
+  String get thereAreNoProductsInThisSubcategoryYet;
 }
 
 class _AppLocalizationsDelegate

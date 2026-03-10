@@ -216,16 +216,18 @@ class SignupScreen extends StatelessWidget {
                       if (controller.isChecked.value == true) {
                         bool success = await controller.signup(context);
                         if (success) {
-                          context.pushNamed(
-                            RouteConstants.otpVerification,
-                            extra: {
-                              'number':
-                                  controller
-                                      .phoneController
-                                      .value
-                                      .international,
-                            },
-                          );
+                          if (context.mounted) {
+                            context.pushNamed(
+                              RouteConstants.otpVerification,
+                              extra: {
+                                'number':
+                                    controller
+                                        .phoneController
+                                        .value
+                                        .international,
+                              },
+                            );
+                          }
                           controller.clearControllers();
                         }
                       } else {

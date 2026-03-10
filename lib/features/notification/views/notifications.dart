@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
@@ -117,7 +118,7 @@ class Notifications extends StatelessWidget {
                     ),
                   ],
                 ),
-              );
+              ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0);
             },
           );
         }),

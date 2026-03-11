@@ -64,7 +64,7 @@ class WalletController extends GetxController {
         ),
       ].obs;
 
-  var inputAmount = "110.00".obs;
+  var inputAmount = "0.00".obs;
 
   void onKeyTap(String value) {
     if (inputAmount.value == "0" || inputAmount.value == "0.00") {

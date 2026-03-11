@@ -14,11 +14,11 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import '../../../../../utils/routes/route_constant.dart';
 
 class SellerDashboard extends StatelessWidget {
-  const SellerDashboard({super.key});
+  final controller = Get.put(SellerProfileController());
+  SellerDashboard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final controller = Get.put(SellerProfileController());
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: AppBar(
@@ -41,53 +41,71 @@ class SellerDashboard extends StatelessWidget {
                   ),
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(sizer.w(52)),
-                    child: Image.network(
-                      seller?.businessLogo ?? '',
-                      fit: BoxFit.cover,
-                      errorBuilder: (context, error, stackTrace) {
-                        return Padding(
-                          padding: EdgeInsets.all(sizer.w(8)),
-                          child: SvgPicture.asset(
-                            AppSvg.profileLogo,
-                            fit: BoxFit.scaleDown,
-                            colorFilter: ColorFilter.mode(
-                              AppColor.borderColor,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        );
-                      },
-                      loadingBuilder: (context, child, loadingProgress) {
-                        if (loadingProgress == null) {
-                          return child;
-                        }
-
-                        return Center(
-                          child: Container(
-                            width: sizer.w(52),
-                            height: sizer.w(52),
-                            padding: EdgeInsets.all(sizer.w(10)),
-                            decoration: BoxDecoration(
-                              color: Colors.transparent,
-                              border: Border.all(
-                                width: 1,
-                                color: AppColor.black,
+                    child:
+                        controller.isLoading.value
+                            ? Container(
+                              width: sizer.w(52),
+                              height: sizer.w(52),
+                              padding: EdgeInsets.all(sizer.w(10)),
+                              decoration: BoxDecoration(
+                                color: Colors.transparent,
+                                borderRadius: BorderRadius.circular(100),
                               ),
-                              borderRadius: BorderRadius.circular(100),
+                              child: CircularProgressIndicator(
+                                strokeWidth: 1.5,
+                                color: AppColor.containerColor2,
+                              ),
+                            )
+                            : Image.network(
+                              seller?.businessLogo ?? '',
+                              fit: BoxFit.cover,
+                              errorBuilder: (context, error, stackTrace) {
+                                return Padding(
+                                  padding: EdgeInsets.all(sizer.w(8)),
+                                  child: SvgPicture.asset(
+                                    AppSvg.profileLogo,
+                                    fit: BoxFit.scaleDown,
+                                    colorFilter: ColorFilter.mode(
+                                      AppColor.borderColor,
+                                      BlendMode.srcIn,
+                                    ),
+                                  ),
+                                );
+                              },
+                              loadingBuilder: (
+                                context,
+                                child,
+                                loadingProgress,
+                              ) {
+                                if (loadingProgress == null) {
+                                  return child;
+                                }
+
+                                return Center(
+                                  child: Container(
+                                    width: sizer.w(52),
+                                    height: sizer.w(52),
+                                    padding: EdgeInsets.all(sizer.w(10)),
+                                    decoration: BoxDecoration(
+                                      color: Colors.transparent,
+                                      borderRadius: BorderRadius.circular(100),
+                                    ),
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 1.5,
+                                      color: AppColor.containerColor2,
+                                      value:
+                                          loadingProgress.expectedTotalBytes !=
+                                                  null
+                                              ? loadingProgress
+                                                      .cumulativeBytesLoaded /
+                                                  loadingProgress
+                                                      .expectedTotalBytes!
+                                              : null,
+                                    ),
+                                  ),
+                                );
+                              },
                             ),
-                            child: CircularProgressIndicator(
-                              strokeWidth: 1.5,
-                              color: AppColor.containerColor2,
-                              value:
-                                  loadingProgress.expectedTotalBytes != null
-                                      ? loadingProgress.cumulativeBytesLoaded /
-                                          loadingProgress.expectedTotalBytes!
-                                      : null,
-                            ),
-                          ),
-                        );
-                      },
-                    ),
                   ),
                 );
               }),

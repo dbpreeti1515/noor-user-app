@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
@@ -140,7 +141,7 @@ class _WalletScreenState extends State<WalletScreen> {
             ),
             SizedBox(height: sizer.h(20)),
           ],
-        ),
+        ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
       ),
     );
   }

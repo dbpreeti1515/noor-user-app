@@ -1309,4 +1309,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get thereAreNoProductsInThisSubcategoryYet =>
       'There are no products in this subcategory yet.';
+
+  @override
+  String get availableBalance => 'Available Balance';
 }

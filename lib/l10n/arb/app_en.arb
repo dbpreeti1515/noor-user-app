@@ -412,5 +412,6 @@
   "recycledOil": "Recycled Oil",
   "searchFor": "Search for",
   "noCategoryName": "No Category Name",
-  "thereAreNoProductsInThisSubcategoryYet": "There are no products in this subcategory yet."
+  "thereAreNoProductsInThisSubcategoryYet": "There are no products in this subcategory yet.",
+  "availableBalance": "Available Balance"
 } 

@@ -67,6 +67,7 @@ dependencies:
   pull_to_refresh: ^2.0.0
   flutter_animate: ^4.5.2
   flutter_html: ^3.0.0
+  carousel_slider: ^5.1.2
 
 dev_dependencies:
   flutter_test:

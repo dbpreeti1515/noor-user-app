@@ -127,10 +127,6 @@ class TransparentAppBar extends StatelessWidget {
                                           padding: EdgeInsets.all(sizer.w(10)),
                                           decoration: BoxDecoration(
                                             color: Colors.transparent,
-                                            border: Border.all(
-                                              width: 1,
-                                              color: AppColor.black,
-                                            ),
                                             borderRadius: BorderRadius.circular(
                                               100,
                                             ),

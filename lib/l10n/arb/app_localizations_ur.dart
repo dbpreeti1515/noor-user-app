@@ -1298,4 +1298,7 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get thereAreNoProductsInThisSubcategoryYet =>
       'کوئی کیٹیگری دستیاب نہیں ہے۔';
+
+  @override
+  String get availableBalance => 'کوئی کیٹیگری دستیاب نہیں ہے۔';
 }

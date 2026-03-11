@@ -85,7 +85,10 @@ class _ActiveOrderScreenState extends State<ActiveOrderScreen> {
           loadingText: L10n.tr.loading,
           noDataText: "",
           failedText: "",
-          textStyle: GoogleFonts.poppins(color: AppColor.textGrey),
+          textStyle: GoogleFonts.montserrat(
+            color: AppColor.textGrey,
+            fontSize: sizer.w(14),
+          ),
         ),
         onRefresh: () async {
           await widget.onRefresh();

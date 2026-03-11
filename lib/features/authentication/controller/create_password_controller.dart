@@ -41,7 +41,6 @@ class CreatePasswordController extends GetxController {
       isSuccess = ApiResponseHandler.handleResponse(
         response: await _authRepository.resetPassword(data),
         context: context,
-
         onSuccess: (message, response) {
           clearText();
         },

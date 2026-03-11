@@ -1307,4 +1307,7 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get thereAreNoProductsInThisSubcategoryYet =>
       'لا توجد منتجات في هذه الفئة الفرعية حتى الآن.';
+
+  @override
+  String get availableBalance => 'الرصيد المتاح';
 }

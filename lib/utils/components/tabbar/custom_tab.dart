@@ -51,7 +51,7 @@ class CustomTabBar extends StatelessWidget {
                 fontWeight: FontWeight.w600,
               ),
               unselectedLabelStyle: GoogleFonts.montserrat(
-                fontSize: sizer.w(17),
+                fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.black,
               ),
@@ -59,7 +59,6 @@ class CustomTabBar extends StatelessWidget {
               indicatorWeight: 1,
               indicatorSize: TabBarIndicatorSize.tab,
               dividerColor: Colors.transparent,
-
               dividerHeight: 2.0,
               tabs: tabs,
             ),

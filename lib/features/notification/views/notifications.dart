@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:lottie/lottie.dart';
+import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -29,28 +32,37 @@ class Notifications extends StatelessWidget {
           child: Icon(Icons.arrow_back),
         ),
       ),
-      body: RefreshIndicator(
-        color: AppColor.primaryColor2,
-        onRefresh: () => controller.fetchNotifications(),
-        child: Obx(() {
-          if (controller.isLoading.value &&
-              controller.notificationList.isEmpty) {
-            return AppShimerEffect.buildNotificationShimmer(context);
-          }
+      body: Obx(() {
+        if (controller.isLoading.value && controller.notificationList.isEmpty) {
+          return AppShimerEffect.buildNotificationShimmer(context);
+        }
 
-          if (controller.notificationList.isEmpty) {
-            return Center(
-              child: EmptyStateWidget(
-                iconPath: AppSvg.alertNotify,
-                title: L10n.tr.noNotification,
-                description: L10n.tr.noNotificationDescription,
-              ),
-            );
-          }
+        if (controller.notificationList.isEmpty) {
+          return Center(
+            child: EmptyStateWidget(
+              iconPath: AppSvg.alertNotify,
+              title: L10n.tr.noNotification,
+              description: L10n.tr.noNotificationDescription,
+            ),
+          );
+        }
 
-          return ListView.separated(
+        return SmartRefresher(
+          controller: controller.refreshController,
+          enablePullDown: true,
+          enablePullUp: false,
+          onRefresh: controller.onRefresh,
+          header: CustomHeader(
+            height: 90,
+            builder: (context, mode) {
+              return Center(
+                child: Lottie.asset(AppJson.refreshTruck, height: 70),
+              );
+            },
+          ),
+          child: ListView.separated(
             padding: EdgeInsets.all(sizer.w(16)),
-            physics: const AlwaysScrollableScrollPhysics(),
+            physics: const BouncingScrollPhysics(),
             itemCount: controller.notificationList.length,
             separatorBuilder: (context, index) => SizedBox(height: sizer.h(12)),
             itemBuilder: (context, index) {
@@ -69,12 +81,13 @@ class Notifications extends StatelessWidget {
                   ],
                 ),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Container(
                       padding: EdgeInsets.all(sizer.w(10)),
                       decoration: BoxDecoration(
-                        color: AppColor.primaryColor1.withValues(alpha: 0.1),
+                        color: AppColor.greenText.withValues(alpha: .1),
                         shape: BoxShape.circle,
                       ),
                       child: SvgPicture.asset(
@@ -94,15 +107,16 @@ class Notifications extends StatelessWidget {
                               Expanded(
                                 child: MyMontserratText(
                                   text: notification.title,
-                                  fontWeight: FontWeight.bold,
+                                  fontWeight: FontWeight.w600,
                                   fontSize: sizer.w(14),
-                                  color: AppColor.black,
+                                  color: AppColor.shelterBlack,
                                 ),
                               ),
                               MyMontserratText(
                                 text: notification.time,
                                 fontSize: sizer.w(10),
-                                color: AppColor.textGreyColor,
+                                color: AppColor.textGrey,
+                                fontWeight: FontWeight.w500,
                               ),
                             ],
                           ),
@@ -110,7 +124,8 @@ class Notifications extends StatelessWidget {
                           MyMontserratText(
                             text: notification.description,
                             fontSize: sizer.w(12),
-                            color: AppColor.textGreyColor,
+                            color: AppColor.textGrey,
+                            fontWeight: FontWeight.w500,
                             maxLines: 2,
                           ),
                         ],
@@ -120,9 +135,9 @@ class Notifications extends StatelessWidget {
                 ),
               ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0);
             },
-          );
-        }),
-      ),
+          ),
+        );
+      }),
     );
   }
 }

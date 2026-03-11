@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.find<LanguageController>();
+    final languageController = Get.put(LanguageController());
     return Obx(
       () => MaterialApp.router(
         title: "Seer-app",

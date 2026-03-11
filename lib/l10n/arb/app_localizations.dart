@@ -2586,6 +2586,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'There are no products in this subcategory yet.'**
   String get thereAreNoProductsInThisSubcategoryYet;
+
+  /// No description provided for @availableBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Available Balance'**
+  String get availableBalance;
 }
 
 class _AppLocalizationsDelegate

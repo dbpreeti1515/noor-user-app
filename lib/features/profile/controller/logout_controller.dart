@@ -32,10 +32,7 @@ class LogoutController extends GetxController {
         shouldShowSnackbar: true,
         onSuccess: (message, response) async {
           await _userPreferences.clearAll();
-
-          // Delete controllers to ensure fresh state upon re-login
-          await Get.delete<CurrentUserController>(force: true);
-          await Get.delete<MyProfileScreenController>(force: true);
+          Get.deleteAll();
 
           debugPrint("Logout successful -----------------------😎😎😎 ");
 

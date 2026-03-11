@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -267,7 +268,7 @@ class SignupScreen extends StatelessWidget {
                 ),
                 SizedBox(height: sizer.h(100)),
               ],
-            ),
+            ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),
         ),
       ),

@@ -30,7 +30,6 @@ class ImageSliding extends StatelessWidget {
                   color: AppColor.containerColor.withAlpha((.1 * 255).round()),
                   borderRadius: BorderRadius.circular(sizer.w(11)),
                 ),
-                width: sizer.w(150),
                 child: SvgPicture.asset(controller.imageAssets[index]),
               ).animate().fade(duration: 500.ms).slideY(begin: 0.1, end: 0);
             },

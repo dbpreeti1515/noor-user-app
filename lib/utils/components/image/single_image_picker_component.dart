@@ -125,10 +125,6 @@ class SingleImagePickerFormField extends StatelessWidget {
                                               ),
                                               decoration: BoxDecoration(
                                                 color: Colors.transparent,
-                                                border: Border.all(
-                                                  width: 1,
-                                                  color: AppColor.black,
-                                                ),
                                                 borderRadius:
                                                     BorderRadius.circular(100),
                                               ),

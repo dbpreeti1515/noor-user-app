@@ -113,30 +113,20 @@ class ReviewBookingScreen extends StatelessWidget {
                                 height: sizer.w(77),
                                 child: Stack(
                                   children: [
-                                    orderDetail.status == "completed"
-                                        ? ProfileWithRating(
-                                          rating: '4.3',
-                                          imageUrl:
-                                              orderDetail
-                                                  .selectedBid
-                                                  ?.bidderProfilePicture ??
-                                              '',
-                                        )
-                                        : Container(
-                                          height: sizer.w(65),
-                                          decoration: BoxDecoration(
-                                            shape: BoxShape.circle,
-                                          ),
-                                          clipBehavior: Clip.antiAlias,
-                                          child: Image.network(
-                                            orderDetail
-                                                    .selectedBid
-                                                    ?.bidderProfilePicture ??
+                                    ProfileWithRating(
+                                      rating:
+                                          double.tryParse(
+                                            orderDetail.selectedBid?.rating ??
                                                 '',
-                                            fit: BoxFit.cover,
-                                            height: sizer.w(65),
-                                          ),
-                                        ),
+                                          )?.toStringAsFixed(1) ??
+                                          orderDetail.selectedBid?.rating ??
+                                          '',
+                                      imageUrl:
+                                          orderDetail
+                                              .selectedBid
+                                              ?.bidderProfilePicture ??
+                                          '',
+                                    ),
                                   ],
                                 ),
                               ),
@@ -370,7 +360,7 @@ class ReviewBookingScreen extends StatelessWidget {
                                         dimensions:
                                             "${location.dimensions?.length?.toStringAsFixed(2)} X ${location.dimensions?.width?.toStringAsFixed(2)} X ${location.dimensions?.height?.toStringAsFixed(2)} ${L10n.tr.cm}",
                                         description:
-                                            orderDetail.description ?? '',
+                                            location.productDescription ?? '',
                                       ),
                                     ),
                                   ],

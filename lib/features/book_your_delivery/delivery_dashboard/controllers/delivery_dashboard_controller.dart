@@ -162,6 +162,7 @@ class DeliveryDashboardController extends GetxController {
     dropOffLocationController2.value.clear();
     changeVehicle();
     dropOffList.clear();
+    bidAmountController.value.clear();
   }
 
   // --- Validation Getters ---
@@ -293,11 +294,7 @@ class DeliveryDashboardController extends GetxController {
           ApiParams.key.width: num.tryParse(widthController1.value.text) ?? 0,
           ApiParams.key.height: num.tryParse(heightController1.value.text) ?? 0,
         },
-        ApiParams.key.productDescription: {
-          "en": descriptionController1.value.text,
-          "ar": descriptionController1.value.text,
-          "ur": descriptionController1.value.text,
-        },
+        ApiParams.key.productDescription: descriptionController1.value.text,
       };
       log(
         "@@@@@@@@@@@@@@@@@@@@@@@@@@11111111111111111111111111111111111111 ${drop1.toString()}",
@@ -329,11 +326,12 @@ class DeliveryDashboardController extends GetxController {
             ApiParams.key.height:
                 num.tryParse(heightController2.value.text) ?? 0,
           },
-          ApiParams.key.productDescription: {
-            "en": descriptionController2.value.text,
-            "ar": descriptionController2.value.text,
-            "ur": descriptionController2.value.text,
-          },
+          ApiParams.key.productDescription: descriptionController2.value.text,
+          // {
+          //   "en": descriptionController2.value.text,
+          //   "ar": descriptionController2.value.text,
+          //   "ur": descriptionController2.value.text,
+          // },
         };
         log(
           "@@@@@@@@@@@@@@@@@@@@@@@@@@22222222222222222222222222222222222222 ${drop2.toString()}",
@@ -349,9 +347,9 @@ class DeliveryDashboardController extends GetxController {
 
       final MapSD body = {
         ApiParams.key.vehicleType: selectedVehicleType,
-        ApiParams.key.description: "Delivery of furniture to two locations",
+        // ApiParams.key.description: "Delivery of furniture to two locations",
         ApiParams.key.currency: selectedCurrency.value,
-        ApiParams.key.totalDistance: 5.5,
+        ApiParams.key.totalDistance: 5.5, //temp const set
 
         ApiParams.key.bidAmount:
             num.tryParse(bidAmountController.value.text) ?? 0,
@@ -386,9 +384,7 @@ class DeliveryDashboardController extends GetxController {
           biddingController.isBiddingAvailable.value = true;
           biddingController.getTripDetails(tripId);
           bottomBarController.changeIndex(3);
-          if (context.mounted) {
-            biddingController.startTimer(context);
-          }
+          biddingController.startTimer();
           if (context.mounted) {
             context.pop();
           }

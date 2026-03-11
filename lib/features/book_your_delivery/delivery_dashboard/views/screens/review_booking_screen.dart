@@ -187,10 +187,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
           bottom: MediaQuery.of(context).viewInsets.bottom + sizer.w(21),
           top: sizer.w(21),
         ),
-        // padding: EdgeInsets.symmetric(
-        //   horizontal: sizer.w(21),
-        //   vertical: sizer.w(21),
-        // ),
+       
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -211,8 +208,7 @@ class HomeReviewBookingScreen extends StatelessWidget {
                   child: Padding(
                     padding: EdgeInsets.symmetric(
                       vertical: sizer.h(0),
-                      // horizontal:
-                      // sizer.w(20),
+                    
                     ),
                     child: CustomTextField(
                       controller: deliveryController.bidAmountController.value,

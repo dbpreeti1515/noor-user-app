@@ -262,9 +262,8 @@ class DeliveryDashboard extends StatelessWidget {
                                 return ReusableButton2(
                                   isEnable: isFormValid,
                                   onTap: () {
-                                    context.pushNamed(
-                                      RouteConstants.homeReviewBooking,
-                                    );
+                                    deliveryController
+                                        .validateAndNavigateToReview(context);
                                   },
                                   height: sizer.h(46),
                                   width: sizer.w(172),

@@ -14,12 +14,14 @@ class BidTimerWidget extends StatelessWidget {
   const BidTimerWidget({
     super.key,
     required this.amount,
+    required this.currency,
     required this.minutes,
     required this.seconds,
   });
   final RxInt minutes;
   final RxInt seconds;
   final double amount;
+  final String currency;
 
   @override
   Widget build(BuildContext context) {
@@ -37,25 +39,31 @@ class BidTimerWidget extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              MyMontserratText(
-                text: L10n.tr.bidClose,
-                fontSize: sizer.w(20),
-                color: AppColor.textColor,
-                fontWeight: FontWeight.w600,
-              ),
-              MyMontserratText(
-                text: '${L10n.tr.bidAmount} : $amount',
-                fontSize: sizer.w(16),
-                color: AppColor.greenText,
-                fontWeight: FontWeight.w600,
-              ),
-            ],
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                MyMontserratText(
+                  text: L10n.tr.bidClose,
+                  fontSize: sizer.w(20),
+                  color: AppColor.textColor,
+                  fontWeight: FontWeight.w600,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                MyMontserratText(
+                  text: '${L10n.tr.bidAmount} : $amount $currency',
+                  fontSize: sizer.w(15),
+                  color: AppColor.greenText,
+                  fontWeight: FontWeight.w600,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ],
+            ),
           ),
-
+          SizedBox(width: sizer.w(8)),
           Row(
             children: [
               Obx(

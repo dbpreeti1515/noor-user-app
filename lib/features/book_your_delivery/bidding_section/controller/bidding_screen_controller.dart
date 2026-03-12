@@ -21,7 +21,7 @@ class BiddingController extends GetxController {
   // ************************ Rx Variables ************************
   var isBiddingAvailable = false.obs;
   var isLoading = false.obs;
-  RxInt minutes = 10.obs;
+  RxInt minutes = 30.obs;
   RxInt seconds = 59.obs;
 
   Timer? _timer;
@@ -67,7 +67,7 @@ class BiddingController extends GetxController {
   Future<void> getTripDetails(String tripId) async {
     try {
       isLoading.value = true;
-      final response = await _repo.getTripDetails(tripId: tripId);
+      final response = await _repo.getTripDetails();
       log("Trip Details Response: ${response.data}");
       if (response.status == Status.success && response.data != null) {
         final data = TripData.fromJson(response.data);

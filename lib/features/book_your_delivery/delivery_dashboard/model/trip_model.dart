@@ -30,7 +30,7 @@ class TripModel {
 
 class TripData {
   final String? userId;
-  final String? vehicleType;
+  final Truck? truck;
   final String? description;
   final String? status;
   final List<dynamic>? biddList;
@@ -42,6 +42,7 @@ class TripData {
   final int? bidAmount;
   final String? currency;
   final String? id;
+  final String? tripuuid;
   final DateTime? closedAt;
   final DateTime? createdAt;
   final DateTime? updatedAt;
@@ -49,7 +50,7 @@ class TripData {
 
   TripData({
     this.userId,
-    this.vehicleType,
+    this.truck,
     this.description,
     this.status,
     this.biddList,
@@ -61,6 +62,7 @@ class TripData {
     this.bidAmount,
     this.currency,
     this.id,
+    this.tripuuid,
     this.closedAt,
     this.createdAt,
     this.updatedAt,
@@ -69,7 +71,7 @@ class TripData {
 
   factory TripData.fromJson(Map<String, dynamic> json) => TripData(
     userId: json["userId"],
-    vehicleType: json["vehicleType"],
+    truck: json["truck"] == null ? null : Truck.fromJson(json["truck"]),
     description: json["description"],
     status: json["status"],
     biddList:
@@ -94,6 +96,7 @@ class TripData {
     bidAmount: json["bidAmount"],
     currency: json["currency"],
     id: json["_id"],
+    tripuuid: json["tripuuid"],
     closedAt:
         json["closedAt"] == null ? null : DateTime.parse(json["closedAt"]),
     createdAt:
@@ -105,7 +108,7 @@ class TripData {
 
   Map<String, dynamic> toJson() => {
     "userId": userId,
-    "vehicleType": vehicleType,
+    "truck": truck?.toJson(),
     "description": description,
     "status": status,
     "biddList":
@@ -121,10 +124,37 @@ class TripData {
     "bidAmount": bidAmount,
     "currency": currency,
     "_id": id,
+    "tripuuid": tripuuid,
     "closedAt": closedAt?.toIso8601String(),
     "createdAt": createdAt?.toIso8601String(),
     "updatedAt": updatedAt?.toIso8601String(),
     "__v": v,
+  };
+}
+
+class Truck {
+  final String? truckTypeId;
+  final String? name;
+  final String? capacity;
+  final String? size;
+  final String? image;
+
+  Truck({this.truckTypeId, this.name, this.capacity, this.size, this.image});
+
+  factory Truck.fromJson(Map<String, dynamic> json) => Truck(
+    truckTypeId: json["truckTypeId"],
+    name: json["name"],
+    capacity: json["capacity"],
+    size: json["size"],
+    image: json["image"],
+  );
+
+  Map<String, dynamic> toJson() => {
+    "truckTypeId": truckTypeId,
+    "name": name,
+    "capacity": capacity,
+    "size": size,
+    "image": image,
   };
 }
 

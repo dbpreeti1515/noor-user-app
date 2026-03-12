@@ -2,6 +2,7 @@ import 'dart:developer';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -169,16 +170,23 @@ class BiddingScreen extends StatelessWidget {
 
         // Find truck details
         TruckDetails? matchedTruck;
-        if (trip.vehicleType != null) {
+        if (trip.truck != null) {
           for (var vehicle in deliveryController.vehicleList) {
             final found = vehicle.truckDetails?.firstWhereOrNull(
-              (t) => t.name == trip.vehicleType,
+              (t) => t.name == trip.truck?.name,
             );
             if (found != null) {
               matchedTruck = found;
               break;
             }
           }
+          // Fallback to construction from trip.truck if not found in list
+          matchedTruck ??= TruckDetails(
+            name: trip.truck?.name,
+            imagePath: trip.truck?.image,
+            maximumLoad: trip.truck?.capacity,
+            size: trip.truck?.size,
+          );
         }
 
         return SingleChildScrollView(
@@ -189,9 +197,10 @@ class BiddingScreen extends StatelessWidget {
               children: [
                 BidTimerWidget(
                   amount: trip.bidAmount?.toDouble() ?? 0,
+                  currency: trip.currency ?? 'SAR',
                   minutes: controller.minutes,
                   seconds: controller.seconds,
-                ),
+                ).animate().fade().slideY(begin: -0.1),
                 SizedBox(height: sizer.h(14)),
                 Container(
                   width: double.infinity,
@@ -243,7 +252,7 @@ class BiddingScreen extends StatelessWidget {
                       DeliveryDetailCard(items: deliveryItems),
                     ],
                   ),
-                ),
+                ).animate().fade(delay: 100.ms).slideY(begin: 0.1),
                 SizedBox(height: sizer.h(14)),
                 SizedBox(
                   width: sizer.w(387),
@@ -306,7 +315,7 @@ class BiddingScreen extends StatelessWidget {
                       ),
                     ),
                   ),
-                ),
+                ).animate().fade(delay: 200.ms).slideY(begin: 0.1),
               ],
             ),
           ),

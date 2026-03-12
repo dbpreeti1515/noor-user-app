@@ -70,17 +70,27 @@ class BiddingController extends GetxController {
       final response = await _repo.getTripDetails(tripId: tripId);
       log("Trip Details Response: ${response.data}");
       if (response.status == Status.success && response.data != null) {
-        // If the API returns the trip object directly in response.data
         final data = TripData.fromJson(response.data);
         tripData.value = data;
 
-        // Initialize driver bids from the trip data if available
         if (data.biddList != null) {
           driverBids.value =
               data.biddList!.map((e) => BidModel.fromJson(e)).toList();
         }
 
-        // Initialize Socket
+        // Logic for Timer persistence (app restart)
+        // We use 10 minutes from createdAt as the deadline
+        if (data.createdAt != null) {
+          _calculateRemainingTime(data.createdAt!);
+
+          if (minutes.value > 0 || seconds.value > 0) {
+            isBiddingAvailable.value = true;
+            startTimer();
+          } else {
+            isBiddingAvailable.value = false;
+          }
+        }
+
         _setupSocket(tripId);
       }
     } catch (e) {
@@ -88,6 +98,22 @@ class BiddingController extends GetxController {
     } finally {
       isLoading.value = false;
     }
+  }
+
+  void _calculateRemainingTime(DateTime createdAt) {
+    final deadline = createdAt.add(Duration(minutes: 10));
+    final now =
+        DateTime.now().toUtc(); // Use UTC for consistency with parsed createdAt
+    final remaining = deadline.difference(now);
+
+    if (remaining.isNegative) {
+      minutes.value = 0;
+      seconds.value = 0;
+    } else {
+      minutes.value = remaining.inMinutes;
+      seconds.value = remaining.inSeconds % 60;
+    }
+    log("Synchronized Timer (10 min cap): ${minutes.value}m ${seconds.value}s");
   }
 
   void _setupSocket(String tripId) async {
@@ -99,16 +125,13 @@ class BiddingController extends GetxController {
       },
     );
 
-    // Initial join if already connected
     _socketService.joinTrip(tripId);
 
-    // Listen for new bids
     _socketService.on('orderBids', (data) {
       log("New Bid Received via Socket: $data");
       if (data != null) {
         try {
           final newBid = BidModel.fromJson(data);
-          // Update or add the bid in the list
           int index = driverBids.indexWhere(
             (element) => element.id == newBid.id,
           );
@@ -117,14 +140,13 @@ class BiddingController extends GetxController {
           } else {
             driverBids.insert(0, newBid);
           }
-          driverBids.refresh(); // Ensure UI reflects the change
+          driverBids.refresh();
         } catch (e) {
           log("Error parsing socket bid: $e");
         }
       }
     });
 
-    // Listen for trip updates (e.g., status changes)
     _socketService.on('tripUpdate', (data) {
       log("Trip Update via Socket: $data");
       if (data != null) {
@@ -137,12 +159,24 @@ class BiddingController extends GetxController {
     isBiddingAvailable.value = !isBiddingAvailable.value;
   }
 
-  void startTimer(BuildContext context) {
+  void startTimer() {
+    // Prevent multiple timers
+    _timer?.cancel();
+
     _timer = Timer.periodic(Duration(seconds: 1), (_) {
       if (minutes.value == 0 && seconds.value == 0) {
         _timer?.cancel();
         isBiddingAvailable.value = false;
-        showTimerEndedBottomSheet(context);
+
+        // Cleanup Socket Room when bidding ends
+        final deliveryController = Get.find<DeliveryDashboardController>();
+        if (deliveryController.savedTripId.value.isNotEmpty) {
+          _socketService.leaveTrip(deliveryController.savedTripId.value);
+        }
+
+        if (Get.context != null && Get.context!.mounted) {
+          showTimerEndedBottomSheet(Get.context!);
+        }
       } else {
         if (seconds.value == 0) {
           minutes.value--;

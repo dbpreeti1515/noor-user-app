@@ -8,7 +8,7 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/image/single_image_picker_component.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
+import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';

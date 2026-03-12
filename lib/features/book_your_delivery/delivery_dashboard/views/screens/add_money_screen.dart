@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/wallet_controller.dart';
@@ -12,7 +14,8 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
 class AddMoneyScreen extends StatefulWidget {
-  const AddMoneyScreen({super.key});
+  final String? origin;
+  const AddMoneyScreen({super.key, this.origin});
 
   @override
   State<AddMoneyScreen> createState() => _AddMoneyScreenState();
@@ -47,7 +50,8 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
     return Scaffold(
       backgroundColor: AppColor.white,
       appBar: SimpleAppbar(
-        title: L10n.tr.addMoney,
+        title:
+            widget.origin == 'withdraw' ? L10n.tr.withdraw : L10n.tr.addMoney,
         leadingIcon: Icon(
           Icons.arrow_back,
           color: AppColor.black,
@@ -140,26 +144,50 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
                               fontWeight: FontWeight.w600,
                             ),
                           ),
-                          SizedBox(height: sizer.h(40)),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              _buildQuickAmountButton(100, sizer),
-                              SizedBox(width: sizer.w(15)),
-                              _buildQuickAmountButton(500, sizer),
-                              SizedBox(width: sizer.w(15)),
-                              _buildQuickAmountButton(1000, sizer),
-                            ],
+                          SizedBox(
+                            height: sizer.h(
+                              widget.origin == 'withdraw' ? 10 : 40,
+                            ),
                           ),
+                          widget.origin == 'withdraw'
+                              ? const SizedBox.shrink()
+                              : Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  _buildQuickAmountButton(100, sizer),
+                                  SizedBox(width: sizer.w(15)),
+                                  _buildQuickAmountButton(500, sizer),
+                                  SizedBox(width: sizer.w(15)),
+                                  _buildQuickAmountButton(1000, sizer),
+                                ],
+                              ),
                         ],
                       ),
                     ),
                     SizedBox(height: sizer.h(20)),
                     ReusableButton(
-                      onTap: () {
-                        walletController.addMoney(context);
-                      },
-                      text: L10n.tr.addMoney,
+                      onTap:
+                          widget.origin == 'withdraw'
+                              ? () {
+                                if (walletController.balance.value <
+                                    double.parse(amountController.text)) {
+                                  Fluttertoast.showToast(
+                                    msg: "Insufficient balance",
+                                  );
+                                } else {
+                                  context.pop();
+                                  Fluttertoast.showToast(
+                                    msg: "work in progress",
+                                  );
+                                }
+                              }
+                              : () {
+                                walletController.addMoney(context);
+                              },
+                      text:
+                          widget.origin == 'withdraw'
+                              ? L10n.tr.withdraw
+                              : L10n.tr.addMoney,
                       backgroundColor: AppColor.primaryColor2,
                       textColor: AppColor.white,
                     ),

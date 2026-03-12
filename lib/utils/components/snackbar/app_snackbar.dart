@@ -1,8 +1,8 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
-import '../../utils/constants/app_sizer.dart';
-import '../../utils/constants/enum.dart';
+import '../../constants/app_sizer.dart';
+import '../../constants/enum.dart';
 import 'app_debounce.dart';
 
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);

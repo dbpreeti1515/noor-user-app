@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/snackbar/app_snackbar.dart';
+import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';

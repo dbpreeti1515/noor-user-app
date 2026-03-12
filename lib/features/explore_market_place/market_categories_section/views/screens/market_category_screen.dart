@@ -291,6 +291,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                           extra: {
                                             'categoryId': group.id,
                                             'name': group.name,
+                                            'image': group.icon,
                                           },
                                         );
                                       },

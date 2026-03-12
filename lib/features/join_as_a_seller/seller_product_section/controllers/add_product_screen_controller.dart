@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/snackbar/app_snackbar.dart';
+import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/categories_model.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/controllers/market_category_controller.dart';
@@ -15,7 +15,7 @@ import 'package:seer_app/features/join_as_a_seller/seller_product_section/models
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
-import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
+import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 
 class AddProductScreenController extends GetxController {
   // ---------------------- Dependencies ----------------------

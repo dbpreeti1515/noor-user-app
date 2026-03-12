@@ -16,7 +16,7 @@ import 'package:seer_app/utils/components/shimmer/review_booking_shimmer.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/widgets/delivery_data_formatter.dart';
-import 'package:seer_app/utils/components/widgets/profile_with_rating.dart';
+import 'package:seer_app/utils/components/container/profile_with_rating.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';

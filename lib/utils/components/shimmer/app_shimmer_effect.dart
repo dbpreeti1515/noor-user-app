@@ -120,6 +120,7 @@ class AppShimerEffect {
     required double height,
     double radius = 3.0,
     Color? color,
+    BorderRadiusGeometry? borderRadius,
   }) {
     return Shimmer.fromColors(
       baseColor: Colors.grey[300]!,
@@ -129,7 +130,7 @@ class AppShimerEffect {
         height: height,
         decoration: BoxDecoration(
           color: color ?? AppColor.white,
-          borderRadius: BorderRadius.circular(radius),
+          borderRadius: borderRadius ?? BorderRadius.circular(radius),
         ),
       ),
     );
@@ -349,142 +350,165 @@ class AppShimerEffect {
 
   static Widget buildOrderListShimmer(BuildContext context) {
     final sizer = AppSizer(context);
-    return ListView.builder(
+    return ListView.separated(
+      separatorBuilder: (context, index) {
+        return SizedBox(height: sizer.h(10));
+      },
       itemCount: 5,
       padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (context, index) {
-        return Padding(
-          padding: EdgeInsets.symmetric(vertical: sizer.w(9)),
-          child: Shimmer.fromColors(
-            baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
-            highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
-            child: Container(
-              width: sizer.w(390),
-              decoration: BoxDecoration(
-                color: Colors.white,
+        return GestureDetector(
+          child: SizedBox(
+            width: sizer.w(387),
+            child: Card(
+              shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(16),
               ),
-
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Padding(
-                    padding: EdgeInsets.all(sizer.w(21)),
+                    padding: EdgeInsets.only(
+                      top: sizer.w(21),
+                      left: sizer.w(21),
+                      right: sizer.w(21),
+                    ),
                     child: Column(
                       children: [
+                        /// ORDER HEADER
                         Row(
                           children: [
-                            Container(
-                              height: sizer.w(49),
+                            AppShimerEffect.buildDefaultShimmer(
                               width: sizer.w(49),
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.white,
-                              ),
+                              height: sizer.w(49),
+                              radius: 10,
                             ),
+
                             SizedBox(width: sizer.w(17)),
+
                             Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                Container(
-                                  height: sizer.h(12),
-                                  width: sizer.w(40),
-                                  color: Colors.white,
+                                AppShimerEffect.buildDefaultShimmer(
+                                  width: sizer.w(80),
+                                  height: sizer.h(10),
                                 ),
                                 SizedBox(height: sizer.h(5)),
-                                Container(
+                                AppShimerEffect.buildDefaultShimmer(
+                                  width: sizer.w(120),
                                   height: sizer.h(12),
-                                  width: sizer.w(100),
-                                  color: Colors.white,
                                 ),
                               ],
                             ),
+
                             const Spacer(),
-                            Container(
-                              height: sizer.h(25),
-                              width: sizer.w(80),
-                              decoration: BoxDecoration(
-                                color: Colors.white,
-                                borderRadius: BorderRadius.circular(sizer.w(5)),
+
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.w(90),
+                              height: sizer.h(20),
+                              radius: 12,
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height: sizer.h(25)),
+
+                        /// PICKUP SHIMMER
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.w(47),
+                              height: sizer.w(47),
+                              radius: 10,
+                            ),
+
+                            SizedBox(width: sizer.w(9)),
+
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(70),
+                                    height: sizer.h(10),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: double.infinity,
+                                    height: sizer.h(12),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(160),
+                                    height: sizer.h(10),
+                                  ),
+                                ],
                               ),
                             ),
                           ],
                         ),
-                        SizedBox(height: sizer.h(19)),
-                        // Pickup
+
+                        SizedBox(height: sizer.h(25)),
+
+                        /// DROP OFF SHIMMER
                         Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Container(
-                              height: sizer.w(47),
+                            AppShimerEffect.buildDefaultShimmer(
                               width: sizer.w(47),
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.white,
-                              ),
-                            ),
-                            SizedBox(width: sizer.w(9)),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  height: sizer.h(14),
-                                  width: sizer.w(60),
-                                  color: Colors.white,
-                                ),
-                                SizedBox(height: sizer.h(4)),
-                                Container(
-                                  height: sizer.h(14),
-                                  width: sizer.w(150),
-                                  color: Colors.white,
-                                ),
-                              ],
-                            ),
-                          ],
-                        ),
-                        SizedBox(height: sizer.h(9)),
-                        // Drop
-                        Row(
-                          children: [
-                            Container(
                               height: sizer.w(47),
-                              width: sizer.w(47),
-                              decoration: const BoxDecoration(
-                                shape: BoxShape.circle,
-                                color: Colors.white,
-                              ),
+                              radius: 10,
                             ),
+
                             SizedBox(width: sizer.w(9)),
-                            Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Container(
-                                  height: sizer.h(14),
-                                  width: sizer.w(60),
-                                  color: Colors.white,
-                                ),
-                                SizedBox(height: sizer.h(4)),
-                                Container(
-                                  height: sizer.h(14),
-                                  width: sizer.w(150),
-                                  color: Colors.white,
-                                ),
-                              ],
+
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(80),
+                                    height: sizer.h(10),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: double.infinity,
+                                    height: sizer.h(12),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(160),
+                                    height: sizer.h(10),
+                                  ),
+                                ],
+                              ),
                             ),
                           ],
                         ),
                       ],
                     ),
                   ),
-                  Container(
-                    height: sizer.h(90),
+
+                  SizedBox(height: sizer.h(15)),
+
+                  /// BOTTOM BUTTON SHIMMER
+                  AppShimerEffect.buildDefaultShimmer(
                     width: double.infinity,
-                    decoration: const BoxDecoration(
-                      color: Colors.white,
-                      borderRadius: BorderRadius.vertical(
-                        bottom: Radius.circular(16),
-                      ),
+                    height: sizer.h(45),
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
                     ),
                   ),
                 ],

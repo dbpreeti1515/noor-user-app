@@ -47,6 +47,46 @@ class ChatTile extends StatelessWidget {
                     imageUrl,
                     fit: BoxFit.cover,
                     height: sizer.w(65),
+                    errorBuilder: (context, error, stackTrace) {
+                      return SvgPicture.asset(
+                        AppSvg.profileCircle,
+                        height: sizer.w(65),
+                        width: sizer.w(65),
+                        colorFilter: ColorFilter.mode(
+                          AppColor.primaryBlack,
+                          BlendMode.srcIn,
+                        ),
+                      );
+                    },
+                    loadingBuilder: (context, child, loadingProgress) {
+                      if (loadingProgress == null) {
+                        return child;
+                      }
+
+                      return Center(
+                        child: Container(
+                          width: sizer.w(52),
+                          height: sizer.w(52),
+                          decoration: BoxDecoration(
+                            color: Colors.transparent,
+                            borderRadius: BorderRadius.circular(100),
+                            border: Border.all(
+                              color: AppColor.border2,
+                              width: 1,
+                            ),
+                          ),
+                          child: CircularProgressIndicator(
+                            strokeWidth: 1.5,
+                            color: AppColor.containerColor2,
+                            value:
+                                loadingProgress.expectedTotalBytes != null
+                                    ? loadingProgress.cumulativeBytesLoaded /
+                                        loadingProgress.expectedTotalBytes!
+                                    : null,
+                          ),
+                        ),
+                      );
+                    },
                   ),
                 ),
               ),
@@ -54,7 +94,7 @@ class ChatTile extends StatelessWidget {
                 text: name,
                 fontSize: sizer.w(18),
                 color: AppColor.primaryBlack,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w500,
                 maxLines: 1,
               ),
               subtitle: MyMontserratText(
@@ -67,6 +107,7 @@ class ChatTile extends StatelessWidget {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisSize: MainAxisSize.min,
               children: [
                 MyMontserratText(
                   text: time,

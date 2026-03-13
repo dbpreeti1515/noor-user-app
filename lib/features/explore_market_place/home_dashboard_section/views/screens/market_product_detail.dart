@@ -13,7 +13,6 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketProductDetail extends StatelessWidget {
   const MarketProductDetail({super.key});
@@ -253,7 +252,7 @@ class MarketProductDetail extends StatelessWidget {
                   onTap:
                       controller.productDetail.value.inStock == true
                           ? () {
-                            context.push(AppRoutes.chatDetails);
+                            controller.buyProduct(context);
                           }
                           : null,
                   borderRadius: sizer.w(25),

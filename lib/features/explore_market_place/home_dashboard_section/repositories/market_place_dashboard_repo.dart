@@ -88,4 +88,16 @@ class MarketPlaceDashboardRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  //--------------buy product--------
+
+  Future<dynamic> buyProduct(MapSD body) async {
+    final response = await _sevices.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.buyProduct,
+      method: HttpMethod.post,
+      body: body,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

@@ -64,8 +64,6 @@ class _Key {
   final String deliveryLocation = "deliveryLocation";
   final String location = "location";
   final String coordinates = "coordinates";
-  // final String name = "name";
-  // final String phoneNumber = "phoneNumber";
   final String orderType = "orderType";
   final String approximateWeight = "approximateWeight";
   final String dimensions = "dimensions";
@@ -79,6 +77,10 @@ class _Key {
   final String status = "status";
   final String lat = "lat";
   final String long = "long";
+  final String rating = "rating";
+  final String comment = "comment";
+  final String userId = "userId";
+  final String text = "text";
 }
 
 class ApiHeaders {

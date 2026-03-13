@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_list_screen.dart';
+import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_chat_list.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
 import 'package:seer_app/features/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
@@ -20,7 +20,7 @@ class MarketBottomBar extends StatelessWidget {
   final List<Widget> pages = [
     MarketDashboard(),
     MarketCategoryScreen(),
-    ChatListScreen(),
+    MarketChatListScreen(),
   ];
 
   @override

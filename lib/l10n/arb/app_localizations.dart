@@ -2592,6 +2592,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Available Balance'**
   String get availableBalance;
+
+  /// No description provided for @commentIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Comment is required'**
+  String get commentIsRequired;
+
+  /// No description provided for @pleaseRateYourDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Please rate your driver'**
+  String get pleaseRateYourDriver;
+
+  /// No description provided for @noChatAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No Chat Available'**
+  String get noChatAvailable;
+
+  /// No description provided for @productID.
+  ///
+  /// In en, this message translates to:
+  /// **'Product ID'**
+  String get productID;
+
+  /// No description provided for @productPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Price'**
+  String get productPrice;
+
+  /// No description provided for @noMessagesYet.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet'**
+  String get noMessagesYet;
+
+  /// No description provided for @heyCanYouGiveMeMoreInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hey can you give me more information'**
+  String get heyCanYouGiveMeMoreInformation;
+
+  /// No description provided for @you.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get you;
 }
 
 class _AppLocalizationsDelegate

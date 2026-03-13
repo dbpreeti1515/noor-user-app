@@ -1301,4 +1301,29 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get availableBalance => 'کوئی کیٹیگری دستیاب نہیں ہے۔';
+
+  @override
+  String get commentIsRequired => 'تبصرہ ضروری ہے';
+
+  @override
+  String get pleaseRateYourDriver => 'براہ کرم اپنے ڈرائیور کی درجہ بندی کریں';
+
+  @override
+  String get noChatAvailable => 'کوئی چیٹ دستیاب نہیں ہے';
+
+  @override
+  String get productID => 'پروڈکٹ آئی ڈی';
+
+  @override
+  String get productPrice => 'پروڈکٹ کی قیمت';
+
+  @override
+  String get noMessagesYet => 'کوئی پیغام نہیں';
+
+  @override
+  String get heyCanYouGiveMeMoreInformation =>
+      'مرحبا، هل يمكنك تقديم المزيد من المعلومات';
+
+  @override
+  String get you => 'آپ';
 }

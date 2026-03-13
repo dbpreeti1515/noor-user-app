@@ -413,5 +413,13 @@
   "searchFor": "تلاش کریں",
   "noCategoryName": "کوئی کیٹیگری نہیں",
   "thereAreNoProductsInThisSubcategoryYet": "کوئی کیٹیگری دستیاب نہیں ہے۔",
-  "availableBalance": "کوئی کیٹیگری دستیاب نہیں ہے۔"
+  "availableBalance": "کوئی کیٹیگری دستیاب نہیں ہے۔",
+  "commentIsRequired": "تبصرہ ضروری ہے",
+  "pleaseRateYourDriver": "براہ کرم اپنے ڈرائیور کی درجہ بندی کریں",
+  "noChatAvailable": "کوئی چیٹ دستیاب نہیں ہے",
+  "productID": "پروڈکٹ آئی ڈی",
+  "productPrice": "پروڈکٹ کی قیمت",
+  "noMessagesYet": "کوئی پیغام نہیں",
+  "you": "آپ",
+  "heyCanYouGiveMeMoreInformation": "مرحبا، هل يمكنك تقديم المزيد من المعلومات"
   }

@@ -589,4 +589,59 @@ class AppShimerEffect {
       ),
     );
   }
+
+  static Widget buildchatListShimmer(BuildContext context) {
+    final sizer = AppSizer(context);
+    return ListView.separated(
+      itemCount: 10,
+      separatorBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+          child: Divider(color: AppColor.border2, thickness: 1),
+        );
+      },
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+          child: Column(
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: AppShimerEffect.buildDefaultShimmer(
+                  width: sizer.w(50),
+                  height: sizer.h(50),
+                  borderRadius: BorderRadius.circular(sizer.w(100)),
+                ),
+                title: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: sizer.w(100),
+                      height: sizer.h(20),
+                      borderRadius: BorderRadius.circular(sizer.w(8)),
+                    ),
+                    SizedBox(height: sizer.h(4)),
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: sizer.w(150),
+                      height: sizer.h(20),
+                      borderRadius: BorderRadius.circular(sizer.w(8)),
+                    ),
+                  ],
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: AppShimerEffect.buildDefaultShimmer(
+                  width: sizer.w(150),
+                  height: sizer.h(20),
+                  borderRadius: BorderRadius.circular(sizer.w(8)),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
 }

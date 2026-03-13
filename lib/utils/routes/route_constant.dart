@@ -26,7 +26,7 @@ class RouteConstants {
   static const String helpSupport = 'help_support_screen';
   static const String feedback = 'feedback_screen';
   static const String homeReviewBooking = 'review_booking_screen';
-  static const String chatDetails = 'chat_details_screen';
+  static const String sellerChatDetails = 'seller_chat_details_screen';
 
   //-----------------------------------------market side -----------------------
   static const String marketBottomBar = 'market_bottom_bar';
@@ -34,8 +34,7 @@ class RouteConstants {
   static const String marketproductDetail = 'market_product_detail';
   static const String marketCategory = 'market_category_screen';
   static const String marketSubCategory = 'market_subcategory_screen';
-  static const String marketChatting = 'market_chatting_screen';
-
+  static const String marketChatDetail = 'market_chat_detail';
   static const String searchProduct = 'search_product';
   static const String marketProductList = 'market_product_list';
 
@@ -91,7 +90,7 @@ class AppRoutes {
   static const String helpSupport = '/help_support';
   static const String feedback = '/feedback';
   static const String homeReviewBooking = '/review_booking_screen';
-  static const String chatDetails = '/chat_details_screen';
+  static const String sellerChatDetails = '/seller_chat_details_screen';
 
   //-------------------------market side------------------------
   static const String marketBottomBar = '/market_bottom_bar';
@@ -99,7 +98,7 @@ class AppRoutes {
   static const String marketproductDetail = '/market_product_detail';
   static const String marketCategory = '/market_category_screen';
   static const String marketSubCategory = '/market_subcategory_screen';
-  static const String marketChatting = '/market_chatting_screen';
+  static const String marketChatDetail = '/market_chat_detail';
   static const String marketProductList = '/market_product_list';
   static const String searchProduct = '/search_product';
 

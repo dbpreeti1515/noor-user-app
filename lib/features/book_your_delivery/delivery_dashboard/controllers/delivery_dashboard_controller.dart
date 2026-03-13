@@ -15,6 +15,10 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/reposito
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
+import 'package:seer_app/utils/components/alert dialoge/custom_alert_dialoge.dart';
 
 class DeliveryDashboardController extends GetxController {
   final UserPreferences userPreferences = UserPreferences();
@@ -29,6 +33,10 @@ class DeliveryDashboardController extends GetxController {
   }
 
   ///-----------------Pickup Details-----------------
+  final formKey = GlobalKey<FormState>();
+  RxBool hasAmountError = false.obs;
+  RxBool hasCurrencyError = false.obs;
+
   final bidAmountController = TextEditingController().obs;
   final selectedCurrency = "SAR".obs;
   final List<String> currencyList = ["SAR", "AED", "USD", "INR", "KWD"];
@@ -257,6 +265,78 @@ class DeliveryDashboardController extends GetxController {
     }
   }
 
+  void validateAndNavigateToReview(BuildContext context) {
+    // 1. Check if form is completely valid
+    if (!isFormValid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please complete all required fields')),
+      );
+      return;
+    }
+
+    // 2. Check if a trip is already pending using BiddingController
+    // This requires BiddingController to be initialized (which it should be if savedTripId had data)
+    try {
+      if (Get.isRegistered<BiddingController>()) {
+        final biddingController = Get.find<BiddingController>();
+        final tripStatus = biddingController.tripData.value?.status;
+
+        // If trip status is pending and timer is still running
+        if (tripStatus == 'pending' &&
+            biddingController.isBiddingAvailable.value) {
+          showPendingTripDialog(context);
+          return;
+        }
+      }
+    } catch (e) {
+      log("Error checking active trip status: $e");
+    }
+
+    // 3. If valid and no pending trips, navigate to review booking screen
+    context.pushNamed(RouteConstants.homeReviewBooking);
+  }
+
+  void showPendingTripDialog(BuildContext context) {
+    CustomAlertPopup.showCustomAlertPopup(
+      context: context,
+      isSingle: true,
+      title: L10n.tr.alert,
+      titleColor: AppColor.redAlert,
+      description:
+          'You already have a trip in progress. Please wait until bidding closes to create a new one.',
+      onTapText: "Ok",
+      onTap: () {
+        Navigator.of(context).pop();
+      },
+      icon: Icons.info_outline,
+    );
+  }
+
+  void validateAndSubmit(BuildContext context) {
+    bool isValid = true;
+
+    // Validate Amount Field
+    if (!formKey.currentState!.validate()) {
+      hasAmountError.value = true;
+      isValid = false;
+    } else {
+      hasAmountError.value = false;
+    }
+
+    // Validate Currency Dropdown
+    if (selectedCurrency.value.isEmpty || selectedCurrency.value == 'Select') {
+      hasCurrencyError.value = true;
+      isValid = false;
+    } else {
+      hasCurrencyError.value = false;
+    }
+
+    // Proceed if everything is valid
+    if (isValid) {
+      createTrip(context);
+    }
+  }
+
   Future<void> createTrip(BuildContext context) async {
     isLoading.value = true;
     try {
@@ -340,13 +420,13 @@ class DeliveryDashboardController extends GetxController {
       }
 
       // 3. Prepare Trip Body
-      final String selectedVehicleType =
+      final String selectedVehicleId =
           selectedSubVehicleIndex.value != -1
-              ? subVehicleList[selectedSubVehicleIndex.value].name ?? ""
-              : vehicleList[selectedMainVehicleIndex.value].name ?? "";
+              ? subVehicleList[selectedSubVehicleIndex.value].sId ?? ""
+              : vehicleList[selectedMainVehicleIndex.value].sId ?? "";
 
       final MapSD body = {
-        ApiParams.key.vehicleType: selectedVehicleType,
+        ApiParams.key.truck: selectedVehicleId,
         // ApiParams.key.description: "Delivery of furniture to two locations",
         ApiParams.key.currency: selectedCurrency.value,
         ApiParams.key.totalDistance: 5.5, //temp const set

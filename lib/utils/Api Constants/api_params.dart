@@ -55,7 +55,7 @@ class _Key {
   final String productId = "productId";
 
   //-----------Create Trip Keys----------------
-  final String vehicleType = "vehicleType";
+  final String truck = "truck";
   // final String description = "description";
   final String currency = "currency";
   final String totalDistance = "totalDistance";

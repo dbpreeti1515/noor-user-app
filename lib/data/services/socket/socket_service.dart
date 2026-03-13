@@ -51,7 +51,7 @@ class SocketService {
   void joinTrip(String tripId) {
     if (_socket != null && _socket!.connected) {
       log('Joining Trip Room: $tripId');
-      _socket!.emit('joinTrip', {'tripId': tripId});
+      _socket!.emit('join_trip', tripId);
     }
   }
 
@@ -59,7 +59,7 @@ class SocketService {
   void leaveTrip(String tripId) {
     if (_socket != null && _socket!.connected) {
       log('Leaving Trip Room: $tripId');
-      _socket!.emit('leaveTrip', {'tripId': tripId});
+      _socket!.emit('leave_trip', tripId);
     }
   }
 

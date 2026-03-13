@@ -5,22 +5,24 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
+import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bidding_shimmer.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_bids_tile.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/driver_detail_bottomsheet.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/vehicle_container.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
-
 import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
@@ -75,22 +77,25 @@ class BiddingScreen extends StatelessWidget {
       ),
       body: Obx(() {
         if (controller.isLoading.value) {
-          return Center(
-            child: CircularProgressIndicator(color: AppColor.primaryColor1),
-          );
+          return const BiddingShimmer();
         }
 
         if (deliveryController.savedTripId.value.isNotEmpty &&
             controller.tripData.value == null) {
           return Center(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                CircularProgressIndicator(color: AppColor.primaryColor1),
-                SizedBox(height: sizer.h(10)),
+                LottieBuilder.asset(
+                  AppJson.searchAnimation,
+                  width: sizer.w(400),
+                  height: sizer.h(200),
+                  fit: BoxFit.contain,
+                ),
                 MyMontserratText(
                   text: "Fetching trip details...",
-                  fontSize: sizer.w(14),
+                  fontSize: sizer.w(16),
                   color: AppColor.grey,
                 ),
               ],
@@ -98,8 +103,7 @@ class BiddingScreen extends StatelessWidget {
           );
         }
 
-        if (deliveryController.savedTripId.value.isEmpty ||
-            controller.tripData.value == null ||
+        if (controller.tripData.value == null ||
             !controller.isBiddingAvailable.value) {
           return Center(
             child: Column(
@@ -275,14 +279,27 @@ class BiddingScreen extends StatelessWidget {
                           Obx(() {
                             if (controller.driverBids.isEmpty) {
                               return Padding(
-                                padding: EdgeInsets.symmetric(
-                                  vertical: sizer.h(20),
+                                padding: EdgeInsets.only(
+                                  top: sizer.h(10),
+                                  bottom: sizer.h(30),
                                 ),
                                 child: Center(
-                                  child: MyMontserratText(
-                                    text: "Waiting for driver bids...",
-                                    fontSize: sizer.w(14),
-                                    color: AppColor.grey,
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.center,
+                                    children: [
+                                      LottieBuilder.asset(
+                                        AppJson.searchAnimation,
+                                        width: sizer.w(200),
+                                        height: sizer.h(150),
+                                        fit: BoxFit.contain,
+                                      ),
+                                      MyMontserratText(
+                                        text: "Waiting for driver bids...",
+                                        fontSize: sizer.w(14),
+                                        color: AppColor.grey,
+                                      ),
+                                    ],
                                   ),
                                 ),
                               );

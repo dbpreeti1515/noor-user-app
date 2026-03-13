@@ -321,6 +321,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get delivery => 'Delivery';
 
   @override
+  String get activeTripFound => 'Active Trip Found';
+
+  @override
+  String get activeTripDescription =>
+      'You already have a trip in progress. Please wait until bidding closes to create a new one.';
+
+  @override
+  String get ok => 'Ok';
+
+  @override
   String get explore => 'Explore';
 
   @override

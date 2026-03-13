@@ -8,7 +8,7 @@ import 'package:seer_app/features/book_your_delivery/bidding_section/views/widge
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/trip_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
-import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
 
 class BiddingController extends GetxController {
@@ -36,9 +36,8 @@ class BiddingController extends GetxController {
     final deliveryController = Get.find<DeliveryDashboardController>();
 
     // Initial fetch if ID exists
-    if (deliveryController.savedTripId.value.isNotEmpty) {
-      getTripDetails(deliveryController.savedTripId.value);
-    }
+    // Always try to fetch trip details on init to recover any active bidding session
+    getTripDetails(deliveryController.savedTripId.value);
 
     // Listen for future changes
     ever(deliveryController.savedTripId, (tripId) {
@@ -67,32 +66,43 @@ class BiddingController extends GetxController {
   Future<void> getTripDetails(String tripId) async {
     try {
       isLoading.value = true;
-      final response = await _repo.getTripDetails();
-      log("Trip Details Response: ${response.data}");
-      if (response.status == Status.success && response.data != null) {
-        final data = TripData.fromJson(response.data);
-        tripData.value = data;
+      final deliveryController = Get.find<DeliveryDashboardController>();
 
-        if (data.biddList != null) {
-          driverBids.value =
-              data.biddList!.map((e) => BidModel.fromJson(e)).toList();
-        }
+      ApiResponseHandler.handleResponse(
+        response: await _repo.getTripDetails(),
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        onSuccess: (message, response) {
+          if (response.data != null) {
+            final data = TripData.fromJson(response.data);
+            tripData.value = data;
 
-        // Logic for Timer persistence (app restart)
-        // We use 10 minutes from createdAt as the deadline
-        if (data.createdAt != null) {
-          _calculateRemainingTime(data.createdAt!);
+            if (data.biddList != null) {
+              driverBids.value =
+                  data.biddList!.map((e) => BidModel.fromJson(e)).toList();
+            }
 
-          if (minutes.value > 0 || seconds.value > 0) {
-            isBiddingAvailable.value = true;
-            startTimer();
-          } else {
-            isBiddingAvailable.value = false;
+            // Logic for Timer persistence (app restart/reinstall)
+            // We prioritize closedAt from the server if available
+            _calculateRemainingTime(data);
+
+            if (minutes.value > 0 || seconds.value > 0) {
+              isBiddingAvailable.value = true;
+              startTimer();
+            } else {
+              isBiddingAvailable.value = false;
+            }
+
+            if (data.id != null &&
+                deliveryController.savedTripId.value.isEmpty) {
+              deliveryController.savedTripId.value = data.id!;
+              deliveryController.userPreferences.setTripId(data.id!);
+            }
+
+            _setupSocket(data.id ?? tripId);
           }
-        }
-
-        _setupSocket(tripId);
-      }
+        },
+      );
     } catch (e) {
       log("Error fetching trip details: $e");
     } finally {
@@ -100,10 +110,19 @@ class BiddingController extends GetxController {
     }
   }
 
-  void _calculateRemainingTime(DateTime createdAt) {
-    final deadline = createdAt.add(Duration(minutes: 10));
-    final now =
-        DateTime.now().toUtc(); // Use UTC for consistency with parsed createdAt
+  void _calculateRemainingTime(TripData data) {
+    // If closedAt is available, it's the most accurate deadline
+    // Otherwise fallback to createdAt + 30 minutes
+    final deadline =
+        data.closedAt ?? data.createdAt?.add(Duration(minutes: 30));
+
+    if (deadline == null) {
+      minutes.value = 0;
+      seconds.value = 0;
+      return;
+    }
+
+    final now = DateTime.now().toUtc();
     final remaining = deadline.difference(now);
 
     if (remaining.isNegative) {
@@ -113,7 +132,9 @@ class BiddingController extends GetxController {
       minutes.value = remaining.inMinutes;
       seconds.value = remaining.inSeconds % 60;
     }
-    log("Synchronized Timer (10 min cap): ${minutes.value}m ${seconds.value}s");
+    log(
+      "Synchronized Timer (${data.closedAt != null ? 'closedAt' : '30 min cap'}): ${minutes.value}m ${seconds.value}s",
+    );
   }
 
   void _setupSocket(String tripId) async {
@@ -127,11 +148,11 @@ class BiddingController extends GetxController {
 
     _socketService.joinTrip(tripId);
 
-    _socketService.on('orderBids', (data) {
+    _socketService.on('bid_received', (data) {
       log("New Bid Received via Socket: $data");
-      if (data != null) {
+      if (data != null && data['bid'] != null) {
         try {
-          final newBid = BidModel.fromJson(data);
+          final newBid = BidModel.fromJson(data['bid']);
           int index = driverBids.indexWhere(
             (element) => element.id == newBid.id,
           );

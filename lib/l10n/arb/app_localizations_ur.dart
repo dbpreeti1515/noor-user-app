@@ -320,6 +320,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get delivery => 'ڈیلیوری';
 
   @override
+  String get activeTripFound => 'ایکٹیو ٹرپ ملا';
+
+  @override
+  String get activeTripDescription =>
+      'آپ کا پہلے سے ایک ٹرپ جاری ہے۔ نئی ڈیلیوری بنانے کے لیے براہِ کرم بولی ختم ہونے کا انتظار کریں۔';
+
+  @override
+  String get ok => 'ٹھیک ہے';
+
+  @override
   String get explore => 'ایکسپلور';
 
   @override

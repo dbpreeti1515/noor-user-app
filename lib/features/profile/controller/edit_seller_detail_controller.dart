@@ -5,7 +5,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
-import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
+import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 
 class EditSellerDetailController extends GetxController {
   // ************************* Controllers *************************

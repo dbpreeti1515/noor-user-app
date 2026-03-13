@@ -77,7 +77,12 @@ class _WalletScreenState extends State<WalletScreen> {
               children: [
                 Expanded(
                   child: ReusableButton2(
-                    onTap: () {},
+                    onTap: () {
+                      context.pushNamed(
+                        RouteConstants.addMoney,
+                        extra: {'origin': 'withdraw'},
+                      );
+                    },
                     text: L10n.tr.withdraw,
                     textColor: AppColor.greenText,
                     buttonColor: Color(0xFFE8F5E9),

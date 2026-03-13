@@ -76,9 +76,9 @@ class MyApp extends StatelessWidget {
             onPrimary: Colors.white,
           ),
           textSelectionTheme: const TextSelectionThemeData(
-            cursorColor: Colors.green, // blinking line
-            selectionColor: Color(0x5532CD32), // highlight bg
-            selectionHandleColor: Colors.green, // drag handles
+            cursorColor: Colors.green,
+            selectionColor: Color(0x5532CD32),
+            selectionHandleColor: Colors.green,
           ),
         ),
       ),

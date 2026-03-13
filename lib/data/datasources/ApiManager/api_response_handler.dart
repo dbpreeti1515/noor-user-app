@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 
 import '../../../utils/constants/enum.dart';
-import '../../snackbar/app_snackbar.dart';
+import '../../../utils/components/snackbar/app_snackbar.dart';
 
 class ApiResponseHandler {
   static bool handleResponse({

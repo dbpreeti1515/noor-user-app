@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
@@ -18,11 +16,12 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 class SubcategoryScreen extends StatelessWidget {
   final String categoryId;
   final String categoryName;
-
+  final String categoryImage;
   const SubcategoryScreen({
     super.key,
     required this.categoryId,
     required this.categoryName,
+    required this.categoryImage,
   });
 
   @override
@@ -61,26 +60,46 @@ class SubcategoryScreen extends StatelessWidget {
               SizedBox(height: sizer.h(10)),
               Obx(() {
                 if (controller.isSubCategoryLoading.value) {
-                  return ListView.separated(
+                  return GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
-                    itemCount: 10,
-                    separatorBuilder:
-                        (context, index) => Divider(
-                          color: AppColor.grey.withValues(alpha: 0.2),
-                          height: sizer.h(1),
-                        ),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: 2,
+                      crossAxisSpacing: sizer.w(12),
+                      mainAxisSpacing: sizer.h(12),
+                      childAspectRatio: 2.8,
+                    ),
+                    itemCount: 20,
                     itemBuilder: (context, index) {
-                      return ListTile(
-                        contentPadding: EdgeInsets.zero,
-                        title: AppShimerEffect.buildDefaultShimmer(
-                          width: sizer.w(150),
-                          height: sizer.h(15),
+                      return Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: sizer.w(12),
+                          vertical: sizer.h(10),
                         ),
-                        trailing: AppShimerEffect.buildDefaultShimmer(
-                          width: sizer.w(20),
-                          height: sizer.w(20),
-                          radius: 5,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: AppColor.grey.withValues(alpha: 0.15),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.h(40),
+                              height: sizer.h(40),
+                              radius: 12,
+                            ),
+
+                            SizedBox(width: sizer.w(10)),
+                            Expanded(
+                              child: AppShimerEffect.buildDefaultShimmer(
+                                width: sizer.w(80),
+                                height: sizer.h(12),
+                                radius: 6,
+                              ),
+                            ),
+                          ],
                         ),
                       );
                     },
@@ -93,66 +112,116 @@ class SubcategoryScreen extends StatelessWidget {
                     description:
                         L10n.tr.therearenoSubCategoriesavailableatthemoment,
                     iconPath: AppSvg.noProduct,
-                    height: sizer.h(440),
+                    height: sizer.h(600),
                   ).animate().fade().slideY(begin: 0.1);
                 }
 
-                return ListView.separated(
+                return GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
-                  itemCount:
-                      controller.subCategoryList.length +
-                      (controller.isMoreLoading.value ? 1 : 0),
-                  separatorBuilder:
-                      (context, index) => Divider(
-                        color: AppColor.grey.withValues(alpha: 0.2),
-                        height: sizer.h(1),
-                      ),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: sizer.w(12),
+                    mainAxisSpacing: sizer.h(12),
+                    childAspectRatio: 2.8,
+                  ),
+                  itemCount: controller.subCategoryList.length,
                   itemBuilder: (context, index) {
-                    if (index == controller.subCategoryList.length) {
-                      return Padding(
-                        padding: EdgeInsets.symmetric(vertical: sizer.h(10)),
-                        child: const Center(
-                          child: CircularProgressIndicator(
-                            color: AppColor.greenText,
-                          ),
-                        ),
-                      );
-                    }
                     final subCategory = controller.subCategoryList[index];
-                    return ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      title: MyMontserratText(
-                        text: subCategory.name ?? "",
-                        fontSize: sizer.w(14),
-                        color: AppColor.black,
-                        fontWeight: FontWeight.w500,
-                      ),
-                      trailing: const Icon(
-                        Icons.arrow_forward_ios,
-                        size: 16,
-                        color: AppColor.black,
-                      ),
+
+                    return InkWell(
+                      borderRadius: BorderRadius.circular(16),
                       onTap: () {
-                        // Navigate to product list for this subcategory
                         context.pushNamed(
                           RouteConstants.marketProductList,
                           extra: {
                             'categoryId': controller.categoryId,
-                            'subCategoryId':
-                                controller.subCategoryList[index].sId,
-                            'name': controller.subCategoryList[index].name,
+                            'subCategoryId': subCategory.sId,
+                            'name': subCategory.name,
                           },
                         );
-                        log(
-                          "navighate------------++++++++++++++++++++++++:😋 ${controller.categoryId}",
-                        );
-                        log(
-                          "subCategoryId: ${controller.subCategoryList[index].sId}",
-                        );
-                        log("name: ${controller.subCategoryList[index].name}");
                       },
-                    ).animate().fade(delay: (index * 2).ms).slideX(begin: 0.1);
+                      child: Container(
+                        padding: EdgeInsets.symmetric(
+                          horizontal: sizer.w(12),
+                          vertical: sizer.h(10),
+                        ),
+                        decoration: BoxDecoration(
+                          color: AppColor.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: AppColor.grey.withValues(alpha: 0.15),
+                          ),
+                        ),
+                        child: Row(
+                          children: [
+                            Container(
+                              height: sizer.h(40),
+                              width: sizer.h(40),
+                              decoration: BoxDecoration(
+                                color: AppColor.greenText.withValues(
+                                  alpha: 0.08,
+                                ),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              padding: const EdgeInsets.all(8),
+                              child: Image.network(
+                                subCategory.icon ?? "",
+                                fit: BoxFit.contain,
+                                errorBuilder:
+                                    (_, __, ___) => const Icon(Icons.category),
+                                loadingBuilder: (
+                                  context,
+                                  child,
+                                  loadingProgress,
+                                ) {
+                                  if (loadingProgress == null) {
+                                    return child;
+                                  }
+
+                                  return Center(
+                                    child: Container(
+                                      width: sizer.w(52),
+                                      height: sizer.w(52),
+                                      decoration: BoxDecoration(
+                                        color: Colors.transparent,
+                                        borderRadius: BorderRadius.circular(
+                                          100,
+                                        ),
+                                      ),
+                                      child: CircularProgressIndicator(
+                                        strokeWidth: 1.5,
+                                        color: AppColor.containerColor2,
+                                        value:
+                                            loadingProgress
+                                                        .expectedTotalBytes !=
+                                                    null
+                                                ? loadingProgress
+                                                        .cumulativeBytesLoaded /
+                                                    loadingProgress
+                                                        .expectedTotalBytes!
+                                                : null,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                            ),
+
+                            SizedBox(width: sizer.w(10)),
+
+                            Expanded(
+                              child: MyMontserratText(
+                                text: subCategory.name ?? "",
+                                fontSize: sizer.w(13),
+                                fontWeight: FontWeight.w600,
+                                color: AppColor.black,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    );
                   },
                 );
               }),

@@ -316,10 +316,15 @@ class AppRouter {
           final extra = state.extra as Map<String, dynamic>;
           final id = extra['categoryId'] as String;
           final name = extra['name'] as String;
+          final image = extra['image'] as String;
           return _buildTransitionPage(
             context,
             state,
-            SubcategoryScreen(categoryId: id, categoryName: name),
+            SubcategoryScreen(
+              categoryId: id,
+              categoryName: name,
+              categoryImage: image,
+            ),
           );
         },
       ),
@@ -442,9 +447,15 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.addMoney,
         path: AppRoutes.addMoney,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, AddMoneyScreen()),
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          final origin = extra?['origin'] as String?;
+          return _buildTransitionPage(
+            context,
+            state,
+            AddMoneyScreen(origin: origin ?? ''),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.seeAllTransactions,

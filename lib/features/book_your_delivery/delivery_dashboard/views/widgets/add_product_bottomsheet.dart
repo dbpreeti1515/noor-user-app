@@ -5,7 +5,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
-import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
+import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/textfields/custom_unit_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';

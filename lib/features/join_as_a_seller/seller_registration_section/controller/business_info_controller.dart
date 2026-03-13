@@ -10,7 +10,7 @@ import 'package:seer_app/features/join_as_a_seller/seller_registration_section/r
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
-import 'package:seer_app/utils/components/textfields/custom_dropdown.dart';
+import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class BusinessInfoController extends GetxController {

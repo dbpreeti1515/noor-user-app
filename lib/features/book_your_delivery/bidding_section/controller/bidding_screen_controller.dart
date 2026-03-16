@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/services/socket/socket_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/model/bid_model.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
@@ -29,6 +30,10 @@ class BiddingController extends GetxController {
   // Trip and Bids
   Rx<TripData?> tripData = Rx<TripData?>(null);
   RxList<BidModel> driverBids = <BidModel>[].obs;
+
+  // Selected Bid Detail for BottomSheet
+  Rx<BidModel?> selectedBidDetail = Rx<BidModel?>(null);
+  RxBool isBidDetailLoading = false.obs;
 
   @override
   void onInit() {
@@ -207,5 +212,59 @@ class BiddingController extends GetxController {
         }
       }
     });
+  }
+
+  // ************************ Driver Detail Methods ************************
+
+  Future<void> getBidderDetail(String bidId) async {
+    try {
+      isBidDetailLoading.value = true;
+      selectedBidDetail.value = null; // Clear previous data
+
+      ApiResponseHandler.handleResponse(
+        response: await _repo.getBidderDetail(bidId),
+        shouldShowSnackbar: true,
+        onSuccess: (message, response) {
+          if (response.data != null) {
+            // Mapping the response to BidModel (assuming it contains driver and bid details)
+            selectedBidDetail.value = BidModel.fromJson(response.data);
+            log("Bidder Detail: ${response.data}");
+          }
+          log("Bidder Detail: ${response.data}");
+        },
+      );
+    } catch (e) {
+      log("Error fetching bidder detail: $e");
+    } finally {
+      isBidDetailLoading.value = false;
+    }
+  }
+
+  // ************************ Cancel Bidding ************************
+
+  Future<void> cancelBidding(BuildContext context) async {
+    try {
+      final tripId = tripData.value?.id;
+      if (tripId == null) return;
+
+      Map<String, dynamic> body = {
+        "tripId": tripId,
+        "reason": cancelController.text,
+      };
+
+      isLoading.value = true;
+
+      ApiResponseHandler.handleResponse(
+        response: await _repo.cancelTrip(body: body),
+        onSuccess: (message, response) {
+          context.pop();
+          cancelController.clear();
+        },
+      );
+    } catch (e) {
+      log("Error canceling bidding: $e");
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

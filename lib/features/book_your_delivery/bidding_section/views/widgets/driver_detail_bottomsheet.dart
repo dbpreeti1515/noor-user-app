@@ -10,7 +10,12 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
-void showDriverDetailBottomSheet(BuildContext context) {
+import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+
+void showDriverDetailBottomSheet(
+  BuildContext context,
+  BiddingController controller,
+) {
   final sizer = AppSizer(context);
 
   showModalBottomSheet(
@@ -31,141 +36,182 @@ void showDriverDetailBottomSheet(BuildContext context) {
           padding: EdgeInsets.only(
             bottom: MediaQuery.of(context).viewInsets.bottom,
           ),
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(21),
-                vertical: sizer.h(28),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Column(
-                        children: [
-                          CircleAvatar(
-                            radius: sizer.w(32),
-                            backgroundImage: NetworkImage(
-                              'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                            ),
-                          ),
-                          MyMontserratText(
-                            text: "Esther Howard",
-                            color: AppColor.black,
-                            fontSize: sizer.w(20),
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ],
-                      ),
-                      Container(
-                        height: sizer.w(65),
-                        width: sizer.w(116),
-                        alignment: Alignment.center,
-                        padding: EdgeInsets.symmetric(
-                          horizontal: sizer.w(4),
-                          vertical: sizer.w(2),
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppColor.greenText.withAlpha(
-                            (.1 * 255).round(),
-                          ),
-                          borderRadius: BorderRadius.circular(sizer.w(9)),
-                        ),
-                        child: Column(
+          child: Obx(() {
+            if (controller.isBidDetailLoading.value) {
+              return SizedBox(
+                height: sizer.h(400),
+                child: Center(
+                  child: CircularProgressIndicator(
+                    color: AppColor.texthighlight,
+                  ),
+                ),
+              );
+            }
+
+            final bidDetail = controller.selectedBidDetail.value;
+            if (bidDetail == null) {
+              return SizedBox(
+                height: sizer.h(200),
+                child: Center(
+                  child: MyMontserratText(text: "No details available"),
+                ),
+              );
+            }
+
+            final driver = bidDetail.driver;
+
+            return SingleChildScrollView(
+              child: Padding(
+                padding: EdgeInsets.symmetric(
+                  horizontal: sizer.w(21),
+                  vertical: sizer.h(28),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            MyMontserratText(
-                              text: "110﷼",
-                              fontSize: sizer.w(20),
-                              color: AppColor.greenText,
-                              fontWeight: FontWeight.w700,
+                            CircleAvatar(
+                              radius: sizer.w(32),
+                              backgroundImage: NetworkImage(
+                                driver?.personalimage ??
+                                    'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
+                              ),
                             ),
+                            SizedBox(height: sizer.h(8)),
                             MyMontserratText(
-                              text: "Bid Price",
-                              fontSize: sizer.w(14),
-                              color: AppColor.textGrey,
+                              text: driver?.fullName ?? "No Name",
+                              color: AppColor.black,
+                              fontSize: sizer.w(20),
                               fontWeight: FontWeight.w600,
                             ),
                           ],
                         ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: sizer.h(9)),
-
-                  /// Info Rows
-                  _infoRow("Total Deliveries", "35", context),
-                  _infoRow("Experience", "5 years", context),
-                  _infoRow("License Plate Number", "ABC-1234", context),
-                  _infoRow("Vehicle Type", "Tanker Truck", context),
-
-                  SizedBox(height: sizer.h(23)),
-
-                  MyMontserratText(
-                    text:
-                        'Experienced driver with 5+ years in logistics and cargo handling. Specializes in delivering fragile and large items with utmost care and efficiency',
-                    fontSize: sizer.w(14),
-                    fontWeight: FontWeight.w300,
-                    color: AppColor.mainBlack,
-                    maxLines: 3,
-                  ),
-
-                  SizedBox(height: sizer.h(23)),
-
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: MyMontserratText(
-                      text: "User Reviews",
-                      fontSize: sizer.w(14),
-                      color: AppColor.mainBlack,
-                      fontWeight: FontWeight.w700,
+                        Container(
+                          height: sizer.w(65),
+                          width: sizer.w(116),
+                          alignment: Alignment.center,
+                          padding: EdgeInsets.symmetric(
+                            horizontal: sizer.w(4),
+                            vertical: sizer.w(2),
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColor.greenText.withAlpha(
+                              (.1 * 255).round(),
+                            ),
+                            borderRadius: BorderRadius.circular(sizer.w(9)),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              MyMontserratText(
+                                text:
+                                    "${bidDetail.bidAmount}${controller.tripData.value?.currency ?? '﷼'}",
+                                fontSize: sizer.w(20),
+                                color: AppColor.greenText,
+                                fontWeight: FontWeight.w700,
+                              ),
+                              MyMontserratText(
+                                text: "Bid Price",
+                                fontSize: sizer.w(14),
+                                color: AppColor.textGrey,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
                     ),
-                  ),
-                  const SizedBox(height: 12),
 
-                  _reviewTile(
-                    context,
-                    name: "Jane Cooper",
-                    imageUrl:
-                        "https://i.pinimg.com/736x/b8/5e/9d/b85e9df9e9b75bcce3a767eb894ef153.jpg",
-                    rating: 4,
-                    comment:
-                        "John was punctual and handled my items carefully. Highly recommended!",
-                  ),
-                  const SizedBox(height: 8),
-                  _reviewTile(
-                    context,
-                    name: "Jane Cooper",
-                    imageUrl:
-                        "https://i.pinimg.com/736x/54/78/4f/54784fb4cb21744c5ec16b2148db06bb.jpg",
-                    rating: 4,
-                    comment:
-                        "John was punctual and handled my items carefully. Highly recommended!",
-                  ),
+                    SizedBox(height: sizer.h(9)),
 
-                  SizedBox(height: sizer.w(11)),
+                    /// Info Rows
+                    _infoRow(
+                      "Total Deliveries",
+                      "35",
+                      context,
+                    ), // Assuming static for now as per design OR if API provides it
+                    _infoRow("Experience", "5 years", context),
+                    _infoRow("License Plate Number", "ABC-1234", context),
+                    _infoRow(
+                      "Vehicle Type",
+                      controller.tripData.value?.truck?.name ?? "N/A",
+                      context,
+                    ),
 
-                  ReusableButton2(
-                    onTap: () {
-                      final controller = Get.find<BottomBarController>();
-                      controller.changeIndex(2);
-                      context.pop();
-                    },
-                    height: sizer.h(56),
-                    width: sizer.w(430),
-                    text: 'Select Driver',
-                    isEnable: true,
-                    textColor: AppColor.bgColor,
-                    borderRadius: 10,
-                  ),
-                  SizedBox(height: sizer.w(11)),
-                ],
+                    SizedBox(height: sizer.h(23)),
+
+                    MyMontserratText(
+                      text:
+                          'Experienced driver with 5+ years in logistics and cargo handling. Specializes in delivering fragile and large items with utmost care and efficiency',
+                      fontSize: sizer.w(14),
+                      fontWeight: FontWeight.w300,
+                      color: AppColor.mainBlack,
+                      maxLines: 3,
+                    ),
+
+                    SizedBox(height: sizer.h(23)),
+
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: MyMontserratText(
+                        text: "User Reviews",
+                        fontSize: sizer.w(14),
+                        color: AppColor.mainBlack,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
+                    // Placeholder reviews as the actual review list might not be in the bidder detail yet
+                    _reviewTile(
+                      context,
+                      name: "Jane Cooper",
+                      imageUrl:
+                          "https://i.pinimg.com/736x/b8/5e/9d/b85e9df9e9b75bcce3a767eb894ef153.jpg",
+                      rating: 4,
+                      comment:
+                          "John was punctual and handled my items carefully. Highly recommended!",
+                    ),
+                    const SizedBox(height: 8),
+                    _reviewTile(
+                      context,
+                      name: "Jane Cooper",
+                      imageUrl:
+                          "https://i.pinimg.com/736x/54/78/4f/54784fb4cb21744c5ec16b2148db06bb.jpg",
+                      rating: 4,
+                      comment:
+                          "John was punctual and handled my items carefully. Highly recommended!",
+                    ),
+
+                    SizedBox(height: sizer.w(11)),
+
+                    ReusableButton2(
+                      onTap: () {
+                        // Logic to select this driver (possibly another API call or setting local state)
+                        final bottomBarController =
+                            Get.find<BottomBarController>();
+                        bottomBarController.changeIndex(2);
+                        context.pop();
+                      },
+                      height: sizer.h(56),
+                      width: sizer.w(430),
+                      text: 'Select Driver',
+                      isEnable: true,
+                      textColor: AppColor.bgColor,
+                      borderRadius: 10,
+                    ),
+                    SizedBox(height: sizer.w(11)),
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          }),
         ),
       );
     },

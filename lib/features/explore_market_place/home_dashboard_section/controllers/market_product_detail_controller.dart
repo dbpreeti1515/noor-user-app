@@ -67,7 +67,7 @@ class MarketProductDetailController extends GetxController {
         successSnackbarHide: true,
         response: response,
         onSuccess: (message, response) async {
-          final controller = Get.find<MarketChatListController>();
+          final controller = Get.put(MarketChatListController());
           final data = BuyProduct.fromJson(response.data);
           log("----------------- Buy Product ---- $data");
           if (context.mounted) {

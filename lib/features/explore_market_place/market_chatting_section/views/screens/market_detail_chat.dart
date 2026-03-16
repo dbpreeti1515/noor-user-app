@@ -119,153 +119,162 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
           ),
         ),
       ),
-      body: Stack(
+      body: Column(
         children: [
-          Obx(() {
-            if (controller.isLoading.value) {
-              return ListView.builder(
-                itemCount: 6,
-                itemBuilder:
-                    (_, index) => AppShimerEffect.buildChatBubbleShimmer(
-                      context,
-                      isSender: index.isEven,
-                    ),
-              );
-            }
-            if (controller.messages.isEmpty) {
-              return Center(
-                child: MyMontserratText(
-                  text: L10n.tr.noMessagesYet,
-                  fontSize: sizer.w(16),
-                  fontWeight: FontWeight.w500,
-                  color: AppColor.textGreyColor,
-                ),
-              );
-            }
-            return ListView.builder(
-              controller: _scrollController,
-              reverse: true,
-              padding: EdgeInsets.only(bottom: sizer.h(9)),
-              itemCount: controller.messages.length + 1,
-              itemBuilder: (context, index) {
-                if (index == controller.messages.length) {
-                  return SizedBox(height: sizer.h(10));
-                }
-                final msg =
-                    controller.messages[controller.messages.length - 1 - index];
-
-                final bool isSender =
-                    msg.sender?.sId == controller.currentUserId.value;
-
-                return ChatBubble(
-                  message: msg.content ?? "",
-                  isSender: isSender,
-                  senderName: msg.sender?.name,
-                  time: TFormatter.timeAgo(msg.createdAt ?? ''),
-                  productDetails:
-                      msg.type == 'product_inquiry' &&
-                              msg.productDetails != null
-                          ? ProductInquiryDetails(
-                            productId: msg.productDetails?.productId ?? "",
-                            productName: msg.productDetails?.productName ?? "",
-                            productPrice:
-                                msg.productDetails?.productPrice?.toString() ??
-                                "",
-                            productImage:
-                                msg.productDetails?.productImage ?? "",
-                          )
-                          : null,
+          Expanded(
+            child: Obx(() {
+              if (controller.isLoading.value) {
+                return ListView.builder(
+                  itemCount: 6,
+                  itemBuilder:
+                      (_, index) => AppShimerEffect.buildChatBubbleShimmer(
+                        context,
+                        isSender: index.isEven,
+                      ),
                 );
-              },
-            );
-          }),
-        ],
-      ),
-
-      bottomNavigationBar: Container(
-        decoration: BoxDecoration(
-          color: AppColor.white,
-          borderRadius: BorderRadius.only(
-            topLeft: Radius.circular(sizer.w(13)),
-            topRight: Radius.circular(sizer.w(13)),
-          ),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColor.sheltenGrey,
-              blurRadius: 6,
-              offset: Offset(0, 3),
-            ),
-          ],
-        ),
-        padding: EdgeInsets.symmetric(
-          horizontal: sizer.w(17),
-          vertical: sizer.h(9),
-        ),
-        child: SafeArea(
-          child: Row(
-            children: [
-              Expanded(
-                child: Container(
-                  padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
-                  decoration: BoxDecoration(
-                    color: AppColor.textfieldColor.withAlpha(
-                      (.1 * 255).round(),
-                    ),
-                    borderRadius: BorderRadius.circular(sizer.w(13)),
-                    border: Border.all(
-                      width: sizer.w(0.1),
-                      color: AppColor.textBlackColor,
-                    ),
+              }
+              if (controller.messages.isEmpty) {
+                return Center(
+                  child: MyMontserratText(
+                    text: L10n.tr.noMessagesYet,
+                    fontSize: sizer.w(16),
+                    fontWeight: FontWeight.w500,
+                    color: AppColor.textGreyColor,
                   ),
-                  child: TextField(
-                    controller: controller.messagesController,
-                    style: TextStyle(
-                      fontSize: sizer.w(15),
-                      color: AppColor.textBlackColor,
-                    ),
-                    decoration: InputDecoration(
-                      hintText: 'Write your message here...',
-                      border: InputBorder.none,
-                      hintStyle: TextStyle(
-                        color: AppColor.textGreyColor,
-                        fontSize: sizer.w(15),
+                );
+              }
+              return ListView.builder(
+                controller: _scrollController,
+                reverse: true,
+                padding: EdgeInsets.only(bottom: sizer.h(9)),
+                itemCount: controller.messages.length + 1,
+                itemBuilder: (context, index) {
+                  if (index == controller.messages.length) {
+                    return SizedBox(height: sizer.h(10));
+                  }
+                  final msg =
+                      controller.messages[controller.messages.length -
+                          1 -
+                          index];
+
+                  final bool isSender =
+                      msg.sender?.sId == controller.currentUserId.value;
+
+                  return ChatBubble(
+                    message: msg.content ?? "",
+                    isSender: isSender,
+                    senderName: msg.sender?.name,
+                    time: TFormatter.timeAgo(msg.createdAt ?? ''),
+                    productDetails:
+                        msg.type == 'product_inquiry' &&
+                                msg.productDetails != null
+                            ? ProductInquiryDetails(
+                              productId: msg.productDetails?.productId ?? "",
+                              productName:
+                                  msg.productDetails?.productName ?? "",
+                              productPrice:
+                                  msg.productDetails?.productPrice
+                                      ?.toString() ??
+                                  "",
+                              productImage:
+                                  msg.productDetails?.productImage ?? "",
+                            )
+                            : null,
+                  );
+                },
+              );
+            }),
+          ),
+          Container(
+            decoration: BoxDecoration(
+              color: AppColor.white,
+              borderRadius: BorderRadius.only(
+                topLeft: Radius.circular(sizer.w(13)),
+                topRight: Radius.circular(sizer.w(13)),
+              ),
+              boxShadow: const [
+                BoxShadow(
+                  color: AppColor.sheltenGrey,
+                  blurRadius: 6,
+                  offset: Offset(0, 3),
+                ),
+              ],
+            ),
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(17),
+              vertical: sizer.h(9),
+            ),
+            child: SafeArea(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+                      decoration: BoxDecoration(
+                        color: AppColor.textfieldColor.withAlpha(
+                          (.1 * 255).round(),
+                        ),
+                        borderRadius: BorderRadius.circular(sizer.w(13)),
+                        border: Border.all(
+                          width: sizer.w(0.1),
+                          color: AppColor.textBlackColor,
+                        ),
+                      ),
+                      child: TextField(
+                        controller: controller.messagesController,
+                        style: TextStyle(
+                          fontSize: sizer.w(15),
+                          color: AppColor.textBlackColor,
+                        ),
+                        decoration: InputDecoration(
+                          hintText: 'Write your message here...',
+                          border: InputBorder.none,
+                          hintStyle: TextStyle(
+                            color: AppColor.textGreyColor,
+                            fontSize: sizer.w(15),
+                          ),
+                        ),
+                        cursorColor: AppColor.greenText,
                       ),
                     ),
-                    cursorColor: AppColor.greenText,
                   ),
-                ),
-              ),
-              SizedBox(width: sizer.w(13)),
-              GestureDetector(
-                onTap: () {
-                  if (controller.messagesController.text.trim().isNotEmpty) {
-                    controller.sendMessage(
-                      conversationId: widget.chatId,
-                      message: controller.messagesController.text.trim(),
-                    );
-                    controller.messagesController.clear();
-                    // Scroll to bottom (offset 0 for reversed list)
-                    // after a short delay to allow list to update
-                    Future.delayed(const Duration(milliseconds: 300), () {
-                      if (_scrollController.hasClients) {
-                        _scrollController.animateTo(
-                          0,
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeOut,
+                  SizedBox(width: sizer.w(13)),
+                  GestureDetector(
+                    onTap: () {
+                      if (controller.messagesController.text
+                          .trim()
+                          .isNotEmpty) {
+                        controller.sendMessage(
+                          conversationId: widget.chatId,
+                          message: controller.messagesController.text.trim(),
                         );
+                        controller.messagesController.clear();
+                        Future.delayed(const Duration(milliseconds: 300), () {
+                          if (_scrollController.hasClients) {
+                            _scrollController.animateTo(
+                              0,
+                              duration: const Duration(milliseconds: 300),
+                              curve: Curves.easeOut,
+                            );
+                          }
+                        });
                       }
-                    });
-                  }
-                },
-                child: CircleAvatar(
-                  backgroundColor: AppColor.greenText,
-                  radius: sizer.w(26),
-                  child: const Icon(Icons.send, color: Colors.white, size: 20),
-                ),
+                    },
+                    child: CircleAvatar(
+                      backgroundColor: AppColor.greenText,
+                      radius: sizer.w(26),
+                      child: const Icon(
+                        Icons.send,
+                        color: Colors.white,
+                        size: 20,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }

@@ -59,8 +59,7 @@ class BiddingScreen extends StatelessWidget {
                 insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
                 onTap: () {
                   log("1111111211111111${controller.cancelController.text}");
-                  controller.cancelController.clear();
-                  context.pop();
+                  controller.cancelBidding(context);
                 },
                 cancelTap: () {
                   controller.cancelController.clear();
@@ -317,12 +316,18 @@ class BiddingScreen extends StatelessWidget {
                                       'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
                                   name: driver?.fullName ?? 'Unknown Driver',
                                   rate:
-                                      "${bid.bidAmount}${trip.currency ?? '﷼'}",
+                                      "${bid.bidAmount}${trip.currency ?? ""}", //'﷼'
                                   rating:
                                       driver?.ratings?.toStringAsFixed(1) ??
                                       '0.0',
                                   onTap: () {
-                                    showDriverDetailBottomSheet(context);
+                                    if (bid.id != null) {
+                                      controller.getBidderDetail(bid.id!);
+                                      showDriverDetailBottomSheet(
+                                        context,
+                                        controller,
+                                      );
+                                    }
                                   },
                                 );
                               },

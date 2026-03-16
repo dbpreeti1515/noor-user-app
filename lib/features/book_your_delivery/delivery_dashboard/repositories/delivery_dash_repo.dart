@@ -42,4 +42,25 @@ class DeliveryDashRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  // Fetch driver/bidder details by bid ID
+  // URL: customer/trip/trip-bidder/:bidId
+  Future<ApiResponse> getBidderDetail(String bidId) async {
+    final response = await _services.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.getBidderDetail}/$bidId",
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> cancelTrip({required Map<String, dynamic> body}) async {
+    final response = await _services.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.cancelTrip,
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

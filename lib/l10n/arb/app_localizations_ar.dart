@@ -317,6 +317,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delivery => 'توصيل';
 
   @override
+  String get activeTripFound => 'تم العثور على رحلة نشطة';
+
+  @override
+  String get activeTripDescription =>
+      'لديك بالفعل رحلة قيد التنفيذ. يرجى الانتظار حتى تنتهي المزايدة لإنشاء رحلة جديدة.';
+
+  @override
+  String get ok => 'موافق';
+
+  @override
   String get explore => 'استكشف';
 
   @override

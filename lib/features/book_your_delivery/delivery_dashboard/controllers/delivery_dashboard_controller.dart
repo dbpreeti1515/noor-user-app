@@ -13,6 +13,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/tr
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/pending_trip_dialog.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -297,19 +298,7 @@ class DeliveryDashboardController extends GetxController {
   }
 
   void showPendingTripDialog(BuildContext context) {
-    CustomAlertPopup.showCustomAlertPopup(
-      context: context,
-      isSingle: true,
-      title: L10n.tr.alert,
-      titleColor: AppColor.redAlert,
-      description:
-          'You already have a trip in progress. Please wait until bidding closes to create a new one.',
-      onTapText: "Ok",
-      onTap: () {
-        Navigator.of(context).pop();
-      },
-      icon: Icons.info_outline,
-    );
+    PendingTripDialog.show(context);
   }
 
   void validateAndSubmit(BuildContext context) {
@@ -455,6 +444,7 @@ class DeliveryDashboardController extends GetxController {
           final tripId = response.data['_id'];
           await userPreferences.setTripId(tripId);
           savedTripId.value = tripId;
+
           log("Trip Created Success: ${response.data}");
           clearControllers();
 

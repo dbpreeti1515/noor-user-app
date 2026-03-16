@@ -8,14 +8,30 @@ class BidModel {
   BidModel({this.id, this.driver, this.bidAmount, this.status, this.createdAt});
 
   factory BidModel.fromJson(Map<String, dynamic> json) {
+    // Check if driver data is flat in the json (from some API/Socket versions)
+    Driver? driver;
+    if (json['driverId'] != null) {
+      driver = Driver.fromJson(json['driverId']);
+    } else if (json['bidderName'] != null) {
+      driver = Driver(
+        id: json['bidderId'],
+        fullName: json['bidderName'],
+        personalimage: json['bidderProfilePicture'],
+        ratings: double.tryParse(json['rating']?.toString() ?? '0') ?? 0.0,
+      );
+    }
+
     return BidModel(
       id: json['_id'],
-      driver:
-          json['driverId'] != null ? Driver.fromJson(json['driverId']) : null,
+      driver: driver,
       bidAmount: json['bidAmount']?.toDouble(),
       status: json['status'],
       createdAt:
-          json['createdAt'] != null ? DateTime.parse(json['createdAt']) : null,
+          json['createdAt'] != null
+              ? DateTime.parse(json['createdAt'])
+              : (json['bidTime'] != null
+                  ? DateTime.parse(json['bidTime'])
+                  : null),
     );
   }
 

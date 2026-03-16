@@ -694,6 +694,24 @@ abstract class AppLocalizations {
   /// **'Delivery'**
   String get delivery;
 
+  /// No description provided for @activeTripFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Active Trip Found'**
+  String get activeTripFound;
+
+  /// No description provided for @activeTripDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a trip in progress. Please wait until bidding closes to create a new one.'**
+  String get activeTripDescription;
+
+  /// No description provided for @ok.
+  ///
+  /// In en, this message translates to:
+  /// **'Ok'**
+  String get ok;
+
   /// No description provided for @explore.
   ///
   /// In en, this message translates to:

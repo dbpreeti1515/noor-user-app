@@ -120,8 +120,8 @@ class _AnimatedTimeBox extends StatelessWidget {
             end: Offset.zero,
           ).animate(animation);
           final outAnimation = Tween<Offset>(
-            begin: const Offset(1, 0),
-            end: const Offset(1, 0), // exits to top
+            begin: const Offset(0, -1), // exits to top
+            end: Offset.zero,
           ).animate(animation);
 
           return ClipRect(

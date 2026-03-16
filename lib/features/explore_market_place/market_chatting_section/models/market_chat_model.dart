@@ -4,7 +4,6 @@ class MarketChatListModel {
   String? productId;
   ChatPartner? chatPartner;
   LastMessage? lastMessage;
-  String? updatedAt;
 
   MarketChatListModel({
     this.sId,
@@ -12,7 +11,6 @@ class MarketChatListModel {
     this.productId,
     this.chatPartner,
     this.lastMessage,
-    this.updatedAt,
   });
 
   MarketChatListModel.fromJson(Map<String, dynamic> json) {
@@ -27,7 +25,6 @@ class MarketChatListModel {
         json['lastMessage'] != null
             ? LastMessage.fromJson(json['lastMessage'])
             : null;
-    updatedAt = json['updatedAt'];
   }
 
   Map<String, dynamic> toJson() {
@@ -41,7 +38,6 @@ class MarketChatListModel {
     if (lastMessage != null) {
       data['lastMessage'] = lastMessage!.toJson();
     }
-    data['updatedAt'] = updatedAt;
     return data;
   }
 }

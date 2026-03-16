@@ -1,33 +1,10 @@
-class GetProductDetail {
-  String? status;
-  ProductDetailModel? data;
-  String? message;
-
-  GetProductDetail({this.status, this.data, this.message});
-
-  GetProductDetail.fromJson(Map<String, dynamic> json) {
-    status = json['status'];
-    data =
-        json['data'] != null ? ProductDetailModel.fromJson(json['data']) : null;
-    message = json['message'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['status'] = status;
-    if (this.data != null) {
-      data['data'] = this.data!.toJson();
-    }
-    data['message'] = message;
-    return data;
-  }
-}
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/categories_model.dart';
 
 class ProductDetailModel {
   String? sId;
   String? name;
   String? description;
-  Category? category;
+  CategoriesModel? category;
   int? price;
   List<String>? images;
   bool? inStock;
@@ -49,7 +26,9 @@ class ProductDetailModel {
     name = json['name'];
     description = json['description'];
     category =
-        json['category'] != null ? Category.fromJson(json['category']) : null;
+        json['category'] != null
+            ? CategoriesModel.fromJson(json['category'])
+            : null;
     price = json['price'];
     if (json['images'] != null) {
       images = json['images'].cast<String>();
@@ -73,64 +52,6 @@ class ProductDetailModel {
     if (sellerId != null) {
       data['sellerId'] = sellerId!.toJson();
     }
-    return data;
-  }
-}
-
-class Category {
-  String? sId;
-  String? name;
-  CategoryIcon? icon;
-
-  Category({this.sId, this.name, this.icon});
-
-  Category.fromJson(Map<String, dynamic> json) {
-    sId = json['_id'];
-    name = json['name'];
-    icon = json['icon'] != null ? CategoryIcon.fromJson(json['icon']) : null;
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['_id'] = sId;
-    data['name'] = name;
-    if (icon != null) {
-      data['icon'] = icon!.toJson();
-    }
-    return data;
-  }
-}
-
-class CategoryIcon {
-  String? url;
-  String? key;
-  String? fileName;
-  String? mimeType;
-  int? sizeBytes;
-
-  CategoryIcon({
-    this.url,
-    this.key,
-    this.fileName,
-    this.mimeType,
-    this.sizeBytes,
-  });
-
-  CategoryIcon.fromJson(Map<String, dynamic> json) {
-    url = json['url'];
-    key = json['key'];
-    fileName = json['fileName'];
-    mimeType = json['mimeType'];
-    sizeBytes = json['sizeBytes'];
-  }
-
-  Map<String, dynamic> toJson() {
-    final Map<String, dynamic> data = <String, dynamic>{};
-    data['url'] = url;
-    data['key'] = key;
-    data['fileName'] = fileName;
-    data['mimeType'] = mimeType;
-    data['sizeBytes'] = sizeBytes;
     return data;
   }
 }

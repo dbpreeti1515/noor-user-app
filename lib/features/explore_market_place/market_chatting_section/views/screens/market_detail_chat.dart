@@ -3,7 +3,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/controller/market_detail_chat_controller.dart';
-import 'package:seer_app/features/explore_market_place/market_chatting_section/models/market_chat_model.dart';
 import 'package:seer_app/utils/chat_widgets/chat_bubble.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
@@ -14,8 +13,15 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
 
 class MarketDetailChatScreen extends StatefulWidget {
-  final MarketChatListModel? chatData;
-  const MarketDetailChatScreen({this.chatData, super.key});
+  final String chatId;
+  final String name;
+  final String imageUrl;
+  const MarketDetailChatScreen({
+    required this.chatId,
+    required this.name,
+    required this.imageUrl,
+    super.key,
+  });
 
   @override
   State<MarketDetailChatScreen> createState() => _MarketDetailChatScreenState();
@@ -25,12 +31,20 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
   final ChattingDetailsController controller = Get.put(
     ChattingDetailsController(),
   );
+  final ScrollController _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    Get.delete<ChattingDetailsController>();
+    super.dispose();
+  }
 
   @override
   void initState() {
     super.initState();
-    if (widget.chatData?.sId != null) {
-      controller.getAllMessages(widget.chatData!.sId!);
+    if (widget.chatId.isNotEmpty) {
+      controller.getAllMessages(widget.chatId);
     }
   }
 
@@ -42,7 +56,7 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
       backgroundColor: AppColor.bgColor,
       resizeToAvoidBottomInset: true,
       appBar: SimpleAppbar(
-        title: widget.chatData?.chatPartner?.name ?? '',
+        title: widget.name,
         leadingIcon: SvgPicture.asset(AppSvg.backbutton),
         profileIcon: Container(
           width: sizer.w(52),
@@ -54,9 +68,9 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
           clipBehavior: Clip.antiAlias,
           child: ClipOval(
             child:
-                widget.chatData?.chatPartner?.profilePicture != null
+                widget.imageUrl.isNotEmpty
                     ? Image.network(
-                      widget.chatData?.chatPartner?.profilePicture ?? '',
+                      widget.imageUrl,
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) {
                         return Padding(
@@ -109,7 +123,14 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
         children: [
           Obx(() {
             if (controller.isLoading.value) {
-              return AppShimerEffect.buildchatListShimmer(context);
+              return ListView.builder(
+                itemCount: 6,
+                itemBuilder:
+                    (_, index) => AppShimerEffect.buildChatBubbleShimmer(
+                      context,
+                      isSender: index.isEven,
+                    ),
+              );
             }
             if (controller.messages.isEmpty) {
               return Center(
@@ -121,44 +142,46 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                 ),
               );
             }
-            return SingleChildScrollView(
+            return ListView.builder(
+              controller: _scrollController,
               reverse: true,
-              padding: EdgeInsets.only(top: sizer.h(9)),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  ...controller.messages.map((msg) {
-                    final bool isSender =
-                        msg.sender?.sId == controller.currentUserId.value;
+              padding: EdgeInsets.only(bottom: sizer.h(9)),
+              itemCount: controller.messages.length + 1,
+              itemBuilder: (context, index) {
+                if (index == controller.messages.length) {
+                  return SizedBox(height: sizer.h(10));
+                }
+                final msg =
+                    controller.messages[controller.messages.length - 1 - index];
 
-                    return ChatBubble(
-                      message: msg.content ?? "",
-                      isSender: isSender,
-                      senderName: msg.sender?.name,
-                      time: TFormatter.timeAgo(msg.createdAt ?? ''),
-                      productDetails:
-                          msg.productDetails != null
-                              ? ProductInquiryDetails(
-                                productId: msg.productDetails?.productId ?? "",
-                                productName:
-                                    msg.productDetails?.productName ?? "",
-                                productPrice:
-                                    msg.productDetails?.productPrice
-                                        ?.toString() ??
-                                    "",
-                                productImage:
-                                    msg.productDetails?.productImage ?? "",
-                              )
-                              : null,
-                    );
-                  }),
-                  SizedBox(height: sizer.h(10)),
-                ],
-              ),
+                final bool isSender =
+                    msg.sender?.sId == controller.currentUserId.value;
+
+                return ChatBubble(
+                  message: msg.content ?? "",
+                  isSender: isSender,
+                  senderName: msg.sender?.name,
+                  time: TFormatter.timeAgo(msg.createdAt ?? ''),
+                  productDetails:
+                      msg.type == 'product_inquiry' &&
+                              msg.productDetails != null
+                          ? ProductInquiryDetails(
+                            productId: msg.productDetails?.productId ?? "",
+                            productName: msg.productDetails?.productName ?? "",
+                            productPrice:
+                                msg.productDetails?.productPrice?.toString() ??
+                                "",
+                            productImage:
+                                msg.productDetails?.productImage ?? "",
+                          )
+                          : null,
+                );
+              },
             );
           }),
         ],
       ),
+
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
           color: AppColor.white,
@@ -215,7 +238,24 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
               SizedBox(width: sizer.w(13)),
               GestureDetector(
                 onTap: () {
-                  controller.messagesController.clear();
+                  if (controller.messagesController.text.trim().isNotEmpty) {
+                    controller.sendMessage(
+                      conversationId: widget.chatId,
+                      message: controller.messagesController.text.trim(),
+                    );
+                    controller.messagesController.clear();
+                    // Scroll to bottom (offset 0 for reversed list)
+                    // after a short delay to allow list to update
+                    Future.delayed(const Duration(milliseconds: 300), () {
+                      if (_scrollController.hasClients) {
+                        _scrollController.animateTo(
+                          0,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOut,
+                        );
+                      }
+                    });
+                  }
                 },
                 child: CircleAvatar(
                   backgroundColor: AppColor.greenText,

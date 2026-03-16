@@ -16,10 +16,7 @@ import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.da
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/pending_trip_dialog.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
-import 'package:seer_app/utils/components/alert dialoge/custom_alert_dialoge.dart';
 
 class DeliveryDashboardController extends GetxController {
   final UserPreferences userPreferences = UserPreferences();

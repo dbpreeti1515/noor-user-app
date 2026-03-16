@@ -2,14 +2,14 @@ class MarketCategoryGroupModel {
   String? id;
   String? name;
   String? icon;
-  String? parentId;
+  // String? parentId;
   List<SubCategories>? subCategories;
 
   MarketCategoryGroupModel({
     this.id,
     this.name,
     this.icon,
-    this.parentId,
+    // this.parentId,
     this.subCategories,
   });
 
@@ -17,7 +17,7 @@ class MarketCategoryGroupModel {
     id = json['_id'];
     name = json['name'];
     icon = json['icon'];
-    parentId = json['parentId'];
+    // parentId = json['parentId'];
     if (json['subCategories'] != null) {
       subCategories = <SubCategories>[];
       json['subCategories'].forEach((v) {
@@ -31,7 +31,7 @@ class MarketCategoryGroupModel {
     data['_id'] = id;
     data['name'] = name;
     data['icon'] = icon;
-    data['parentId'] = parentId;
+    // data['parentId'] = parentId;
     if (subCategories != null) {
       data['subCategories'] = subCategories!.map((v) => v.toJson()).toList();
     }
@@ -43,15 +43,15 @@ class SubCategories {
   String? sId;
   String? name;
   String? icon;
-  String? parentId;
+  // String? parentId;
 
-  SubCategories({this.sId, this.name, this.icon, this.parentId});
+  SubCategories({this.sId, this.name, this.icon});
 
   SubCategories.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     name = json['name'];
     icon = json['icon'];
-    parentId = json['parentId'];
+    // parentId = json['parentId'];
   }
 
   Map<String, dynamic> toJson() {
@@ -59,7 +59,7 @@ class SubCategories {
     data['_id'] = sId;
     data['name'] = name;
     data['icon'] = icon;
-    data['parentId'] = parentId;
+    // data['parentId'] = parentId;
     return data;
   }
 }

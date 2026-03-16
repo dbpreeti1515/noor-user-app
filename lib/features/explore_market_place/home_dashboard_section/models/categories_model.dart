@@ -2,15 +2,15 @@ class CategoriesModel {
   String? sId;
   String? name;
   String? icon;
-  String? parentId;
+  // String? parentId;
 
-  CategoriesModel({this.sId, this.name, this.icon, this.parentId});
+  CategoriesModel({this.sId, this.name, this.icon});
 
   CategoriesModel.fromJson(Map<String, dynamic> json) {
     sId = json['_id'];
     name = json['name'];
     icon = json['icon'];
-    parentId = json['parentId'];
+    // parentId = json['parentId'];
   }
 
   Map<String, dynamic> toJson() {
@@ -18,7 +18,7 @@ class CategoriesModel {
     data['_id'] = sId;
     data['name'] = name;
     data['icon'] = icon;
-    data['parentId'] = parentId;
+    // data['parentId'] = parentId;
     return data;
   }
 }

@@ -644,4 +644,160 @@ class AppShimerEffect {
       },
     );
   }
+
+  static Widget buildChatBubbleShimmer(
+    BuildContext context, {
+    required bool isSender,
+  }) {
+    final sizer = AppSizer(context);
+
+    if (isSender) {
+      return Padding(
+        padding: EdgeInsets.symmetric(vertical: sizer.h(9)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            Padding(
+              padding: EdgeInsets.only(right: sizer.w(17)),
+              child: AppShimerEffect.buildDefaultShimmer(
+                width: sizer.w(50),
+                height: sizer.h(12),
+              ),
+            ),
+
+            SizedBox(height: sizer.h(6)),
+
+            Align(
+              alignment: Alignment.centerRight,
+              child: Container(
+                margin: EdgeInsets.symmetric(horizontal: sizer.w(17)),
+                padding: EdgeInsets.all(sizer.w(10)),
+                constraints: BoxConstraints(maxWidth: sizer.w(335)),
+                decoration: BoxDecoration(
+                  color: AppColor.white,
+                  borderRadius: const BorderRadius.only(
+                    topLeft: Radius.circular(14),
+                    bottomLeft: Radius.circular(14),
+                    bottomRight: Radius.circular(14),
+                  ),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    /// product image shimmer
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: double.infinity,
+                      height: sizer.h(200),
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+
+                    SizedBox(height: sizer.h(10)),
+
+                    /// message shimmer
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: sizer.w(220),
+                      height: sizer.h(14),
+                    ),
+
+                    SizedBox(height: sizer.h(6)),
+
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: sizer.w(150),
+                      height: sizer.h(14),
+                    ),
+
+                    SizedBox(height: sizer.h(8)),
+
+                    Align(
+                      alignment: Alignment.centerRight,
+                      child: AppShimerEffect.buildDefaultShimmer(
+                        width: sizer.w(40),
+                        height: sizer.h(10),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      );
+    }
+
+    /// Receiver shimmer
+    return Padding(
+      padding: EdgeInsets.symmetric(
+        vertical: sizer.h(9),
+        horizontal: sizer.w(17),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          /// avatar shimmer
+          AppShimerEffect.buildDefaultShimmer(
+            width: sizer.w(43),
+            height: sizer.w(43),
+            borderRadius: BorderRadius.circular(100),
+          ),
+
+          SizedBox(width: sizer.w(9)),
+
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                AppShimerEffect.buildDefaultShimmer(
+                  width: sizer.w(90),
+                  height: sizer.h(12),
+                ),
+
+                SizedBox(height: sizer.h(6)),
+
+                Container(
+                  padding: EdgeInsets.symmetric(
+                    horizontal: sizer.w(17),
+                    vertical: sizer.h(12),
+                  ),
+                  decoration: BoxDecoration(
+                    color: AppColor.white,
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(sizer.w(13)),
+                      bottomRight: Radius.circular(sizer.w(13)),
+                      topRight: Radius.circular(sizer.w(13)),
+                    ),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      AppShimerEffect.buildDefaultShimmer(
+                        width: sizer.w(200),
+                        height: sizer.h(14),
+                      ),
+
+                      SizedBox(height: sizer.h(6)),
+
+                      AppShimerEffect.buildDefaultShimmer(
+                        width: sizer.w(150),
+                        height: sizer.h(14),
+                      ),
+
+                      SizedBox(height: sizer.h(10)),
+
+                      Align(
+                        alignment: Alignment.centerRight,
+                        child: AppShimerEffect.buildDefaultShimmer(
+                          width: sizer.w(40),
+                          height: sizer.h(10),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
 }

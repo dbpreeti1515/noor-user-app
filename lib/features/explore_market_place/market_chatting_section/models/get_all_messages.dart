@@ -1,3 +1,26 @@
+class BuyProduct {
+  List<GetAllMessages>? messages;
+
+  BuyProduct({this.messages});
+
+  BuyProduct.fromJson(Map<String, dynamic> json) {
+    if (json['messages'] != null) {
+      messages = <GetAllMessages>[];
+      json['messages'].forEach((v) {
+        messages!.add(GetAllMessages.fromJson(v));
+      });
+    }
+  }
+
+  Map<String, dynamic> toJson() {
+    final Map<String, dynamic> data = <String, dynamic>{};
+    if (messages != null) {
+      data['messages'] = messages!.map((v) => v.toJson()).toList();
+    }
+    return data;
+  }
+}
+
 class GetAllMessages {
   String? sId;
   String? conversationId;
@@ -5,7 +28,6 @@ class GetAllMessages {
   ProductDetails? productDetails;
   String? createdAt;
   Sender? sender;
-
   String? content;
 
   GetAllMessages({
@@ -23,10 +45,12 @@ class GetAllMessages {
     conversationId = json['conversationId'];
     type = json['type'];
     productDetails =
-        json['productDetails'] != null
+        json['productDetails'] != null &&
+                json['productDetails'] is Map &&
+                (json['productDetails'] as Map).isNotEmpty
             ? ProductDetails.fromJson(json['productDetails'])
             : null;
-    content = json['content'];
+    content = json['content'] ?? json['text'];
     createdAt = json['createdAt'];
     sender = json['sender'] != null ? Sender.fromJson(json['sender']) : null;
   }

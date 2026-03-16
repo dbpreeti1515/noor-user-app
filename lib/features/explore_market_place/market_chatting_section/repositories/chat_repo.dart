@@ -24,4 +24,17 @@ class ChatRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  Future<ApiResponse> sendMessage({
+    required String id,
+    required MapSD body,
+  }) async {
+    final response = await _services.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.getAllMessages}/$id/message",
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

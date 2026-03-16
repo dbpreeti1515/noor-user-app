@@ -39,7 +39,7 @@ class MarketChatListController extends GetxController {
 
   @override
   void onInit() {
-    getMarketPlaceChatList();
     super.onInit();
+    getMarketPlaceChatList();
   }
 }

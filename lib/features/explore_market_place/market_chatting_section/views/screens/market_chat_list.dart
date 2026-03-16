@@ -82,6 +82,8 @@ class _MarketChatListScreenState extends State<MarketChatListScreen> {
                       ),
                     )
                     : ListView.separated(
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
                       itemCount: controller.chatList.length,
                       separatorBuilder:
                           (context, index) => Padding(
@@ -99,7 +101,11 @@ class _MarketChatListScreenState extends State<MarketChatListScreen> {
                           onTap: () {
                             context.pushNamed(
                               RouteConstants.marketChatDetail,
-                              extra: chat,
+                              extra: {
+                                'id': chat.sId,
+                                'name': chat.chatPartner?.name,
+                                'imageUrl': chat.chatPartner?.profilePicture,
+                              },
                             );
                           },
                           name: chat.chatPartner?.name ?? '',

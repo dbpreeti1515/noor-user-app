@@ -6,71 +6,60 @@ class TFormatter {
     return DateFormat('dd-MM-yyyy').format(dateTime);
   }
 
-  static String formatCurrency(double amount) {
-    return NumberFormat.currency(
-      locale: 'en_US',
-      symbol: '\$',
-    ).format(amount); // Customize the currency locale and symbol as needed
-  }
+  static String timeAgo(String isoDate) {
+    DateTime dateTime;
 
-  static String formatPhoneNumber(String phoneNumber) {
-    // Assuming a 10-digit US phone number format: (123) 456-7890
-    if (phoneNumber.length == 10) {
-      return '(${phoneNumber.substring(0, 3)}) ${phoneNumber.substring(3, 6)} ${phoneNumber.substring(6)}';
-    } else if (phoneNumber.length == 11) {
-      return '(${phoneNumber.substring(0, 4)}) ${phoneNumber.substring(4, 7)} ${phoneNumber.substring(7)}';
-    }
-    // Add more custom phone number formatting logic for different formats if needed.
-    return phoneNumber;
-  }
+    try {
+      dateTime = DateTime.parse(isoDate);
 
-  // Not fully tested.
-  static String internationalFormatPhoneNumber(String phoneNumber) {
-    // Remove any non-digit characters from the phone number
-    var digitsOnly = phoneNumber.replaceAll(RegExp(r'\D'), '');
-
-    // Extract the country code from the digitsOnly
-    String countryCode = '+${digitsOnly.substring(0, 2)}';
-    digitsOnly = digitsOnly.substring(2);
-
-    // Add the remaining digits with proper formatting
-    final formattedNumber = StringBuffer();
-    formattedNumber.write('($countryCode) ');
-
-    int i = 0;
-    while (i < digitsOnly.length) {
-      int groupLength = 2;
-      if (i == 0 && countryCode == '+1') {
-        groupLength = 3;
+      // Convert ONLY if UTC
+      if (dateTime.isUtc) {
+        dateTime = dateTime.toLocal();
       }
-
-      int end = i + groupLength;
-      formattedNumber.write(digitsOnly.substring(i, end));
-
-      if (end < digitsOnly.length) {
-        formattedNumber.write(' ');
-      }
-      i = end;
+    } catch (_) {
+      return '';
     }
 
-    return formattedNumber.toString();
-  }
-
-  static String getFormattedTime(String dateTimeString) {
-    final dateTime = DateTime.parse(dateTimeString);
     final now = DateTime.now();
-    final difference = now.difference(dateTime);
+    Duration difference = now.difference(dateTime);
+
+    // 🚨 Future time protection
+    if (difference.isNegative) {
+      difference = difference.abs();
+
+      if (difference.inMinutes < 1) {
+        return 'Just now';
+      }
+      if (difference.inMinutes < 60) {
+        return 'In ${difference.inMinutes} minutes';
+      }
+      if (difference.inHours < 24) {
+        return 'In ${difference.inHours} hours';
+      }
+      return 'In ${difference.inDays} days';
+    }
+
     if (difference.inSeconds < 60) {
       return 'Just now';
-    } else if (difference.inMinutes < 60) {
-      return '${difference.inMinutes} min ago';
-    } else if (difference.inHours < 24) {
-      return '${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago';
-    } else if (difference.inDays == 1) {
-      return 'Yesterday';
-    } else {
-      // Show date if older than yesterday
-      return DateFormat('dd/MM/yyyy').format(dateTime);
     }
+    if (difference.inMinutes < 60) {
+      return '${difference.inMinutes} minutes ago';
+    }
+    if (difference.inHours < 24) {
+      return '${difference.inHours} hour${difference.inHours > 1 ? 's' : ''} ago';
+    }
+    if (difference.inDays == 1) {
+      return 'Yesterday';
+    }
+    if (difference.inDays < 30) {
+      return '${difference.inDays} days ago';
+    }
+    if (difference.inDays < 365) {
+      final months = (difference.inDays / 30).floor();
+      return '$months month${months > 1 ? 's' : ''} ago';
+    }
+
+    final years = (difference.inDays / 365).floor();
+    return '$years year${years > 1 ? 's' : ''} ago';
   }
 }

@@ -1322,4 +1322,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get availableBalance => 'Available Balance';
+
+  @override
+  String get commentIsRequired => 'Comment is required';
+
+  @override
+  String get pleaseRateYourDriver => 'Please rate your driver';
+
+  @override
+  String get noChatAvailable => 'No Chat Available';
+
+  @override
+  String get productID => 'Product ID';
+
+  @override
+  String get productPrice => 'Product Price';
+
+  @override
+  String get noMessagesYet => 'No messages yet';
+
+  @override
+  String get heyCanYouGiveMeMoreInformation =>
+      'Hey can you give me more information';
+
+  @override
+  String get you => 'You';
 }

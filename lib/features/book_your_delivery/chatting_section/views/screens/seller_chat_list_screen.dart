@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 
-import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
+import 'package:seer_app/utils/chat_widgets/chat_tile.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class ChatListScreen extends StatelessWidget {
-  const ChatListScreen({super.key});
+class SellerChatListScreen extends StatelessWidget {
+  const SellerChatListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +22,7 @@ class ChatListScreen extends StatelessWidget {
           children: [
             ChatTile(
               onTap: () {
-                context.pushNamed(RouteConstants.chatDetails);
+                context.pushNamed(RouteConstants.sellerChatDetails);
               },
               name: 'Cameron Williamson',
               message: 'Lorem ipsum dolor sit amet, consectetur adip...',
@@ -31,7 +31,7 @@ class ChatListScreen extends StatelessWidget {
             ),
             ChatTile(
               onTap: () {
-                context.pushNamed(RouteConstants.chatDetails);
+                context.pushNamed(RouteConstants.sellerChatDetails);
               },
               name: 'Robert Fox',
               message: 'Lorem ipsum dolor sit amet, consectetur...',

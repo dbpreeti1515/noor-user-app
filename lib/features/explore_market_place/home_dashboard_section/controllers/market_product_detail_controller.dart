@@ -1,11 +1,13 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/models/product_detail_model.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketProductDetailController extends GetxController {
@@ -46,6 +48,32 @@ class MarketProductDetailController extends GetxController {
       log("----------------- Product Detail ---- ${e.toString()}");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  Future<void> buyProduct(BuildContext context) async {
+    try {
+      FullScreenLoader.show();
+      final body = {
+        ApiParams.key.userId: productDetail.value.sellerId?.sId,
+        ApiParams.key.productId: productDetail.value.sId,
+        ApiParams.key.text: L10n.tr.heyCanYouGiveMeMoreInformation,
+      };
+      final response = await repo.buyProduct(body);
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: response,
+        onSuccess: (message, response) {
+          if (context.mounted) {
+            context.pushNamed(RouteConstants.marketChatDetail);
+          }
+        },
+      );
+    } catch (e) {
+      log("----------------- Buy Product ---- ${e.toString()}");
+    } finally {
+      FullScreenLoader.stopLoading();
     }
   }
 }

@@ -32,6 +32,7 @@ class ApiEndPoints {
   final String deliveryList = "customer/delivery";
   final String orderType = "users/order-types";
   final String orderDetail = "customer/delivery";
+  final String driverRating = "customer/review";
 
   // ************************* Market Place *************************
   //home page category / pro list
@@ -40,6 +41,10 @@ class ApiEndPoints {
   final String getProductDetail = "customer/products";
   final String getCategoryGroups = "customer/category-groups";
   final String getSubCategories = "customer/subcategories";
+
+  final String getMarketChat = "marketplace/conversations";
+  final String buyProduct = "marketplace/buy-now";
+  final String getAllMessages = "marketplace/conversation";
 
   // ************************* Join As A Seller *************************
   final String sellerRegistration = "seller/register";

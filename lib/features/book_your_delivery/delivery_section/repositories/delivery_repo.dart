@@ -1,5 +1,6 @@
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
+import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
@@ -7,7 +8,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/models/del
 
 class DeliveryRepo {
   final NetworkApiServices _services = NetworkApiServices();
-
+  final UserPreferences prefs = UserPreferences();
   Future<ApiResponse<DelivertyStatusModel>> getDeliveryList(
     OrderStatus status, {
     required int page,
@@ -35,6 +36,20 @@ class DeliveryRepo {
       method: HttpMethod.get,
       includeHeaders: true,
       id: id,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> feedback({
+    required String tripId,
+    required String userId,
+    required MapSD body,
+  }) async {
+    final response = await _services.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.driverRating}/$tripId/$userId",
+      method: HttpMethod.post,
+      includeHeaders: true,
+      body: body,
     );
     return ApiResponse.fromJson(response, (d) => d);
   }

@@ -4,7 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/book_your_delivery/chatting_section/views/widgets/chat_tile.dart';
+import 'package:seer_app/utils/chat_widgets/chat_tile.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -197,7 +197,9 @@ class SellerDashboard extends StatelessWidget {
                         children: [
                           ChatTile(
                             onTap: () {
-                              context.pushNamed(RouteConstants.chatDetails);
+                              context.pushNamed(
+                                RouteConstants.sellerChatDetails,
+                              );
                             },
                             name: 'Cameron Williamson',
                             message: 'Hey can you give me more information ',
@@ -207,7 +209,9 @@ class SellerDashboard extends StatelessWidget {
                           ),
                           ChatTile(
                             onTap: () {
-                              context.pushNamed(RouteConstants.chatDetails);
+                              context.pushNamed(
+                                RouteConstants.sellerChatDetails,
+                              );
                             },
                             name: 'Robert Fox',
                             message: 'Hey can you give me more information ',

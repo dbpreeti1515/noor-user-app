@@ -1320,4 +1320,29 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get availableBalance => 'الرصيد المتاح';
+
+  @override
+  String get commentIsRequired => 'التعليق مطلوب';
+
+  @override
+  String get pleaseRateYourDriver => 'يرجى تقييم السائق';
+
+  @override
+  String get noChatAvailable => 'لا توجد محادثة';
+
+  @override
+  String get productID => 'معرف المنتج';
+
+  @override
+  String get productPrice => 'سعر المنتج';
+
+  @override
+  String get noMessagesYet => 'لا توجد رسائل حتى الآن';
+
+  @override
+  String get heyCanYouGiveMeMoreInformation =>
+      'مرحبا، هل يمكنك تقديم المزيد من المعلومات';
+
+  @override
+  String get you => 'آپ';
 }

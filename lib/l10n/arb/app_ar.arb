@@ -418,5 +418,13 @@
   "searchFor": "بحث عن",
   "noCategoryName": "لا يوجد اسم فئة",
   "thereAreNoProductsInThisSubcategoryYet": "لا توجد منتجات في هذه الفئة الفرعية حتى الآن.",
-  "availableBalance": "الرصيد المتاح"
+  "availableBalance": "الرصيد المتاح",
+  "commentIsRequired": "التعليق مطلوب",
+  "pleaseRateYourDriver": "يرجى تقييم السائق",
+  "noChatAvailable": "لا توجد محادثة",
+  "productID": "معرف المنتج",
+  "productPrice": "سعر المنتج",
+  "noMessagesYet": "لا توجد رسائل حتى الآن",
+  "you": "آپ",
+  "heyCanYouGiveMeMoreInformation": "مرحبا، هل يمكنك تقديم المزيد من المعلومات"
 }

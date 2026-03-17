@@ -2658,6 +2658,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get you;
+
+  /// No description provided for @hi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi'**
+  String get hi;
+
+  /// No description provided for @say.
+  ///
+  /// In en, this message translates to:
+  /// **'Say'**
+  String get say;
 }
 
 class _AppLocalizationsDelegate

@@ -1347,4 +1347,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get you => 'You';
+
+  @override
+  String get hi => 'Hi';
+
+  @override
+  String get say => 'Say';
 }

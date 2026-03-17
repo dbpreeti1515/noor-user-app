@@ -424,5 +424,7 @@
   "productPrice": "Product Price",
   "noMessagesYet": "No messages yet",
   "heyCanYouGiveMeMoreInformation": "Hey can you give me more information",
-  "you": "You"
+  "you": "You",
+  "hi": "Hi",
+  "say": "Say"
 }

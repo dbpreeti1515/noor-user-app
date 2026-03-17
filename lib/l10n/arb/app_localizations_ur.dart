@@ -1336,4 +1336,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get you => 'آپ';
+
+  @override
+  String get hi => 'مرحبا';
+
+  @override
+  String get say => 'کہو';
 }

@@ -83,4 +83,15 @@ class ProfileRepo {
     log(response.toString());
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  // ------------- CMS Content -------------
+  Future<ApiResponse> getCmsContent(String slug) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.cmsContent}/$slug",
+      method: HttpMethod.get,
+      includeHeaders: false,
+    );
+    log(response.toString());
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

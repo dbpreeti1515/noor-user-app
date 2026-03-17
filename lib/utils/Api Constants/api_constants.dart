@@ -25,6 +25,7 @@ class ApiEndPoints {
   final String updatePassword = "users/update-password";
   final String notificationSetting = "users/notifications";
   final String helpAndSupport = "users/help-support";
+  final String cmsContent = "content";
 
   // ************************* Book Your Delivery *************************
   final String vehicleTypes = "customer/vehicle";

@@ -8,6 +8,7 @@ import 'package:seer_app/features/authentication/views/screens/login_screen.dart
 import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
 import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
+import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/trip_chat_screen.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_detail_chat.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/add_money_screen.dart';
@@ -292,6 +293,30 @@ class AppRouter {
             context,
             state,
             MarketDetailChatScreen(chatId: id, name: name, imageUrl: imageUrl),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: RouteConstants.tripChat,
+        path: AppRoutes.tripChat,
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+
+          String id = '';
+          String name = '';
+          String imageUrl = '';
+
+          if (extra is Map<String, dynamic>) {
+            id = extra['id'] as String? ?? '';
+            name = extra['name'] as String? ?? '';
+            imageUrl = extra['imageUrl'] as String? ?? '';
+          }
+
+          return _buildTransitionPage(
+            context,
+            state,
+            TripChatScreen(tripId: id, name: name, imageUrl: imageUrl),
           );
         },
       ),

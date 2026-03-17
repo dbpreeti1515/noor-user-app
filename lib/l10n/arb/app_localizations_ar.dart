@@ -1347,6 +1347,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get you => 'آپ';
 
   @override
+  String get hi => 'مرحبا';
+
+  @override
+  String get say => 'کہو';
+
+  @override
   String get chooseAnOption => 'اختر خيارًا';
 
   @override

@@ -1338,6 +1338,12 @@ class AppLocalizationsUr extends AppLocalizations {
   String get you => 'آپ';
 
   @override
+  String get hi => 'مرحبا';
+
+  @override
+  String get say => 'کہو';
+
+  @override
   String get chooseAnOption => 'ایک آپشن منتخب کریں';
 
   @override

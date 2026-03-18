@@ -16,6 +16,8 @@ class _Key {
   final String fullName = "fullName";
   final String role = "role";
   final String termsAndConditions = "termsAndConditions";
+  final String termsAndConditionsSlug = "terms-and-conditions";
+  final String privacyPolicySlug = "privacy";
   final String search = "search";
 
   // --------- Prashant--------

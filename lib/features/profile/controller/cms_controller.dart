@@ -1,7 +1,12 @@
 import 'dart:developer';
 import 'package:get/get.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/features/profile/repository/profile_repo.dart';
 
 class CmsController extends GetxController {
+  final ProfileRepo _profileRepo = ProfileRepo();
+
   // ********************** Rx Variables **********************
   RxBool isLoading = false.obs;
   RxString cmsPrivacyPolicyData = ''.obs;
@@ -17,69 +22,65 @@ class CmsController extends GetxController {
 
   // ********************** Load Method **********************
   Future<void> loadPrivacyPolicy() async {
-    final data = await privacyPolicy(isLoading);
-
-    if (data != null) {
-      cmsPrivacyPolicyData.value = data;
-    }
-  }
-
-  Future<void> loadTermAndCondition() async {
-    final data = await termAndCondition(isLoading);
-
-    if (data != null) {
-      cmsTermsAndConditionData.value = data;
-    }
-  }
-
-  // ********************** Static API Method **********************
-  static Future<String?> privacyPolicy(RxBool isLoading) async {
     isLoading.value = true;
-
     try {
-      // simulate API delay
-      await Future.delayed(const Duration(seconds: 2));
+      final response = await _profileRepo.getCmsContent(
+        ApiParams.key.privacyPolicySlug,
+      );
 
-      String htmlData = """
-      <h2 style="text-align:center;">Privacy Policy</h2>
-      <p style="text-align:center;">
-      This is the privacy policy content of the application.
-      </p>
-      <p style="text-align:center;">
-      Your data is secure and protected.
-      </p>
-      """;
-
-      return htmlData;
+      ApiResponseHandler.handleResponse(
+        response: response,
+        successSnackbarHide: true,
+        shouldShowSnackbar:
+            false, // Hide error snackbars on load, managed in UI via retry
+        onSuccess: (message, res) {
+          dynamic data = res.data;
+          log(data.toString());
+          if (data is Map && data.containsKey('content')) {
+            cmsPrivacyPolicyData.value = data['content'] ?? '';
+          } else {
+            cmsPrivacyPolicyData.value = '';
+          }
+        },
+        onError: (message, res) {
+          cmsPrivacyPolicyData.value = '';
+        },
+      );
     } catch (e, stackTrace) {
-      log("Error: $e $stackTrace");
-      return null;
+      log("Error loading privacy policy: $e $stackTrace");
+      cmsPrivacyPolicyData.value = '';
     } finally {
       isLoading.value = false;
     }
   }
 
-  static Future<String?> termAndCondition(RxBool isLoading) async {
+  Future<void> loadTermAndCondition() async {
     isLoading.value = true;
-
     try {
-      // simulate API delay
-      await Future.delayed(const Duration(seconds: 2));
+      final response = await _profileRepo.getCmsContent(
+        ApiParams.key.termsAndConditionsSlug,
+      );
 
-      String htmlData = """
-      <h2 style="text-align:center;">Term and Condition</h2>
-      <p style="text-align:center;">
-      This is the Term & condition of the application.
-      </p>
-      <p style="text-align:center;">
-      Your data is secure and protected.
-      </p>
-      """;
-
-      return htmlData;
+      ApiResponseHandler.handleResponse(
+        response: response,
+        successSnackbarHide: true,
+        shouldShowSnackbar:
+            false, // Hide error snackbars on load, managed in UI via retry
+        onSuccess: (message, res) {
+          dynamic data = res.data;
+          if (data is Map && data.containsKey('content')) {
+            cmsTermsAndConditionData.value = data['content'] ?? '';
+          } else {
+            cmsTermsAndConditionData.value = '';
+          }
+        },
+        onError: (message, res) {
+          cmsTermsAndConditionData.value = '';
+        },
+      );
     } catch (e, stackTrace) {
-      log("Error: $e $stackTrace");
-      return null;
+      log("Error loading term and condition: $e $stackTrace");
+      cmsTermsAndConditionData.value = '';
     } finally {
       isLoading.value = false;
     }

@@ -79,32 +79,50 @@ class BiddingController extends GetxController {
         successSnackbarHide: true,
         onSuccess: (message, response) {
           if (response.data != null) {
-            final data = TripData.fromJson(response.data);
-            tripData.value = data;
+            dynamic responseData = response.data;
+            Map<String, dynamic>? tripMap;
 
-            if (data.biddList != null) {
-              driverBids.value =
-                  data.biddList!.map((e) => BidModel.fromJson(e)).toList();
+            if (responseData is List) {
+              if (responseData.isNotEmpty) {
+                tripMap = responseData.first as Map<String, dynamic>;
+              }
+            } else if (responseData is Map<String, dynamic>) {
+              tripMap = responseData;
             }
 
-            // Logic for Timer persistence (app restart/reinstall)
-            // We prioritize closedAt from the server if available
-            _calculateRemainingTime(data);
+            if (tripMap != null) {
+              final data = TripData.fromJson(tripMap);
+              tripData.value = data;
 
-            if (minutes.value > 0 || seconds.value > 0) {
-              isBiddingAvailable.value = true;
-              startTimer();
+              if (data.biddList != null) {
+                driverBids.value =
+                    data.biddList!.map((e) => BidModel.fromJson(e)).toList();
+              }
+
+              // Logic for Timer persistence (app restart/reinstall)
+              // We prioritize closedAt from the server if available
+              _calculateRemainingTime(data);
+
+              if (minutes.value > 0 || seconds.value > 0) {
+                isBiddingAvailable.value = true;
+                startTimer();
+              } else {
+                isBiddingAvailable.value = false;
+              }
+
+              if (data.id != null &&
+                  deliveryController.savedTripId.value.isEmpty) {
+                deliveryController.savedTripId.value = data.id!;
+                deliveryController.userPreferences.setTripId(data.id!);
+              }
+
+              _setupSocket(data.id ?? tripId);
             } else {
+              // No active trip found
+              tripData.value = null;
+              driverBids.clear();
               isBiddingAvailable.value = false;
             }
-
-            if (data.id != null &&
-                deliveryController.savedTripId.value.isEmpty) {
-              deliveryController.savedTripId.value = data.id!;
-              deliveryController.userPreferences.setTripId(data.id!);
-            }
-
-            _setupSocket(data.id ?? tripId);
           }
         },
       );

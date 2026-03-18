@@ -1336,4 +1336,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get you => 'آپ';
+
+  @override
+  String get chooseAnOption => 'ایک آپشن منتخب کریں';
+
+  @override
+  String get camera => 'کیمرہ';
+
+  @override
+  String get gallery => 'گیلری';
 }

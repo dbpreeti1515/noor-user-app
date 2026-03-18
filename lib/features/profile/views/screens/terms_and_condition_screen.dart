@@ -11,12 +11,27 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
-class TermsAndConditionScreen extends StatelessWidget {
+class TermsAndConditionScreen extends StatefulWidget {
   const TermsAndConditionScreen({super.key});
 
   @override
+  State<TermsAndConditionScreen> createState() =>
+      _TermsAndConditionScreenState();
+}
+
+class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
+  final CmsController controller = Get.put(CmsController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadTermAndCondition();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final controller = Get.put(CmsController());
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,

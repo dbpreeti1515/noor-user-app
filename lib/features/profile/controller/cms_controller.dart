@@ -16,8 +16,6 @@ class CmsController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    loadPrivacyPolicy();
-    loadTermAndCondition();
   }
 
   // ********************** Load Method **********************

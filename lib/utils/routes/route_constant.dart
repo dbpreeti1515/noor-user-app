@@ -27,7 +27,6 @@ class RouteConstants {
   static const String feedback = 'feedback_screen';
   static const String homeReviewBooking = 'review_booking_screen';
   static const String sellerChatDetails = 'seller_chat_details_screen';
-  static const String tripChat = 'trip_chat_screen';
 
   //-----------------------------------------market side -----------------------
   static const String marketBottomBar = 'market_bottom_bar';
@@ -92,7 +91,6 @@ class AppRoutes {
   static const String feedback = '/feedback';
   static const String homeReviewBooking = '/review_booking_screen';
   static const String sellerChatDetails = '/seller_chat_details_screen';
-  static const String tripChat = '/trip_chat_screen';
 
   //-------------------------market side------------------------
   static const String marketBottomBar = '/market_bottom_bar';

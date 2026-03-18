@@ -53,26 +53,4 @@ class DeliveryRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
-
-  Future<ApiResponse> getTripChat({required String tripId}) async {
-    final response = await _services.sendHttpRequest(
-      endpoints: "${ApiConstants.endPoints.sendTripChat}/$tripId",
-      method: HttpMethod.get,
-      includeHeaders: true,
-    );
-    return ApiResponse.fromJson(response, (d) => d);
-  }
-
-  Future<ApiResponse> sendTripChat({
-    required String tripId,
-    required MapSD body,
-  }) async {
-    final response = await _services.sendHttpRequest(
-      endpoints: "${ApiConstants.endPoints.sendTripChat}/$tripId",
-      method: HttpMethod.post,
-      includeHeaders: true,
-      body: body,
-    );
-    return ApiResponse.fromJson(response, (d) => d);
-  }
 }

@@ -11,12 +11,26 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
-class PrivacyPolicyScreen extends StatelessWidget {
+class PrivacyPolicyScreen extends StatefulWidget {
   const PrivacyPolicyScreen({super.key});
 
   @override
+  State<PrivacyPolicyScreen> createState() => _PrivacyPolicyScreenState();
+}
+
+class _PrivacyPolicyScreenState extends State<PrivacyPolicyScreen> {
+  final CmsController controller = Get.put(CmsController());
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      controller.loadPrivacyPolicy();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    final CmsController controller = Get.put(CmsController());
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(

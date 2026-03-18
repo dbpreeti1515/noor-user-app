@@ -34,7 +34,6 @@ class ApiEndPoints {
   final String orderType = "users/order-types";
   final String orderDetail = "customer/delivery";
   final String driverRating = "customer/review";
-  final String sendTripChat = "chat/trip";
 
   // ************************* Market Place *************************
   //home page category / pro list

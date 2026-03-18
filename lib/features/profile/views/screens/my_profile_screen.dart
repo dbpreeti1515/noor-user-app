@@ -7,6 +7,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/customeBottomSheet/custome_bottomsheet.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_text_field.dart';
 import 'package:seer_app/utils/components/textfields/phone_field.dart';
@@ -90,7 +91,15 @@ class MyProfileScreen extends StatelessWidget {
                     bottom: sizer.h(3),
                     child: GestureDetector(
                       onTap: () {
-                        controller.pickImages(ImageSource.gallery, context);
+                        AppBottomSheet.showImageSourceBottomSheet(
+                          context,
+                          cameraTap: () {
+                            controller.pickImages(ImageSource.camera, context);
+                          },
+                          galleryTap: () {
+                            controller.pickImages(ImageSource.gallery, context);
+                          },
+                        );
                       },
                       child: Container(
                         width: sizer.w(30),

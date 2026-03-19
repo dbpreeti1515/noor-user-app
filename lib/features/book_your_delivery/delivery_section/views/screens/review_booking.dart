@@ -12,6 +12,7 @@ import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
+import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/shimmer/review_booking_shimmer.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
@@ -44,40 +45,56 @@ class ReviewBookingScreen extends StatelessWidget {
           title: L10n.tr.reviewBooking,
           leadingWidth: sizer.w(21),
           leadingIcon: SvgPicture.asset(AppSvg.backIcon, height: sizer.w(24)),
-          trailingWidget: Padding(
-            padding: EdgeInsets.only(right: sizer.w(16)),
-            child: ReusableButton2(
-              width: sizer.w(132),
-              height: sizer.h(34),
-              onTap: () {
-                CustomAlertPopup.showCustomAlertPopup(
-                  context: context,
-                  title: L10n.tr.cancelBooking,
-                  description: L10n.tr.cancleDescription,
-                  cancelText: L10n.tr.cancel,
-                  onTapText: L10n.tr.submit,
-                  titleColor: AppColor.redIcon,
-                  controller: controller.cancelController,
-                  hintText: L10n.tr.additionalComment,
-                  insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
-                  onTap: () {
-                    log(
-                      "1111111211111111${controller.cancelController.toString()}",
-                    );
-                    context.pop();
-                  },
-                  cancelTap: () {
-                    controller.cancelController.clear();
-                    context.pop();
-                  },
+          trailingWidget: Obx(() {
+            final orderDetail = controller.orderDetail.value;
+            if (controller.isLoading.value) {
+              return Padding(
+                padding: EdgeInsets.only(right: sizer.w(16)),
+                child: AppShimerEffect.buildDefaultShimmer(
+                  width: sizer.w(132),
+                  height: sizer.h(34),
+                ),
+              );
+            }
+            return orderDetail?.status == "completed"
+                ? SizedBox.shrink()
+                : Padding(
+                  padding: EdgeInsets.only(right: sizer.w(16)),
+                  child: ReusableButton2(
+                    width: sizer.w(132),
+                    height: sizer.h(34),
+                    onTap: () {
+                      CustomAlertPopup.showCustomAlertPopup(
+                        context: context,
+                        title: L10n.tr.cancelBooking,
+                        description: L10n.tr.cancleDescription,
+                        cancelText: L10n.tr.cancel,
+                        onTapText: L10n.tr.submit,
+                        titleColor: AppColor.redIcon,
+                        controller: controller.cancelController,
+                        hintText: L10n.tr.additionalComment,
+                        insetPadding: EdgeInsets.symmetric(
+                          horizontal: sizer.w(16),
+                        ),
+                        onTap: () {
+                          log(
+                            "1111111211111111${controller.cancelController.toString()}",
+                          );
+                          context.pop();
+                        },
+                        cancelTap: () {
+                          controller.cancelController.clear();
+                          context.pop();
+                        },
+                      );
+                    },
+                    fontSize: sizer.w(14),
+                    text: L10n.tr.cancelBooking,
+                    textColor: AppColor.white,
+                    buttonColor: AppColor.redIcon,
+                  ),
                 );
-              },
-              fontSize: sizer.w(14),
-              text: L10n.tr.cancelBooking,
-              textColor: AppColor.white,
-              buttonColor: AppColor.redIcon,
-            ),
-          ),
+          }),
         ),
         body: SingleChildScrollView(
           child: Obx(() {
@@ -153,7 +170,16 @@ class ReviewBookingScreen extends StatelessWidget {
                                 GestureDetector(
                                   onTap: () {
                                     context.pushNamed(
-                                      RouteConstants.sellerChatDetails,
+                                      RouteConstants.tripChat,
+                                      extra: {
+                                        'id': orderDetail.id,
+                                        'name':
+                                            orderDetail.selectedBid?.bidderName,
+                                        'imageUrl':
+                                            orderDetail
+                                                .selectedBid
+                                                ?.bidderProfilePicture,
+                                      },
                                     );
                                   },
                                   child: SvgPicture.asset(
@@ -417,20 +443,21 @@ class ReviewBookingScreen extends StatelessWidget {
                     )
                     : SizedBox.shrink(),
                 SizedBox(height: sizer.w(21)),
-                orderDetail.status == "completed"
-                    ? SizedBox.shrink()
-                    : Padding(
-                      padding: EdgeInsets.all(sizer.w(21)),
-                      child: SafeArea(
-                        child: ReusableButton2(
-                          onTap: () {},
-                          text:
-                              '${L10n.tr.pay} ${orderDetail.selectedBid?.finalAmount} ﷼',
-                          textColor: AppColor.bgColor,
-                          borderRadius: 10,
-                        ),
-                      ),
-                    ).animate().fade(delay: 100.ms).moveY(begin: 5, end: 0),
+
+                // orderDetail.status == "completed"
+                //     ? SizedBox.shrink()
+                //     : Padding(
+                //       padding: EdgeInsets.all(sizer.w(21)),
+                //       child: SafeArea(
+                //         child: ReusableButton2(
+                //           onTap: () {},
+                //           text:
+                //               '${L10n.tr.pay} ${orderDetail.selectedBid?.finalAmount} ﷼',
+                //           textColor: AppColor.bgColor,
+                //           borderRadius: 10,
+                //         ),
+                //       ),
+                //     ).animate().fade(delay: 100.ms).moveY(begin: 5, end: 0),
               ],
             );
           }),

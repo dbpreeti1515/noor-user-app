@@ -35,10 +35,16 @@ class BiddingController extends GetxController {
   Rx<BidModel?> selectedBidDetail = Rx<BidModel?>(null);
   RxBool isBidDetailLoading = false.obs;
 
+  // Search Animation
+  RxBool showInitialSearch = false.obs;
+
   @override
   void onInit() {
     super.onInit();
     final deliveryController = Get.find<DeliveryDashboardController>();
+
+    // Start 5-second search animation timer
+    _startSearchTimer();
 
     // Initial fetch if ID exists
     // Always try to fetch trip details on init to recover any active bidding session
@@ -58,9 +64,11 @@ class BiddingController extends GetxController {
   @override
   void onClose() {
     _timer?.cancel();
-    final deliveryController = Get.find<DeliveryDashboardController>();
-    if (deliveryController.savedTripId.value.isNotEmpty) {
-      _socketService.leaveTrip(deliveryController.savedTripId.value);
+    if (Get.isRegistered<DeliveryDashboardController>()) {
+      final deliveryController = Get.find<DeliveryDashboardController>();
+      if (deliveryController.savedTripId.value.isNotEmpty) {
+        _socketService.leaveTrip(deliveryController.savedTripId.value);
+      }
     }
     // Note: We don't dispose the entire socket service here as it might be used elsewhere
     super.onClose();
@@ -119,9 +127,12 @@ class BiddingController extends GetxController {
               _setupSocket(data.id ?? tripId);
             } else {
               // No active trip found
+              log("No active trip found, clearing savedTripId");
               tripData.value = null;
               driverBids.clear();
               isBiddingAvailable.value = false;
+              deliveryController.savedTripId.value = '';
+              deliveryController.userPreferences.removeTripId();
             }
           }
         },
@@ -207,15 +218,17 @@ class BiddingController extends GetxController {
     // Prevent multiple timers
     _timer?.cancel();
 
-    _timer = Timer.periodic(Duration(seconds: 1), (_) {
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       if (minutes.value == 0 && seconds.value == 0) {
         _timer?.cancel();
         isBiddingAvailable.value = false;
 
         // Cleanup Socket Room when bidding ends
-        final deliveryController = Get.find<DeliveryDashboardController>();
-        if (deliveryController.savedTripId.value.isNotEmpty) {
-          _socketService.leaveTrip(deliveryController.savedTripId.value);
+        if (Get.isRegistered<DeliveryDashboardController>()) {
+          final deliveryController = Get.find<DeliveryDashboardController>();
+          if (deliveryController.savedTripId.value.isNotEmpty) {
+            _socketService.leaveTrip(deliveryController.savedTripId.value);
+          }
         }
 
         if (Get.context != null && Get.context!.mounted) {
@@ -229,6 +242,13 @@ class BiddingController extends GetxController {
           seconds.value--;
         }
       }
+    });
+  }
+
+  void _startSearchTimer() {
+    showInitialSearch.value = true;
+    Future.delayed(const Duration(seconds: 5), () {
+      showInitialSearch.value = false;
     });
   }
 
@@ -275,6 +295,13 @@ class BiddingController extends GetxController {
       ApiResponseHandler.handleResponse(
         response: await _repo.cancelTrip(body: body),
         onSuccess: (message, response) {
+          final deliveryController = Get.find<DeliveryDashboardController>();
+          tripData.value = null;
+          driverBids.clear();
+          isBiddingAvailable.value = false;
+          deliveryController.savedTripId.value = '';
+          deliveryController.userPreferences.removeTripId();
+
           context.pop();
           cancelController.clear();
         },

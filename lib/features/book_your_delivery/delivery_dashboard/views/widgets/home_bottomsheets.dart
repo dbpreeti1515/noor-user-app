@@ -129,6 +129,7 @@ class HomeBottomSheets {
                         labalText: nameLabelText,
                         hintTextColor: AppColor.textGrey,
                         labalSize: sizer.w(14),
+                        keyboardType: TextInputType.text,
                         validator:
                             (value) => Validator.nullValidator(
                               value,
@@ -151,6 +152,7 @@ class HomeBottomSheets {
                                 : isDrop2
                                 ? controller.receiverPhoneController2
                                 : controller.receiverPhoneController1,
+                        keyboardType: TextInputType.phone,
                       ),
 
                       SizedBox(height: sizer.h(9)),

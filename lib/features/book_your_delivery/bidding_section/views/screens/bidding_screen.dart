@@ -79,7 +79,7 @@ class BiddingScreen extends StatelessWidget {
           return const BiddingShimmer();
         }
 
-        if (deliveryController.savedTripId.value.isNotEmpty &&
+        if (controller.showInitialSearch.value &&
             controller.tripData.value == null) {
           return Center(
             child: Column(

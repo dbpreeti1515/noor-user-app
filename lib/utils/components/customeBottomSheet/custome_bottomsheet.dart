@@ -29,6 +29,10 @@ class AppBottomSheet {
       isDismissible: true,
       enableDrag: true,
       backgroundColor: AppColor.white,
+      sheetAnimationStyle: AnimationStyle(
+        duration: Duration(milliseconds: 500),
+        reverseDuration: Duration(milliseconds: 500),
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(30))),
       ),
@@ -130,7 +134,7 @@ class AppBottomSheet {
     );
   }
 
-   static Future<void> showImageSourceBottomSheet(
+  static Future<void> showImageSourceBottomSheet(
     BuildContext context, {
     required VoidCallback? cameraTap,
     required VoidCallback? galleryTap,
@@ -140,7 +144,10 @@ class AppBottomSheet {
     return showModalBottomSheet(
       context: context,
       backgroundColor: AppColor.white,
-
+      sheetAnimationStyle: AnimationStyle(
+        duration: Duration(milliseconds: 500),
+        reverseDuration: Duration(milliseconds: 500),
+      ),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(sizer.w(20))),
       ),
@@ -237,5 +244,4 @@ class AppBottomSheet {
       },
     );
   }
-
 }

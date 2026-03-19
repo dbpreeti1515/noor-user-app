@@ -232,69 +232,69 @@ class HomeReviewBookingScreen extends StatelessWidget {
                           .shakeX(duration: 300.ms, hz: 4);
                     }),
                   ).animate().fade().slideX(begin: -0.1),
-                  SizedBox(width: sizer.w(10)),
-                  Expanded(
-                    flex: 1,
-                    child: Obx(() {
-                      return Container(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: sizer.w(8),
-                            ),
-                            decoration: BoxDecoration(
-                              color: AppColor.white,
-                              borderRadius: BorderRadius.circular(sizer.w(8)),
-                              border: Border.all(
-                                color:
-                                    deliveryController.hasCurrencyError.value
-                                        ? Colors.red
-                                        : AppColor.textfieldColor,
-                                width: 1.4,
-                              ),
-                            ),
-                            child: DropdownButtonHideUnderline(
-                              child: DropdownButton<String>(
-                                value:
-                                    deliveryController.selectedCurrency.value,
-                                isExpanded: true,
-                                icon: Icon(
-                                  Icons.keyboard_arrow_down,
-                                  color: AppColor.textGreyColor,
-                                  size: sizer.w(20),
-                                ),
-                                items:
-                                    deliveryController.currencyList.map((
-                                      String value,
-                                    ) {
-                                      return DropdownMenuItem<String>(
-                                        value: value,
-                                        child: MyMontserratText(
-                                          text: value,
-                                          fontSize: sizer.w(13),
-                                          fontWeight: FontWeight.w600,
-                                          color: AppColor.textBlackColor,
-                                        ),
-                                      );
-                                    }).toList(),
-                                onChanged: (String? newValue) {
-                                  if (newValue != null) {
-                                    deliveryController.selectedCurrency.value =
-                                        newValue;
-                                    deliveryController.hasCurrencyError.value =
-                                        false;
-                                  }
-                                },
-                              ),
-                            ),
-                          )
-                          .animate(
-                            target:
-                                deliveryController.hasCurrencyError.value
-                                    ? 1
-                                    : 0,
-                          )
-                          .shakeX(duration: 300.ms, hz: 4);
-                    }),
-                  ).animate().fade().slideX(begin: 0.1),
+                  // SizedBox(width: sizer.w(10)),
+                  // Expanded(
+                  //   flex: 1,
+                  //   child: Obx(() {
+                  //     return Container(
+                  //           padding: EdgeInsets.symmetric(
+                  //             horizontal: sizer.w(8),
+                  //           ),
+                  //           decoration: BoxDecoration(
+                  //             color: AppColor.white,
+                  //             borderRadius: BorderRadius.circular(sizer.w(8)),
+                  //             border: Border.all(
+                  //               color:
+                  //                   deliveryController.hasCurrencyError.value
+                  //                       ? Colors.red
+                  //                       : AppColor.textfieldColor,
+                  //               width: 1.4,
+                  //             ),
+                  //           ),
+                  //           child: DropdownButtonHideUnderline(
+                  //             child: DropdownButton<String>(
+                  //               value:
+                  //                   deliveryController.selectedCurrency.value,
+                  //               isExpanded: true,
+                  //               icon: Icon(
+                  //                 Icons.keyboard_arrow_down,
+                  //                 color: AppColor.textGreyColor,
+                  //                 size: sizer.w(20),
+                  //               ),
+                  //               items:
+                  //                   deliveryController.currencyList.map((
+                  //                     String value,
+                  //                   ) {
+                  //                     return DropdownMenuItem<String>(
+                  //                       value: value,
+                  //                       child: MyMontserratText(
+                  //                         text: value,
+                  //                         fontSize: sizer.w(13),
+                  //                         fontWeight: FontWeight.w600,
+                  //                         color: AppColor.textBlackColor,
+                  //                       ),
+                  //                     );
+                  //                   }).toList(),
+                  //               onChanged: (String? newValue) {
+                  //                 if (newValue != null) {
+                  //                   deliveryController.selectedCurrency.value =
+                  //                       newValue;
+                  //                   deliveryController.hasCurrencyError.value =
+                  //                       false;
+                  //                 }
+                  //               },
+                  //             ),
+                  //           ),
+                  //         )
+                  //         .animate(
+                  //           target:
+                  //               deliveryController.hasCurrencyError.value
+                  //                   ? 1
+                  //                   : 0,
+                  //         )
+                  //         .shakeX(duration: 300.ms, hz: 4);
+                  //   }),
+                  // ).animate().fade().slideX(begin: 0.1),
                 ],
               ),
             ),

@@ -36,8 +36,8 @@ class DeliveryDashboardController extends GetxController {
   RxBool hasCurrencyError = false.obs;
 
   final bidAmountController = TextEditingController().obs;
-  final selectedCurrency = "SAR".obs;
-  final List<String> currencyList = ["SAR", "AED", "USD", "INR", "KWD"];
+  // final selectedCurrency = "SAR".obs;
+  // final List<String> currencyList = ["SAR", "AED", "USD", "INR", "KWD"];
 
   final senderNameController = TextEditingController().obs;
   final senderPhoneController = PhoneController(
@@ -310,12 +310,12 @@ class DeliveryDashboardController extends GetxController {
     }
 
     // Validate Currency Dropdown
-    if (selectedCurrency.value.isEmpty || selectedCurrency.value == 'Select') {
-      hasCurrencyError.value = true;
-      isValid = false;
-    } else {
-      hasCurrencyError.value = false;
-    }
+    // if (selectedCurrency.value.isEmpty || selectedCurrency.value == 'Select') {
+    //   hasCurrencyError.value = true;
+    //   isValid = false;
+    // } else {
+    //   hasCurrencyError.value = false;
+    // }
 
     // Proceed if everything is valid
     if (isValid) {
@@ -414,7 +414,7 @@ class DeliveryDashboardController extends GetxController {
       final MapSD body = {
         ApiParams.key.truck: selectedVehicleId,
         // ApiParams.key.description: "Delivery of furniture to two locations",
-        ApiParams.key.currency: selectedCurrency.value,
+        ApiParams.key.currency: "﷼",
         ApiParams.key.totalDistance: 5.5, //temp const set
 
         ApiParams.key.bidAmount:

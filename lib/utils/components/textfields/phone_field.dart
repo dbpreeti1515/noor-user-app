@@ -14,6 +14,7 @@ class PhoneInputField extends StatelessWidget {
   final bool readOnly;
   final Widget? suffixIcon;
   final bool isCountrySelectionEnabled;
+  final TextInputType keyboardType;
 
   const PhoneInputField({
     super.key,
@@ -23,6 +24,7 @@ class PhoneInputField extends StatelessWidget {
     this.readOnly = false,
     this.isCountrySelectionEnabled = true,
     this.suffixIcon,
+    this.keyboardType = TextInputType.phone,
   });
 
   @override
@@ -32,6 +34,7 @@ class PhoneInputField extends StatelessWidget {
       cursorColor: AppColor.greenText,
       controller: controller,
       readOnly: readOnly,
+      keyboardType: keyboardType,
       validator:
           validator ??
           PhoneValidator.compose([

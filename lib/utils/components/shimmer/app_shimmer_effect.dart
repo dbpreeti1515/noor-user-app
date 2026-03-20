@@ -47,6 +47,22 @@ class AppShimerEffect {
     );
   }
 
+  static Widget buildBannerShimmer(BuildContext context) {
+    final sizer = AppSizer(context);
+    return Shimmer.fromColors(
+      baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+      highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+      child: Container(
+        width: double.infinity,
+        height: sizer.h(205),
+        decoration: BoxDecoration(
+          color: AppColor.white,
+          borderRadius: BorderRadius.circular(sizer.w(11)),
+        ),
+      ),
+    );
+  }
+
   static Widget buildProductListShimmer(BuildContext context) {
     final sizer = AppSizer(context);
     return Shimmer.fromColors(

@@ -1349,6 +1349,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get you => 'You';
 
   @override
+  String get noBannersAvailable => 'No banners available';
   String get hi => 'Hi';
 
   @override

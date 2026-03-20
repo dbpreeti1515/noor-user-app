@@ -3,7 +3,8 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
+import 'package:seer_app/features/common/banner_section/controllers/banner_controller.dart';
+import 'package:seer_app/features/common/banner_section/screen/image_sliding.dart';
 import 'package:seer_app/features/homepage/view/widgets/custom_containers.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import '../../../../utils/components/appbar/transparent_app_bar.dart';
@@ -19,6 +20,7 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    Get.put(BannerController());
     final controller = Get.put(CurrentUserController());
     return Scaffold(
       backgroundColor: AppColor.bgColor,
@@ -104,9 +106,10 @@ class Homescreen extends StatelessWidget {
                 SizedBox(height: sizer.h(19)),
                 SizedBox(
                   height: sizer.h(205),
-                  child: ImageSliding(
-                    tag: 'home_slider',
-                  ).animate().fade(delay: 200.ms).slideX(begin: 0.1),
+                  child: ImageSliding()
+                      .animate()
+                      .fade(delay: 200.ms)
+                      .slideX(begin: 0.1),
                 ),
               ],
             ),

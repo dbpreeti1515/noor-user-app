@@ -81,6 +81,7 @@ class EditSellerDetailController extends GetxController {
         postCodeController.text = seller.postalCode ?? "";
         phoneNumberController.value = PhoneNumber.parse(
           seller.businessPhoneNumber ?? '',
+          destinationCountry: IsoCode.IN,
         );
         nationalIdController.text = seller.nationalId ?? "";
         taxIdentificationNumberController.text =
@@ -106,6 +107,7 @@ class EditSellerDetailController extends GetxController {
       postCodeController.text = seller.postalCode ?? "";
       phoneNumberController.value = PhoneNumber.parse(
         seller.businessPhoneNumber ?? "",
+        destinationCountry: IsoCode.IN,
       );
       nationalIdController.text = seller.nationalId ?? "";
       taxIdentificationNumberController.text =

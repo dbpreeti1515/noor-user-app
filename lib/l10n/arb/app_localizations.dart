@@ -2659,6 +2659,11 @@ abstract class AppLocalizations {
   /// **'You'**
   String get you;
 
+  /// No description provided for @noBannersAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No banners available'**
+  String get noBannersAvailable;
   /// No description provided for @hi.
   ///
   /// In en, this message translates to:

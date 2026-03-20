@@ -1347,6 +1347,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get you => 'آپ';
 
   @override
+  String get noBannersAvailable => 'کوئی بینر دستیاب نہیں ہے';
   String get hi => 'مرحبا';
 
   @override

@@ -89,7 +89,10 @@ class MyProfileScreenController extends GetxController {
     ever(currentUserController.userModel, (user) {
       if (user != null && user.sId != null) {
         nameController.text = user.fullName ?? "";
-        phoneController.value = PhoneNumber.parse(user.phoneNumber ?? '');
+        phoneController.value = PhoneNumber.parse(
+          user.phoneNumber ?? '',
+          destinationCountry: IsoCode.IN,
+        );
         emailController.text = user.email ?? "";
         profileImagePath.value = user.profilePicture ?? "";
       }
@@ -100,7 +103,10 @@ class MyProfileScreenController extends GetxController {
     final currentUser = currentUserController.userModel.value;
     if (currentUser != null && currentUser.sId != null) {
       nameController.text = currentUser.fullName ?? "";
-      phoneController.value = PhoneNumber.parse(currentUser.phoneNumber ?? '');
+      phoneController.value = PhoneNumber.parse(
+        currentUser.phoneNumber ?? '',
+        destinationCountry: IsoCode.IN,
+      );
       emailController.text = currentUser.email ?? "";
       profileImagePath.value = currentUser.profilePicture ?? "";
     }

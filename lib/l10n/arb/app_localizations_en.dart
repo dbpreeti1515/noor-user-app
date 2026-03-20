@@ -1350,4 +1350,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noBannersAvailable => 'No banners available';
+  String get hi => 'Hi';
+
+  @override
+  String get say => 'Say';
+
+  @override
+  String get chooseAnOption => 'Choose an option';
+
+  @override
+  String get camera => 'Camera';
+
+  @override
+  String get gallery => 'Gallery';
 }

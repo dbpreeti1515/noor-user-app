@@ -1339,4 +1339,17 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noBannersAvailable => 'کوئی بینر دستیاب نہیں ہے';
+  String get hi => 'مرحبا';
+
+  @override
+  String get say => 'کہو';
+
+  @override
+  String get chooseAnOption => 'ایک آپشن منتخب کریں';
+
+  @override
+  String get camera => 'کیمرہ';
+
+  @override
+  String get gallery => 'گیلری';
 }

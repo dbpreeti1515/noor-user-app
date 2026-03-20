@@ -8,9 +8,10 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
+import 'package:seer_app/features/common/banner_section/controllers/banner_controller.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/categories_items.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/category_empty_state.dart';
-import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/image_sliding.dart';
+import 'package:seer_app/features/common/banner_section/screen/image_sliding.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -43,6 +44,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
 
   @override
   Widget build(BuildContext context) {
+    Get.put(BannerController());
     final productController = Get.put(MarketDashboardController());
     final detailController = Get.put(MarketProductDetailController());
     final sizer = AppSizer(context);
@@ -159,7 +161,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
                       .slideX(begin: 0.1),
                   SizedBox(
                     height: sizer.h(205),
-                    child: ImageSliding(tag: 'market_slider'),
+                    child: ImageSliding(),
                   ).animate().fade(delay: 200.ms).slideY(begin: 0.1),
                   SizedBox(height: sizer.h(10)),
                   MyMontserratText(

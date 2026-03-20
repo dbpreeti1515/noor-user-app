@@ -1347,4 +1347,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get you => 'You';
+
+  @override
+  String get noBannersAvailable => 'No banners available';
 }

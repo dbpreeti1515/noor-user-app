@@ -1336,4 +1336,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get you => 'آپ';
+
+  @override
+  String get noBannersAvailable => 'کوئی بینر دستیاب نہیں ہے';
 }

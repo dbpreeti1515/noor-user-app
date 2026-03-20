@@ -59,4 +59,5 @@ class ApiEndPoints {
   final String getTripDetails = "customer/trip/active-bidding";
   final String getBidderDetail = "customer/trip/trip-bidder";
   final String cancelTrip = "customer/trip/cancel";
+  final String getBanners = "banner";
 }

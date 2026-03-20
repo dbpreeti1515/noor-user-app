@@ -2658,6 +2658,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You'**
   String get you;
+
+  /// No description provided for @noBannersAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No banners available'**
+  String get noBannersAvailable;
 }
 
 class _AppLocalizationsDelegate

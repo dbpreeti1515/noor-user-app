@@ -37,6 +37,21 @@ class ProfileRepo {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
+  // ------------- Update Seller Profile -------------
+  Future<ApiResponse> updateSellerProfile(
+    Map<String, String> data, {
+    Map<String, XFile>? files,
+  }) async {
+    final response = await _apiService.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.updateSellerProfile,
+      method: HttpMethod.patch,
+      body: data,
+      files: files,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
   // ------------- Update Password -------------
   Future<ApiResponse> updatePassword(Map<String, String> data) async {
     final response = await _apiService.sendHttpRequest(

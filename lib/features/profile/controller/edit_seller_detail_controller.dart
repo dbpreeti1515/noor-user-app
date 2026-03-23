@@ -1,13 +1,21 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phone_form_field/phone_form_field.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 
 class EditSellerDetailController extends GetxController {
+  // ************************* Repositories *************************
+  final ProfileRepo _profileRepo = ProfileRepo();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+
   // ************************* Controllers *************************
   final sellerController = Get.find<SellerProfileController>();
   // ************************* TextEditingControllers *************************
@@ -34,6 +42,7 @@ class EditSellerDetailController extends GetxController {
   final Rx<File?> businessLogo = Rx<File?>(null);
   final RxString businessLogoUrl = ''.obs;
   final RxString identityImageUrl = ''.obs;
+  final RxBool isLoading = false.obs;
 
   // ************************* Functions *************************
   Future<void> pickImage() async {
@@ -58,11 +67,63 @@ class EditSellerDetailController extends GetxController {
 
   void removeImage() {
     identityImages.value = null;
+    identityImageUrl.value = '';
   }
 
   void removeBusinessLogoImage() {
     businessLogo.value = null;
     businessLogoUrl.value = '';
+  }
+
+  // ************************* Update Seller Profile *************************
+  Future<void> updateSellerProfile(BuildContext context) async {
+    if (formKey.currentState!.validate()) {
+      try {
+        isLoading.value = true;
+
+        final Map<String, String> body = {
+          ApiParams.key.businessShopName: shopNameController.text,
+          ApiParams.key.businessType: dropdownController.valueSelected.value,
+          ApiParams.key.vatRegistrationNumber:
+              vatRegistrationNumberController.text,
+          ApiParams.key.city: cityController.text,
+          ApiParams.key.street: streetController.text,
+          ApiParams.key.postalCode: postCodeController.text,
+          ApiParams.key.businessPhoneNumber:
+              phoneNumberController.value.international,
+          ApiParams.key.nationalId: nationalIdController.text,
+          ApiParams.key.taxIdentificationNumber:
+              taxIdentificationNumberController.text,
+        };
+
+        final Map<String, XFile> files = {};
+        if (businessLogo.value != null) {
+          files[ApiParams.key.businessLogo] = XFile(businessLogo.value!.path);
+        }
+        if (identityImages.value != null) {
+          files[ApiParams.key.nationalIdImage] = XFile(
+            identityImages.value!.path,
+          );
+        }
+
+        final response = await _profileRepo.updateSellerProfile(
+          body,
+          files: files.isNotEmpty ? files : null,
+        );
+
+        ApiResponseHandler.handleResponse(
+          response: response,
+          onSuccess: (message, res) {
+            sellerController.getSellerProfile(); // Refresh profile data
+            context.pop();
+          },
+        );
+      } catch (e) {
+        debugPrint("Error updating seller profile: $e");
+      } finally {
+        isLoading.value = false;
+      }
+    }
   }
 
   // ************************* Widget Life Cycle *************************

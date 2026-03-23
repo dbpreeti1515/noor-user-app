@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/controller/market_detail_chat_controller.dart';
 import 'package:seer_app/utils/chat_widgets/chat_bubble.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
-import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
@@ -135,11 +137,51 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
               }
               if (controller.messages.isEmpty) {
                 return Center(
-                  child: MyMontserratText(
-                    text: L10n.tr.noMessagesYet,
-                    fontSize: sizer.w(16),
-                    fontWeight: FontWeight.w500,
-                    color: AppColor.textGreyColor,
+                  child: GestureDetector(
+                    onTap: () {
+                      controller.sendMessage(
+                        conversationId: widget.chatId,
+                        message: L10n.tr.hi,
+                      );
+                      controller.messagesController.clear();
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Lottie.asset(
+                          AppJson.sayHi,
+                          height: sizer.h(150),
+                          width: sizer.w(150),
+                        ),
+                        RichText(
+                          text: TextSpan(
+                            style: TextStyle(
+                              fontSize: sizer.w(18),
+                              fontWeight: FontWeight.bold,
+                              color: Colors.black,
+                            ),
+                            children: [
+                              TextSpan(
+                                text: "${L10n.tr.say} ",
+                                style: GoogleFonts.montserrat(
+                                  color: AppColor.sheltenGrey,
+                                  fontSize: sizer.w(18),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              TextSpan(
+                                text: "${L10n.tr.hi}👋",
+                                style: GoogleFonts.montserrat(
+                                  color: AppColor.greenText,
+                                  fontSize: sizer.w(18),
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 );
               }

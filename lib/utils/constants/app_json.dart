@@ -5,4 +5,5 @@ class AppJson {
   static const String refreshTruck = "assets/lotties/refresh_truck.json";
   static const String noData = "assets/lotties/no_data.json";
   static const String searchAnimation = "assets/lotties/search_animation.json";
+  static const String sayHi = "assets/lotties/say_hi.json";
 }

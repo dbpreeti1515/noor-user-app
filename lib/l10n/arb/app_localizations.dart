@@ -2664,6 +2664,35 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No banners available'**
   String get noBannersAvailable;
+  /// No description provided for @hi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hi'**
+  String get hi;
+
+  /// No description provided for @say.
+  ///
+  /// In en, this message translates to:
+  /// **'Say'**
+  String get say;
+
+  /// No description provided for @chooseAnOption.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an option'**
+  String get chooseAnOption;
+
+  /// No description provided for @camera.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get camera;
+
+  /// No description provided for @gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Gallery'**
+  String get gallery;
 }
 
 class _AppLocalizationsDelegate

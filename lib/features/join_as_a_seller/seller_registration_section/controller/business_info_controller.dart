@@ -94,16 +94,16 @@ class BusinessInfoController extends GetxController {
         // Stage 2
         ApiParams.key.businessEmail:
             businessController.businessEmailController.text,
-        ApiParams.key.bussinessShopName:
+        ApiParams.key.businessShopName:
             businessController.shopNameController.text,
-        ApiParams.key.bussinessType:
+        ApiParams.key.businessType:
             businessController.dropdownController.valueSelected.value,
         ApiParams.key.vatRegistrationNumber:
             businessController.vatRegistrationNumberController.text,
         ApiParams.key.city: businessController.cityController.text,
         ApiParams.key.street: businessController.streetController.text,
         ApiParams.key.postalCode: businessController.postCodeController.text,
-        ApiParams.key.bussinessPhoneNumber:
+        ApiParams.key.businessPhoneNumber:
             businessController.phoneNumberController.value.international,
 
         // Stage 3 & 4

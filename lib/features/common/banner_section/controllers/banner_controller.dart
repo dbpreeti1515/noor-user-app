@@ -12,10 +12,14 @@ class BannerController extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    getBanners();
   }
 
   Future<void> getBanners() async {
+    if (isLoading.value) return;
+
+    // Delay execution to avoid "setState() or markNeedsBuild() called during build" error
+    await Future.delayed(Duration.zero);
+
     try {
       isLoading.value = true;
 

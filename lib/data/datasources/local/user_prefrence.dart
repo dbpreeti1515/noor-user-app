@@ -171,11 +171,14 @@ class UserPreferences {
 
   // --------------------------
   // LANGUAGE SETTINGS
-  // --------------------------
   Future<String> getLanguage() async {
-    // Language is stored in the default GetStorage box by LanguageController
     final box = GetStorage();
     return box.read('language') ?? 'en';
+  }
+
+  Future<void> setLanguage(String language) async {
+    final box = GetStorage();
+    await box.write('language', language);
   }
 
   //-------------Set trip id------------------

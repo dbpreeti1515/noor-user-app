@@ -7,6 +7,7 @@ class SignUpModel {
   String? profilePicture;
   bool? isVerified;
   bool? termsAndConditions;
+  String? language;
 
   SignUpModel({
     this.sId,
@@ -17,6 +18,7 @@ class SignUpModel {
     this.profilePicture,
     this.isVerified,
     this.termsAndConditions,
+    this.language,
   });
 
   SignUpModel.fromJson(Map<String, dynamic> json) {
@@ -28,6 +30,7 @@ class SignUpModel {
     profilePicture = json['profilePicture'];
     isVerified = json['isVerified'];
     termsAndConditions = json['termsAndConditions'];
+    language = json['language'];
   }
 
   Map<String, dynamic> toJson() {
@@ -40,6 +43,7 @@ class SignUpModel {
     data['profilePicture'] = profilePicture;
     data['isVerified'] = isVerified;
     data['termsAndConditions'] = termsAndConditions;
+    data['language'] = language;
     return data;
   }
 }

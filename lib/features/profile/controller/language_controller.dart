@@ -1,6 +1,12 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/features/profile/repository/profile_repo.dart';
+import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 
 class LanguageController extends GetxController {
   late final GetStorage storage;
@@ -8,6 +14,7 @@ class LanguageController extends GetxController {
   LanguageController({GetStorage? storage}) {
     this.storage = storage ?? GetStorage();
   }
+  final RxBool isLoading = false.obs;
 
   var selectedLanguageIndex = 0.obs;
   var selectedLanguage = ''.obs;
@@ -38,16 +45,53 @@ class LanguageController extends GetxController {
     });
   }
 
-  void selectLanguage(int index) {
-    final selectedLangCode = languageCodes[index];
-    final newLocale = Locale(selectedLangCode);
+  void updateLanguageLocally(String langCode) {
+    final index = languageCodes.indexOf(langCode);
+    final newLocale = Locale(langCode);
 
-    selectedLanguageIndex.value = index;
-    selectedLanguage.value = languages[index];
+    if (index != -1) {
+      selectedLanguageIndex.value = index;
+      selectedLanguage.value = languages[index];
+    }
     appLocale.value = newLocale;
 
-    storage.write('language', selectedLangCode);
+    _userPreferences.setLanguage(langCode);
+    Get.updateLocale(newLocale);
+  }
 
-    // Get.updateLocale(newLocale);
+  // ******************* Repository *******************
+  final ProfileRepo _profileRepo = ProfileRepo();
+  final UserPreferences _userPreferences = UserPreferences();
+
+  // ******************* Api call *******************
+  Future<void> updateLanguageApi(BuildContext context, int index) async {
+    try {
+      isLoading.value = true;
+      final body = {ApiParams.key.language: languageCodes[index]};
+      final response = await _profileRepo.updateLanguage(body);
+      ApiResponseHandler.handleResponse(
+        response: response,
+        context: context,
+        shouldShowSnackbar: true,
+        successSnackbarHide: false,
+        onSuccess: (message, response) {
+          final selectedLangCode = languageCodes[index];
+          final newLocale = Locale(selectedLangCode);
+
+          selectedLanguageIndex.value = index;
+          selectedLanguage.value = languages[index];
+          appLocale.value = newLocale;
+
+          _userPreferences.setLanguage(selectedLangCode);
+
+          // ✅ User-triggered → always safe
+          Get.updateLocale(newLocale);
+        },
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
   }
 }

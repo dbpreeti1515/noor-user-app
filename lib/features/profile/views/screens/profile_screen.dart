@@ -7,6 +7,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/profile/views/widget/profile_menu.dart';
 import 'package:seer_app/utils/components/alert%20dialoge/custom_alert_dialoge.dart';
+import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/image/full_screen_image_viewer.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -27,175 +28,172 @@ class ProfileScreen extends StatelessWidget {
     final AppSizer sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
-      appBar: AppBar(
-        title: MyMontserratText(
-          text: L10n.tr.profile,
-          fontSize: sizer.w(20),
-          fontWeight: FontWeight.w600,
-          color: AppColor.textColor,
-        ),
+      appBar: SimpleAppbar(
+        title: L10n.tr.profile,
+        withoutBorder: true,
+        leadingIcon: Icon(Icons.arrow_back),
       ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: sizer.w(21),
-                vertical: sizer.h(14),
+      body: Column(
+        children: [
+          Container(
+            padding: EdgeInsets.symmetric(
+              horizontal: sizer.w(21),
+              vertical: sizer.h(14),
+            ),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.only(
+                bottomLeft: Radius.circular(sizer.w(21)),
+                bottomRight: Radius.circular(sizer.w(21)),
               ),
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(sizer.w(21)),
-                  bottomRight: Radius.circular(sizer.w(21)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black12,
+                  blurRadius: 6,
+                  offset: Offset(0, 2),
                 ),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black12,
-                    blurRadius: 6,
-                    offset: Offset(0, 2),
-                  ),
-                ],
-              ),
-              child: Obx(() {
-                final user = userController.userModel.value;
-                return Row(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    GestureDetector(
-                      onTap: () {
-                        ImageView.showImageView(
-                          context: context,
-                          image: user?.profilePicture ?? "",
-                        );
-                      },
-                      child: Container(
-                        width: sizer.w(52),
-                        height: sizer.w(52),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          border: Border.all(
-                            width: 1,
-                            color: AppColor.borderColor,
-                          ),
+              ],
+            ),
+            child: Obx(() {
+              final user = userController.userModel.value;
+              return Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GestureDetector(
+                    onTap: () {
+                      ImageView.showImageView(
+                        context: context,
+                        image: user?.profilePicture ?? "",
+                      );
+                    },
+                    child: Container(
+                      width: sizer.w(52),
+                      height: sizer.w(52),
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        border: Border.all(
+                          width: 1,
+                          color: AppColor.borderColor,
                         ),
-                        clipBehavior: Clip.antiAlias,
-                        child: ClipOval(
-                          child:
-                              user?.profilePicture != null
-                                  ? Image.network(
-                                    user?.profilePicture ?? '',
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return SvgPicture.asset(
-                                        AppSvg.profileLogo,
-                                        fit: BoxFit.scaleDown,
-                                        height: sizer.h(40),
-                                      );
-                                    },
-                                    loadingBuilder: (
-                                      context,
-                                      child,
-                                      loadingProgress,
-                                    ) {
-                                      if (loadingProgress == null) {
-                                        return child;
-                                      }
+                      ),
+                      clipBehavior: Clip.antiAlias,
+                      child: ClipOval(
+                        child:
+                            user?.profilePicture != null
+                                ? Image.network(
+                                  user?.profilePicture ?? '',
+                                  fit: BoxFit.cover,
+                                  errorBuilder: (context, error, stackTrace) {
+                                    return SvgPicture.asset(
+                                      AppSvg.profileLogo,
+                                      fit: BoxFit.scaleDown,
+                                      height: sizer.h(40),
+                                    );
+                                  },
+                                  loadingBuilder: (
+                                    context,
+                                    child,
+                                    loadingProgress,
+                                  ) {
+                                    if (loadingProgress == null) {
+                                      return child;
+                                    }
 
-                                      return Center(
-                                        child: Container(
-                                          width: sizer.w(52),
-                                          height: sizer.w(52),
-                                          padding: EdgeInsets.all(sizer.w(10)),
-                                          decoration: BoxDecoration(
-                                            color: Colors.transparent,
-                                            borderRadius: BorderRadius.circular(
-                                              100,
-                                            ),
-                                          ),
-                                          child: CircularProgressIndicator(
-                                            strokeWidth: 1.5,
-                                            color: AppColor.containerColor2,
-                                            value:
-                                                loadingProgress
-                                                            .expectedTotalBytes !=
-                                                        null
-                                                    ? loadingProgress
-                                                            .cumulativeBytesLoaded /
-                                                        loadingProgress
-                                                            .expectedTotalBytes!
-                                                    : null,
+                                    return Center(
+                                      child: Container(
+                                        width: sizer.w(52),
+                                        height: sizer.w(52),
+                                        padding: EdgeInsets.all(sizer.w(10)),
+                                        decoration: BoxDecoration(
+                                          color: Colors.transparent,
+                                          borderRadius: BorderRadius.circular(
+                                            100,
                                           ),
                                         ),
-                                      );
-                                    },
-                                  )
-                                  : SvgPicture.asset(
-                                    AppSvg.profileLogo,
-                                    fit: BoxFit.scaleDown,
-                                    height: sizer.h(40),
-                                  ),
+                                        child: CircularProgressIndicator(
+                                          strokeWidth: 1.5,
+                                          color: AppColor.containerColor2,
+                                          value:
+                                              loadingProgress
+                                                          .expectedTotalBytes !=
+                                                      null
+                                                  ? loadingProgress
+                                                          .cumulativeBytesLoaded /
+                                                      loadingProgress
+                                                          .expectedTotalBytes!
+                                                  : null,
+                                        ),
+                                      ),
+                                    );
+                                  },
+                                )
+                                : SvgPicture.asset(
+                                  AppSvg.profileLogo,
+                                  fit: BoxFit.scaleDown,
+                                  height: sizer.h(40),
+                                ),
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: sizer.w(10)),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            SizedBox(
+                              // width: sizer.w(215),
+                              child: MyMontserratText(
+                                text: user?.fullName ?? "",
+                                fontSize: sizer.w(20),
+                                fontWeight: FontWeight.w600,
+                                color: AppColor.textColor,
+                                maxLines: 2,
+                              ),
+                            ),
+                            SizedBox(width: sizer.w(21)),
+                            GestureDetector(
+                              onTap: () {
+                                context.pushNamed(RouteConstants.myProfile);
+                              },
+                              child: MyMontserratText(
+                                decorationColor: AppColor.primaryColor2,
+                                textDecoration: TextDecoration.underline,
+                                text: L10n.tr.editProfile,
+                                fontSize: sizer.w(15),
+                                fontWeight: FontWeight.w500,
+                                color: AppColor.primaryColor2,
+                              ),
+                            ),
+                          ],
                         ),
-                      ),
+                        SizedBox(height: sizer.h(5)),
+                        MyMontserratText(
+                          text: user?.email ?? "",
+                          fontSize: sizer.w(17),
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.textGreyColor,
+                        ),
+                        SizedBox(height: sizer.h(5)),
+                        MyMontserratText(
+                          text: user?.phoneNumber ?? "",
+                          fontSize: sizer.w(17),
+                          fontWeight: FontWeight.w500,
+                          color: AppColor.black,
+                        ),
+                      ],
                     ),
-                    SizedBox(width: sizer.w(10)),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              SizedBox(
-                                // width: sizer.w(215),
-                                child: MyMontserratText(
-                                  text: user?.fullName ?? "",
-                                  fontSize: sizer.w(20),
-                                  fontWeight: FontWeight.w600,
-                                  color: AppColor.textColor,
-                                  maxLines: 2,
-                                ),
-                              ),
-                              SizedBox(width: sizer.w(21)),
-                              GestureDetector(
-                                onTap: () {
-                                  context.pushNamed(RouteConstants.myProfile);
-                                },
-                                child: MyMontserratText(
-                                  decorationColor: AppColor.primaryColor2,
-                                  textDecoration: TextDecoration.underline,
-                                  text: L10n.tr.editProfile,
-                                  fontSize: sizer.w(15),
-                                  fontWeight: FontWeight.w500,
-                                  color: AppColor.primaryColor2,
-                                ),
-                              ),
-                            ],
-                          ),
-                          SizedBox(height: sizer.h(5)),
-                          MyMontserratText(
-                            text: user?.email ?? "",
-                            fontSize: sizer.w(17),
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.textGreyColor,
-                          ),
-                          SizedBox(height: sizer.h(5)),
-                          MyMontserratText(
-                            text: user?.phoneNumber ?? "",
-                            fontSize: sizer.w(17),
-                            fontWeight: FontWeight.w500,
-                            color: AppColor.black,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                );
-              }),
-            ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0),
-            Padding(
+                  ),
+                ],
+              );
+            }),
+          ).animate().fade(delay: 100.ms).moveX(begin: 5, end: 0),
+          SingleChildScrollView(
+            child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: sizer.w(15),
                 vertical: sizer.h(10),
@@ -325,9 +323,9 @@ class ProfileScreen extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(height: sizer.h(30)),
-          ],
-        ),
+          ),
+          SizedBox(height: sizer.h(30)),
+        ],
       ),
     );
   }

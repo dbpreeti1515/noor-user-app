@@ -1,12 +1,14 @@
 import 'dart:developer';
 
 import 'package:flutter/widgets.dart';
+import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/authentication/models/login_model.dart';
+import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
@@ -57,6 +59,17 @@ class LoginController extends GetxController {
             "name is -----------------login---444---------${authModel.fullName}",
           );
           log("id is -----------------login---444---------${authModel.sId}");
+
+          if (authModel.language != null && authModel.language!.isNotEmpty) {
+            if (Get.isRegistered<LanguageController>()) {
+              Get.find<LanguageController>().updateLanguageLocally(
+                authModel.language!,
+              );
+            } else {
+              final langController = Get.put(LanguageController());
+              langController.updateLanguageLocally(authModel.language!);
+            }
+          }
           if (response.token != null) {
             _userPreferences.saveTokens(response.token!);
           }

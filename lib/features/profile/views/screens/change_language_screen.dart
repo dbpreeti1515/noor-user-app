@@ -69,7 +69,7 @@ class ChangeLanguageScreen extends StatelessWidget {
             description: L10n.tr.areYouSureChangeLanguage,
             onTapText: L10n.tr.yes,
             onTap: () {
-              controller.selectLanguage(index);
+              controller.updateLanguageApi(context, index);
               context.pop();
             },
           );

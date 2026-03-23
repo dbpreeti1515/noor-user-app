@@ -83,6 +83,7 @@ class _Key {
   final String comment = "comment";
   final String userId = "userId";
   final String text = "text";
+  final String language = "language";
 }
 
 class ApiHeaders {

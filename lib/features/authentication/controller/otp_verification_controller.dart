@@ -5,6 +5,7 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_prefrence.dart';
 import 'package:seer_app/features/authentication/models/sign_up_model.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/utils/Api%20Constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
@@ -93,7 +94,18 @@ class OtpVerificationController extends GetxController {
             SignUpModel user = SignUpModel.fromJson(response.data);
             _userPreferences.setUserId(user.sId ?? '');
             _userPreferences.setUserName(user.fullName ?? '');
+            if (user.language != null && user.language!.isNotEmpty) {
+              if (Get.isRegistered<LanguageController>()) {
+                Get.find<LanguageController>().updateLanguageLocally(
+                  user.language!,
+                );
+              } else {
+                final langController = Get.put(LanguageController());
+                langController.updateLanguageLocally(user.language!);
+              }
+            }
           }
+
           if (response.token != null) {
             _userPreferences.saveTokens(response.token!);
           }

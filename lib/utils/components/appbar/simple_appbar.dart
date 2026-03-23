@@ -16,6 +16,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
   final Function()? trailingTap;
   final Function()? leadingTap;
   final Widget? trailingWidget;
+  final bool withoutBorder;
 
   const SimpleAppbar({
     super.key,
@@ -30,6 +31,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     this.trailingTap,
     this.leadingTap,
     this.trailingWidget,
+    this.withoutBorder = false,
   });
 
   @override
@@ -38,13 +40,15 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
 
     return AppBar(
       leadingWidth: leadingWidth ?? sizer.w(13),
-      toolbarHeight: sizer.h(84),
+      toolbarHeight: withoutBorder == true ? sizer.h(90) : sizer.h(84),
       automaticallyImplyLeading: automaticallyImplyLeading ?? false,
       centerTitle: centerTitle ?? false,
       title: Row(
         children: [
           leadingIcon != null
               ? InkWell(
+                splashColor: Colors.transparent,
+                highlightColor: Colors.transparent,
                 onTap:
                     leadingTap ??
                     () {
@@ -77,13 +81,17 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
             )
             : trailingWidget ?? SizedBox.shrink(),
       ],
-      shadowColor: AppColor.borderColor,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(sizer.w(17)),
-          bottomRight: Radius.circular(sizer.w(17)),
-        ),
-      ),
+      shadowColor:
+          withoutBorder == true ? Colors.transparent : AppColor.borderColor,
+      shape:
+          withoutBorder == true
+              ? null
+              : RoundedRectangleBorder(
+                borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(sizer.w(17)),
+                  bottomRight: Radius.circular(sizer.w(17)),
+                ),
+              ),
     );
   }
 

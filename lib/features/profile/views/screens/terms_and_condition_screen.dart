@@ -37,7 +37,6 @@ class _TermsAndConditionScreenState extends State<TermsAndConditionScreen> {
       backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.termsAndConditions,
-
         leadingIcon: Icon(Icons.arrow_back),
       ),
       body: Obx(() {

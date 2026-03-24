@@ -19,6 +19,7 @@ class _Key {
   final String termsAndConditionsSlug = "terms-and-conditions";
   final String privacyPolicySlug = "privacy";
   final String search = "search";
+  final String deviceToken = "deviceToken";
 
   // --------- Prashant--------
   final String profilePicture = "profilePicture";

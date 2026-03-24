@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:get/state_manager.dart';
@@ -39,12 +40,14 @@ class LoginController extends GetxController {
   //------------------------------------------api call for login------------------
   Future<bool> login(BuildContext context) async {
     FullScreenLoader.show();
+    String? token = await FirebaseMessaging.instance.getToken();
+
     try {
       final Map<String, String> data = {
         ApiParams.key.phoneNumber: phoneController.value.international,
         ApiParams.key.password: passwordController.text.trim(),
         ApiParams.key.role: UserType.customer.name,
-        "deviceToken": "",
+        ApiParams.key.deviceToken: token ?? '',
       };
       log("data is -----------------login----------------$data");
       bool loginSuccess = false;

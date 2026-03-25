@@ -26,8 +26,8 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/vi
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
 import 'package:seer_app/features/notification/views/notifications.dart';
-import 'package:seer_app/features/onboardign/view/animation_onboarding.dart';
-import 'package:seer_app/features/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/onboarding/view/animation_onboarding.dart';
+import 'package:seer_app/features/onboarding/view/onboarding_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
 import 'package:seer_app/features/homepage/view/screen/homescreen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/review_booking.dart';
@@ -38,6 +38,8 @@ import 'package:seer_app/features/profile/views/screens/help_support_screen.dart
 import 'package:seer_app/features/profile/views/screens/my_profile_screen.dart';
 import 'package:seer_app/features/profile/views/screens/notification_screen.dart';
 import 'package:seer_app/features/profile/views/screens/privacy_policy_screen.dart';
+import 'package:seer_app/features/profile/views/screens/refund_policy_screen.dart';
+import 'package:seer_app/features/payment/views/screens/moyasar_payment_screen.dart';
 import 'package:seer_app/features/profile/views/screens/profile_screen.dart';
 import 'package:seer_app/features/profile/views/screens/terms_and_condition_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
@@ -251,6 +253,30 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, PrivacyPolicyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.refundPolicy,
+        path: AppRoutes.refundPolicy,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, RefundPolicyScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.moyasarPayment,
+        path: AppRoutes.moyasarPayment,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          final amount = extra?['amount'] as int? ?? 0;
+          final description = extra?['description'] as String? ?? 'Payment';
+          return _buildTransitionPage(
+            context,
+            state,
+            MoyasarPaymentScreen(
+              paymentAmount: amount,
+              paymentDescription: description,
+            ),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.termsAndCondition,

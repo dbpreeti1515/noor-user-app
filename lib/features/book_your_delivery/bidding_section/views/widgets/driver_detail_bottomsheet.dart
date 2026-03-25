@@ -3,7 +3,6 @@ import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -11,6 +10,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 void showDriverDetailBottomSheet(
   BuildContext context,
@@ -193,11 +193,21 @@ void showDriverDetailBottomSheet(
 
                     ReusableButton2(
                       onTap: () {
-                        // Logic to select this driver (possibly another API call or setting local state)
-                        final bottomBarController =
-                            Get.find<BottomBarController>();
-                        bottomBarController.changeIndex(2);
-                        context.pop();
+                        context.pop(); // Close current bottom sheet
+                        int amountInHalalas = 0;
+                        try {
+                          amountInHalalas = (double.parse(bidDetail.bidAmount.toString()) * 100).toInt();
+                        } catch (e) {
+                          amountInHalalas = 10000; // Fallback
+                        }
+                        
+                        context.pushNamed(
+                          RouteConstants.moyasarPayment,
+                          extra: {
+                            'amount': amountInHalalas,
+                            'description': 'Driver Payment: ${driver?.fullName ?? "No Name"}',
+                          },
+                        );
                       },
                       height: sizer.h(56),
                       width: sizer.w(430),

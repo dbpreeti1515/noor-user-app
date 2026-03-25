@@ -18,6 +18,7 @@ class _Key {
   final String termsAndConditions = "termsAndConditions";
   final String termsAndConditionsSlug = "terms-and-conditions";
   final String privacyPolicySlug = "privacy";
+  final String refundPolicySlug = "refund-policy";
   final String search = "search";
   final String deviceToken = "deviceToken";
 

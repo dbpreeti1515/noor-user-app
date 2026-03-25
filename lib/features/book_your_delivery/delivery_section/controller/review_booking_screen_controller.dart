@@ -5,7 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/order_detail_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/repositories/delivery_repo.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class ReviewBookingScreenController extends GetxController {

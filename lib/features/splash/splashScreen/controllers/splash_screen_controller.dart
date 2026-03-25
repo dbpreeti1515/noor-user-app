@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SplashScreenController extends GetxController {

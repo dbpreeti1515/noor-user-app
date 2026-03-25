@@ -8,7 +8,7 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
 class MyProfileScreenController extends GetxController {

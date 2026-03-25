@@ -3,7 +3,7 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/trip_chat_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/repositories/delivery_repo.dart';
 

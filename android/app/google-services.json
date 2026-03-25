@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1027586372011",
+    "project_id": "asri-app-99c30",
+    "storage_bucket": "asri-app-99c30.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1027586372011:android:724e438210215ffb59a2ee",
+        "android_client_info": {
+          "package_name": "com.app.asri_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB8XAllgr_-4wTtzB7wyhO2Khk-q6Sa45o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

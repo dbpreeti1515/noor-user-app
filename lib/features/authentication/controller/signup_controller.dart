@@ -1,3 +1,4 @@
+import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
@@ -41,6 +42,8 @@ class SignupController extends GetxController {
   //-------------------------------------------------api call for signup--------------------
   Future<bool> signup(BuildContext context) async {
     FullScreenLoader.show();
+    String? token = await FirebaseMessaging.instance.getToken();
+
     try {
       final Map<String, dynamic> data = {
         ApiParams.key.fullName: fullNameController.text.trim(),
@@ -49,6 +52,7 @@ class SignupController extends GetxController {
         ApiParams.key.password: passwordController.text.trim(),
         ApiParams.key.role: UserType.customer.name,
         ApiParams.key.termsAndConditions: isChecked.value,
+        ApiParams.key.deviceToken: token ?? '',
       };
       debugPrint(
         "data is -----------------signuppppppppppppp----------------$data",

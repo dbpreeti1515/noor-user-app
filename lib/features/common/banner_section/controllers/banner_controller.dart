@@ -9,10 +9,6 @@ class BannerController extends GetxController {
   final RxList<String> banners = <String>[].obs;
   final RxBool isLoading = false.obs;
 
-  @override
-  void onInit() {
-    super.onInit();
-  }
 
   Future<void> getBanners() async {
     if (isLoading.value) return;

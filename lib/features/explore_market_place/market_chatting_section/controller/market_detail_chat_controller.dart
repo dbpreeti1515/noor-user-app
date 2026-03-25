@@ -3,10 +3,10 @@ import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/repositories/chat_repo.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 
 class ChattingDetailsController extends GetxController {
   // ********************* TextEditing Controllers ****************

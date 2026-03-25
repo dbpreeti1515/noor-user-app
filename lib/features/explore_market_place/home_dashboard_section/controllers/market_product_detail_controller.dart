@@ -8,7 +8,7 @@ import 'package:seer_app/features/explore_market_place/home_dashboard_section/mo
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/controller/market_chat_list_controller.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 

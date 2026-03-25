@@ -14,7 +14,7 @@ import 'package:seer_app/features/join_as_a_seller/seller_product_section/contro
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 
 class AddProductScreenController extends GetxController {

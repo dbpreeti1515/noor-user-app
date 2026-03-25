@@ -1,6 +1,6 @@
 import 'dart:developer';
 
-import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
+import 'package:seer_app/utils/api_constants/api_constants.dart';
 
 import '../../../utils/constants/enum.dart';
 import '../../../data/datasources/ApiManager/network_api_service.dart';

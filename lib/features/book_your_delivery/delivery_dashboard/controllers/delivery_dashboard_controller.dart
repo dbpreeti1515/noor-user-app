@@ -6,7 +6,7 @@ import 'package:go_router/go_router.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/order_type_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/trip_model.dart';
@@ -14,7 +14,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/ve
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/widgets/pending_trip_dialog.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 

@@ -2,11 +2,11 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/authentication/models/sign_up_model.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/features/profile/controller/language_controller.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
 class OtpVerificationController extends GetxController {
@@ -62,8 +62,10 @@ class OtpVerificationController extends GetxController {
     try {
       final Map<String, String> data = {ApiParams.key.phoneNumber: phoneNumber};
       debugPrint("data is -----------------resend otp----------------$data");
+      final response = await _authRepository.resendTOP(data);
+      if (!context.mounted) return;
       ApiResponseHandler.handleResponse(
-        response: await _authRepository.resendTOP(data),
+        response: response,
         context: context,
         onSuccess: (message, response) {
           startTimer();
@@ -86,8 +88,10 @@ class OtpVerificationController extends GetxController {
       };
       debugPrint("data is -----------------otp----------------$data");
       bool isSuccess = false;
+      final response = await _authRepository.verifyOtp(data);
+      if (!context.mounted) return false;
       isSuccess = ApiResponseHandler.handleResponse(
-        response: await _authRepository.verifyOtp(data),
+        response: response,
         context: context,
         onSuccess: (message, response) {
           if (response.data != null) {

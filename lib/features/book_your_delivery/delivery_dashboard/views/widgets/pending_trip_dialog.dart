@@ -34,7 +34,7 @@ class PendingTripDialog extends StatelessWidget {
               borderRadius: BorderRadius.circular(sizer.w(20)),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 24,
                   offset: const Offset(0, 12),
                 ),
@@ -47,7 +47,7 @@ class PendingTripDialog extends StatelessWidget {
                 Container(
                       padding: EdgeInsets.all(sizer.w(18)),
                       decoration: BoxDecoration(
-                        color: AppColor.primaryColor2.withOpacity(0.12),
+                        color: AppColor.primaryColor2.withValues(alpha: 0.12),
                         shape: BoxShape.circle,
                       ),
                       child: Icon(

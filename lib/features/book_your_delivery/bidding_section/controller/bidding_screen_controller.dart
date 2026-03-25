@@ -10,7 +10,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controll
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/trip_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
+import 'package:seer_app/utils/api_constants/api_constants.dart';
 
 class BiddingController extends GetxController {
   final DeliveryDashRepo _repo = DeliveryDashRepo();

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/onboardign/model/on_boarding_model.dart';
+import 'package:seer_app/features/onboarding/model/on_boarding_model.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class OnbaordingController extends GetxController {

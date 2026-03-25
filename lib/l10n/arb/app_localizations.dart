@@ -2694,6 +2694,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
+
+  /// No description provided for @totalChats.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Chats'**
+  String get totalChats;
 }
 
 class _AppLocalizationsDelegate

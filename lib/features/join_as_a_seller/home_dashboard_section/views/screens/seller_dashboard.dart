@@ -7,6 +7,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/chat_widgets/chat_tile.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
+import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -152,27 +153,43 @@ class SellerDashboard extends StatelessWidget {
                 );
               }),
               SizedBox(height: sizer.w(21)),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                children: [
-                  CountContainer(
-                    title: L10n.tr.totalDelivery,
-                    count: controller.totalDelivery.value.toString().padLeft(
-                      2,
-                      '0',
-                    ),
-                    color: AppColor.texthighlight.withAlpha((.1 * 255).round()),
+              Obx(() {
+                if (controller.isLoading.value) {
+                  return Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      AppShimerEffect.buildDefaultShimmer(
+                        height: sizer.w(112),
+                        width: sizer.w(181),
+                        radius: sizer.w(15),
+                      ),
+                      AppShimerEffect.buildDefaultShimmer(
+                        height: sizer.w(112),
+                        width: sizer.w(181),
+                        radius: sizer.w(15),
+                      ),
+                    ],
+                  );
+                }
+                return IntrinsicHeight(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      CountContainer(
+                        title: L10n.tr.totalChats,
+                        count: controller.totalChats.value,
+                        color: AppColor.texthighlight.withValues(alpha: .1),
+                      ),
+                      SizedBox(width: sizer.w(11)),
+                      CountContainer(
+                        title: L10n.tr.totalProduct,
+                        count: controller.totalProducts.value,
+                        color: AppColor.primaryColor3.withValues(alpha: .1),
+                      ),
+                    ],
                   ),
-                  CountContainer(
-                    title: L10n.tr.totalProduct,
-                    count: controller.totalProducts.value.toString().padLeft(
-                      2,
-                      '0',
-                    ),
-                    color: AppColor.primaryColor3.withAlpha((.1 * 255).round()),
-                  ),
-                ],
-              ),
+                );
+              }),
               SizedBox(height: sizer.w(21)),
               Card(
                 elevation: 0.1,

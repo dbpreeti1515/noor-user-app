@@ -1,6 +1,6 @@
 import 'dart:developer';
 import 'package:socket_io_client/socket_io_client.dart' as io;
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 
 class SocketService {
   static final SocketService _instance = SocketService._internal();

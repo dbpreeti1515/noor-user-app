@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
 class CreatePasswordController extends GetxController {
@@ -38,8 +38,10 @@ class CreatePasswordController extends GetxController {
         "data is -----------------reset password----------------$data",
       );
       bool isSuccess = false;
+      final response = await _authRepository.resetPassword(data);
+      if (!context.mounted) return false;
       isSuccess = ApiResponseHandler.handleResponse(
-        response: await _authRepository.resetPassword(data),
+        response: response,
         context: context,
         onSuccess: (message, response) {
           clearText();

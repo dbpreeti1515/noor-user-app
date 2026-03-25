@@ -2,8 +2,8 @@ import 'dart:developer';
 import 'package:image_picker/image_picker.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
-import 'package:seer_app/utils/Api%20Constants/api_constants.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_constants.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import '../../../utils/constants/enum.dart';
 
 class ProfileRepo {

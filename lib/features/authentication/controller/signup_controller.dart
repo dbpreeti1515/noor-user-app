@@ -3,10 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/authentication/models/sign_up_model.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
@@ -58,8 +58,10 @@ class SignupController extends GetxController {
         "data is -----------------signuppppppppppppp----------------$data",
       );
       bool signupSuccess = false;
+      final response = await _authRepository.register(data);
+      if (!context.mounted) return false;
       signupSuccess = ApiResponseHandler.handleResponse(
-        response: await _authRepository.register(data),
+        response: response,
         context: context,
         onSuccess: (message, response) async {
           debugPrint(

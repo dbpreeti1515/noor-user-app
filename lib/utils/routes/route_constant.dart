@@ -21,6 +21,8 @@ class RouteConstants {
   static const String myProfile = 'my_profile_screen';
   static const String changePassword = 'change_password_screen';
   static const String privacyPolicy = 'privacy_policy_screen';
+  static const String refundPolicy = 'refund_policy_screen';
+  static const String moyasarPayment = 'moyasar_payment_screen';
   static const String termsAndCondition = 'terms_and_condition_screen';
   static const String notification = 'notification_screen';
   static const String helpSupport = 'help_support_screen';
@@ -86,6 +88,8 @@ class AppRoutes {
   static const String myProfile = '/my_profile';
   static const String changePassword = '/change_password';
   static const String privacyPolicy = '/privacy_policy';
+  static const String refundPolicy = '/refund_policy';
+  static const String moyasarPayment = '/moyasar_payment';
   static const String termsAndCondition = '/terms_and_condition';
   static const String notification = '/notification';
   static const String helpSupport = '/help_support';

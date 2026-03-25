@@ -1,7 +1,7 @@
 import 'dart:developer';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 
 class CmsController extends GetxController {
@@ -11,12 +11,7 @@ class CmsController extends GetxController {
   RxBool isLoading = false.obs;
   RxString cmsPrivacyPolicyData = ''.obs;
   RxString cmsTermsAndConditionData = ''.obs;
-
-  // ********************** Life Cycle Methods **********************
-  @override
-  void onInit() {
-    super.onInit();
-  }
+  RxString cmsRefundPolicyData = ''.obs;
 
   // ********************** Load Method **********************
   Future<void> loadPrivacyPolicy() async {
@@ -79,6 +74,37 @@ class CmsController extends GetxController {
     } catch (e, stackTrace) {
       log("Error loading term and condition: $e $stackTrace");
       cmsTermsAndConditionData.value = '';
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
+  Future<void> loadRefundPolicy() async {
+    isLoading.value = true;
+    try {
+      final response = await _profileRepo.getCmsContent(
+        ApiParams.key.refundPolicySlug,
+      );
+
+      ApiResponseHandler.handleResponse(
+        response: response,
+        successSnackbarHide: true,
+        shouldShowSnackbar: false,
+        onSuccess: (message, res) {
+          dynamic data = res.data;
+          if (data is Map && data.containsKey('content')) {
+            cmsRefundPolicyData.value = data['content'] ?? '';
+          } else {
+            cmsRefundPolicyData.value = '';
+          }
+        },
+        onError: (message, res) {
+          cmsRefundPolicyData.value = '';
+        },
+      );
+    } catch (e, stackTrace) {
+      log("Error loading refund policy: $e $stackTrace");
+      cmsRefundPolicyData.value = '';
     } finally {
       isLoading.value = false;
     }

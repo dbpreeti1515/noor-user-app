@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/authentication/repositories/auth_repository.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
 class ForgotPasswordController extends GetxController {
@@ -28,8 +28,10 @@ class ForgotPasswordController extends GetxController {
       };
 
       bool forgetPasswordSuccess = false;
+      final response = await _authRepository.forgotPassword(data);
+      if (!context.mounted) return false;
       forgetPasswordSuccess = ApiResponseHandler.handleResponse(
-        response: await _authRepository.forgotPassword(data),
+        response: response,
         context: context,
         onSuccess: (message, response) {
           // Success handling

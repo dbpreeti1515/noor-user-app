@@ -4,10 +4,10 @@ import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/profile/models/notification_model.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 
 class NotificationScreenController extends GetxController
     with WidgetsBindingObserver {

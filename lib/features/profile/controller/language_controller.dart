@@ -4,9 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/data/datasources/local/user_prefrence.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
-import 'package:seer_app/utils/Api%20Constants/api_params.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 
 class LanguageController extends GetxController {
   late final GetStorage storage;
@@ -69,6 +69,7 @@ class LanguageController extends GetxController {
       isLoading.value = true;
       final body = {ApiParams.key.language: languageCodes[index]};
       final response = await _profileRepo.updateLanguage(body);
+      if (!context.mounted) return;
       ApiResponseHandler.handleResponse(
         response: response,
         context: context,

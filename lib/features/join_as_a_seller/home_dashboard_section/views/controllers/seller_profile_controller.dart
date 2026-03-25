@@ -6,8 +6,8 @@ import 'package:seer_app/features/join_as_a_seller/seller_registration_section/r
 
 class SellerProfileController extends GetxController {
   // ************************* Variables ********************
-  final RxInt totalDelivery = 50.obs;
-  final RxInt totalProducts = 10.obs;
+  final RxInt totalChats = 0.obs;
+  final RxInt totalProducts = 0.obs;
 
   // ************************* Repo *************************
   final SellerRegistrationRepo _repo = SellerRegistrationRepo();
@@ -36,10 +36,30 @@ class SellerProfileController extends GetxController {
     }
   }
 
+  Future<void> getSellerDashboard() async {
+    try {
+      isLoading.value = true;
+      ApiResponseHandler.handleResponse(
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
+        response: await _repo.getSellerDashboard(),
+        onSuccess: (message, response) {
+          totalChats.value = response.data['totalConversations'] ?? 0;
+          totalProducts.value = response.data['totalProducts'] ?? 0;
+        },
+      );
+    } catch (e) {
+      log(e.toString());
+    } finally {
+      isLoading.value = false;
+    }
+  }
+
   // ************************* LifeCycle *************************
   @override
   void onInit() {
     super.onInit();
     getSellerProfile();
+    getSellerDashboard();
   }
 }

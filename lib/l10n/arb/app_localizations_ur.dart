@@ -1354,4 +1354,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get gallery => 'گیلری';
+
+  @override
+  String get totalChats => 'کل چیٹس';
 }

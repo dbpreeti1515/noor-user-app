@@ -430,5 +430,6 @@
   "say": "Say",
   "chooseAnOption": "Choose an option",
   "camera" : "Camera",
-  "gallery": "Gallery"
+  "gallery": "Gallery",
+  "totalChats": "Total Chats"
 }

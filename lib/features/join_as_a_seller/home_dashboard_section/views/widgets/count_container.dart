@@ -5,7 +5,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 
 class CountContainer extends StatelessWidget {
   final String title;
-  final String count;
+  final int count;
   final Color color;
   const CountContainer({
     super.key,
@@ -17,32 +17,38 @@ class CountContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    return Container(
-      alignment: Alignment.center,
-      height: sizer.w(112),
-      width: sizer.w(181),
-      decoration: BoxDecoration(
-        color: color,
-        borderRadius: BorderRadius.circular(sizer.w(15)),
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          MyMontserratText(
-            text: title,
-            fontSize: sizer.w(18),
-            color: AppColor.shelterBlack,
-            fontWeight: FontWeight.w500,
-          ),
-          SizedBox(height: sizer.w(9)),
-          MyMontserratText(
-            text: count,
-            fontSize: sizer.w(24),
-            color: AppColor.shelterBlack,
-            fontWeight: FontWeight.w700,
-          ),
-        ],
+    return Expanded(
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          vertical: sizer.w(25),
+          horizontal: sizer.w(5),
+        ),
+        width: sizer.w(181),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          color: color,
+          borderRadius: BorderRadius.circular(sizer.w(15)),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            MyMontserratText(
+              text: title,
+              fontSize: sizer.w(18),
+              color: AppColor.shelterBlack,
+              fontWeight: FontWeight.w500,
+              maxLines: 3,
+            ),
+            SizedBox(height: sizer.w(9)),
+            MyMontserratText(
+              text: count.toString(),
+              fontSize: sizer.w(24),
+              color: AppColor.shelterBlack,
+              fontWeight: FontWeight.w700,
+            ),
+          ],
+        ),
       ),
     );
   }

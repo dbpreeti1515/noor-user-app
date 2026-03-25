@@ -25,4 +25,13 @@ class SellerRegistrationRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  Future<ApiResponse> getSellerDashboard() async {
+    final response = await _services.sendHttpRequest(
+      endpoints: ApiConstants.endPoints.sellerDashboard,
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

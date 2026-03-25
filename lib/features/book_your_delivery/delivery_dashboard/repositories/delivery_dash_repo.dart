@@ -34,9 +34,13 @@ class DeliveryDashRepo {
     return ApiResponse.fromJson(response, (d) => d);
   }
 
-  Future<ApiResponse> getTripDetails() async {
+  Future<ApiResponse> getTripDetails({String? tripId}) async {
     final response = await _services.sendHttpRequest(
-      endpoints: ApiConstants.endPoints.getTripDetails,
+      endpoints:
+          tripId != null && tripId.isNotEmpty
+              ? "customer/trip"
+              : ApiConstants.endPoints.getTripDetails,
+      id: tripId,
       method: HttpMethod.get,
       includeHeaders: true,
     );

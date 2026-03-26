@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -57,6 +56,7 @@ class BiddingScreen extends StatelessWidget {
                 controller: controller.cancelController,
                 hintText: L10n.tr.additionalComment,
                 insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+                isLoading: controller.isCanceling,
                 onTap: () {
                   log("1111111211111111${controller.cancelController.text}");
                   controller.cancelBidding(context);

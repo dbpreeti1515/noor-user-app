@@ -42,7 +42,7 @@ void showDriverDetailBottomSheet(
                 height: sizer.h(400),
                 child: Center(
                   child: CircularProgressIndicator(
-                    color: AppColor.texthighlight,
+                    color: AppColor.primaryColor2,
                   ),
                 ),
               );
@@ -59,6 +59,7 @@ void showDriverDetailBottomSheet(
             }
 
             final driver = bidDetail.driver;
+            final reviews = bidDetail.reviews ?? [];
 
             return SingleChildScrollView(
               child: Padding(
@@ -111,7 +112,7 @@ void showDriverDetailBottomSheet(
                             children: [
                               MyMontserratText(
                                 text:
-                                    "${bidDetail.bidAmount}${controller.tripData.value?.currency ?? '﷼'}",
+                                    "${bidDetail.bidAmount}${controller.tripData.value?.currency ?? ''}",
                                 fontSize: sizer.w(20),
                                 color: AppColor.greenText,
                                 fontWeight: FontWeight.w700,
@@ -133,11 +134,19 @@ void showDriverDetailBottomSheet(
                     /// Info Rows
                     _infoRow(
                       "Total Deliveries",
-                      "35",
+                      driver?.totalDeliveries ?? "N/A",
                       context,
-                    ), // Assuming static for now as per design OR if API provides it
-                    _infoRow("Experience", "5 years", context),
-                    _infoRow("License Plate Number", "ABC-1234", context),
+                    ),
+                    _infoRow(
+                      "Experience",
+                      driver?.experience ?? "N/A",
+                      context,
+                    ),
+                    _infoRow(
+                      "License Plate Number",
+                      driver?.licensePlate ?? "N/A",
+                      context,
+                    ),
                     _infoRow(
                       "Vehicle Type",
                       controller.tripData.value?.truck?.name ?? "N/A",
@@ -148,11 +157,12 @@ void showDriverDetailBottomSheet(
 
                     MyMontserratText(
                       text:
-                          'Experienced driver with 5+ years in logistics and cargo handling. Specializes in delivering fragile and large items with utmost care and efficiency',
+                          driver?.bio ??
+                          'Experienced driver specializing in logistics and cargo handling. Committed to delivering items with utmost care and efficiency.',
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w300,
                       color: AppColor.mainBlack,
-                      maxLines: 3,
+                      maxLines: 4,
                     ),
 
                     SizedBox(height: sizer.h(23)),
@@ -168,26 +178,34 @@ void showDriverDetailBottomSheet(
                     ),
                     const SizedBox(height: 12),
 
-                    // Placeholder reviews as the actual review list might not be in the bidder detail yet
-                    _reviewTile(
-                      context,
-                      name: "Jane Cooper",
-                      imageUrl:
-                          "https://i.pinimg.com/736x/b8/5e/9d/b85e9df9e9b75bcce3a767eb894ef153.jpg",
-                      rating: 4,
-                      comment:
-                          "John was punctual and handled my items carefully. Highly recommended!",
-                    ),
-                    const SizedBox(height: 8),
-                    _reviewTile(
-                      context,
-                      name: "Jane Cooper",
-                      imageUrl:
-                          "https://i.pinimg.com/736x/54/78/4f/54784fb4cb21744c5ec16b2148db06bb.jpg",
-                      rating: 4,
-                      comment:
-                          "John was punctual and handled my items carefully. Highly recommended!",
-                    ),
+                    if (reviews.isEmpty)
+                      Padding(
+                        padding: EdgeInsets.symmetric(vertical: sizer.h(20)),
+                        child: Center(
+                          child: MyMontserratText(
+                            text: "no reviews for this driver",
+                            color: AppColor.grey,
+                            fontSize: sizer.w(14),
+                          ),
+                        ),
+                      )
+                    else
+                      ...reviews
+                          .map(
+                            (review) => Padding(
+                              padding: EdgeInsets.only(bottom: sizer.h(8)),
+                              child: _reviewTile(
+                                context,
+                                name: review.fullName ?? "Anonymous",
+                                imageUrl:
+                                    review.personalimage ??
+                                    'https://cdn-icons-png.flaticon.com/512/149/149071.png',
+                                rating: review.ratings?.toInt() ?? 0,
+                                comment: review.comment ?? "No comment",
+                              ),
+                            ),
+                          )
+                          .toList(),
 
                     SizedBox(height: sizer.w(11)),
 
@@ -196,16 +214,20 @@ void showDriverDetailBottomSheet(
                         context.pop(); // Close current bottom sheet
                         int amountInHalalas = 0;
                         try {
-                          amountInHalalas = (double.parse(bidDetail.bidAmount.toString()) * 100).toInt();
+                          amountInHalalas =
+                              (double.parse(bidDetail.bidAmount.toString()) *
+                                      100)
+                                  .toInt();
                         } catch (e) {
                           amountInHalalas = 10000; // Fallback
                         }
-                        
+
                         context.pushNamed(
                           RouteConstants.moyasarPayment,
                           extra: {
                             'amount': amountInHalalas,
-                            'description': 'Driver Payment: ${driver?.fullName ?? "No Name"}',
+                            'description':
+                                'Driver Payment: ${driver?.fullName ?? "No Name"}',
                           },
                         );
                       },

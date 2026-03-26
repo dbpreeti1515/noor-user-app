@@ -2694,6 +2694,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Gallery'**
   String get gallery;
+
+  /// No description provided for @biddingEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Bidding Ended'**
+  String get biddingEnded;
+
+  /// No description provided for @theBiddingPeriodForThisTripHasEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The bidding period for this trip has ended.'**
+  String get theBiddingPeriodForThisTripHasEnded;
+
+  /// No description provided for @backToHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to Home'**
+  String get backToHome;
 }
 
 class _AppLocalizationsDelegate

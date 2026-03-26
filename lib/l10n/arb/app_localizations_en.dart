@@ -1365,4 +1365,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gallery => 'Gallery';
+
+  @override
+  String get biddingEnded => 'Bidding Ended';
+
+  @override
+  String get theBiddingPeriodForThisTripHasEnded =>
+      'The bidding period for this trip has ended.';
+
+  @override
+  String get backToHome => 'Back to Home';
 }

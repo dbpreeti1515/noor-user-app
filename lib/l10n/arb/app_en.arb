@@ -430,5 +430,8 @@
   "say": "Say",
   "chooseAnOption": "Choose an option",
   "camera" : "Camera",
-  "gallery": "Gallery"
+  "gallery": "Gallery",
+  "biddingEnded": "Bidding Ended",
+  "theBiddingPeriodForThisTripHasEnded": "The bidding period for this trip has ended.",
+  "backToHome": "Back to Home"
 }

@@ -91,30 +91,55 @@ class MoyasarPaymentScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       if (Platform.isIOS)
                         ApplePay(
-                          config: controller.getConfig(paymentAmount, paymentDescription),
-                          onPaymentResult: (result) => controller.onApplePayResult(result, context, paymentAmount),
+                          config: controller.getConfig(
+                            paymentAmount,
+                            paymentDescription,
+                          ),
+                          onPaymentResult:
+                              (result) => controller.onApplePayResult(
+                                result,
+                                context,
+                                paymentAmount,
+                              ),
                         )
                       else if (Platform.isAndroid)
                         SamsungPay(
-                          config: controller.getConfig(paymentAmount, paymentDescription),
-                          onPaymentResult: (result) => controller.onSamsungPayResult(result, context, paymentAmount),
+                          config: controller.getConfig(
+                            paymentAmount,
+                            paymentDescription,
+                          ),
+                          onPaymentResult:
+                              (result) => controller.onSamsungPayResult(
+                                result,
+                                context,
+                                paymentAmount,
+                              ),
                         ),
-                      if (Platform.isIOS || Platform.isAndroid) const SizedBox(height: 16),
+                      if (Platform.isIOS || Platform.isAndroid)
+                        const SizedBox(height: 16),
                       if (Platform.isIOS || Platform.isAndroid)
                         Row(
                           children: [
-                            Expanded(child: Divider(color: Colors.grey.shade300)),
+                            Expanded(
+                              child: Divider(color: Colors.grey.shade300),
+                            ),
                             const Padding(
                               padding: EdgeInsets.symmetric(horizontal: 10),
                               child: Text(
                                 "Or pay with card",
-                                style: TextStyle(color: Colors.black45, fontSize: 13),
+                                style: TextStyle(
+                                  color: Colors.black45,
+                                  fontSize: 13,
+                                ),
                               ),
                             ),
-                            Expanded(child: Divider(color: Colors.grey.shade300)),
+                            Expanded(
+                              child: Divider(color: Colors.grey.shade300),
+                            ),
                           ],
                         ),
-                      if (Platform.isIOS || Platform.isAndroid) const SizedBox(height: 16),
+                      if (Platform.isIOS || Platform.isAndroid)
+                        const SizedBox(height: 16),
 
                       // Card Information
                       const Text(
@@ -133,13 +158,18 @@ class MoyasarPaymentScreen extends StatelessWidget {
                           children: [
                             // Card Number Row
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               child: TextField(
                                 controller: controller.cardNumberController,
                                 keyboardType: TextInputType.number,
                                 decoration: InputDecoration(
                                   hintText: "Card number",
-                                  hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade500,
+                                    fontSize: 14,
+                                  ),
                                   border: InputBorder.none,
                                   suffixIcon: Padding(
                                     padding: const EdgeInsets.all(8.0),
@@ -147,7 +177,11 @@ class MoyasarPaymentScreen extends StatelessWidget {
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
                                         // Simple representation of card logos
-                                        Icon(Icons.credit_card, color: Colors.blue.shade800, size: 20),
+                                        Icon(
+                                          Icons.credit_card,
+                                          color: Colors.blue.shade800,
+                                          size: 20,
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -160,31 +194,49 @@ class MoyasarPaymentScreen extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
                                     child: TextField(
                                       controller: controller.expiryController,
                                       keyboardType: TextInputType.datetime,
                                       decoration: InputDecoration(
                                         hintText: "MM / YY",
-                                        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                        hintStyle: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 14,
+                                        ),
                                         border: InputBorder.none,
                                       ),
                                     ),
                                   ),
                                 ),
-                                Container(width: 1, height: 48, color: Colors.grey.shade300),
+                                Container(
+                                  width: 1,
+                                  height: 48,
+                                  color: Colors.grey.shade300,
+                                ),
                                 Expanded(
                                   child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
                                     child: TextField(
                                       controller: controller.cvcController,
                                       keyboardType: TextInputType.number,
                                       obscureText: true,
                                       decoration: InputDecoration(
                                         hintText: "CVC",
-                                        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                        hintStyle: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 14,
+                                        ),
                                         border: InputBorder.none,
-                                        suffixIcon: Icon(Icons.credit_score, color: Colors.grey.shade400, size: 20),
+                                        suffixIcon: Icon(
+                                          Icons.credit_score,
+                                          color: Colors.grey.shade400,
+                                          size: 20,
+                                        ),
                                       ),
                                     ),
                                   ),
@@ -224,21 +276,36 @@ class MoyasarPaymentScreen extends StatelessWidget {
                           children: [
                             // Country Dropdown
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               child: DropdownButtonHideUnderline(
                                 child: DropdownButton<String>(
                                   isExpanded: true,
                                   value: controller.selectedCountry.value,
                                   icon: const Icon(Icons.keyboard_arrow_down),
-                                  items: ['USA', 'Saudi Arabia', 'UAE', 'India', 'UK'].map((String value) {
-                                    return DropdownMenuItem<String>(
-                                      value: value,
-                                      child: Text(value, style: const TextStyle(fontSize: 14)),
-                                    );
-                                  }).toList(),
+                                  items:
+                                      [
+                                        'USA',
+                                        'Saudi Arabia',
+                                        'UAE',
+                                        'India',
+                                        'UK',
+                                      ].map((String value) {
+                                        return DropdownMenuItem<String>(
+                                          value: value,
+                                          child: Text(
+                                            value,
+                                            style: const TextStyle(
+                                              fontSize: 14,
+                                            ),
+                                          ),
+                                        );
+                                      }).toList(),
                                   onChanged: (newValue) {
                                     if (newValue != null) {
-                                      controller.selectedCountry.value = newValue;
+                                      controller.selectedCountry.value =
+                                          newValue;
                                     }
                                   },
                                 ),
@@ -247,12 +314,17 @@ class MoyasarPaymentScreen extends StatelessWidget {
                             Divider(height: 1, color: Colors.grey.shade300),
                             // Address 1
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               child: TextField(
                                 controller: controller.address1Controller,
                                 decoration: InputDecoration(
                                   hintText: "Address line 1",
-                                  hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade500,
+                                    fontSize: 14,
+                                  ),
                                   border: InputBorder.none,
                                 ),
                               ),
@@ -260,12 +332,17 @@ class MoyasarPaymentScreen extends StatelessWidget {
                             Divider(height: 1, color: Colors.grey.shade300),
                             // Address 2
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               child: TextField(
                                 controller: controller.address2Controller,
                                 decoration: InputDecoration(
                                   hintText: "Address line 2",
-                                  hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade500,
+                                    fontSize: 14,
+                                  ),
                                   border: InputBorder.none,
                                 ),
                               ),
@@ -273,12 +350,17 @@ class MoyasarPaymentScreen extends StatelessWidget {
                             Divider(height: 1, color: Colors.grey.shade300),
                             // Suburb
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               child: TextField(
                                 controller: controller.suburbController,
                                 decoration: InputDecoration(
                                   hintText: "Suburb",
-                                  hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade500,
+                                    fontSize: 14,
+                                  ),
                                   border: InputBorder.none,
                                 ),
                               ),
@@ -289,27 +371,42 @@ class MoyasarPaymentScreen extends StatelessWidget {
                               children: [
                                 Expanded(
                                   child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
                                     child: TextField(
                                       controller: controller.cityController,
                                       decoration: InputDecoration(
                                         hintText: "City",
-                                        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                        hintStyle: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 14,
+                                        ),
                                         border: InputBorder.none,
                                       ),
                                     ),
                                   ),
                                 ),
-                                Container(width: 1, height: 48, color: Colors.grey.shade300),
+                                Container(
+                                  width: 1,
+                                  height: 48,
+                                  color: Colors.grey.shade300,
+                                ),
                                 Expanded(
                                   child: Padding(
-                                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 12,
+                                    ),
                                     child: TextField(
-                                      controller: controller.postalCodeController,
+                                      controller:
+                                          controller.postalCodeController,
                                       keyboardType: TextInputType.number,
                                       decoration: InputDecoration(
                                         hintText: "Postal code",
-                                        hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                        hintStyle: TextStyle(
+                                          color: Colors.grey.shade500,
+                                          fontSize: 14,
+                                        ),
                                         border: InputBorder.none,
                                       ),
                                     ),
@@ -320,12 +417,17 @@ class MoyasarPaymentScreen extends StatelessWidget {
                             Divider(height: 1, color: Colors.grey.shade300),
                             // State
                             Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 12),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                              ),
                               child: TextField(
                                 controller: controller.stateController,
                                 decoration: InputDecoration(
                                   hintText: "State",
-                                  hintStyle: TextStyle(color: Colors.grey.shade500, fontSize: 14),
+                                  hintStyle: TextStyle(
+                                    color: Colors.grey.shade500,
+                                    fontSize: 14,
+                                  ),
                                   border: InputBorder.none,
                                 ),
                               ),
@@ -351,7 +453,11 @@ class MoyasarPaymentScreen extends StatelessWidget {
                           onPressed: () {
                             // Dismiss keyboard
                             FocusScope.of(context).unfocus();
-                            controller.submitCardPayment(context, paymentAmount, paymentDescription);
+                            controller.submitCardPayment(
+                              context,
+                              paymentAmount,
+                              paymentDescription,
+                            );
                           },
                           child: const Text(
                             "Pay",
@@ -368,14 +474,12 @@ class MoyasarPaymentScreen extends StatelessWidget {
                   ),
                 ),
               ),
-              
+
               // Loading Overlay
               if (controller.isLoading.value)
                 Container(
                   color: Colors.black.withOpacity(0.3),
-                  child: const Center(
-                    child: CircularProgressIndicator(),
-                  ),
+                  child: const Center(child: CircularProgressIndicator()),
                 ),
             ],
           ),

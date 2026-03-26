@@ -22,6 +22,8 @@ class SocketService {
       baseUrl,
       io.OptionBuilder()
           .setTransports(['websocket']) // Required for better stability
+          .setAuth({'token': token})
+          .setQuery({'token': token})
           .setExtraHeaders({
             if (token != null) 'Authorization': 'Bearer $token',
           })

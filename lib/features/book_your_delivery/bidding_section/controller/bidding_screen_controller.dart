@@ -78,27 +78,54 @@ class BiddingController extends GetxController {
 
   Future<void> getTripDetails(String tripId) async {
     try {
+      // Prevent redundant fetches if we already have the data for this tripId
+      if (tripData.value?.id == tripId &&
+          tripId.isNotEmpty &&
+          driverBids.isNotEmpty) {
+        return;
+      }
+
       isLoading.value = true;
       final deliveryController = Get.find<DeliveryDashboardController>();
 
+      final response = await _repo.getTripDetails(tripId: tripId);
+
       ApiResponseHandler.handleResponse(
-        response: await _repo.getTripDetails(),
+        response: response,
         shouldShowSnackbar: false,
         successSnackbarHide: true,
-        onSuccess: (message, response) {
-          if (response.data != null) {
-            dynamic responseData = response.data;
+        onSuccess: (message, apiResponse) {
+          // Flexible data extraction
+          dynamic dataJson = apiResponse.data;
+
+          // Fallback: if data is null, the entire response might be the data (flat format)
+          if (dataJson == null) {
+            dataJson =
+                response; // This is the raw Map returned by NetworkApiServices
+          }
+
+          if (dataJson != null) {
             Map<String, dynamic>? tripMap;
 
-            if (responseData is List) {
-              if (responseData.isNotEmpty) {
-                tripMap = responseData.first as Map<String, dynamic>;
+            if (dataJson is List && dataJson.isNotEmpty) {
+              tripMap = dataJson.first as Map<String, dynamic>;
+            } else if (dataJson is Map<String, dynamic>) {
+              // Handle nested 'data' key if present
+              if (dataJson.containsKey('data') &&
+                  dataJson['data'] is Map<String, dynamic>) {
+                tripMap = dataJson['data'];
+              } else if (dataJson.containsKey('trip') &&
+                  dataJson['trip'] is Map<String, dynamic>) {
+                tripMap = dataJson['trip'];
+              } else {
+                tripMap = dataJson;
               }
-            } else if (responseData is Map<String, dynamic>) {
-              tripMap = responseData;
             }
 
-            if (tripMap != null) {
+            if (tripMap != null &&
+                (tripMap.containsKey('_id') ||
+                    tripMap.containsKey('id') ||
+                    tripMap.containsKey('biddList'))) {
               final data = TripData.fromJson(tripMap);
               tripData.value = data;
 
@@ -107,8 +134,6 @@ class BiddingController extends GetxController {
                     data.biddList!.map((e) => BidModel.fromJson(e)).toList();
               }
 
-              // Logic for Timer persistence (app restart/reinstall)
-              // We prioritize closedAt from the server if available
               _calculateRemainingTime(data);
 
               if (minutes.value > 0 || seconds.value > 0) {
@@ -119,28 +144,40 @@ class BiddingController extends GetxController {
               }
 
               if (data.id != null &&
-                  deliveryController.savedTripId.value.isEmpty) {
+                  deliveryController.savedTripId.value != data.id) {
+                // Use silent update to avoid triggering 'ever' listener again if possible
+                // but deliveryController.savedTripId is an RxString.
                 deliveryController.savedTripId.value = data.id!;
                 deliveryController.userPreferences.setTripId(data.id!);
               }
 
               _setupSocket(data.id ?? tripId);
             } else {
-              // No active trip found
-              log("No active trip found, clearing savedTripId");
-              tripData.value = null;
-              driverBids.clear();
-              isBiddingAvailable.value = false;
-              deliveryController.savedTripId.value = '';
-              deliveryController.userPreferences.removeTripId();
+              log("No valid trip fields found in response data");
+              _clearTripData(deliveryController);
             }
+          } else {
+            _clearTripData(deliveryController);
           }
+        },
+        onError: (msg, res) {
+          _clearTripData(deliveryController);
         },
       );
     } catch (e) {
       log("Error fetching trip details: $e");
     } finally {
       isLoading.value = false;
+    }
+  }
+
+  void _clearTripData(DeliveryDashboardController deliveryController) {
+    tripData.value = null;
+    driverBids.clear();
+    isBiddingAvailable.value = false;
+    if (deliveryController.savedTripId.value.isNotEmpty) {
+      // deliveryController.savedTripId.value = ''; // Might trigger listener
+      deliveryController.userPreferences.removeTripId();
     }
   }
 
@@ -176,37 +213,61 @@ class BiddingController extends GetxController {
     await _socketService.initSocket(
       baseUrl,
       onConnect: () {
+        log("Socket connected, joining trip: $tripId");
         _socketService.joinTrip(tripId);
       },
     );
 
-    _socketService.joinTrip(tripId);
+    // Initial attempt if already connected
+    if (_socketService.socket?.connected ?? false) {
+      _socketService.joinTrip(tripId);
+    }
 
     _socketService.on('bid_received', (data) {
       log("New Bid Received via Socket: $data");
-      if (data != null && data['bid'] != null) {
-        try {
-          final newBid = BidModel.fromJson(data['bid']);
-          int index = driverBids.indexWhere(
-            (element) => element.id == newBid.id,
-          );
-          if (index != -1) {
-            driverBids[index] = newBid;
-          } else {
-            driverBids.insert(0, newBid);
-          }
-          driverBids.refresh();
-        } catch (e) {
-          log("Error parsing socket bid: $e");
+
+      if (data == null) return;
+
+      try {
+        // Handle cases where bid might be nested or flat
+        final bidData = data['bid'] ?? data;
+        final newBid = BidModel.fromJson(bidData);
+
+        if (newBid.id == null) {
+          log("Check: Bid ID is null, might be parsing error");
         }
+
+        int index = driverBids.indexWhere((element) => element.id == newBid.id);
+        if (index != -1) {
+          driverBids[index] = newBid;
+        } else {
+          driverBids.insert(0, newBid);
+        }
+        driverBids.refresh();
+      } catch (e) {
+        log("Error parsing socket bid: $e");
       }
     });
 
     _socketService.on('tripUpdate', (data) {
       log("Trip Update via Socket: $data");
       if (data != null) {
-        tripData.value = TripData.fromJson(data);
+        try {
+          tripData.value = TripData.fromJson(data);
+        } catch (e) {
+          log("Error parsing tripUpdate: $e");
+        }
       }
+    });
+
+    // Add listener for new_trip_available as seen in user's screenshot
+    _socketService.on('new_trip_available', (data) {
+      log("New Trip Available via Socket: $data");
+      // Optional: Refresh list if needed, but usually for drivers
+    });
+
+    _socketService.on('connect_error', (err) {
+      log("Socket Connect Error (BiddingController): $err");
     });
   }
 

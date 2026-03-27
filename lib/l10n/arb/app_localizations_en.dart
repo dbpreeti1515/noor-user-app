@@ -1375,4 +1375,5 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backToHome => 'Back to Home';
+  String get totalChats => 'Total Chats';
 }

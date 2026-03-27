@@ -56,44 +56,47 @@ class ReviewBookingScreen extends StatelessWidget {
                 ),
               );
             }
-            return orderDetail?.status == "completed"
+            return orderDetail?.status == "completed" ||
+                    orderDetail?.status == "cancelled" ||
+                    orderDetail?.status == "active"
                 ? SizedBox.shrink()
-                : Padding(
-                  padding: EdgeInsets.only(right: sizer.w(16)),
-                  child: ReusableButton2(
-                    width: sizer.w(132),
-                    height: sizer.h(34),
-                    onTap: () {
-                      CustomAlertPopup.showCustomAlertPopup(
-                        context: context,
-                        title: L10n.tr.cancelBooking,
-                        description: L10n.tr.cancleDescription,
-                        cancelText: L10n.tr.cancel,
-                        onTapText: L10n.tr.submit,
-                        titleColor: AppColor.redIcon,
-                        controller: controller.cancelController,
-                        hintText: L10n.tr.additionalComment,
-                        insetPadding: EdgeInsets.symmetric(
-                          horizontal: sizer.w(16),
-                        ),
-                        onTap: () {
-                          log(
-                            "1111111211111111${controller.cancelController.toString()}",
-                          );
-                          context.pop();
-                        },
-                        cancelTap: () {
-                          controller.cancelController.clear();
-                          context.pop();
-                        },
-                      );
-                    },
-                    fontSize: sizer.w(14),
-                    text: L10n.tr.cancelBooking,
-                    textColor: AppColor.white,
-                    buttonColor: AppColor.redIcon,
-                  ),
-                );
+                : SizedBox.shrink();
+            // : Padding(
+            //   padding: EdgeInsets.only(right: sizer.w(16)),
+            //   child: ReusableButton2(
+            //     width: sizer.w(132),
+            //     height: sizer.h(34),
+            //     onTap: () {
+            //       CustomAlertPopup.showCustomAlertPopup(
+            //         context: context,
+            //         title: L10n.tr.cancelBooking,
+            //         description: L10n.tr.cancleDescription,
+            //         cancelText: L10n.tr.cancel,
+            //         onTapText: L10n.tr.submit,
+            //         titleColor: AppColor.redIcon,
+            //         controller: controller.cancelController,
+            //         hintText: L10n.tr.additionalComment,
+            //         insetPadding: EdgeInsets.symmetric(
+            //           horizontal: sizer.w(16),
+            //         ),
+            //         onTap: () {
+            //           log(
+            //             "1111111211111111${controller.cancelController.toString()}",
+            //           );
+            //           context.pop();
+            //         },
+            //         cancelTap: () {
+            //           controller.cancelController.clear();
+            //           context.pop();
+            //         },
+            //       );
+            //     },
+            //     fontSize: sizer.w(14),
+            //     text: L10n.tr.cancelBooking,
+            //     textColor: AppColor.white,
+            //     buttonColor: AppColor.redIcon,
+            //   ),
+            // );
           }),
         ),
         body: SingleChildScrollView(

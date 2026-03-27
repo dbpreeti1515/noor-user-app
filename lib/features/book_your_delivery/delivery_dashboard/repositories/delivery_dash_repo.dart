@@ -60,14 +60,24 @@ class DeliveryDashRepo {
 
   Future<ApiResponse> cancelTrip({
     required String id,
-    // Map<String, dynamic>? body,
+    Map<String, dynamic>? body,
   }) async {
     final response = await _services.sendHttpRequest(
-      endpoints: "${ApiConstants.endPoints.createTrip}/$id",
+      endpoints: "${ApiConstants.endPoints.cancelTrip}/$id",
       method: HttpMethod.put,
       includeHeaders: true,
-      // body: body,
+      body: body,
     );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> acceptBid(String bidId) async {
+    final response = await _services.sendHttpRequest(
+      endpoints: "${ApiConstants.endPoints.acceptBid}/$bidId",
+      method: HttpMethod.put,
+      includeHeaders: true,
+    );
+
     return ApiResponse.fromJson(response, (d) => d);
   }
 }

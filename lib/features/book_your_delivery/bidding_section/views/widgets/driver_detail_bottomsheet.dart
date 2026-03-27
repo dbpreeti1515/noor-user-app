@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -94,32 +93,35 @@ void showDriverDetailBottomSheet(
                           ],
                         ),
                         Container(
-                          height: sizer.w(65),
-                          width: sizer.w(116),
+                          height: sizer.h(65),
+                          width: sizer.w(140),
                           alignment: Alignment.center,
                           padding: EdgeInsets.symmetric(
-                            horizontal: sizer.w(4),
-                            vertical: sizer.w(2),
+                            horizontal: sizer.w(8),
+                            vertical: sizer.h(4),
                           ),
                           decoration: BoxDecoration(
                             color: AppColor.greenText.withAlpha(
-                              (.1 * 255).round(),
+                              (.08 * 255).round(),
                             ),
-                            borderRadius: BorderRadius.circular(sizer.w(9)),
+                            borderRadius: BorderRadius.circular(sizer.w(12)),
                           ),
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
-                              MyMontserratText(
-                                text:
-                                    "${bidDetail.bidAmount}${controller.tripData.value?.currency ?? ''}",
-                                fontSize: sizer.w(20),
-                                color: AppColor.greenText,
-                                fontWeight: FontWeight.w700,
+                              FittedBox(
+                                child: MyMontserratText(
+                                  // text: "1000000000000002323230000",
+                                  text:
+                                      "${bidDetail.bidAmount} ${controller.tripData.value?.currency ?? ''}",
+                                  fontSize: sizer.w(20),
+                                  color: AppColor.greenText,
+                                  fontWeight: FontWeight.w700,
+                                ),
                               ),
                               MyMontserratText(
                                 text: "Bid Price",
-                                fontSize: sizer.w(14),
+                                fontSize: sizer.w(12),
                                 color: AppColor.textGrey,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -156,9 +158,7 @@ void showDriverDetailBottomSheet(
                     SizedBox(height: sizer.h(23)),
 
                     MyMontserratText(
-                      text:
-                          driver?.bio ??
-                          'Experienced driver specializing in logistics and cargo handling. Committed to delivering items with utmost care and efficiency.',
+                      text: driver?.bio ?? 'NA',
                       fontSize: sizer.w(14),
                       fontWeight: FontWeight.w300,
                       color: AppColor.mainBlack,
@@ -209,34 +209,43 @@ void showDriverDetailBottomSheet(
 
                     SizedBox(height: sizer.w(11)),
 
-                    ReusableButton2(
-                      onTap: () {
-                        context.pop(); // Close current bottom sheet
-                        int amountInHalalas = 0;
-                        try {
-                          amountInHalalas =
-                              (double.parse(bidDetail.bidAmount.toString()) *
-                                      100)
-                                  .toInt();
-                        } catch (e) {
-                          amountInHalalas = 10000; // Fallback
-                        }
+                    Obx(
+                      () => ReusableButton2(
+                        onTap: () {
+                          //-------------------------------Preeti ma'am work--------------------
+                          //     int amountInHalalas = 0;
+                          // try {
+                          //   amountInHalalas =
+                          //       (double.parse(bidDetail.bidAmount.toString()) *
+                          //               100)
+                          //           .toInt();
+                          // } catch (e) {
+                          //   amountInHalalas = 10000; // Fallback
+                          // }
 
-                        context.pushNamed(
-                          RouteConstants.moyasarPayment,
-                          extra: {
-                            'amount': amountInHalalas,
-                            'description':
-                                'Driver Payment: ${driver?.fullName ?? "No Name"}',
-                          },
-                        );
-                      },
-                      height: sizer.h(56),
-                      width: sizer.w(430),
-                      text: 'Select Driver',
-                      isEnable: true,
-                      textColor: AppColor.bgColor,
-                      borderRadius: 10,
+                          // context.pushNamed(
+                          //   RouteConstants.moyasarPayment,
+                          //   extra: {
+                          //     'amount': amountInHalalas,
+                          //     'description':
+                          //         'Driver Payment: ${driver?.fullName ?? "No Name"}',
+                          //   },
+                          // );
+
+                          //-------------------------------ashu work--------------------
+                          if (bidDetail.id != null) {
+                            controller.acceptBid(context, bidDetail.id!);
+                          }
+                        },
+                        height: sizer.h(56),
+                        width: sizer.w(430),
+
+                        text: 'Select Driver',
+                        isLoading: controller.isLoading.value,
+                        isEnable: true,
+                        textColor: AppColor.bgColor,
+                        borderRadius: 10,
+                      ),
                     ),
                     SizedBox(height: sizer.w(11)),
                   ],

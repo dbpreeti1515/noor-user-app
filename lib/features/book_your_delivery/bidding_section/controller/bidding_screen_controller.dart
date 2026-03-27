@@ -302,9 +302,9 @@ class BiddingController extends GetxController {
       }
     });
 
-    _socketService.on('new_trip_available', (data) {
-      log("New Trip Available via Socket: $data");
-    });
+    // _socketService.on('new_trip_available', (data) {
+    //   log("New Trip Available via Socket: $data");
+    // });
 
     _socketService.on('connect_error', (err) {
       log("Socket Connect Error (BiddingController): $err");
@@ -390,20 +390,11 @@ class BiddingController extends GetxController {
       final tripId = tripData.value?.id;
       if (tripId == null) return;
 
-      // Map<String, dynamic> body = {
-      //   "tripId": tripId,
-      //   // "reason": cancelController.text,
-      // };
-
       isCanceling.value = true;
-      print("tripId: $tripId");
+      Map<String, dynamic> body = {"reason": cancelController.text};
 
       ApiResponseHandler.handleResponse(
-        response: await _repo.cancelTrip(
-          id: tripId,
-          // body: body,
-        ),
-
+        response: await _repo.cancelTrip(id: tripId, body: body),
         onSuccess: (message, response) {
           final deliveryController = Get.find<DeliveryDashboardController>();
           tripData.value = null;
@@ -411,6 +402,8 @@ class BiddingController extends GetxController {
           isBiddingAvailable.value = false;
           deliveryController.savedTripId.value = '';
           deliveryController.userPreferences.removeTripId();
+          _timer?.cancel();
+          _socketService.leaveTrip(tripId);
 
           context.pop();
           cancelController.clear();
@@ -420,6 +413,43 @@ class BiddingController extends GetxController {
       log("Error canceling bidding: $e");
     } finally {
       isCanceling.value = false;
+    }
+  }
+
+  Future<void> acceptBid(BuildContext context, String bidId) async {
+    try {
+      isLoading.value = true;
+      ApiResponseHandler.handleResponse(
+        response: await _repo.acceptBid(bidId),
+        onSuccess: (message, response) {
+          context.pop();
+          print("bidId----💥💥💢$bidId");
+          print("Bid accepted successfully");
+          print("Response: $response");
+
+          final deliveryController = Get.find<DeliveryDashboardController>();
+          final tripId = tripData.value?.id;
+
+          // Clear all bidding-related state
+          tripData.value = null;
+          driverBids.clear();
+          isBiddingAvailable.value = false;
+
+          // Cleanup resources
+          _timer?.cancel();
+          if (tripId != null) {
+            _socketService.leaveTrip(tripId);
+          }
+
+          // Clear stored trip ID
+          deliveryController.savedTripId.value = '';
+          deliveryController.userPreferences.removeTripId();
+        },
+      );
+    } catch (e) {
+      log("Error accepting bid: $e");
+    } finally {
+      isLoading.value = false;
     }
   }
 }

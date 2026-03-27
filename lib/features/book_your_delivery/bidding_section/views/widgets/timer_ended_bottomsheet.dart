@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -29,19 +30,19 @@ class TimerEndedBottomSheet extends StatelessWidget {
         children: [
           const Icon(Icons.timer_off, size: 64, color: Colors.orange),
           SizedBox(height: sizer.h(16)),
-          const MyMontserratText(
-            text: "Bidding Ended",
+          MyMontserratText(
+            text: L10n.tr.biddingEnded,
             fontSize: 20,
             fontWeight: FontWeight.bold,
           ),
           SizedBox(height: sizer.h(8)),
-          const MyMontserratText(
-            text: "The bidding period for this trip has ended.",
+          MyMontserratText(
+            text: L10n.tr.theBiddingPeriodForThisTripHasEnded,
             textAlign: TextAlign.center,
           ),
           SizedBox(height: sizer.h(24)),
           ReusableButton2(
-            text: "Back to Home",
+            text: L10n.tr.backToHome,
             onTap: () {
               context.goNamed(RouteConstants.deliveryDashboard);
             },

@@ -9,36 +9,19 @@ class MoyasarPaymentController extends GetxController {
   final MoyasarPaymentService _paymentService = MoyasarPaymentService();
 
   // Form Controllers
-  final emailController = TextEditingController();
   final cardNumberController = TextEditingController();
   final expiryController = TextEditingController(); // Format: MM/YY
   final cvcController = TextEditingController();
   final cardholderNameController = TextEditingController();
-  
-  // Billing Address Controllers
-  final address1Controller = TextEditingController();
-  final address2Controller = TextEditingController();
-  final suburbController = TextEditingController();
-  final cityController = TextEditingController();
-  final postalCodeController = TextEditingController();
-  final stateController = TextEditingController();
-  
-  final RxString selectedCountry = 'USA'.obs;
+
   final RxBool isLoading = false.obs;
 
   @override
   void onClose() {
-    emailController.dispose();
     cardNumberController.dispose();
     expiryController.dispose();
     cvcController.dispose();
     cardholderNameController.dispose();
-    address1Controller.dispose();
-    address2Controller.dispose();
-    suburbController.dispose();
-    cityController.dispose();
-    postalCodeController.dispose();
-    stateController.dispose();
     super.onClose();
   }
 
@@ -136,16 +119,7 @@ class MoyasarPaymentController extends GetxController {
           paymentId: result.id,
           status: result.status.name,
           amount: amount,
-          additionalData: {
-            'email': emailController.text,
-            'country': selectedCountry.value,
-            'address_line_1': address1Controller.text,
-            'address_line_2': address2Controller.text,
-            'suburb': suburbController.text,
-            'city': cityController.text,
-            'postal_code': postalCodeController.text,
-            'state': stateController.text,
-          },
+          additionalData: {},
         );
 
         isLoading.value = false;

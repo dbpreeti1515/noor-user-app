@@ -1,11 +1,70 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:moyasar/moyasar.dart';
 import 'package:seer_app/features/payment/controllers/moyasar_payment_controller.dart';
-import 'package:seer_app/features/payment/views/widgets/custom_payment_text_field.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+
+/// Formats card number as XXXX XXXX XXXX XXXX
+class _CardNumberInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final digitsOnly = newValue.text.replaceAll(RegExp(r'\D'), '');
+    final limited = digitsOnly.length > 16 ? digitsOnly.substring(0, 16) : digitsOnly;
+    final buffer = StringBuffer();
+    for (int i = 0; i < limited.length; i++) {
+      if (i > 0 && i % 4 == 0) buffer.write(' ');
+      buffer.write(limited[i]);
+    }
+    final formatted = buffer.toString();
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
+    );
+  }
+}
+
+/// Formats expiry as MM/YY
+class _ExpiryInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final digitsOnly = newValue.text.replaceAll(RegExp(r'\D'), '');
+    final limited = digitsOnly.length > 4 ? digitsOnly.substring(0, 4) : digitsOnly;
+    final buffer = StringBuffer();
+    for (int i = 0; i < limited.length; i++) {
+      if (i == 2) buffer.write('/');
+      buffer.write(limited[i]);
+    }
+    final formatted = buffer.toString();
+    return TextEditingValue(
+      text: formatted,
+      selection: TextSelection.collapsed(offset: formatted.length),
+    );
+  }
+}
+
+/// Allows only letters and spaces for cardholder name
+class _NameInputFormatter extends TextInputFormatter {
+  @override
+  TextEditingValue formatEditUpdate(
+    TextEditingValue oldValue,
+    TextEditingValue newValue,
+  ) {
+    final filteredText = newValue.text.replaceAll(RegExp(r'[^a-zA-Z\s]'), '');
+    return TextEditingValue(
+      text: filteredText,
+      selection: TextSelection.collapsed(offset: filteredText.length),
+    );
+  }
+}
 
 class MoyasarPaymentScreen extends StatelessWidget {
   final int paymentAmount; // Amount in Halalas
@@ -61,23 +120,6 @@ class MoyasarPaymentScreen extends StatelessWidget {
                         ],
                       ),
                       const Divider(height: 30),
-
-                      // Contact Information
-                      const Text(
-                        "Contact information",
-                        style: TextStyle(
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                          color: Colors.black54,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      CustomPaymentTextField(
-                        hintText: "Email",
-                        controller: controller.emailController,
-                        keyboardType: TextInputType.emailAddress,
-                      ),
-                      const SizedBox(height: 24),
 
                       // Digital Wallets Setup
                       const Text(
@@ -164,8 +206,9 @@ class MoyasarPaymentScreen extends StatelessWidget {
                               child: TextField(
                                 controller: controller.cardNumberController,
                                 keyboardType: TextInputType.number,
+                                inputFormatters: [_CardNumberInputFormatter()],
                                 decoration: InputDecoration(
-                                  hintText: "Card number",
+                                  hintText: "XXXX XXXX XXXX XXXX",
                                   hintStyle: TextStyle(
                                     color: Colors.grey.shade500,
                                     fontSize: 14,
@@ -176,7 +219,6 @@ class MoyasarPaymentScreen extends StatelessWidget {
                                     child: Row(
                                       mainAxisSize: MainAxisSize.min,
                                       children: [
-                                        // Simple representation of card logos
                                         Icon(
                                           Icons.credit_card,
                                           color: Colors.blue.shade800,
@@ -199,9 +241,10 @@ class MoyasarPaymentScreen extends StatelessWidget {
                                     ),
                                     child: TextField(
                                       controller: controller.expiryController,
-                                      keyboardType: TextInputType.datetime,
+                                      keyboardType: TextInputType.number,
+                                      inputFormatters: [_ExpiryInputFormatter()],
                                       decoration: InputDecoration(
-                                        hintText: "MM / YY",
+                                        hintText: "MM/YY",
                                         hintStyle: TextStyle(
                                           color: Colors.grey.shade500,
                                           fontSize: 14,
@@ -225,8 +268,14 @@ class MoyasarPaymentScreen extends StatelessWidget {
                                       controller: controller.cvcController,
                                       keyboardType: TextInputType.number,
                                       obscureText: true,
+                                      maxLength: 3,
+                                      inputFormatters: [
+                                        FilteringTextInputFormatter.digitsOnly,
+                                        LengthLimitingTextInputFormatter(3),
+                                      ],
                                       decoration: InputDecoration(
                                         hintText: "CVC",
+                                        counterText: '',
                                         hintStyle: TextStyle(
                                           color: Colors.grey.shade500,
                                           fontSize: 14,
@@ -254,188 +303,31 @@ class MoyasarPaymentScreen extends StatelessWidget {
                         style: TextStyle(fontSize: 13, color: Colors.black87),
                       ),
                       const SizedBox(height: 8),
-                      CustomPaymentTextField(
-                        hintText: "Full name on card",
+                      TextField(
                         controller: controller.cardholderNameController,
-                      ),
-                      const SizedBox(height: 24),
-
-                      // Country or Region (Billing Address)
-                      const Text(
-                        "Country or region",
-                        style: TextStyle(fontSize: 13, color: Colors.black87),
-                      ),
-                      const SizedBox(height: 8),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: AppColor.white,
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(color: Colors.grey.shade300),
-                        ),
-                        child: Column(
-                          children: [
-                            // Country Dropdown
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: DropdownButtonHideUnderline(
-                                child: DropdownButton<String>(
-                                  isExpanded: true,
-                                  value: controller.selectedCountry.value,
-                                  icon: const Icon(Icons.keyboard_arrow_down),
-                                  items:
-                                      [
-                                        'USA',
-                                        'Saudi Arabia',
-                                        'UAE',
-                                        'India',
-                                        'UK',
-                                      ].map((String value) {
-                                        return DropdownMenuItem<String>(
-                                          value: value,
-                                          child: Text(
-                                            value,
-                                            style: const TextStyle(
-                                              fontSize: 14,
-                                            ),
-                                          ),
-                                        );
-                                      }).toList(),
-                                  onChanged: (newValue) {
-                                    if (newValue != null) {
-                                      controller.selectedCountry.value =
-                                          newValue;
-                                    }
-                                  },
-                                ),
-                              ),
-                            ),
-                            Divider(height: 1, color: Colors.grey.shade300),
-                            // Address 1
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: TextField(
-                                controller: controller.address1Controller,
-                                decoration: InputDecoration(
-                                  hintText: "Address line 1",
-                                  hintStyle: TextStyle(
-                                    color: Colors.grey.shade500,
-                                    fontSize: 14,
-                                  ),
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                            Divider(height: 1, color: Colors.grey.shade300),
-                            // Address 2
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: TextField(
-                                controller: controller.address2Controller,
-                                decoration: InputDecoration(
-                                  hintText: "Address line 2",
-                                  hintStyle: TextStyle(
-                                    color: Colors.grey.shade500,
-                                    fontSize: 14,
-                                  ),
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                            Divider(height: 1, color: Colors.grey.shade300),
-                            // Suburb
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: TextField(
-                                controller: controller.suburbController,
-                                decoration: InputDecoration(
-                                  hintText: "Suburb",
-                                  hintStyle: TextStyle(
-                                    color: Colors.grey.shade500,
-                                    fontSize: 14,
-                                  ),
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                            Divider(height: 1, color: Colors.grey.shade300),
-                            // City and Postal
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                    ),
-                                    child: TextField(
-                                      controller: controller.cityController,
-                                      decoration: InputDecoration(
-                                        hintText: "City",
-                                        hintStyle: TextStyle(
-                                          color: Colors.grey.shade500,
-                                          fontSize: 14,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                                Container(
-                                  width: 1,
-                                  height: 48,
-                                  color: Colors.grey.shade300,
-                                ),
-                                Expanded(
-                                  child: Padding(
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 12,
-                                    ),
-                                    child: TextField(
-                                      controller:
-                                          controller.postalCodeController,
-                                      keyboardType: TextInputType.number,
-                                      decoration: InputDecoration(
-                                        hintText: "Postal code",
-                                        hintStyle: TextStyle(
-                                          color: Colors.grey.shade500,
-                                          fontSize: 14,
-                                        ),
-                                        border: InputBorder.none,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Divider(height: 1, color: Colors.grey.shade300),
-                            // State
-                            Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 12,
-                              ),
-                              child: TextField(
-                                controller: controller.stateController,
-                                decoration: InputDecoration(
-                                  hintText: "State",
-                                  hintStyle: TextStyle(
-                                    color: Colors.grey.shade500,
-                                    fontSize: 14,
-                                  ),
-                                  border: InputBorder.none,
-                                ),
-                              ),
-                            ),
-                          ],
+                        keyboardType: TextInputType.name,
+                        textCapitalization: TextCapitalization.words,
+                        inputFormatters: [_NameInputFormatter()],
+                        decoration: InputDecoration(
+                          hintText: "Full name on card",
+                          hintStyle: TextStyle(
+                            color: Colors.grey.shade500,
+                            fontSize: 14,
+                          ),
+                          contentPadding: const EdgeInsets.symmetric(
+                            horizontal: 12,
+                            vertical: 14,
+                          ),
+                          enabledBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: Colors.grey.shade300),
+                          ),
+                          focusedBorder: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(8),
+                            borderSide: BorderSide(color: AppColor.primaryColor2),
+                          ),
                         ),
                       ),
-
                       const SizedBox(height: 32),
 
                       // Pay Button
@@ -444,7 +336,7 @@ class MoyasarPaymentScreen extends StatelessWidget {
                         height: 50,
                         child: ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blueAccent,
+                            backgroundColor: AppColor.primaryColor2,
                             shape: RoundedRectangleBorder(
                               borderRadius: BorderRadius.circular(8),
                             ),

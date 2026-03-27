@@ -1364,4 +1364,5 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get backToHome => 'ہوم پر واپس جائیں';
+  String get totalChats => 'کل چیٹس';
 }

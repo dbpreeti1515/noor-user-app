@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/data/notificationSection/notification_service.dart';
 import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
@@ -34,6 +35,9 @@ void main() async {
 
   String? token = await FirebaseMessaging.instance.getToken();
   log("Firebase Token----------------$token");
+
+  String? device_token = await UserPreferences().getAccessToken();
+  log("Device Token----------------$device_token");
 
   runApp(const MyApp());
 }

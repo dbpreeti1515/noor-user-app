@@ -1373,4 +1373,5 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get backToHome => 'العودة إلى الرئيسية';
+  String get totalChats => 'إجمالي المحادثات';
 }

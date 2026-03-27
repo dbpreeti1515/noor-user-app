@@ -56,6 +56,7 @@ class ApiEndPoints {
   final String updateProduct = "seller/products";
   final String sellerProfile = "seller/profile";
   final String updateSellerProfile = "seller/update-profile";
+  final String sellerDashboard = "seller/dashboard";
 
   // ************************* Book Your Delivery *************************
   final String createTrip = "customer/trip";

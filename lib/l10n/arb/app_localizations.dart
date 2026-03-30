@@ -2718,6 +2718,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Total Chats'**
   String get totalChats;
+
+  /// No description provided for @cancleTrip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel Trip'**
+  String get cancleTrip;
 }
 
 class _AppLocalizationsDelegate

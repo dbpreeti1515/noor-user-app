@@ -1376,4 +1376,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get totalChats => 'إجمالي المحادثات';
+
+  @override
+  String get cancleTrip => 'منسوخ';
 }

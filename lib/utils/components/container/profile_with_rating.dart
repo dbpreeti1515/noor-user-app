@@ -27,6 +27,31 @@ class ProfileWithRating extends StatelessWidget {
                       imageUrl.toString(),
                       fit: BoxFit.cover,
                       height: sizer.w(65),
+                      loadingBuilder: (context, child, loadingProgress) {
+                        if (loadingProgress == null) {
+                          return child;
+                        }
+                        return Center(
+                          child: Container(
+                            width: sizer.w(52),
+                            height: sizer.w(52),
+                            padding: EdgeInsets.all(sizer.w(10)),
+                            decoration: BoxDecoration(
+                              color: Colors.transparent,
+                              borderRadius: BorderRadius.circular(100),
+                            ),
+                            child: CircularProgressIndicator(
+                              strokeWidth: 1.5,
+                              color: AppColor.containerColor2,
+                              value:
+                                  loadingProgress.expectedTotalBytes != null
+                                      ? loadingProgress.cumulativeBytesLoaded /
+                                          loadingProgress.expectedTotalBytes!
+                                      : null,
+                            ),
+                          ),
+                        );
+                      },
                       errorBuilder: (context, error, stackTrace) {
                         return Icon(Icons.person);
                       },

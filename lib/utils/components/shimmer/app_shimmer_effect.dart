@@ -602,6 +602,8 @@ class AppShimerEffect {
             ),
           );
         },
+        shrinkWrap: true,
+        physics: const NeverScrollableScrollPhysics(),
       ),
     );
   }
@@ -609,6 +611,8 @@ class AppShimerEffect {
   static Widget buildchatListShimmer(BuildContext context) {
     final sizer = AppSizer(context);
     return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       itemCount: 10,
       separatorBuilder: (context, index) {
         return Padding(

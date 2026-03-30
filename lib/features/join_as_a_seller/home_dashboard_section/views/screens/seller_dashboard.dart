@@ -3,19 +3,24 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_chat_section/controllers/seller_chat_list_controller.dart';
 import 'package:seer_app/utils/chat_widgets/chat_tile.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/widgets/count_container.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/formatters/formatter.dart';
 import '../../../../../utils/routes/route_constant.dart';
 
 class SellerDashboard extends StatelessWidget {
   final controller = Get.put(SellerProfileController());
+  final chatController = Get.put(SellerChatListController());
   SellerDashboard({super.key});
 
   @override
@@ -198,48 +203,84 @@ class SellerDashboard extends StatelessWidget {
                 ),
                 child: Padding(
                   padding: EdgeInsets.all(sizer.w(17)),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      MyMontserratText(
-                        text: L10n.tr.customerChat,
-                        fontSize: sizer.w(16),
-                        color: AppColor.shelterBlack,
-                        fontWeight: FontWeight.w600,
-                      ),
-                      SizedBox(height: sizer.w(13)),
-                      ListView(
-                        shrinkWrap: true,
-                        physics: NeverScrollableScrollPhysics(),
-                        children: [
-                          ChatTile(
-                            onTap: () {
-                              context.pushNamed(
-                                RouteConstants.sellerChatDetails,
-                              );
-                            },
-                            name: 'Cameron Williamson',
-                            message: 'Hey can you give me more information ',
-                            time: 'Today 08:30 AM',
-                            imageUrl:
-                                'https://randomuser.me/api/portraits/men/31.jpg',
-                          ),
-                          ChatTile(
-                            onTap: () {
-                              context.pushNamed(
-                                RouteConstants.sellerChatDetails,
-                              );
-                            },
-                            name: 'Robert Fox',
-                            message: 'Hey can you give me more information ',
-                            time: 'Today 08:30 AM',
-                            imageUrl:
-                                'https://randomuser.me/api/portraits/women/65.jpg',
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
+                  child: Obx(() {
+                    if (chatController.isLoading.value) {
+                      return AppShimerEffect.buildchatListShimmer(
+                        context,
+                      ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0);
+                    }
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        MyMontserratText(
+                          text: L10n.tr.customerChat,
+                          fontSize: sizer.w(16),
+                          color: AppColor.shelterBlack,
+                          fontWeight: FontWeight.w600,
+                        ),
+                        SizedBox(height: sizer.w(13)),
+                        chatController.chatList.isEmpty
+                            ? SizedBox(
+                              height: sizer.h(450),
+                              child: Center(
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Lottie.asset(
+                                      AppJson.noData,
+                                      height: sizer.h(200),
+                                    ),
+                                    MyMontserratText(
+                                      text: L10n.tr.noChatAvailable,
+                                      color: AppColor.shelterBlack,
+                                      fontSize: sizer.w(18),
+                                      fontWeight: FontWeight.w500,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            )
+                            : ListView.separated(
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemCount: chatController.chatList.length,
+                              separatorBuilder:
+                                  (context, index) => Padding(
+                                    padding: EdgeInsets.symmetric(
+                                      horizontal: sizer.w(16),
+                                    ),
+                                    child: Divider(
+                                      color: AppColor.border2,
+                                      thickness: 1,
+                                    ),
+                                  ),
+                              itemBuilder: (context, index) {
+                                final chat = chatController.chatList[index];
+                                return ChatTile(
+                                  onTap: () {
+                                    context.pushNamed(
+                                      RouteConstants.marketChatDetail,
+                                      extra: {
+                                        'id': chat.sId,
+                                        'name': chat.chatPartner?.name,
+                                        'imageUrl':
+                                            chat.chatPartner?.profilePicture,
+                                      },
+                                    );
+                                  },
+                                  name: chat.chatPartner?.name ?? '',
+                                  message: chat.lastMessage?.text ?? '',
+                                  time: TFormatter.timeAgo(
+                                    chat.lastMessage?.createdAt ?? '',
+                                  ),
+                                  imageUrl:
+                                      chat.chatPartner?.profilePicture ?? '',
+                                );
+                              },
+                            ),
+                      ],
+                    );
+                  }),
                 ),
               ),
             ],

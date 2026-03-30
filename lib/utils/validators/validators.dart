@@ -42,7 +42,7 @@ class Validator {
 
   // VALIDATE CONTACT NUMBER
   static String? validateContactNo(String? value) {
-    if (value!.isEmpty || value.length < 10 || value.length > 20) {
+    if (value == null || value.isEmpty || value.length < 10 || value.length > 20) {
       return L10n.tr.vtrInvalidContact;
     }
     return null;
@@ -217,6 +217,35 @@ class Validator {
   static String? validatePickupTime(String? value) {
     if (value == null || value.trim().isEmpty) {
       return 'Please enter pick-up time';
+    }
+    return null;
+  }
+
+  // VALIDATE CARD EXPIRY MONTH
+  static String? validateExpiryMonth(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter expiry month';
+    }
+    final month = int.tryParse(value);
+    if (month == null || month < 1 || month > 12) {
+      return 'Invalid month';
+    }
+    return null;
+  }
+
+  // VALIDATE CARD EXPIRY YEAR
+  static String? validateExpiryYear(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter expiry year';
+    }
+    final year = int.tryParse(value);
+    if (year == null) {
+      return 'Invalid year';
+    }
+    
+    final currentYear = DateTime.now().year % 100; // Get last two digits
+    if (year < currentYear) {
+      return 'Card has expired';
     }
     return null;
   }

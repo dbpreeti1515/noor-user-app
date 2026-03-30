@@ -58,7 +58,8 @@ class ReviewBookingScreen extends StatelessWidget {
             }
             return orderDetail?.status == "completed" ||
                     orderDetail?.status == "cancelled" ||
-                    orderDetail?.status == "active"
+                    orderDetail?.status == "active" ||
+                    orderDetail?.status == "pending"
                 ? SizedBox.shrink()
                 : SizedBox.shrink();
             // : Padding(

@@ -33,11 +33,11 @@ class _TripChatScreenState extends State<TripChatScreen> {
   final TripChatScreenController controller = Get.put(
     TripChatScreenController(),
   );
-  final ScrollController _scrollController = ScrollController();
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    controller.scrollController.dispose();
+    controller.closeSocket();
     Get.delete<TripChatScreenController>();
     super.dispose();
   }
@@ -47,6 +47,7 @@ class _TripChatScreenState extends State<TripChatScreen> {
     super.initState();
     if (widget.tripId.isNotEmpty) {
       controller.getTripChat(tripId: widget.tripId);
+      controller.initSocketAndJoin(widget.tripId);
     }
   }
 
@@ -122,9 +123,20 @@ class _TripChatScreenState extends State<TripChatScreen> {
       ),
       body: Column(
         children: [
+          Obx(
+            () =>
+                controller.isLoading.value && controller.hasFetchedOnce.value
+                    ? LinearProgressIndicator(
+                      color: AppColor.greenText,
+                      minHeight: 3,
+                      backgroundColor: AppColor.greenText.withOpacity(0.1),
+                    )
+                    : const SizedBox.shrink(),
+          ),
           Expanded(
             child: Obx(() {
-              if (controller.isLoading.value) {
+              if (controller.isLoading.value &&
+                  !controller.hasFetchedOnce.value) {
                 return ListView.builder(
                   itemCount: 6,
                   itemBuilder:
@@ -140,7 +152,6 @@ class _TripChatScreenState extends State<TripChatScreen> {
                     onTap: () {
                       controller.messagesController.text = L10n.tr.hi;
                       controller.sendTripChat(tripId: widget.tripId);
-                      controller.messagesController.clear();
                     },
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -183,7 +194,7 @@ class _TripChatScreenState extends State<TripChatScreen> {
                 );
               }
               return ListView.builder(
-                controller: _scrollController,
+                controller: controller.scrollController,
                 reverse: true,
                 padding: EdgeInsets.only(bottom: sizer.h(9)),
                 itemCount: controller.messages.length + 1,
@@ -191,10 +202,7 @@ class _TripChatScreenState extends State<TripChatScreen> {
                   if (index == controller.messages.length) {
                     return SizedBox(height: sizer.h(10));
                   }
-                  final msg =
-                      controller.messages[controller.messages.length -
-                          1 -
-                          index];
+                  final msg = controller.messages[index];
 
                   final bool isSender =
                       msg.sender?.sId == controller.currentUserId.value;
@@ -269,10 +277,9 @@ class _TripChatScreenState extends State<TripChatScreen> {
                           .trim()
                           .isNotEmpty) {
                         controller.sendTripChat(tripId: widget.tripId);
-                        controller.messagesController.clear();
                         Future.delayed(const Duration(milliseconds: 300), () {
-                          if (_scrollController.hasClients) {
-                            _scrollController.animateTo(
+                          if (controller.scrollController.hasClients) {
+                            controller.scrollController.animateTo(
                               0,
                               duration: const Duration(milliseconds: 300),
                               curve: Curves.easeOut,

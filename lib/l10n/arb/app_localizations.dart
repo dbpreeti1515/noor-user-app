@@ -2712,6 +2712,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back to Home'**
   String get backToHome;
+
   /// No description provided for @totalChats.
   ///
   /// In en, this message translates to:

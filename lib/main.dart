@@ -8,6 +8,11 @@ import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/data/notificationSection/notification_service.dart';
+import 'package:seer_app/features/common/banner_section/controllers/banner_controller.dart';
+import 'package:seer_app/features/common/common_controllers/connectivity_controller.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
+import 'package:seer_app/features/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/components/internet_check/internet_check_wrapper.dart';
@@ -24,6 +29,11 @@ void main() async {
   await GetStorage.init();
   await AppLocalStorage.init('seer_app');
   Get.put(LanguageController());
+  Get.put(ConnectivityController(), permanent: true);
+  Get.put(BannerController());
+  Get.put(CurrentUserController());
+  Get.put(MarketDashboardController());
+  Get.put(MarketProductDetailController());
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
 

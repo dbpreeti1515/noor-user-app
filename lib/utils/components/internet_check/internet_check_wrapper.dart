@@ -72,11 +72,6 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
 
   @override
   Widget build(BuildContext context) {
-    // Initialize connectivity controller if not already registered
-    if (!Get.isRegistered<ConnectivityController>()) {
-      Get.put(ConnectivityController(), permanent: true);
-    }
-
     final connectivityController = Get.find<ConnectivityController>();
     final sizer = AppSizer(context);
 

@@ -24,17 +24,30 @@ class NotificationService {
     log("[DEBUG] Notification service initialization complete.");
   }
 
+  bool _isRequestingPermission = false;
   Future<void> requestPermission() async {
-    NotificationSettings settings = await _firebaseMessaging.requestPermission(
-      alert: true,
-      badge: true,
-      sound: true,
-    );
-    log(
-      "[DEBUG] Notification permission status: ${settings.authorizationStatus}",
-    );
-    if (settings.authorizationStatus != AuthorizationStatus.authorized) {
-      log("[DEBUG] User declined or has not accepted permissions.");
+    if (_isRequestingPermission) {
+      log("[DEBUG] Permission request already in progress, skipping.");
+      return;
+    }
+    _isRequestingPermission = true;
+    try {
+      NotificationSettings settings =
+          await _firebaseMessaging.requestPermission(
+            alert: true,
+            badge: true,
+            sound: true,
+          );
+      log(
+        "[DEBUG] Notification permission status: ${settings.authorizationStatus}",
+      );
+      if (settings.authorizationStatus != AuthorizationStatus.authorized) {
+        log("[DEBUG] User declined or has not accepted permissions.");
+      }
+    } catch (e) {
+      log("[DEBUG] Error requesting notification permissions: $e");
+    } finally {
+      _isRequestingPermission = false;
     }
   }
 
@@ -45,9 +58,9 @@ class NotificationService {
     await _createNotificationChannel();
     const DarwinInitializationSettings iosInitializationSettings =
         DarwinInitializationSettings(
-          requestAlertPermission: true,
-          requestBadgePermission: true,
-          requestSoundPermission: true,
+          requestAlertPermission: false,
+          requestBadgePermission: false,
+          requestSoundPermission: false,
           defaultPresentAlert: true,
           defaultPresentBadge: true,
           defaultPresentSound: true,

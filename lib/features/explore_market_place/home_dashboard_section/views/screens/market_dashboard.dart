@@ -44,9 +44,9 @@ class _MarketDashboardState extends State<MarketDashboard> {
 
   @override
   Widget build(BuildContext context) {
-    Get.put(BannerController()).getBanners();
-    final productController = Get.put(MarketDashboardController());
-    final detailController = Get.put(MarketProductDetailController());
+    Get.find<BannerController>().getBanners();
+    final productController = Get.find<MarketDashboardController>();
+    final detailController = Get.find<MarketProductDetailController>();
     final sizer = AppSizer(context);
     return SafeArea(
       child: Scaffold(

@@ -57,14 +57,14 @@ class MoyasarPaymentService {
       log('Backend Verification Success (Mock)');
       return PaymentVerificationResult(
         success: true,
-        message: 'Payment verified successfully on backend.',
+        message: 'Payment verified successfully.',
         orderId: 'ORD-${DateTime.now().millisecondsSinceEpoch}',
       );
     } catch (e) {
-      log('Error verifying payment on backend: $e');
+      log('Error occurred: $e');
       return PaymentVerificationResult(
         success: false,
-        message: 'Backend verification failed: $e',
+        message: 'Error occurred: $e',
       );
     }
   }

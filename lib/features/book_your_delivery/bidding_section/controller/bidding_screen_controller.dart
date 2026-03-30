@@ -11,6 +11,7 @@ import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/tr
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/timer_ended_bottomsheet.dart';
 
 class BiddingController extends GetxController {
@@ -413,6 +414,31 @@ class BiddingController extends GetxController {
       log("Error canceling bidding: $e");
     } finally {
       isCanceling.value = false;
+    }
+  }
+
+  Future<void> initiatePayment(BuildContext context, BidModel bidDetail) async {
+    final driver = bidDetail.driver;
+    int amountInHalalas = 0;
+    try {
+      amountInHalalas =
+          (double.parse(bidDetail.bidAmount.toString()) * 100).toInt();
+    } catch (e) {
+      amountInHalalas = 10000; // Fallback
+    }
+
+    final result = await context.pushNamed<bool>(
+      RouteConstants.moyasarPayment,
+      extra: {
+        'amount': amountInHalalas,
+        'description': 'Driver Payment: ${driver?.fullName ?? "No Name"}',
+      },
+    );
+
+    if (result == true) {
+      if (bidDetail.id != null) {
+        await acceptBid(context, bidDetail.id!);
+      }
     }
   }
 

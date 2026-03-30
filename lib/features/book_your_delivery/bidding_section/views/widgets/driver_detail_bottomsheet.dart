@@ -9,7 +9,6 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 import 'package:seer_app/features/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
-import 'package:seer_app/utils/routes/route_constant.dart';
 
 void showDriverDetailBottomSheet(
   BuildContext context,
@@ -212,30 +211,7 @@ void showDriverDetailBottomSheet(
                     Obx(
                       () => ReusableButton2(
                         onTap: () {
-                          //-------------------------------Preeti ma'am work--------------------
-                          //     int amountInHalalas = 0;
-                          // try {
-                          //   amountInHalalas =
-                          //       (double.parse(bidDetail.bidAmount.toString()) *
-                          //               100)
-                          //           .toInt();
-                          // } catch (e) {
-                          //   amountInHalalas = 10000; // Fallback
-                          // }
-
-                          // context.pushNamed(
-                          //   RouteConstants.moyasarPayment,
-                          //   extra: {
-                          //     'amount': amountInHalalas,
-                          //     'description':
-                          //         'Driver Payment: ${driver?.fullName ?? "No Name"}',
-                          //   },
-                          // );
-
-                          //-------------------------------ashu work--------------------
-                          if (bidDetail.id != null) {
-                            controller.acceptBid(context, bidDetail.id!);
-                          }
+                          controller.initiatePayment(context, bidDetail);
                         },
                         height: sizer.h(56),
                         width: sizer.w(430),

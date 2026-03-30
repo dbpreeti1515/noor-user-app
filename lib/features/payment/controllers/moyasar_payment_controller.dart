@@ -5,156 +5,57 @@ import 'package:moyasar/moyasar.dart';
 import 'package:seer_app/features/payment/services/moyasar_payment_service.dart';
 
 class MoyasarPaymentController extends GetxController {
-  final String publishableKey = 'pk_test_add_your_key_here'; // Replace with Live Key later
+  final String publishableKey = 'pk_test_U38gMHTgVv4wYCd35Zk1JSEd1ZyMYyA9oQ7T4rKa'; // Replace with Live Key later
   final MoyasarPaymentService _paymentService = MoyasarPaymentService();
 
-  // Form Controllers
-  final emailController = TextEditingController();
-  final cardNumberController = TextEditingController();
-  final expiryController = TextEditingController(); // Format: MM/YY
-  final cvcController = TextEditingController();
-  final cardholderNameController = TextEditingController();
-  
-  // Billing Address Controllers
-  final address1Controller = TextEditingController();
-  final address2Controller = TextEditingController();
-  final suburbController = TextEditingController();
-  final cityController = TextEditingController();
-  final postalCodeController = TextEditingController();
-  final stateController = TextEditingController();
-  
-  final RxString selectedCountry = 'USA'.obs;
   final RxBool isLoading = false.obs;
 
-  @override
-  void onClose() {
-    emailController.dispose();
-    cardNumberController.dispose();
-    expiryController.dispose();
-    cvcController.dispose();
-    cardholderNameController.dispose();
-    address1Controller.dispose();
-    address2Controller.dispose();
-    suburbController.dispose();
-    cityController.dispose();
-    postalCodeController.dispose();
-    stateController.dispose();
-    super.onClose();
-  }
-
-  // Unified Payment Config
+  // Unified Payment Config for Credit Card only
   PaymentConfig getConfig(int amount, String description) {
     return PaymentConfig(
       publishableApiKey: publishableKey,
       amount: amount, // amount in halalas
       description: description,
-      metadata: const {'source': 'seer_app_flutter', 'type': 'custom_checkout'},
+      metadata: const {'source': 'seer_app_flutter', 'type': 'standard_checkout'},
       creditCard: CreditCardConfig(saveCard: false, manual: false),
-      applePay: ApplePayConfig(
-        merchantId: 'merchant.com.dummy.id', // Dummy
-        label: 'Seer App Payment',
-        manual: false,
-        saveCard: false, // Required by Moyasar SDK
-      ),
-      samsungPay: SamsungPayConfig(
-        serviceId: 'dummy_service_id', // Dummy
-        merchantName: 'Seer App Payment',
-        manual: false,
-      ),
     );
   }
 
-  // Handle Apple Pay submit inside the unified callback
-  void onApplePayResult(dynamic result, BuildContext context, int amount) {
+  // Handle card result from CreditCard widget
+  void onCardResult(dynamic result, BuildContext context, int amount) {
     _handlePaymentResult(result, context, amount);
-  }
-
-  // Handle Samsung Pay submit
-  void onSamsungPayResult(dynamic result, BuildContext context, int amount) {
-    _handlePaymentResult(result, context, amount);
-  }
-
-  // Process manual card payment
-  Future<void> submitCardPayment(BuildContext context, int amount, String description) async {
-    if (cardNumberController.text.isEmpty || expiryController.text.isEmpty || cvcController.text.isEmpty) {
-      Get.snackbar('Error', 'Please fill in all card details', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.redAccent, colorText: Colors.white);
-      return;
-    }
-
-    final expiryParts = expiryController.text.split('/');
-    if (expiryParts.length != 2) {
-      Get.snackbar('Error', 'Invalid Expiration Format (MM/YY)', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.redAccent, colorText: Colors.white);
-      return;
-    }
-
-    isLoading.value = true;
-
-    try {
-      final config = getConfig(amount, description);
-      final source = CardPaymentRequestSource(
-        creditCardData: CardFormModel(
-          name: cardholderNameController.text.isNotEmpty ? cardholderNameController.text : 'Unknown',
-          number: cardNumberController.text.replaceAll(' ', ''),
-          month: expiryParts[0].trim(),
-          year: '20${expiryParts[1].trim()}', // Assuming format MM/YY
-          cvc: cvcController.text,
-        ),
-        tokenizeCard: false,
-        manualPayment: false,
-      );
-
-      final paymentRequest = PaymentRequest(config, source);
-      
-      final result = await Moyasar.pay(
-        apiKey: config.publishableApiKey,
-        paymentRequest: paymentRequest,
-      );
-
-      if (context.mounted) {
-         _handlePaymentResult(result, context, amount);
-      }
-    } catch (e) {
-      log('Payment submission error: $e');
-      if (context.mounted) {
-        Get.snackbar('Payment Error', e.toString(), snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.redAccent, colorText: Colors.white);
-      }
-    } finally {
-      isLoading.value = false;
-    }
   }
 
   void _handlePaymentResult(dynamic result, BuildContext context, int amount) async {
     if (result is PaymentResponse) {
-      log("Payment ID: ${result.id} - Status: ${result.status}");
+      log("--- Moyasar Payment Response ---");
+      log("ID: ${result.id}");
+      log("Status: ${result.status}");
+      log("Amount: ${result.amount}");
+
+      log("All Result Data: ${result.toJson()}");
+      log("--------------------------------");
+
       final statusString = result.status.toString().toLowerCase();
       
-      if (statusString.contains('paid') || statusString.contains('authorized')) {
+      if (statusString.contains('paid') || statusString.contains('authorized') || statusString.contains('captured')) {
         isLoading.value = true;
         
         // Verify via backend service
-        final success = await _paymentService.verifyPaymentOnBackend(
+        final verificationResult = await _paymentService.verifyPaymentOnBackend(
           paymentId: result.id,
           status: result.status.name,
           amount: amount,
-          additionalData: {
-            'email': emailController.text,
-            'country': selectedCountry.value,
-            'address_line_1': address1Controller.text,
-            'address_line_2': address2Controller.text,
-            'suburb': suburbController.text,
-            'city': cityController.text,
-            'postal_code': postalCodeController.text,
-            'state': stateController.text,
-          },
+          additionalData: {},
         );
 
         isLoading.value = false;
 
-        if (success) {
+        if (verificationResult.success) {
           if (context.mounted) {
             ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text("Payment completed and verified successfully!"),
+              SnackBar(
+                content: Text(verificationResult.message),
                 backgroundColor: Colors.green,
               ),
             );
@@ -164,18 +65,38 @@ class MoyasarPaymentController extends GetxController {
           }
         } else {
           if (context.mounted) {
-             Get.snackbar('Verification Failed', 'Payment succeeded but backend verification failed.', snackPosition: SnackPosition.BOTTOM, backgroundColor: Colors.orange, colorText: Colors.white);
+             ScaffoldMessenger.of(context).showSnackBar(
+              SnackBar(
+                content: Text(verificationResult.message),
+                backgroundColor: Colors.orange,
+              ),
+            );
           }
         }
         return;
       }
     }
     
-    log("Payment Error or Cancellation: $result");
+    // Safely logging the error
+    String errorMessage = "Payment was not completed or failed.";
+    if (result is PaymentResponse) {
+        errorMessage = "Payment Status: ${result.status}";
+    } else if (result is Map && result.containsKey('message')) {
+        errorMessage = result['message'];
+    } else {
+        try {
+            // Check if result has message property or similar (like ValidationError)
+            errorMessage = (result as dynamic).message ?? errorMessage;
+        } catch (_) {
+            errorMessage = result.toString();
+        }
+    }
+    
+    log("Payment Error or Cancellation Trace: $errorMessage");
     if (context.mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("Payment was not completed or failed."),
+        SnackBar(
+          content: Text(errorMessage),
           backgroundColor: Colors.redAccent,
         ),
       );

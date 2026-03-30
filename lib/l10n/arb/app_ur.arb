@@ -431,5 +431,8 @@
   "chooseAnOption": "ایک آپشن منتخب کریں",
   "camera": "کیمرہ",
   "gallery": "گیلری",
+  "biddingEnded": "نیلامی ختم ہو گئی",
+  "theBiddingPeriodForThisTripHasEnded": "اس ٹرپ کے لیے نیلامی کی مدت ختم ہو گئی ہے۔",
+  "backToHome": "ہوم پر واپس جائیں"
   "totalChats": "کل چیٹس"
   }

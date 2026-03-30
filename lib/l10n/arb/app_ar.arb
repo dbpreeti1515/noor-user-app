@@ -433,5 +433,8 @@
   "chooseAnOption": "اختر خيارًا",
   "camera": "الكاميرا",
   "gallery": "المعرض",
+  "biddingEnded": "انتهى المزاد",
+  "theBiddingPeriodForThisTripHasEnded": "انتهت فترة المزايدة لهذه الرحلة.",
+  "backToHome": "العودة إلى الرئيسية"
   "totalChats": "إجمالي المحادثات"
 }

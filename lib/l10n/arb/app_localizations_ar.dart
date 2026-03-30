@@ -1365,5 +1365,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get gallery => 'المعرض';
 
   @override
+  String get biddingEnded => 'انتهى المزاد';
+
+  @override
+  String get theBiddingPeriodForThisTripHasEnded =>
+      'انتهت فترة المزايدة لهذه الرحلة.';
+
+  @override
+  String get backToHome => 'العودة إلى الرئيسية';
   String get totalChats => 'إجمالي المحادثات';
 }

@@ -1356,5 +1356,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get gallery => 'گیلری';
 
   @override
+  String get biddingEnded => 'نیلامی ختم ہو گئی';
+
+  @override
+  String get theBiddingPeriodForThisTripHasEnded =>
+      'اس ٹرپ کے لیے نیلامی کی مدت ختم ہو گئی ہے۔';
+
+  @override
+  String get backToHome => 'ہوم پر واپس جائیں';
   String get totalChats => 'کل چیٹس';
 }

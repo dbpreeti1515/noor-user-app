@@ -1,56 +1,56 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/services/socket/socket_service.dart';
 import 'package:seer_app/features/book_your_delivery/bidding_section/model/bid_model.dart';
-import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/model/trip_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
+import 'package:seer_app/features/book_your_delivery/bidding_section/views/widgets/timer_ended_bottomsheet.dart';
 
 class BiddingController extends GetxController {
+  // ========================= SERVICES =========================
   final DeliveryDashRepo _repo = DeliveryDashRepo();
   final SocketService _socketService = SocketService();
-
-  // ************************ Controllers ************************
+  // ========================= CONTROLLERS =========================
   final TextEditingController cancelController = TextEditingController();
+  // ========================= STATE VARIABLES =========================
 
-  // ************************ Rx Variables ************************
   var isBiddingAvailable = false.obs;
   var isLoading = false.obs;
+  RxBool isCanceling = false.obs;
+  RxBool showInitialSearch = false.obs;
+
+  // ========================= TIMER =========================
   RxInt minutes = 30.obs;
   RxInt seconds = 59.obs;
-
   Timer? _timer;
 
-  // Trip and Bids
+  // ========================= DATA =========================
   Rx<TripData?> tripData = Rx<TripData?>(null);
   RxList<BidModel> driverBids = <BidModel>[].obs;
 
-  // Selected Bid Detail for BottomSheet
+  // ========================= BID DETAIL =========================
   Rx<BidModel?> selectedBidDetail = Rx<BidModel?>(null);
   RxBool isBidDetailLoading = false.obs;
 
-  // Search Animation
-  RxBool showInitialSearch = false.obs;
+  // ========================= LIFECYCLE =========================
 
   @override
   void onInit() {
     super.onInit();
     final deliveryController = Get.find<DeliveryDashboardController>();
-
-    // Start 5-second search animation timer
     _startSearchTimer();
 
-    // Initial fetch if ID exists
-    // Always try to fetch trip details on init to recover any active bidding session
+    /// Always try to restore trip if exists
     getTripDetails(deliveryController.savedTripId.value);
 
-    // Listen for future changes
+    /// Listen to tripId changes
     ever(deliveryController.savedTripId, (tripId) {
       if (tripId.isNotEmpty) {
         getTripDetails(tripId);
@@ -70,15 +70,14 @@ class BiddingController extends GetxController {
         _socketService.leaveTrip(deliveryController.savedTripId.value);
       }
     }
-    // Note: We don't dispose the entire socket service here as it might be used elsewhere
     super.onClose();
   }
 
-  // ************************ Methods ************************
-
+  // ============================================================
+  //  FETCH TRIP DETAILS
+  // ============================================================
   Future<void> getTripDetails(String tripId) async {
     try {
-      // Prevent redundant fetches if we already have the data for this tripId
       if (tripData.value?.id == tripId &&
           tripId.isNotEmpty &&
           driverBids.isNotEmpty) {
@@ -95,30 +94,37 @@ class BiddingController extends GetxController {
         shouldShowSnackbar: false,
         successSnackbarHide: true,
         onSuccess: (message, apiResponse) {
-          // Flexible data extraction
           dynamic dataJson = apiResponse.data;
 
-          // Fallback: if data is null, the entire response might be the data (flat format)
           if (dataJson == null) {
-            dataJson =
-                response; // This is the raw Map returned by NetworkApiServices
+            dataJson = response;
           }
 
           if (dataJson != null) {
+            if (dataJson is String) {
+              try {
+                dataJson = jsonDecode(dataJson);
+              } catch (e) {
+                log("Error decoding trip details JSON string: $e");
+              }
+            }
+
             Map<String, dynamic>? tripMap;
 
             if (dataJson is List && dataJson.isNotEmpty) {
               tripMap = dataJson.first as Map<String, dynamic>;
-            } else if (dataJson is Map<String, dynamic>) {
-              // Handle nested 'data' key if present
-              if (dataJson.containsKey('data') &&
-                  dataJson['data'] is Map<String, dynamic>) {
-                tripMap = dataJson['data'];
-              } else if (dataJson.containsKey('trip') &&
-                  dataJson['trip'] is Map<String, dynamic>) {
-                tripMap = dataJson['trip'];
+            } else if (dataJson is Map) {
+              final Map<String, dynamic> castedMap = Map<String, dynamic>.from(
+                dataJson,
+              );
+              if (castedMap.containsKey('data') &&
+                  castedMap['data'] is Map<String, dynamic>) {
+                tripMap = castedMap['data'];
+              } else if (castedMap.containsKey('trip') &&
+                  castedMap['trip'] is Map<String, dynamic>) {
+                tripMap = castedMap['trip'];
               } else {
-                tripMap = dataJson;
+                tripMap = castedMap;
               }
             }
 
@@ -131,7 +137,22 @@ class BiddingController extends GetxController {
 
               if (data.biddList != null) {
                 driverBids.value =
-                    data.biddList!.map((e) => BidModel.fromJson(e)).toList();
+                    data.biddList!.map((e) {
+                      dynamic item = e;
+                      if (item is String) {
+                        try {
+                          item = jsonDecode(item);
+                        } catch (e) {
+                          log("Error decoding individual bid JSON: $e");
+                        }
+                      }
+                      if (item is Map) {
+                        return BidModel.fromJson(
+                          Map<String, dynamic>.from(item),
+                        );
+                      }
+                      return BidModel();
+                    }).toList();
               }
 
               _calculateRemainingTime(data);
@@ -145,8 +166,6 @@ class BiddingController extends GetxController {
 
               if (data.id != null &&
                   deliveryController.savedTripId.value != data.id) {
-                // Use silent update to avoid triggering 'ever' listener again if possible
-                // but deliveryController.savedTripId is an RxString.
                 deliveryController.savedTripId.value = data.id!;
                 deliveryController.userPreferences.setTripId(data.id!);
               }
@@ -176,14 +195,14 @@ class BiddingController extends GetxController {
     driverBids.clear();
     isBiddingAvailable.value = false;
     if (deliveryController.savedTripId.value.isNotEmpty) {
-      // deliveryController.savedTripId.value = ''; // Might trigger listener
       deliveryController.userPreferences.removeTripId();
     }
   }
 
+  // ============================================================
+  // 🔹 TIMER LOGIC
+  // ============================================================
   void _calculateRemainingTime(TripData data) {
-    // If closedAt is available, it's the most accurate deadline
-    // Otherwise fallback to createdAt + 30 minutes
     final deadline =
         data.closedAt ?? data.createdAt?.add(Duration(minutes: 30));
 
@@ -203,11 +222,12 @@ class BiddingController extends GetxController {
       minutes.value = remaining.inMinutes;
       seconds.value = remaining.inSeconds % 60;
     }
-    log(
-      "Synchronized Timer (${data.closedAt != null ? 'closedAt' : '30 min cap'}): ${minutes.value}m ${seconds.value}s",
-    );
+    log("Timer Synchronized: ${minutes.value}m ${seconds.value}s");
   }
 
+  // ============================================================
+  // 🔹 SOCKET
+  // ============================================================
   void _setupSocket(String tripId) async {
     final baseUrl = ApiConstants.baseUrls.url.replaceAll('/api/v1/', '');
     await _socketService.initSocket(
@@ -218,24 +238,39 @@ class BiddingController extends GetxController {
       },
     );
 
-    // Initial attempt if already connected
     if (_socketService.socket?.connected ?? false) {
       _socketService.joinTrip(tripId);
     }
 
+    /// New Bid Listener
     _socketService.on('bid_received', (data) {
       log("New Bid Received via Socket: $data");
 
       if (data == null) return;
 
       try {
-        // Handle cases where bid might be nested or flat
-        final bidData = data['bid'] ?? data;
-        final newBid = BidModel.fromJson(bidData);
-
-        if (newBid.id == null) {
-          log("Check: Bid ID is null, might be parsing error");
+        dynamic parsedData = data;
+        if (data is String) {
+          try {
+            parsedData = jsonDecode(data);
+          } catch (e) {
+            log("Error json-decoding bid_received data: $e");
+          }
         }
+
+        if (parsedData == null) return;
+
+        final bidData =
+            (parsedData is Map && parsedData.containsKey('bid'))
+                ? parsedData['bid']
+                : parsedData;
+
+        if (bidData is! Map<String, dynamic>) {
+          log("Check: bidData is not a Map, it is: ${bidData.runtimeType}");
+          return;
+        }
+
+        final newBid = BidModel.fromJson(bidData);
 
         int index = driverBids.indexWhere((element) => element.id == newBid.id);
         if (index != -1) {
@@ -253,18 +288,23 @@ class BiddingController extends GetxController {
       log("Trip Update via Socket: $data");
       if (data != null) {
         try {
-          tripData.value = TripData.fromJson(data);
+          dynamic parsedData = data;
+          if (data is String) {
+            parsedData = jsonDecode(data);
+          }
+
+          if (parsedData is Map<String, dynamic>) {
+            tripData.value = TripData.fromJson(parsedData);
+          }
         } catch (e) {
           log("Error parsing tripUpdate: $e");
         }
       }
     });
 
-    // Add listener for new_trip_available as seen in user's screenshot
-    _socketService.on('new_trip_available', (data) {
-      log("New Trip Available via Socket: $data");
-      // Optional: Refresh list if needed, but usually for drivers
-    });
+    // _socketService.on('new_trip_available', (data) {
+    //   log("New Trip Available via Socket: $data");
+    // });
 
     _socketService.on('connect_error', (err) {
       log("Socket Connect Error (BiddingController): $err");
@@ -276,7 +316,6 @@ class BiddingController extends GetxController {
   }
 
   void startTimer() {
-    // Prevent multiple timers
     _timer?.cancel();
 
     _timer = Timer.periodic(const Duration(seconds: 1), (_) {
@@ -284,7 +323,6 @@ class BiddingController extends GetxController {
         _timer?.cancel();
         isBiddingAvailable.value = false;
 
-        // Cleanup Socket Room when bidding ends
         if (Get.isRegistered<DeliveryDashboardController>()) {
           final deliveryController = Get.find<DeliveryDashboardController>();
           if (deliveryController.savedTripId.value.isNotEmpty) {
@@ -313,23 +351,31 @@ class BiddingController extends GetxController {
     });
   }
 
-  // ************************ Driver Detail Methods ************************
-
   Future<void> getBidderDetail(String bidId) async {
     try {
       isBidDetailLoading.value = true;
-      selectedBidDetail.value = null; // Clear previous data
+      selectedBidDetail.value = null;
 
       ApiResponseHandler.handleResponse(
         response: await _repo.getBidderDetail(bidId),
-        shouldShowSnackbar: true,
+        shouldShowSnackbar: false,
         onSuccess: (message, response) {
           if (response.data != null) {
-            // Mapping the response to BidModel (assuming it contains driver and bid details)
-            selectedBidDetail.value = BidModel.fromJson(response.data);
-            log("Bidder Detail: ${response.data}");
+            dynamic data = response.data;
+            if (data is String) {
+              try {
+                data = jsonDecode(data);
+              } catch (e) {
+                log("Error decoding bidder detail JSON: $e");
+              }
+            }
+
+            if (data is Map) {
+              selectedBidDetail.value = BidModel.fromJson(
+                Map<String, dynamic>.from(data),
+              );
+            }
           }
-          log("Bidder Detail: ${response.data}");
         },
       );
     } catch (e) {
@@ -339,22 +385,16 @@ class BiddingController extends GetxController {
     }
   }
 
-  // ************************ Cancel Bidding ************************
-
   Future<void> cancelBidding(BuildContext context) async {
     try {
       final tripId = tripData.value?.id;
       if (tripId == null) return;
 
-      Map<String, dynamic> body = {
-        "tripId": tripId,
-        "reason": cancelController.text,
-      };
-
-      isLoading.value = true;
+      isCanceling.value = true;
+      Map<String, dynamic> body = {"reason": cancelController.text};
 
       ApiResponseHandler.handleResponse(
-        response: await _repo.cancelTrip(body: body),
+        response: await _repo.cancelTrip(id: tripId, body: body),
         onSuccess: (message, response) {
           final deliveryController = Get.find<DeliveryDashboardController>();
           tripData.value = null;
@@ -362,6 +402,8 @@ class BiddingController extends GetxController {
           isBiddingAvailable.value = false;
           deliveryController.savedTripId.value = '';
           deliveryController.userPreferences.removeTripId();
+          _timer?.cancel();
+          _socketService.leaveTrip(tripId);
 
           context.pop();
           cancelController.clear();
@@ -370,7 +412,48 @@ class BiddingController extends GetxController {
     } catch (e) {
       log("Error canceling bidding: $e");
     } finally {
+      isCanceling.value = false;
+    }
+  }
+
+  Future<void> acceptBid(BuildContext context, String bidId) async {
+    try {
+      isLoading.value = true;
+      ApiResponseHandler.handleResponse(
+        response: await _repo.acceptBid(bidId),
+        onSuccess: (message, response) {
+          context.pop();
+          print("bidId----💥💥💢$bidId");
+          print("Bid accepted successfully");
+          print("Response: $response");
+
+          final deliveryController = Get.find<DeliveryDashboardController>();
+          final tripId = tripData.value?.id;
+
+          // Clear all bidding-related state
+          tripData.value = null;
+          driverBids.clear();
+          isBiddingAvailable.value = false;
+
+          // Cleanup resources
+          _timer?.cancel();
+          if (tripId != null) {
+            _socketService.leaveTrip(tripId);
+          }
+
+          // Clear stored trip ID
+          deliveryController.savedTripId.value = '';
+          deliveryController.userPreferences.removeTripId();
+        },
+      );
+    } catch (e) {
+      log("Error accepting bid: $e");
+    } finally {
       isLoading.value = false;
     }
   }
+}
+
+void showTimerEndedBottomSheet(BuildContext context) {
+  TimerEndedBottomSheet.show(context);
 }

@@ -1,5 +1,4 @@
 import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -41,38 +40,51 @@ class BiddingScreen extends StatelessWidget {
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.bidding,
-        trailingWidget: Padding(
-          padding: EdgeInsets.only(right: sizer.w(16)),
-          child: ReusableButton2(
-            width: sizer.w(132),
-            height: sizer.h(34),
-            onTap: () {
-              CustomAlertPopup.showCustomAlertPopup(
-                context: context,
-                title: L10n.tr.cancelBooking,
-                description: L10n.tr.cancleDescription,
-                cancelText: L10n.tr.cancel,
-                onTapText: L10n.tr.submit,
-                titleColor: AppColor.redIcon,
-                controller: controller.cancelController,
-                hintText: L10n.tr.additionalComment,
-                insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
-                onTap: () {
-                  log("1111111211111111${controller.cancelController.text}");
-                  controller.cancelBidding(context);
-                },
-                cancelTap: () {
-                  controller.cancelController.clear();
-                  context.pop();
-                },
-              );
-            },
-            fontSize: sizer.w(14),
-            text: L10n.tr.cancelBooking,
-            textColor: AppColor.white,
-            buttonColor: AppColor.redIcon,
-          ),
-        ),
+        trailingWidget: Obx(() {
+          if (controller.tripData.value == null ||
+              !controller.isBiddingAvailable.value) {
+            return const SizedBox.shrink();
+          }
+          return Padding(
+            padding: EdgeInsets.only(right: sizer.w(16)),
+            child: ReusableButton2(
+              width: sizer.w(132),
+              height: sizer.h(34),
+              onTap: () {
+                CustomAlertPopup.showCustomAlertPopup(
+                  context: context,
+                  title: L10n.tr.cancelBooking,
+                  description: L10n.tr.cancleDescription,
+                  cancelText: L10n.tr.cancel,
+                  onTapText: L10n.tr.submit,
+                  titleColor: AppColor.redIcon,
+                  controller: controller.cancelController,
+                  hintText: L10n.tr.additionalComment,
+                  insetPadding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+                  isLoading: controller.isCanceling,
+                  onTap: () {
+                    log("1111111211111111${controller.cancelController.text}");
+                    controller.cancelBidding(context);
+                  },
+                  validator: (value) {
+                    if (value == null || value.trim().isEmpty) {
+                      return "Please enter a reason for cancellation";
+                    }
+                    return null;
+                  },
+                  cancelTap: () {
+                    controller.cancelController.clear();
+                    context.pop();
+                  },
+                );
+              },
+              fontSize: sizer.w(14),
+              text: L10n.tr.cancelBooking,
+              textColor: AppColor.white,
+              buttonColor: AppColor.redIcon,
+            ),
+          );
+        }),
       ),
       body: Obx(() {
         if (controller.isLoading.value) {

@@ -431,5 +431,8 @@
   "chooseAnOption": "Choose an option",
   "camera" : "Camera",
   "gallery": "Gallery",
+  "biddingEnded": "Bidding Ended",
+  "theBiddingPeriodForThisTripHasEnded": "The bidding period for this trip has ended.",
+  "backToHome": "Back to Home"
   "totalChats": "Total Chats"
 }

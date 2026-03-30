@@ -129,12 +129,14 @@ class OrderCard extends StatelessWidget {
                                       color: AppColor.textColor,
                                       maxLines: 1,
                                     ),
-                                    MyMontserratText(
-                                      text: pickupPhone,
-                                      fontSize: sizer.w(12),
-                                      fontWeight: FontWeight.w500,
-                                      color: AppColor.borderColor,
-                                      maxLines: 1,
+                                    Flexible(
+                                      child: MyMontserratText(
+                                        text: pickupPhone,
+                                        fontSize: sizer.w(12),
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColor.borderColor,
+                                        maxLines: 1,
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -171,15 +173,21 @@ class OrderCard extends StatelessWidget {
                                       ),
                                     ),
                                     SizedBox(height: sizer.w(1)),
-                                    MyMontserratText(
-                                      text: location.location ?? 'N/A',
-                                      fontSize: sizer.w(14),
-                                      fontWeight: FontWeight.w500,
-                                      color: AppColor.textBlackColor,
-                                      maxLines: 1,
+                                    SizedBox(
+                                      width: sizer.w(250),
+                                      child: MyMontserratText(
+                                        text: location.location ?? 'N/A',
+                                        fontSize: sizer.w(14),
+                                        fontWeight: FontWeight.w500,
+                                        color: AppColor.textBlackColor,
+                                        textAlign: TextAlign.start,
+                                        maxLines: 1,
+                                      ),
                                     ),
                                     SizedBox(height: sizer.w(1)),
                                     Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.start,
                                       children: [
                                         MyMontserratText(
                                           text: "${location.name ?? 'N/A'}  • ",
@@ -188,12 +196,15 @@ class OrderCard extends StatelessWidget {
                                           color: AppColor.textColor,
                                           maxLines: 1,
                                         ),
-                                        MyMontserratText(
-                                          text: location.phoneNumber ?? 'N/A',
-                                          fontSize: sizer.w(12),
-                                          fontWeight: FontWeight.w500,
-                                          color: AppColor.borderColor,
-                                          maxLines: 1,
+                                        Flexible(
+                                          child: MyMontserratText(
+                                            text: location.phoneNumber ?? 'N/A',
+                                            fontSize: sizer.w(12),
+                                            fontWeight: FontWeight.w500,
+                                            color: AppColor.borderColor,
+                                            maxLines: 1,
+                                            overflow: TextOverflow.ellipsis,
+                                          ),
                                         ),
                                       ],
                                     ),

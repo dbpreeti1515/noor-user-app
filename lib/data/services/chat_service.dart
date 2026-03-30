@@ -1,3 +1,122 @@
+import 'dart:developer';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
+import 'package:seer_app/features/common/common_models/common_chat_model.dart';
+import 'package:seer_app/utils/api_constants/api_constants.dart';
+
+import 'package:socket_io_client/socket_io_client.dart' as io;
+
+class ChatService {
+  static final ChatService _instance = ChatService._internal();
+  factory ChatService() => _instance;
+  ChatService._internal();
+
+  io.Socket? _socket;
+  bool _isConnected = false;
+
+  bool get isConnected => _isConnected;
+
+  // Callback for new messages
+  Function(CommonChatModel)? onChatMessageReceived;
+
+  Future<void> initSocket() async {
+    if (_socket != null && _socket!.connected) return;
+
+    final token = await UserPreferences().getAccessToken();
+    if (token == null) {
+      log(":no_entry_sign: Socket connection failed: Access token is null");
+      return;
+    }
+
+    log(":electric_plug: Initializing socket connection...");
+
+    _socket = io.io(
+      ApiConstants.baseUrls.url.replaceAll('/api/v1/', ''),
+      io.OptionBuilder()
+          .setTransports(['websocket'])
+          .setQuery({'token': token})
+          .enableAutoConnect()
+          .enableReconnection()
+          .setReconnectionDelay(2000)
+          .build(),
+    );
+
+    _setupListeners();
+  }
+
+  void _setupListeners() {
+    _socket?.onConnect((_) {
+      _isConnected = true;
+      log(":white_check_mark: Socket connected");
+    });
+
+    _socket?.onDisconnect((_) {
+      _isConnected = false;
+      log(":x: Socket disconnected");
+    });
+
+    _socket?.onConnectError((err) {
+      log(":no_entry_sign: Socket connection error: $err");
+    });
+
+    _socket?.on('chat:message', (data) {
+      log(":envelope_with_arrow: New message received: $data");
+      if (onChatMessageReceived != null && data != null) {
+        try {
+          Map<String, dynamic>? messageData;
+
+          if (data is Map) {
+            messageData = Map<String, dynamic>.from(data);
+          } else if (data is List && data.isNotEmpty && data[0] is Map) {
+            messageData = Map<String, dynamic>.from(data[0]);
+          }
+
+          if (messageData != null) {
+            final message = CommonChatModel.fromJson(messageData);
+            onChatMessageReceived!(message);
+          } else {
+            log(":warning: Unexpected socket data format: ${data.runtimeType}");
+          }
+        } catch (e, stack) {
+          log(":x: Error parsing chat message: $e");
+          log(stack.toString());
+        }
+      }
+    });
+
+    // Handle generic events if needed
+    _socket?.onAny((event, data) {
+      log(":satellite_antenna: Socket Event: $event -> $data");
+    });
+  }
+
+  void joinChatRoom(String tripId) {
+    log(":house: Joining chat room for trip: $tripId");
+    if (_socket != null && _isConnected) {
+      log(":house: Joining chat room for trip: $tripId");
+      _socket?.emit('join_chat', tripId);
+    } else {
+      log(":warning: Cannot join chat room: Socket not connected");
+    }
+  }
+
+  void leaveChatRoom(String tripId) {
+    if (_socket != null && _isConnected) {
+      log(":door: Leaving chat room for trip: $tripId");
+      _socket?.emit('leave_chat', "join_chat");
+    }
+  }
+
+  void disconnect() {
+    _socket?.disconnect();
+    _socket = null;
+    _isConnected = false;
+  }
+
+  void dispose() {
+    disconnect();
+  }
+}
+
 // import 'dart:async';
 // import 'dart:developer';
 

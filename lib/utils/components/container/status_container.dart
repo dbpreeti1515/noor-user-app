@@ -8,6 +8,7 @@ class StatusContainer extends StatelessWidget {
   final Color? containerColor;
   final double? radius;
   final double? fontSize;
+  final void Function()? onTap;
   const StatusContainer({
     super.key,
     this.title,
@@ -15,25 +16,29 @@ class StatusContainer extends StatelessWidget {
     this.containerColor,
     this.radius,
     this.fontSize,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: sizer.w(15),
-        vertical: sizer.w(5),
-      ),
-      decoration: BoxDecoration(
-        color: containerColor,
-        borderRadius: BorderRadius.circular(radius ?? sizer.w(9)),
-      ),
-      child: MyMontserratText(
-        text: title.toString(),
-        color: textColor,
-        fontSize: fontSize ?? sizer.w(12),
-        fontWeight: FontWeight.w600,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        padding: EdgeInsets.symmetric(
+          horizontal: sizer.w(15),
+          vertical: sizer.w(5),
+        ),
+        decoration: BoxDecoration(
+          color: containerColor,
+          borderRadius: BorderRadius.circular(radius ?? sizer.w(9)),
+        ),
+        child: MyMontserratText(
+          text: title.toString(),
+          color: textColor,
+          fontSize: fontSize ?? sizer.w(12),
+          fontWeight: FontWeight.w600,
+        ),
       ),
     );
   }

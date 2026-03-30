@@ -1367,4 +1367,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get totalChats => 'کل چیٹس';
+
+  @override
+  String get cancleTrip => 'منسوخ';
 }

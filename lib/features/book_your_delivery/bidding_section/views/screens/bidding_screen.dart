@@ -53,7 +53,7 @@ class BiddingScreen extends StatelessWidget {
               onTap: () {
                 CustomAlertPopup.showCustomAlertPopup(
                   context: context,
-                  title: L10n.tr.cancelBooking,
+                  title: L10n.tr.cancleTrip,
                   description: L10n.tr.cancleDescription,
                   cancelText: L10n.tr.cancel,
                   onTapText: L10n.tr.submit,
@@ -79,7 +79,7 @@ class BiddingScreen extends StatelessWidget {
                 );
               },
               fontSize: sizer.w(14),
-              text: L10n.tr.cancelBooking,
+              text: L10n.tr.cancleTrip,
               textColor: AppColor.white,
               buttonColor: AppColor.redIcon,
             ),

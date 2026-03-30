@@ -1378,4 +1378,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get totalChats => 'Total Chats';
+
+  @override
+  String get cancleTrip => 'Cancel Trip';
 }

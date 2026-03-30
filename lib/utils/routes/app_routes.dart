@@ -7,7 +7,7 @@ import 'package:seer_app/features/authentication/views/screens/forgot_pass_scree
 import 'package:seer_app/features/authentication/views/screens/login_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/otp_verification_screen.dart';
 import 'package:seer_app/features/authentication/views/screens/signup_screen.dart';
-import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/chat_details_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_chat_section/views/chat_details_screen.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/views/screens/trip_chat_screen.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/views/screens/market_detail_chat.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/views/screens/review_booking_screen.dart';

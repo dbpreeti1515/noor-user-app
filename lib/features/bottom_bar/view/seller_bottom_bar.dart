@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/bottom_bar/controller/bottom_bar_controller.dart';
-import 'package:seer_app/features/book_your_delivery/chatting_section/views/screens/seller_chat_list_screen.dart';
+import 'package:seer_app/features/join_as_a_seller/seller_chat_section/views/seller_chat_list_screen.dart';
 import 'package:seer_app/features/join_as_a_seller/home_dashboard_section/views/screens/seller_dashboard.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/views/screens/seller_product.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -110,7 +110,7 @@ class SellerBottomBar extends StatelessWidget {
 
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
-                      controller.selectedIndex.value == 4
+                      controller.selectedIndex.value == 3
                           ? AppSvg.greenChat
                           : AppSvg.blackChat,
                     ),

@@ -79,7 +79,7 @@ class TripChatScreenController extends GetxController {
         onSuccess: (message, response) {
           final List<dynamic> data = response.data;
           final list = data.map((e) => CommonChatModel.fromJson(e)).toList();
-          messages.assignAll(list);
+          messages.assignAll(list.reversed.toList());
         },
       );
     } catch (e) {
@@ -109,14 +109,16 @@ class TripChatScreenController extends GetxController {
     messages.insert(0, tempMessage);
 
     // // Jump/Animate to the bottom (index 0) when sending
-    if (scrollController.hasClients) {
-      scrollController.jumpTo(100);
-      scrollController.animateTo(
-        0,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
-    }
+    Future.delayed(const Duration(microseconds: 100), () {
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(0);
+        scrollController.animateTo(
+          0,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.easeOut,
+        );
+      }
+    });
 
     try {
       isLoading.value = true;

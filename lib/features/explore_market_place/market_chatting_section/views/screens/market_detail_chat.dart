@@ -33,11 +33,11 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
   final ChattingDetailsController controller = Get.put(
     ChattingDetailsController(),
   );
-  final ScrollController _scrollController = ScrollController();
 
   @override
   void dispose() {
-    _scrollController.dispose();
+    controller.closeSocket(widget.chatId);
+    controller.scrollController.dispose();
     Get.delete<ChattingDetailsController>();
     super.dispose();
   }
@@ -47,6 +47,8 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
     super.initState();
     if (widget.chatId.isNotEmpty) {
       controller.getAllMessages(widget.chatId);
+      controller.initSocketAndJoinForMarketChat(widget.chatId);
+      print("widget.chatId:🧡❤❤❤ ${widget.chatId}");
     }
   }
 
@@ -186,7 +188,7 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                 );
               }
               return ListView.builder(
-                controller: _scrollController,
+                controller: controller.scrollController,
                 reverse: true,
                 padding: EdgeInsets.only(bottom: sizer.h(9)),
                 itemCount: controller.messages.length + 1,
@@ -292,8 +294,8 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                         );
                         controller.messagesController.clear();
                         Future.delayed(const Duration(milliseconds: 300), () {
-                          if (_scrollController.hasClients) {
-                            _scrollController.animateTo(
+                          if (controller.scrollController.hasClients) {
+                            controller.scrollController.animateTo(
                               0,
                               duration: const Duration(milliseconds: 300),
                               curve: Curves.easeOut,

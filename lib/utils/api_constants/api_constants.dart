@@ -57,6 +57,7 @@ class ApiEndPoints {
   final String sellerProfile = "seller/profile";
   final String updateSellerProfile = "seller/update-profile";
   final String sellerDashboard = "seller/dashboard";
+  final String getSellerChat = "marketplace/conversation";
 
   // ************************* Book Your Delivery *************************
   final String createTrip = "customer/trip";

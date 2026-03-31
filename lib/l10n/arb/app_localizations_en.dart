@@ -489,6 +489,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get receiverName => 'Receiver Name';
 
   @override
+  String get receiverNumber => 'Receiver Number';
+
+  @override
   String get dropOffDate => 'Drop-Off Date';
 
   @override
@@ -1384,4 +1387,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get writeYourMessageHere => 'Write your message here...';
+
+  @override
+  String get lengthXWidthXHeight => 'Length X Width X Height';
+
+  @override
+  String get noDetailsAvailable => 'No details available';
+
+  @override
+  String get totalDeliveries => 'Total Deliveries';
+
+  @override
+  String get experience => 'Experience';
+
+  @override
+  String get licensePlateNumber => 'License Plate Number';
+
+  @override
+  String get vehicleType => 'Vehicle Type';
+
+  @override
+  String get userReviews => 'User Reviews';
+
+  @override
+  String get noReviewsForThisDriver => 'No reviews for this driver';
+
+  @override
+  String get selectDriver => 'Select Driver';
 }

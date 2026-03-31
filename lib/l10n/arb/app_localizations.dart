@@ -1018,6 +1018,12 @@ abstract class AppLocalizations {
   /// **'Receiver Name'**
   String get receiverName;
 
+  /// No description provided for @receiverNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Receiver Number'**
+  String get receiverNumber;
+
   /// No description provided for @dropOffDate.
   ///
   /// In en, this message translates to:
@@ -2730,6 +2736,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write your message here...'**
   String get writeYourMessageHere;
+
+  /// No description provided for @lengthXWidthXHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Length X Width X Height'**
+  String get lengthXWidthXHeight;
+
+  /// No description provided for @noDetailsAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'No details available'**
+  String get noDetailsAvailable;
+
+  /// No description provided for @totalDeliveries.
+  ///
+  /// In en, this message translates to:
+  /// **'Total Deliveries'**
+  String get totalDeliveries;
+
+  /// No description provided for @experience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get experience;
+
+  /// No description provided for @licensePlateNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'License Plate Number'**
+  String get licensePlateNumber;
+
+  /// No description provided for @vehicleType.
+  ///
+  /// In en, this message translates to:
+  /// **'Vehicle Type'**
+  String get vehicleType;
+
+  /// No description provided for @userReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'User Reviews'**
+  String get userReviews;
+
+  /// No description provided for @noReviewsForThisDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews for this driver'**
+  String get noReviewsForThisDriver;
+
+  /// No description provided for @selectDriver.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Driver'**
+  String get selectDriver;
 }
 
 class _AppLocalizationsDelegate

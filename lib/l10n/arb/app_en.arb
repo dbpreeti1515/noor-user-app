@@ -152,6 +152,7 @@
   "pickUpTime": "Pick-Up Time",
   "dropOff": "Drop Off",
   "receiverName": "Receiver Name",
+  "receiverNumber": "Receiver Number",
   "dropOffDate": "Drop-Off Date",
   "dropOffTime": "Drop-Off Time",
   "deliveryProductDescription": "Delivery Product Description",
@@ -436,5 +437,14 @@
   "backToHome": "Back to Home",
   "totalChats": "Total Chats",
   "cancleTrip": "Cancel Trip",
-  "writeYourMessageHere": "Write your message here..."
+  "writeYourMessageHere": "Write your message here...",
+  "lengthXWidthXHeight": "Length X Width X Height",
+  "noDetailsAvailable": "No details available",
+  "totalDeliveries": "Total Deliveries",
+  "experience": "Experience",
+  "licensePlateNumber": "License Plate Number",
+  "vehicleType": "Vehicle Type",
+  "userReviews": "User Reviews",
+  "noReviewsForThisDriver": "No reviews for this driver",
+  "selectDriver": "Select Driver"
 }

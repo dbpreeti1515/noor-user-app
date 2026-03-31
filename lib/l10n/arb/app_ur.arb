@@ -152,6 +152,7 @@
   "pickUpTime": "پک اپ کا وقت",
   "dropOff": "ڈراپ آف",
   "receiverName": "وصول کنندہ کا نام",
+  "receiverNumber": "وصول کنندہ کا نمبر",
   "dropOffDate": "ڈراپ آف کی تاریخ",
   "dropOffTime": "ڈراپ آف کا وقت",
   "deliveryProductDescription": "ڈیلیوری پروڈکٹ کی تفصیل",
@@ -436,5 +437,14 @@
   "backToHome": "ہوم پر واپس جائیں",
   "totalChats": "کل چیٹس",
   "cancleTrip": "منسوخ",
-  "writeYourMessageHere": "اپنا پیغام یہاں لکھیں..."
+  "writeYourMessageHere": "اپنا پیغام یہاں لکھیں...",
+  "lengthXWidthXHeight": "لمبائی X چوڑائی X اونچائی",
+  "noDetailsAvailable": "کوئی تفصیلات دستیاب نہیں",
+  "totalDeliveries": "کل ترسیلات",
+  "experience": "تجربہ",
+  "licensePlateNumber": "نمبر پلیٹ نمبر",
+  "vehicleType": "گاڑی کی قسم",
+  "userReviews": "صارف کے جائزے",
+  "noReviewsForThisDriver": "اس ڈرائیور کے لیے کوئی جائزے نہیں ہیں",
+  "selectDriver": "ڈرائیور منتخب کریں"
   }

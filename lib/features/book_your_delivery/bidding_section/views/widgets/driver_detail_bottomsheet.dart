@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -51,7 +52,7 @@ void showDriverDetailBottomSheet(
               return SizedBox(
                 height: sizer.h(200),
                 child: Center(
-                  child: MyMontserratText(text: "No details available"),
+                  child: MyMontserratText(text: L10n.tr.noDetailsAvailable),
                 ),
               );
             }
@@ -185,22 +186,22 @@ void showDriverDetailBottomSheet(
 
                     /// Info Rows
                     _infoRow(
-                      "Total Deliveries",
+                      L10n.tr.totalDeliveries,
                       driver?.totalDeliveries ?? "N/A",
                       context,
                     ),
                     _infoRow(
-                      "Experience",
+                      L10n.tr.experience,
                       driver?.experience ?? "N/A",
                       context,
                     ),
                     _infoRow(
-                      "License Plate Number",
+                      L10n.tr.licensePlateNumber,
                       driver?.licensePlate ?? "N/A",
                       context,
                     ),
                     _infoRow(
-                      "Vehicle Type",
+                      L10n.tr.vehicleType,
                       controller.tripData.value?.truck?.name ?? "N/A",
                       context,
                     ),
@@ -220,7 +221,7 @@ void showDriverDetailBottomSheet(
                     Align(
                       alignment: Alignment.centerLeft,
                       child: MyMontserratText(
-                        text: "User Reviews",
+                        text: L10n.tr.userReviews,
                         fontSize: sizer.w(14),
                         color: AppColor.mainBlack,
                         fontWeight: FontWeight.w700,
@@ -233,7 +234,7 @@ void showDriverDetailBottomSheet(
                         padding: EdgeInsets.symmetric(vertical: sizer.h(20)),
                         child: Center(
                           child: MyMontserratText(
-                            text: "no reviews for this driver",
+                            text: L10n.tr.noReviewsForThisDriver,
                             color: AppColor.grey,
                             fontSize: sizer.w(14),
                           ),
@@ -267,7 +268,7 @@ void showDriverDetailBottomSheet(
                         height: sizer.h(56),
                         width: sizer.w(430),
 
-                        text: 'Select Driver',
+                        text: L10n.tr.selectDriver,
                         isLoading: controller.isLoading.value,
                         isEnable: true,
                         textColor: AppColor.bgColor,

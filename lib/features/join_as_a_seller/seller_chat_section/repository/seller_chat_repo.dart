@@ -37,6 +37,7 @@ class SellerChatRepo {
           "${ApiConstants.endPoints.getSellerChat}/$conversationId/message",
       method: HttpMethod.post,
       includeHeaders: true,
+      body: body,
     );
     return ApiResponse.fromJson(response, (d) => d);
   }

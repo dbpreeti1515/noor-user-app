@@ -39,7 +39,6 @@ class _SellerChatDetailScreenState extends State<SellerChatDetailScreen> {
   @override
   void dispose() {
     controller.scrollController.dispose();
-    //  messagesWorker.dispose();
     controller.closeSocket();
     Get.delete<SellerChatDetailController>();
     super.dispose();
@@ -52,6 +51,21 @@ class _SellerChatDetailScreenState extends State<SellerChatDetailScreen> {
       controller.getSellerChat(conversationId: widget.conversationId);
       controller.initSocketAndJoin(widget.conversationId);
     }
+
+    // Auto-scroll to latest message when messages list changes
+    // messagesWorker = ever(controller.messages, (_) {
+    //   if (controller.scrollController.hasClients) {
+    //     Future.delayed(const Duration(milliseconds: 100), () {
+    //       if (controller.scrollController.hasClients) {
+    //         controller.scrollController.animateTo(
+    //           0,
+    //           duration: const Duration(milliseconds: 300),
+    //           curve: Curves.easeOut,
+    //         );
+    //       }
+    //     });
+    //   }
+    // });
   }
 
   @override
@@ -203,10 +217,11 @@ class _SellerChatDetailScreenState extends State<SellerChatDetailScreen> {
                       msg.sender?.sId == controller.currentUserId.value;
 
                   return ChatBubble(
-                    message: msg.message ?? "",
+                    message: msg.content ?? "",
                     isSender: isSender,
                     senderName: msg.sender?.name,
                     time: TFormatter.timeAgo(msg.createdAt ?? ''),
+                    productDetails: msg.productDetails,
                   );
                 },
               );

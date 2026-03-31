@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/controller/market_detail_chat_controller.dart';
+import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
 import 'package:seer_app/utils/chat_widgets/chat_bubble.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
@@ -210,14 +211,11 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                     productDetails:
                         msg.type == 'product_inquiry' &&
                                 msg.productDetails != null
-                            ? ProductInquiryDetails(
+                            ? ProductDetails(
                               productId: msg.productDetails?.productId ?? "",
                               productName:
                                   msg.productDetails?.productName ?? "",
-                              productPrice:
-                                  msg.productDetails?.productPrice
-                                      ?.toString() ??
-                                  "",
+                              productPrice: msg.productDetails?.productPrice,
                               productImage:
                                   msg.productDetails?.productImage ?? "",
                             )

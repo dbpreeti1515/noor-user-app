@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/data/services/chat_service.dart';
-import 'package:seer_app/features/common/common_models/common_chat_model.dart';
+import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_chat_section/repository/seller_chat_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 
@@ -17,7 +17,7 @@ class SellerChatDetailController extends GetxController {
   final isLoading = false.obs;
 
   // ***************************** RxList ************************************
-  final messages = <CommonChatModel>[].obs;
+  final messages = <GetAllMessages>[].obs;
   RxString currentUserId = ''.obs;
 
   // ***************************** Repositories ************************************
@@ -31,25 +31,20 @@ class SellerChatDetailController extends GetxController {
     _fetchCurrentUserId();
   }
 
-  void initSocketAndJoin(String tripId) {
+  void initSocketAndJoin(String conversationId) async {
     _socketService.initSocket().then((_) {
-      Future.delayed(const Duration(seconds: 1), () {
-        if (_socketService.isConnected) {
-          _socketService.joinChatRoom(tripId);
-        }
-      });
-      _socketService.onChatMessageReceived = (message) {
-        // Avoid adding duplicate messages if the sender is the current user
-        // (since they are already added via HTTP response)
-        if (message.sender?.sId != currentUserId.value) {
-          messages.insert(0, message);
-        }
-      };
+      _socketService.joinMarketplaceChat(conversationId);
     });
+
+    _socketService.onMarketplaceMessageReceived = (message) {
+      if (message.sender?.sId != currentUserId.value) {
+        messages.insert(0, message);
+      }
+    };
   }
 
   void closeSocket() {
-    _socketService.onChatMessageReceived = null;
+    _socketService.onMarketplaceMessageReceived = null;
     _socketService.disconnect();
   }
 
@@ -69,7 +64,8 @@ class SellerChatDetailController extends GetxController {
         successSnackbarHide: true,
         onSuccess: (message, response) {
           final List<dynamic> data = response.data;
-          final list = data.map((e) => CommonChatModel.fromJson(e)).toList();
+          final list = data.map((e) => GetAllMessages.fromJson(e)).toList();
+
           // Store messages newest-first for easier animation and reverse handling
           messages.assignAll(list.reversed.toList());
         },
@@ -86,14 +82,14 @@ class SellerChatDetailController extends GetxController {
     if (messageText.isEmpty) return;
 
     // Optimistically add message to the list
-    final tempMessage = CommonChatModel(
+    final tempMessage = GetAllMessages(
       sId: "temp_${DateTime.now().millisecondsSinceEpoch}",
-      message: messageText,
+      content: messageText,
       type: "text",
       createdAt: DateTime.now().toIso8601String(),
       sender: Sender(
         sId: currentUserId.value,
-        // name: await UserPreferences().getDriverName(),
+        name: await UserPreferences().getUserName(),
       ),
     );
 

@@ -259,7 +259,7 @@ class SellerDashboard extends StatelessWidget {
                                 return ChatTile(
                                   onTap: () {
                                     context.pushNamed(
-                                      RouteConstants.marketChatDetail,
+                                      RouteConstants.sellerChatDetails,
                                       extra: {
                                         'id': chat.sId,
                                         'name': chat.chatPartner?.name,

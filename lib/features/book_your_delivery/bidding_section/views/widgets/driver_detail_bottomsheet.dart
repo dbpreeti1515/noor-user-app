@@ -75,12 +75,63 @@ void showDriverDetailBottomSheet(
                         Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            CircleAvatar(
-                              radius: sizer.w(32),
-                              backgroundImage: NetworkImage(
-                                driver?.personalimage ??
-                                    'https://static.vecteezy.com/system/resources/thumbnails/037/098/807/small/ai-generated-a-happy-smiling-professional-man-light-blurry-office-background-closeup-view-photo.jpg',
-                              ),
+                            Container(
+                              alignment: Alignment.center,
+                              height: sizer.w(65),
+                              width: sizer.w(65),
+                              decoration: BoxDecoration(shape: BoxShape.circle),
+                              clipBehavior: Clip.antiAlias,
+                              child:
+                                  driver?.personalimage != null
+                                      ? Image.network(
+                                        driver!.personalimage!,
+                                        fit: BoxFit.cover,
+                                        height: sizer.w(65),
+                                        loadingBuilder: (
+                                          context,
+                                          child,
+                                          loadingProgress,
+                                        ) {
+                                          if (loadingProgress == null) {
+                                            return child;
+                                          }
+                                          return Center(
+                                            child: Container(
+                                              width: sizer.w(52),
+                                              height: sizer.w(52),
+                                              padding: EdgeInsets.all(
+                                                sizer.w(10),
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: Colors.transparent,
+                                                borderRadius:
+                                                    BorderRadius.circular(100),
+                                              ),
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 1.5,
+                                                color: AppColor.containerColor2,
+                                                value:
+                                                    loadingProgress
+                                                                .expectedTotalBytes !=
+                                                            null
+                                                        ? loadingProgress
+                                                                .cumulativeBytesLoaded /
+                                                            loadingProgress
+                                                                .expectedTotalBytes!
+                                                        : null,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        errorBuilder: (
+                                          context,
+                                          error,
+                                          stackTrace,
+                                        ) {
+                                          return Icon(Icons.person);
+                                        },
+                                      )
+                                      : Icon(Icons.person),
                             ),
                             SizedBox(height: sizer.h(8)),
                             MyMontserratText(

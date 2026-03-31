@@ -1,6 +1,7 @@
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
 class ChatRepo {
@@ -12,6 +13,7 @@ class ChatRepo {
       endpoints: ApiConstants.endPoints.getMarketChat,
       method: HttpMethod.get,
       includeHeaders: true,
+      queryParams: {ApiParams.key.role: "buyer"},
     );
     return ApiResponse.fromJson(response, (d) => d);
   }

@@ -38,56 +38,29 @@ class ChatTile extends StatelessWidget {
               dense: true,
               minLeadingWidth: 0,
               horizontalTitleGap: sizer.w(4),
-              leading: CircleAvatar(
-                radius: sizer.w(39),
+              leading: SizedBox(
+                width: sizer.w(60),
+                height: sizer.w(60),
                 child: Container(
-                  decoration: BoxDecoration(shape: BoxShape.circle),
-                  clipBehavior: Clip.antiAlias,
-                  child: Image.network(
-                    imageUrl,
-                    fit: BoxFit.cover,
-                    height: sizer.w(65),
-                    errorBuilder: (context, error, stackTrace) {
-                      return SvgPicture.asset(
-                        AppSvg.profileCircle,
-                        height: sizer.w(65),
-                        width: sizer.w(65),
-                        colorFilter: ColorFilter.mode(
-                          AppColor.primaryBlack,
-                          BlendMode.srcIn,
-                        ),
-                      );
-                    },
-                    loadingBuilder: (context, child, loadingProgress) {
-                      if (loadingProgress == null) {
-                        return child;
-                      }
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    border: Border.all(color: AppColor.chatContainer, width: 1),
+                  ),
+                  child: CircleAvatar(
+                    backgroundImage:
+                        imageUrl.isNotEmpty ? NetworkImage(imageUrl) : null,
 
-                      return Center(
-                        child: Container(
-                          width: sizer.w(52),
-                          height: sizer.w(52),
-                          padding: EdgeInsets.all(sizer.w(10)),
-                          decoration: BoxDecoration(
-                            color: Colors.transparent,
-                            borderRadius: BorderRadius.circular(100),
-                            border: Border.all(
-                              color: AppColor.border2,
-                              width: 1,
-                            ),
-                          ),
-                          child: CircularProgressIndicator(
-                            strokeWidth: 1.5,
-                            color: AppColor.containerColor2,
-                            value:
-                                loadingProgress.expectedTotalBytes != null
-                                    ? loadingProgress.cumulativeBytesLoaded /
-                                        loadingProgress.expectedTotalBytes!
-                                    : null,
-                          ),
-                        ),
-                      );
-                    },
+                    child:
+                        imageUrl.isEmpty
+                            ? SvgPicture.asset(
+                              AppSvg.profileCircle,
+                              fit: BoxFit.cover,
+                              colorFilter: ColorFilter.mode(
+                                AppColor.primaryBlack,
+                                BlendMode.srcIn,
+                              ),
+                            )
+                            : null,
                   ),
                 ),
               ),

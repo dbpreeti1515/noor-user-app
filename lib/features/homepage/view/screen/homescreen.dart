@@ -20,8 +20,8 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.find<CurrentUserController>();
-    Get.find<BannerController>().getBanners();
+    final controller = Get.put(CurrentUserController());
+    Get.put(BannerController()).getBanners();
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: PreferredSize(

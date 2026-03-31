@@ -435,5 +435,6 @@
   "theBiddingPeriodForThisTripHasEnded": "The bidding period for this trip has ended.",
   "backToHome": "Back to Home",
   "totalChats": "Total Chats",
-  "cancleTrip": "Cancel Trip"
+  "cancleTrip": "Cancel Trip",
+  "writeYourMessageHere": "Write your message here..."
 }

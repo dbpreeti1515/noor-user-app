@@ -1370,4 +1370,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cancleTrip => 'منسوخ';
+
+  @override
+  String get writeYourMessageHere => 'اپنا پیغام یہاں لکھیں...';
 }

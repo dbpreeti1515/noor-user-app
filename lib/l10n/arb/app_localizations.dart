@@ -2724,6 +2724,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel Trip'**
   String get cancleTrip;
+
+  /// No description provided for @writeYourMessageHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your message here...'**
+  String get writeYourMessageHere;
 }
 
 class _AppLocalizationsDelegate

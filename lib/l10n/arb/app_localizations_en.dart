@@ -1381,4 +1381,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancleTrip => 'Cancel Trip';
+
+  @override
+  String get writeYourMessageHere => 'Write your message here...';
 }

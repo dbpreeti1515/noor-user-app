@@ -17,4 +17,27 @@ class SellerChatRepo {
     );
     return ApiResponse.fromJson(response, (d) => d);
   }
+
+  Future<ApiResponse> getAllMessages(String conversationId) async {
+    final response = await _services.sendHttpRequest(
+      endpoints:
+          "${ApiConstants.endPoints.getSellerChat}/$conversationId/messages",
+      method: HttpMethod.get,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
+
+  Future<ApiResponse> sendSellerMessages({
+    required String conversationId,
+    required MapSD body,
+  }) async {
+    final response = await _services.sendHttpRequest(
+      endpoints:
+          "${ApiConstants.endPoints.getSellerChat}/$conversationId/message",
+      method: HttpMethod.post,
+      includeHeaders: true,
+    );
+    return ApiResponse.fromJson(response, (d) => d);
+  }
 }

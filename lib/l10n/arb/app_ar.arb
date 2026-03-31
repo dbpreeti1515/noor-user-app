@@ -152,6 +152,7 @@
   "pickUpTime": "وقت الاستلام",
   "dropOff": "تسليم",
   "receiverName": "اسم المستلم",
+  "receiverNumber": "رقم المستلم",
   "dropOffDate": "تاريخ التسليم",
   "dropOffTime": "وقت التسليم",
   "deliveryProductDescription": "وصف منتج التسليم",
@@ -436,5 +437,14 @@
   "backToHome": "العودة إلى الرئيسية",
   "totalChats": "إجمالي المحادثات",
   "cancleTrip": "منسوخ",
-  "writeYourMessageHere": "اكتب رسالتك هنا..."
+  "writeYourMessageHere": "اكتب رسالتك هنا...",
+  "lengthXWidthXHeight": "الطول × العرض × الارتفاع",
+  "noDetailsAvailable": "کوئی تفصیلات دستیاب نہیں",
+  "totalDeliveries": "إجمالي التوصيلات",
+  "experience": "الخبرة",
+  "licensePlateNumber": "رقم لوحة السيارة",
+  "vehicleType": "نوع السيارة",
+  "userReviews": "مراجعات المستخدمين",
+  "noReviewsForThisDriver": "لا توجد مراجعات لهذا السائق",
+  "selectDriver": "اختر السائق"
 }

@@ -488,6 +488,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get receiverName => 'وصول کنندہ کا نام';
 
   @override
+  String get receiverNumber => 'وصول کنندہ کا نمبر';
+
+  @override
   String get dropOffDate => 'ڈراپ آف کی تاریخ';
 
   @override
@@ -1373,4 +1376,31 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get writeYourMessageHere => 'اپنا پیغام یہاں لکھیں...';
+
+  @override
+  String get lengthXWidthXHeight => 'لمبائی X چوڑائی X اونچائی';
+
+  @override
+  String get noDetailsAvailable => 'کوئی تفصیلات دستیاب نہیں';
+
+  @override
+  String get totalDeliveries => 'کل ترسیلات';
+
+  @override
+  String get experience => 'تجربہ';
+
+  @override
+  String get licensePlateNumber => 'نمبر پلیٹ نمبر';
+
+  @override
+  String get vehicleType => 'گاڑی کی قسم';
+
+  @override
+  String get userReviews => 'صارف کے جائزے';
+
+  @override
+  String get noReviewsForThisDriver => 'اس ڈرائیور کے لیے کوئی جائزے نہیں ہیں';
+
+  @override
+  String get selectDriver => 'ڈرائیور منتخب کریں';
 }

@@ -484,6 +484,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get receiverName => 'اسم المستلم';
 
   @override
+  String get receiverNumber => 'رقم المستلم';
+
+  @override
   String get dropOffDate => 'تاريخ التسليم';
 
   @override
@@ -1382,4 +1385,31 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get writeYourMessageHere => 'اكتب رسالتك هنا...';
+
+  @override
+  String get lengthXWidthXHeight => 'الطول × العرض × الارتفاع';
+
+  @override
+  String get noDetailsAvailable => 'کوئی تفصیلات دستیاب نہیں';
+
+  @override
+  String get totalDeliveries => 'إجمالي التوصيلات';
+
+  @override
+  String get experience => 'الخبرة';
+
+  @override
+  String get licensePlateNumber => 'رقم لوحة السيارة';
+
+  @override
+  String get vehicleType => 'نوع السيارة';
+
+  @override
+  String get userReviews => 'مراجعات المستخدمين';
+
+  @override
+  String get noReviewsForThisDriver => 'لا توجد مراجعات لهذا السائق';
+
+  @override
+  String get selectDriver => 'اختر السائق';
 }

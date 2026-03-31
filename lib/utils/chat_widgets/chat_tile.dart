@@ -67,6 +67,7 @@ class ChatTile extends StatelessWidget {
                         child: Container(
                           width: sizer.w(52),
                           height: sizer.w(52),
+                          padding: EdgeInsets.all(sizer.w(10)),
                           decoration: BoxDecoration(
                             color: Colors.transparent,
                             borderRadius: BorderRadius.circular(100),

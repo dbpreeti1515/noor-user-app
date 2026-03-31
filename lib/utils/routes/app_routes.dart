@@ -318,7 +318,11 @@ class AppRouter {
           return _buildTransitionPage(
             context,
             state,
-            MarketDetailChatScreen(chatId: id, name: name, imageUrl: imageUrl),
+            MarketDetailChatScreen(
+              conversationId: id,
+              name: name,
+              imageUrl: imageUrl,
+            ),
           );
         },
       ),

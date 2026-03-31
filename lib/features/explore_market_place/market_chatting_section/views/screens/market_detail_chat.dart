@@ -5,7 +5,6 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/explore_market_place/market_chatting_section/controller/market_detail_chat_controller.dart';
-import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
 import 'package:seer_app/utils/chat_widgets/chat_bubble.dart';
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
@@ -16,11 +15,11 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
 
 class MarketDetailChatScreen extends StatefulWidget {
-  final String chatId;
+  final String conversationId;
   final String name;
   final String imageUrl;
   const MarketDetailChatScreen({
-    required this.chatId,
+    required this.conversationId,
     required this.name,
     required this.imageUrl,
     super.key,
@@ -37,8 +36,8 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
 
   @override
   void dispose() {
-    controller.closeSocket(widget.chatId);
     controller.scrollController.dispose();
+    controller.closeSocket();
     Get.delete<ChattingDetailsController>();
     super.dispose();
   }
@@ -46,10 +45,9 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
   @override
   void initState() {
     super.initState();
-    if (widget.chatId.isNotEmpty) {
-      controller.getAllMessages(widget.chatId);
-      controller.initSocketAndJoinForMarketChat(widget.chatId);
-      print("widget.chatId:🧡❤❤❤ ${widget.chatId}");
+    if (widget.conversationId.isNotEmpty) {
+      controller.getAllMessages(widget.conversationId);
+      controller.initSocketAndJoin(widget.conversationId);
     }
   }
 
@@ -143,7 +141,7 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                   child: GestureDetector(
                     onTap: () {
                       controller.sendMessage(
-                        conversationId: widget.chatId,
+                        conversationId: widget.conversationId,
                         message: L10n.tr.hi,
                       );
                       controller.messagesController.clear();
@@ -197,10 +195,7 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                   if (index == controller.messages.length) {
                     return SizedBox(height: sizer.h(10));
                   }
-                  final msg =
-                      controller.messages[controller.messages.length -
-                          1 -
-                          index];
+                  final msg = controller.messages[index];
 
                   final bool isSender =
                       msg.sender?.sId == controller.currentUserId.value;
@@ -210,18 +205,8 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                     isSender: isSender,
                     senderName: msg.sender?.name,
                     time: TFormatter.timeAgo(msg.createdAt ?? ''),
-                    productDetails:
-                        msg.type == 'product_inquiry' &&
-                                msg.productDetails != null
-                            ? ProductDetails(
-                              productId: msg.productDetails?.productId ?? "",
-                              productName:
-                                  msg.productDetails?.productName ?? "",
-                              productPrice: msg.productDetails?.productPrice,
-                              productImage:
-                                  msg.productDetails?.productImage ?? "",
-                            )
-                            : null,
+                    productDetails: msg.productDetails,
+                    profileImage: widget.imageUrl,
                   );
                 },
               );
@@ -269,7 +254,7 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                           color: AppColor.textBlackColor,
                         ),
                         decoration: InputDecoration(
-                          hintText: 'Write your message here...',
+                          hintText: L10n.tr.writeYourMessageHere,
                           border: InputBorder.none,
                           hintStyle: TextStyle(
                             color: AppColor.textGreyColor,
@@ -287,7 +272,7 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                           .trim()
                           .isNotEmpty) {
                         controller.sendMessage(
-                          conversationId: widget.chatId,
+                          conversationId: widget.conversationId,
                           message: controller.messagesController.text.trim(),
                         );
                         controller.messagesController.clear();

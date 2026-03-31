@@ -220,6 +220,7 @@ class _SellerChatDetailScreenState extends State<SellerChatDetailScreen> {
                     message: msg.content ?? "",
                     isSender: isSender,
                     senderName: msg.sender?.name,
+                    profileImage: widget.imageUrl,
                     time: TFormatter.timeAgo(msg.createdAt ?? ''),
                     productDetails: msg.productDetails,
                   );

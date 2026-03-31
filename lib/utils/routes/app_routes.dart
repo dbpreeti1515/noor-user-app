@@ -361,7 +361,6 @@ class AppRouter {
             name = extra['name'] as String? ?? '';
             imageUrl = extra['imageUrl'] as String? ?? '';
           }
-
           return _buildTransitionPage(
             context,
             state,

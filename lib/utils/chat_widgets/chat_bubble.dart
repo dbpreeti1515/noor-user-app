@@ -1,24 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-
-class ProductInquiryDetails {
-  final String productId;
-  final String productName;
-  final String productPrice;
-  final String productImage;
-
-  ProductInquiryDetails({
-    required this.productId,
-    required this.productName,
-    required this.productPrice,
-    required this.productImage,
-  });
-}
 
 class ChatBubble extends StatelessWidget {
   final String message;
@@ -26,7 +13,7 @@ class ChatBubble extends StatelessWidget {
   final String time;
   final String? senderName;
   final String? profileImage;
-  final ProductInquiryDetails? productDetails;
+  final ProductDetails? productDetails;
 
   const ChatBubble({
     required this.message,

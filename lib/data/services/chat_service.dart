@@ -21,11 +21,15 @@ class ChatService {
   Function(GetAllMessages)? onMarketplaceMessageReceived;
 
   Future<void> initSocket() async {
-    if (_socket != null && _socket!.connected) return;
-
     final token = await UserPreferences().getAccessToken();
     if (token == null) {
       log(":no_entry_sign: Socket connection failed: Access token is null");
+      return;
+    }
+
+    if (_socket != null && _socket!.connected) {
+      log("🔌 Socket already connected, ensuring listeners are active");
+      _setupListeners();
       return;
     }
 
@@ -46,20 +50,24 @@ class ChatService {
   }
 
   void _setupListeners() {
+    _socket?.off('connect');
     _socket?.onConnect((_) {
       _isConnected = true;
       log(":white_check_mark: Socket connected");
     });
 
+    _socket?.off('disconnect');
     _socket?.onDisconnect((_) {
       _isConnected = false;
       log(":x: Socket disconnected");
     });
 
+    _socket?.off('connect_error');
     _socket?.onConnectError((err) {
       log(":no_entry_sign: Socket connection error: $err");
     });
 
+    _socket?.off('chat:message');
     _socket?.on('chat:message', (data) {
       log(":envelope_with_arrow: New message received: $data");
       if (onChatMessageReceived != null && data != null) {
@@ -85,6 +93,7 @@ class ChatService {
       }
     });
 
+    _socket?.off('marketplace_chat:message');
     _socket?.on('marketplace_chat:message', (data) {
       log(":envelope_with_arrow: New marketplace message received: $data");
       if (onMarketplaceMessageReceived != null && data != null) {
@@ -97,6 +106,7 @@ class ChatService {
             final message = GetAllMessages.fromJson(
               Map<String, dynamic>.from(socketData['message']),
             );
+            log("📈 Received marketplace message: ${message.sId}");
             onMarketplaceMessageReceived!(message);
           }
         } catch (e, stack) {
@@ -107,6 +117,7 @@ class ChatService {
     });
 
     // Handle generic events if needed
+    _socket?.offAny();
     _socket?.onAny((event, data) {
       log(":satellite_antenna: Socket Event: $event -> $data");
     });
@@ -132,16 +143,25 @@ class ChatService {
   void joinMarketplaceChat(String conversationId) {
     log(":house: Joining marketplace chat room: $conversationId");
     if (_socket != null && _isConnected) {
-      _socket?.emit('join_room', "marketplace_chat_$conversationId");
+      log("📡 Emitting join_marketplace_chat for $conversationId");
+      _socket?.emit('join_marketplace_chat', conversationId);
     } else {
-      log(":warning: Cannot join marketplace chat: Socket not connected");
+      log(
+        ":warning: Cannot join marketplace chat: Socket not connected. Retrying on connect.",
+      );
+      _socket?.once('connect', (_) {
+        log(
+          "🔄 Socket connected! Retrying marketplace join for $conversationId",
+        );
+        _socket?.emit('join_marketplace_chat', conversationId);
+      });
     }
   }
 
   void leaveMarketplaceChat(String conversationId) {
     log(":door: Leaving marketplace chat room: $conversationId");
     if (_socket != null && _isConnected) {
-      _socket?.emit('leave_room', "marketplace_chat_$conversationId");
+      _socket?.emit('leave_marketplace_chat', conversationId);
     }
   }
 

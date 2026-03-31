@@ -29,51 +29,26 @@ class ChattingDetailsController extends GetxController {
     _fetchCurrentUserId();
   }
 
-  //socket methods
-  // void connectToSocket(String conversationId) {
-  //   _socketService.connect();
-  //   _socketService.joinRoom("marketplace_chat_$conversationId");
-  //   _socketService.on("message", (data) {
-  //     messages.add(GetAllMessages.fromJson(data));
-  //   });
-  // }
+  void initSocketAndJoin(String conversationId) async {
+    // Ensure we have the user ID for message filtering before the first socket message arrives
+    if (currentUserId.value.isEmpty) {
+      await _fetchCurrentUserId();
+    }
 
-  // void disconnectFromSocket(String conversationId) {
-  //   _socketService.leaveRoom("marketplace_chat_$conversationId");
-  //   _socketService.disconnect();
-  // }
-  void initSocketAndJoinForMarketChat(String conversationId) {
-    _socketService.initSocket().then((_) async {
-      // Ensure userId is fetched before setting up listeners if not already
-      if (currentUserId.value.isEmpty) {
-        await _fetchCurrentUserId();
-      }
-
-      if (_socketService.isConnected) {
-        _socketService.joinMarketplaceChat(conversationId);
-      } else {
-        // If not connected yet, the listener in ChatService will handle it or we can retry
-        Future.delayed(const Duration(seconds: 1), () {
-          if (_socketService.isConnected) {
-            _socketService.joinMarketplaceChat(conversationId);
-          }
-        });
-      }
-
-      _socketService.onMarketplaceMessageReceived = (message) {
-        // Avoid adding duplicate messages if the message already exists in the list
-        final isAlreadyPresent = messages.any((m) => m.sId == message.sId);
-
-        if (!isAlreadyPresent) {
-          messages.add(message);
-        }
-      };
+    _socketService.initSocket().then((_) {
+      _socketService.joinMarketplaceChat(conversationId);
     });
+
+    _socketService.onMarketplaceMessageReceived = (message) {
+      if (message.sender?.sId != currentUserId.value) {
+        messages.insert(0, message);
+      }
+    };
   }
 
-  void closeSocket(String conversationId) {
-    _socketService.leaveMarketplaceChat(conversationId);
+  void closeSocket() {
     _socketService.onMarketplaceMessageReceived = null;
+    _socketService.disconnect();
   }
 
   Future<void> _fetchCurrentUserId() async {
@@ -96,7 +71,7 @@ class ChattingDetailsController extends GetxController {
           log("----------------- All Messages ---- ${response.data}");
           final List<dynamic> data = response.data;
           final list = data.map((e) => GetAllMessages.fromJson(e)).toList();
-          messages.assignAll(list);
+          messages.assignAll(list.reversed.toList());
         },
       );
     } catch (e) {
@@ -110,8 +85,32 @@ class ChattingDetailsController extends GetxController {
     required String conversationId,
     required String message,
   }) async {
+    if (message.trim().isEmpty) return;
+
+    // Optimistically add message to the list
+    final tempMessage = GetAllMessages(
+      sId: "temp_${DateTime.now().millisecondsSinceEpoch}",
+      content: message,
+      type: "text",
+      createdAt: DateTime.now().toIso8601String(),
+      sender: Sender(
+        sId: currentUserId.value,
+        name: await UserPreferences().getUserName(),
+      ),
+    );
+
+    messages.insert(0, tempMessage);
+
+    if (scrollController.hasClients) {
+      scrollController.jumpTo(100);
+      scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    }
+
     try {
-      isLoading.value = true;
       final response = await _chatRepo.sendMessage(
         id: conversationId,
         body: {ApiParams.key.text: message},
@@ -121,26 +120,19 @@ class ChattingDetailsController extends GetxController {
         successSnackbarHide: true,
         response: response,
         onSuccess: (successMsg, response) {
-          final dynamic data = response.data;
-          if (data is List) {
-            final list = data.map((e) => GetAllMessages.fromJson(e)).toList();
-            for (var msg in list) {
-              if (!messages.any((m) => m.sId == msg.sId)) {
-                messages.add(msg);
-              }
-            }
-          } else if (data is Map<String, dynamic>) {
-            final msg = GetAllMessages.fromJson(data);
-            if (!messages.any((m) => m.sId == msg.sId)) {
-              messages.add(msg);
-            }
-          }
+          // final dynamic data = response.data;
+          // if (data is Map<String, dynamic>) {
+          //   final realMessage = GetAllMessages.fromJson(data);
+          //   final index = messages.indexOf(tempMessage);
+          //   if (index != -1) {
+          //     messages[index] = realMessage;
+          //   }
+          // }
         },
       );
     } catch (e) {
       log("Error sending message: ${e.toString()}");
-    } finally {
-      isLoading.value = false;
+      messages.remove(tempMessage);
     }
   }
 }

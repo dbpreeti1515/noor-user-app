@@ -212,6 +212,7 @@ class _TripChatScreenState extends State<TripChatScreen> {
                     isSender: isSender,
                     senderName: msg.sender?.name,
                     time: TFormatter.timeAgo(msg.createdAt ?? ''),
+                    profileImage: widget.imageUrl,
                   );
                 },
               );

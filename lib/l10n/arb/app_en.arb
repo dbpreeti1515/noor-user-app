@@ -446,5 +446,7 @@
   "vehicleType": "Vehicle Type",
   "userReviews": "User Reviews",
   "noReviewsForThisDriver": "No reviews for this driver",
-  "selectDriver": "Select Driver"
+  "selectDriver": "Select Driver",
+  "bidPrice": "Bid Price",
+  "noDesription": "No desription"
 }

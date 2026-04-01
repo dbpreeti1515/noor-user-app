@@ -446,5 +446,7 @@
   "vehicleType": "نوع السيارة",
   "userReviews": "مراجعات المستخدمين",
   "noReviewsForThisDriver": "لا توجد مراجعات لهذا السائق",
-  "selectDriver": "اختر السائق"
+  "selectDriver": "اختر السائق",
+  "bidPrice": "سعر المزاد",
+  "noDesription": "کوئی تفصیلات دستیاب نہیں"
 }

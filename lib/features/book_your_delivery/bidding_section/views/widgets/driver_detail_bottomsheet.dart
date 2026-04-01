@@ -162,7 +162,6 @@ void showDriverDetailBottomSheet(
                             children: [
                               FittedBox(
                                 child: MyMontserratText(
-                                  // text: "1000000000000002323230000",
                                   text:
                                       "${bidDetail.bidAmount} ${controller.tripData.value?.currency ?? ''}",
                                   fontSize: sizer.w(20),
@@ -171,7 +170,7 @@ void showDriverDetailBottomSheet(
                                 ),
                               ),
                               MyMontserratText(
-                                text: "Bid Price",
+                                text: L10n.tr.bidPrice,
                                 fontSize: sizer.w(12),
                                 color: AppColor.textGrey,
                                 fontWeight: FontWeight.w600,
@@ -209,10 +208,10 @@ void showDriverDetailBottomSheet(
                     SizedBox(height: sizer.h(23)),
 
                     MyMontserratText(
-                      text: driver?.bio ?? 'NA',
+                      text: driver?.bio ?? L10n.tr.noDesription,
                       fontSize: sizer.w(14),
-                      fontWeight: FontWeight.w300,
-                      color: AppColor.mainBlack,
+                      fontWeight: FontWeight.w400,
+                      color: AppColor.grey,
                       maxLines: 4,
                     ),
 

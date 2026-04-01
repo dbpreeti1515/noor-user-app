@@ -2790,6 +2790,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Select Driver'**
   String get selectDriver;
+
+  /// No description provided for @bidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Bid Price'**
+  String get bidPrice;
+
+  /// No description provided for @noDesription.
+  ///
+  /// In en, this message translates to:
+  /// **'No desription'**
+  String get noDesription;
 }
 
 class _AppLocalizationsDelegate

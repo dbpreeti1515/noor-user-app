@@ -130,6 +130,7 @@ class HomeBottomSheets {
                         hintTextColor: AppColor.textGrey,
                         labalSize: sizer.w(14),
                         keyboardType: TextInputType.text,
+                      
                         validator:
                             (value) => Validator.nullValidator(
                               value,

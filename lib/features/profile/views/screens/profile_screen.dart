@@ -145,8 +145,8 @@ class ProfileScreen extends StatelessWidget {
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            SizedBox(
-                              // width: sizer.w(215),
+                            Expanded(
+                              flex: 2,
                               child: MyMontserratText(
                                 text: user?.fullName ?? "",
                                 fontSize: sizer.w(20),
@@ -155,18 +155,20 @@ class ProfileScreen extends StatelessWidget {
                                 maxLines: 2,
                               ),
                             ),
-                            SizedBox(width: sizer.w(21)),
-                            GestureDetector(
-                              onTap: () {
-                                context.pushNamed(RouteConstants.myProfile);
-                              },
-                              child: MyMontserratText(
-                                decorationColor: AppColor.primaryColor2,
-                                textDecoration: TextDecoration.underline,
-                                text: L10n.tr.editProfile,
-                                fontSize: sizer.w(15),
-                                fontWeight: FontWeight.w500,
-                                color: AppColor.primaryColor2,
+                            // SizedBox(width: sizer.w(2)),
+                            Flexible(
+                              child: GestureDetector(
+                                onTap: () {
+                                  context.pushNamed(RouteConstants.myProfile);
+                                },
+                                child: MyMontserratText(
+                                  decorationColor: AppColor.primaryColor2,
+                                  textDecoration: TextDecoration.underline,
+                                  text: L10n.tr.editProfile,
+                                  fontSize: sizer.w(15),
+                                  fontWeight: FontWeight.w500,
+                                  color: AppColor.primaryColor2,
+                                ),
                               ),
                             ),
                           ],

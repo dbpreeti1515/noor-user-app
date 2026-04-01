@@ -88,6 +88,8 @@ class OrderDetailUtils {
         return L10n.tr.pickUp;
       case OrderLocationStatus.delivered:
         return L10n.tr.deliver;
+      case OrderLocationStatus.completed:
+        return L10n.tr.completed;
       default:
         return (status ?? '').capitalizeFirst ?? status ?? '';
     }

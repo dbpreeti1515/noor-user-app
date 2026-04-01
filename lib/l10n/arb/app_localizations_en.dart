@@ -1414,4 +1414,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get selectDriver => 'Select Driver';
+
+  @override
+  String get bidPrice => 'Bid Price';
+
+  @override
+  String get noDesription => 'No desription';
 }

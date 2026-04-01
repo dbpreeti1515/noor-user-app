@@ -1403,4 +1403,10 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get selectDriver => 'ڈرائیور منتخب کریں';
+
+  @override
+  String get bidPrice => 'نیلامی کی قیمت';
+
+  @override
+  String get noDesription => 'کوئی تفصیلات دستیاب نہیں';
 }

@@ -158,6 +158,7 @@ class TransparentAppBar extends StatelessWidget {
                     ),
                 SizedBox(width: sizer.w(9)),
                 Expanded(
+                  flex: 2,
                   child: InkWell(
                     onTap: onTap,
                     child: Column(
@@ -173,10 +174,14 @@ class TransparentAppBar extends StatelessWidget {
                                   : null,
                           child: Row(
                             children: [
-                              MyMontserratText(
-                                text: title ?? L10n.tr.yourLocation,
-                                color: textColor ?? AppColor.textColor,
-                                fontSize: sizer.w(14),
+                              Expanded(
+                                child: MyMontserratText(
+                                  text: title ?? L10n.tr.yourLocation,
+                                  color: textColor ?? AppColor.textColor,
+                                  fontSize: sizer.w(14),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
                               ),
                               SizedBox(width: sizer.w(4)),
                               showLocationIcon
@@ -207,96 +212,105 @@ class TransparentAppBar extends StatelessWidget {
                             );
                           }
 
-                          return SizedBox(
-                            width: sizer.w(250),
-                            child: MyMontserratText(
-                              text: controller.address.value,
-                              color: textColor ?? AppColor.textColor,
-                              fontSize: sizer.w(12),
-                              fontWeight: FontWeight.w500,
-                              maxLines: 1,
-                            ),
+                          return Row(
+                            children: [
+                              Expanded(
+                                child: MyMontserratText(
+                                  text: controller.address.value,
+                                  color: textColor ?? AppColor.textColor,
+                                  fontSize: sizer.w(12),
+                                  fontWeight: FontWeight.w500,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
                           );
                         }),
                       ],
                     ),
                   ),
                 ),
-                Row(
-                  children: [
-                    if (walletIcon)
-                      InkWell(
-                        onTap: walletTap,
-                        child: SizedBox(
-                          height: sizer.h(44),
-                          width: sizer.w(44),
-                          child: SvgPicture.asset(
-                            AppSvg.walletIconn,
-                            fit: BoxFit.scaleDown,
-                            colorFilter: ColorFilter.mode(
-                              iconColor ?? AppColor.black,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                      ),
-                    SizedBox(width: sizer.w(8)),
-                    if (notificationIcon)
-                      InkWell(
-                        onTap:
-                            notificationTap ??
-                            () {
-                              context.pushNamed(
-                                RouteConstants.emptyNotifications,
-                              );
-                            },
-                        child: Container(
-                          height: sizer.h(44),
-                          width: sizer.w(44),
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(sizer.w(43)),
-                            color:
-                                containerColor ??
-                                AppColor.dividerColor.withAlpha(
-                                  (.1 * 255).round(),
-                                ),
-                          ),
-                          child: SvgPicture.asset(
-                            AppSvg.notification,
-                            fit: BoxFit.scaleDown,
-                            colorFilter: ColorFilter.mode(
-                              iconColor ?? AppColor.black,
-                              BlendMode.srcIn,
-                            ),
-                          ),
-                        ),
-                      ),
-
-                    SizedBox(width: sizer.w(11)),
-                    profileIcon
-                        ? InkWell(
-                          onTap: profileTap,
-                          child: Container(
-                            height: sizer.w(44),
+                Flexible(
+                  child: Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (walletIcon)
+                        InkWell(
+                          onTap: walletTap,
+                          child: SizedBox(
+                            height: sizer.h(44),
                             width: sizer.w(44),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(sizer.w(43)),
-                              color: AppColor.dividerColor.withAlpha(
-                                (.1 * 255).round(),
-                              ),
-                            ),
                             child: SvgPicture.asset(
-                              AppSvg.profileCircle,
+                              AppSvg.walletIconn,
                               fit: BoxFit.scaleDown,
                               colorFilter: ColorFilter.mode(
-                                profileColor ?? AppColor.black,
+                                iconColor ?? AppColor.black,
                                 BlendMode.srcIn,
                               ),
                             ),
                           ),
-                        )
-                        : const SizedBox(),
-                  ],
+                        ),
+                      SizedBox(width: sizer.w(8)),
+                      if (notificationIcon)
+                        InkWell(
+                          onTap:
+                              notificationTap ??
+                              () {
+                                context.pushNamed(
+                                  RouteConstants.emptyNotifications,
+                                );
+                              },
+                          child: Container(
+                            height: sizer.h(44),
+                            width: sizer.w(44),
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(sizer.w(43)),
+                              color:
+                                  containerColor ??
+                                  AppColor.dividerColor.withAlpha(
+                                    (.1 * 255).round(),
+                                  ),
+                            ),
+                            child: SvgPicture.asset(
+                              AppSvg.notification,
+                              fit: BoxFit.scaleDown,
+                              colorFilter: ColorFilter.mode(
+                                iconColor ?? AppColor.black,
+                                BlendMode.srcIn,
+                              ),
+                            ),
+                          ),
+                        ),
+
+                      SizedBox(width: sizer.w(11)),
+                      profileIcon
+                          ? InkWell(
+                            onTap: profileTap,
+                            child: Container(
+                              height: sizer.w(44),
+                              width: sizer.w(44),
+                              decoration: BoxDecoration(
+                                borderRadius: BorderRadius.circular(
+                                  sizer.w(43),
+                                ),
+                                color: AppColor.dividerColor.withAlpha(
+                                  (.1 * 255).round(),
+                                ),
+                              ),
+                              child: SvgPicture.asset(
+                                AppSvg.profileCircle,
+                                fit: BoxFit.scaleDown,
+                                colorFilter: ColorFilter.mode(
+                                  profileColor ?? AppColor.black,
+                                  BlendMode.srcIn,
+                                ),
+                              ),
+                            ),
+                          )
+                          : const SizedBox(),
+                    ],
+                  ),
                 ),
               ],
             ),

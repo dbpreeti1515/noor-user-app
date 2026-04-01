@@ -446,5 +446,7 @@
   "vehicleType": "گاڑی کی قسم",
   "userReviews": "صارف کے جائزے",
   "noReviewsForThisDriver": "اس ڈرائیور کے لیے کوئی جائزے نہیں ہیں",
-  "selectDriver": "ڈرائیور منتخب کریں"
+  "selectDriver": "ڈرائیور منتخب کریں",
+  "bidPrice": "نیلامی کی قیمت",
+  "noDesription": "کوئی تفصیلات دستیاب نہیں"
   }

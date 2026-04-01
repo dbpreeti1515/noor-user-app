@@ -1412,4 +1412,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get selectDriver => 'اختر السائق';
+
+  @override
+  String get bidPrice => 'سعر المزاد';
+
+  @override
+  String get noDesription => 'کوئی تفصیلات دستیاب نہیں';
 }

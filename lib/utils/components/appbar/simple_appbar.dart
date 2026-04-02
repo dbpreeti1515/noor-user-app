@@ -64,11 +64,15 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
               ? InkWell(onTap: profileTap, child: profileIcon)
               : SizedBox.shrink(),
           SizedBox(width: sizer.w(13)),
-          MyMontserratText(
-            text: title.toString(),
-            color: AppColor.textBlackColor,
-            fontSize: sizer.w(20),
-            fontWeight: FontWeight.w600,
+          Expanded(
+            child: MyMontserratText(
+              text: title.toString(),
+              color: AppColor.textBlackColor,
+              fontSize: sizer.w(15),
+              fontWeight: FontWeight.w600,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
           ),
         ],
       ),

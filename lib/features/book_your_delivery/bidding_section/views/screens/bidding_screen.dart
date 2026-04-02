@@ -24,7 +24,6 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-
 import 'package:intl/intl.dart';
 
 class BiddingScreen extends StatelessWidget {
@@ -34,9 +33,7 @@ class BiddingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final controller = Get.find<BiddingController>();
-    // final controller = Get.put(BiddingController());
     final deliveryController = Get.find<DeliveryDashboardController>();
-    // final mainIndex = deliveryController.selectedSubVehicleIndex.value;
     return Scaffold(
       appBar: SimpleAppbar(
         title: L10n.tr.bidding,

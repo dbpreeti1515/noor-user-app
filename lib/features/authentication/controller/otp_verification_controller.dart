@@ -9,22 +9,21 @@ import 'package:seer_app/features/profile/controller/language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
+// Controller managing OTP verification for the registration flow
 class OtpVerificationController extends GetxController {
-  //--------------------------------------repo--------------------------------------
+  //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
   final UserPreferences _userPreferences = UserPreferences();
-
-  //----------------------------------var /contr------------------------------------
-
-  var canResendCode = false.obs;
-  var hasError = false.obs;
-  Timer? _timer;
-  final RxInt countdown = 30.obs;
   static const int _initialCountdown = 30;
-  TextEditingController otpController = TextEditingController();
+  Timer? _timer;
 
-  //----------------------------------helper function------------------------------------
+  //------------------------------------------variables & observables---------------------
+  final RxBool canResendCode = false.obs;
+  final RxBool hasError = false.obs;
+  final RxInt countdown = _initialCountdown.obs;
+  final TextEditingController otpController = TextEditingController();
 
+  //------------------------------------------lifecycle methods---------------------------
   @override
   void onInit() {
     super.onInit();
@@ -38,6 +37,7 @@ class OtpVerificationController extends GetxController {
     super.onClose();
   }
 
+  //------------------------------------------business logic functions--------------------
   void startTimer() {
     countdown.value = _initialCountdown;
     canResendCode.value = false;
@@ -52,27 +52,26 @@ class OtpVerificationController extends GetxController {
     });
   }
 
-  void stopTimer() {
-    _timer?.cancel();
-  }
+  void stopTimer() => _timer?.cancel();
 
   //------------------------------------------api call for resend otp---------------------
   Future<void> resendOtp(BuildContext context, String phoneNumber) async {
     FullScreenLoader.show();
     try {
       final Map<String, String> data = {ApiParams.key.phoneNumber: phoneNumber};
-      debugPrint("data is -----------------resend otp----------------$data");
+
+      debugPrint("API Request: Resend OTP | Data: $data");
+
       final response = await _authRepository.resendTOP(data);
       if (!context.mounted) return;
+
       ApiResponseHandler.handleResponse(
         response: response,
         context: context,
-        onSuccess: (message, response) {
-          startTimer();
-        },
+        onSuccess: (message, response) => startTimer(),
       );
     } catch (e) {
-      debugPrint("error is -----------------resend otp----------------$e");
+      debugPrint("API Error: Resend OTP | Exception: $e");
     } finally {
       FullScreenLoader.stopLoading();
     }
@@ -86,26 +85,32 @@ class OtpVerificationController extends GetxController {
         ApiParams.key.phoneNumber: phoneNumber,
         ApiParams.key.otp: otpController.text.trim(),
       };
-      debugPrint("data is -----------------otp----------------$data");
+
+      debugPrint("API Request: Verify OTP | Data: $data");
+
       bool isSuccess = false;
       final response = await _authRepository.verifyOtp(data);
+
       if (!context.mounted) return false;
+
       isSuccess = ApiResponseHandler.handleResponse(
         response: response,
         context: context,
         onSuccess: (message, response) {
           if (response.data != null) {
-            SignUpModel user = SignUpModel.fromJson(response.data);
+            final SignUpModel user = SignUpModel.fromJson(response.data);
             _userPreferences.setUserId(user.sId ?? '');
             _userPreferences.setUserName(user.fullName ?? '');
+
             if (user.language != null && user.language!.isNotEmpty) {
               if (Get.isRegistered<LanguageController>()) {
                 Get.find<LanguageController>().updateLanguageLocally(
                   user.language!,
                 );
               } else {
-                final langController = Get.put(LanguageController());
-                langController.updateLanguageLocally(user.language!);
+                Get.put(
+                  LanguageController(),
+                ).updateLanguageLocally(user.language!);
               }
             }
           }
@@ -115,8 +120,10 @@ class OtpVerificationController extends GetxController {
           }
         },
       );
+
       return isSuccess;
     } catch (e) {
+      debugPrint("API Error: Verify OTP | Exception: $e");
       return false;
     } finally {
       FullScreenLoader.stopLoading();

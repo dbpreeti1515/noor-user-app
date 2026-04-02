@@ -1,19 +1,21 @@
-import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 
+// Controller managing CMS content like privacy policy, terms, and refund policy
 class CmsController extends GetxController {
+  //------------------------------------------properties----------------------------------
   final ProfileRepo _profileRepo = ProfileRepo();
 
-  // ********************** Rx Variables **********************
-  RxBool isLoading = false.obs;
-  RxString cmsPrivacyPolicyData = ''.obs;
-  RxString cmsTermsAndConditionData = ''.obs;
-  RxString cmsRefundPolicyData = ''.obs;
+  //------------------------------------------variables & observables---------------------
+  final RxBool isLoading = false.obs;
+  final RxString cmsPrivacyPolicyData = ''.obs;
+  final RxString cmsTermsAndConditionData = ''.obs;
+  final RxString cmsRefundPolicyData = ''.obs;
 
-  // ********************** Load Method **********************
+  //------------------------------------------api call functions--------------------------
   Future<void> loadPrivacyPolicy() async {
     isLoading.value = true;
     try {
@@ -24,11 +26,10 @@ class CmsController extends GetxController {
       ApiResponseHandler.handleResponse(
         response: response,
         successSnackbarHide: true,
-        shouldShowSnackbar:
-            false, // Hide error snackbars on load, managed in UI via retry
+        shouldShowSnackbar: false,
         onSuccess: (message, res) {
+          debugPrint("CMS Privacy Policy Data Recieved");
           dynamic data = res.data;
-          log(data.toString());
           if (data is Map && data.containsKey('content')) {
             cmsPrivacyPolicyData.value = data['content'] ?? '';
           } else {
@@ -39,8 +40,8 @@ class CmsController extends GetxController {
           cmsPrivacyPolicyData.value = '';
         },
       );
-    } catch (e, stackTrace) {
-      log("Error loading privacy policy: $e $stackTrace");
+    } catch (e) {
+      debugPrint("API Error: loadPrivacyPolicy | $e");
       cmsPrivacyPolicyData.value = '';
     } finally {
       isLoading.value = false;
@@ -57,8 +58,7 @@ class CmsController extends GetxController {
       ApiResponseHandler.handleResponse(
         response: response,
         successSnackbarHide: true,
-        shouldShowSnackbar:
-            false, // Hide error snackbars on load, managed in UI via retry
+        shouldShowSnackbar: false,
         onSuccess: (message, res) {
           dynamic data = res.data;
           if (data is Map && data.containsKey('content')) {
@@ -71,8 +71,8 @@ class CmsController extends GetxController {
           cmsTermsAndConditionData.value = '';
         },
       );
-    } catch (e, stackTrace) {
-      log("Error loading term and condition: $e $stackTrace");
+    } catch (e) {
+      debugPrint("API Error: loadTermAndCondition | $e");
       cmsTermsAndConditionData.value = '';
     } finally {
       isLoading.value = false;
@@ -102,8 +102,8 @@ class CmsController extends GetxController {
           cmsRefundPolicyData.value = '';
         },
       );
-    } catch (e, stackTrace) {
-      log("Error loading refund policy: $e $stackTrace");
+    } catch (e) {
+      debugPrint("API Error: loadRefundPolicy | $e");
       cmsRefundPolicyData.value = '';
     } finally {
       isLoading.value = false;

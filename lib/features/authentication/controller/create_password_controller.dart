@@ -5,26 +5,33 @@ import 'package:seer_app/features/authentication/repositories/auth_repository.da
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
+// Controller managing the password creation and reset flow
 class CreatePasswordController extends GetxController {
+  //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
 
-  //------------------------------------var/controller------------------------------------
-  GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  var isObscure = true.obs;
-  var isObscureConfirm = true.obs;
-  TextEditingController newPasswordController = TextEditingController();
-  TextEditingController confirmPasswordController = TextEditingController();
+  //------------------------------------------variables & controllers---------------------
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+  final RxBool isObscure = true.obs;
+  final RxBool isObscureConfirm = true.obs;
+  final TextEditingController newPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
-  //------------------------------------methods------------------------------------
-  toggleConfirmPasswordVisibility() {
-    isObscureConfirm.value = !isObscureConfirm.value;
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onClose() {
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
+    super.onClose();
   }
 
-  togglePasswordVisibility() {
-    isObscure.value = !isObscure.value;
-  }
+  //------------------------------------------ui related methods--------------------------
+  void togglePasswordVisibility() => isObscure.value = !isObscure.value;
+  void toggleConfirmPasswordVisibility() =>
+      isObscureConfirm.value = !isObscureConfirm.value;
 
-  //------------------------------------------api call for reset password------------------
+  //------------------------------------------api call for reset password-----------------
   Future<bool> resetPassword(BuildContext context, String phoneNumber) async {
     FullScreenLoader.show();
     try {
@@ -34,29 +41,30 @@ class CreatePasswordController extends GetxController {
         ApiParams.key.passwordConfirmation:
             confirmPasswordController.text.trim(),
       };
-      debugPrint(
-        "data is -----------------reset password----------------$data",
-      );
+
+      debugPrint("API Request: Reset Password | Data: $data");
+
       bool isSuccess = false;
       final response = await _authRepository.resetPassword(data);
+
       if (!context.mounted) return false;
+
       isSuccess = ApiResponseHandler.handleResponse(
         response: response,
         context: context,
-        onSuccess: (message, response) {
-          clearText();
-        },
+        onSuccess: (message, response) => clearText(),
       );
+
       return isSuccess;
     } catch (e) {
-      debugPrint("error is -----------------reset password----------------$e");
+      debugPrint("API Error: Reset Password | Exception: $e");
       return false;
     } finally {
       FullScreenLoader.stopLoading();
     }
   }
 
-  //---------------clear text fields------------------
+  //------------------------------------------clear / reset functions---------------------
   void clearText() {
     newPasswordController.clear();
     confirmPasswordController.clear();

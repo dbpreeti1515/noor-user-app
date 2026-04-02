@@ -1,25 +1,31 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/join_as_a_seller/seller_product_section/repository/product_repo.dart';
 
+// Controller managing the seller's product list with pagination and refresh capabilities
 class SellerProductController extends GetxController {
-  final productList = <SellerProductModel>[].obs;
-  final isLoading = false.obs;
-  final isMoreLoading = false.obs;
+  //------------------------------------------properties----------------------------------
+  final ProductRepo _repo = ProductRepo();
+  final int _limit = 10;
+
+  //------------------------------------------variables & observables---------------------
+  final RxList<SellerProductModel> productList = <SellerProductModel>[].obs;
+  final RxBool isLoading = false.obs;
+  final RxBool isMoreLoading = false.obs;
 
   int _page = 1;
-  final int _limit = 10;
   bool _hasMore = true;
 
+  //------------------------------------------lifecycle methods---------------------------
   @override
   void onInit() {
     super.onInit();
     getProducts();
   }
 
+  //------------------------------------------ui related methods--------------------------
   Future<bool> onRefresh() async {
     try {
       await getProducts(isInitial: true);
@@ -29,16 +35,11 @@ class SellerProductController extends GetxController {
     }
   }
 
-  // NOTE: These methods might need adjustment if used with AddProductModel
-  // For now, I'll keep them but they might be deprecated for the list view
   void removeProduct(SellerProductModel product) {
     productList.remove(product);
   }
 
-  // ************************ Repo ************************
-  final ProductRepo _repo = ProductRepo();
-
-  // ************************ Api Call ************************
+  //------------------------------------------api call functions--------------------------
   Future<void> getProducts({bool isInitial = true}) async {
     if (isInitial) {
       isLoading.value = true;
@@ -46,7 +47,9 @@ class SellerProductController extends GetxController {
       _hasMore = true;
       productList.clear();
     } else {
-      if (!_hasMore || isMoreLoading.value) return;
+      if (!_hasMore || isMoreLoading.value) {
+        return;
+      }
       isMoreLoading.value = true;
     }
     update();
@@ -59,7 +62,7 @@ class SellerProductController extends GetxController {
         successSnackbarHide: true,
         onSuccess: (message, data) {
           final productData = SellerProductResponse.fromJson(response.toJson());
-          debugPrint("productData: ${productData.toJson()}");
+          debugPrint("Product Data: ${productData.toJson()}");
           final List<SellerProductModel> newProducts = productData.data ?? [];
 
           if (isInitial) {
@@ -85,7 +88,7 @@ class SellerProductController extends GetxController {
         },
       );
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: getProducts | $e");
     } finally {
       isLoading.value = false;
       isMoreLoading.value = false;

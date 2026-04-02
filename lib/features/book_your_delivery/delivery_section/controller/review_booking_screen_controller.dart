@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -8,29 +7,30 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/repositori
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
+// Controller managing the order review, feedback submission, and detailed view
 class ReviewBookingScreenController extends GetxController {
-  // ************************* Feedback and Cancel ******************
-  var rating = 0.0.obs;
+  //------------------------------------------properties----------------------------------
+  final DeliveryRepo deliveryRepo = DeliveryRepo();
+
+  //------------------------------------------variables & observables---------------------
+  final RxDouble rating = 0.0.obs;
+  final RxBool isLoading = false.obs;
+  final Rx<OrderDetailModel?> orderDetail = Rxn<OrderDetailModel>();
+
+  // Form Field Controllers
   final TextEditingController feedbackController = TextEditingController();
   final TextEditingController cancelController = TextEditingController();
 
-  // ************************* Rx Variables *************************
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onClose() {
+    feedbackController.dispose();
+    cancelController.dispose();
+    super.onClose();
+  }
 
-  RxBool isLoading = false.obs;
-  var orderDetail = Rxn<OrderDetailModel>();
-
-  // ************************* Helper Methods *************************
-
-  // void submitFeedback(BuildContext context) {
-  //   final text = feedbackController.text;
-  //   final star = rating.value;
-
-  //   debugPrint('Rating: $star');
-  //   debugPrint('Feedback: $text');
-  //   context.pop();
-  // }
-
-  void submitFeedback(
+  //------------------------------------------api call functions--------------------------
+  Future<void> submitFeedback(
     BuildContext context, {
     required String tripId,
     required String userId,
@@ -54,9 +54,7 @@ class ReviewBookingScreenController extends GetxController {
           response: response,
           onSuccess: (message, response) {
             Future.delayed(const Duration(milliseconds: 500), () {
-              if (context.mounted) {
-                context.pop();
-              }
+              if (context.mounted) context.pop();
             });
             feedbackController.clear();
             rating.value = 0.0;
@@ -64,20 +62,15 @@ class ReviewBookingScreenController extends GetxController {
         );
       }
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: submitFeedback | $e");
     } finally {
       isLoading.value = false;
     }
   }
 
-  // ************************* Api Methods *************************
-  final DeliveryRepo deliveryRepo = DeliveryRepo();
-
   Future<void> getOrderDetail(BuildContext context, String id) async {
     try {
-      if (context.mounted) {
-        context.pushNamed(RouteConstants.reviewBooking);
-      }
+      if (context.mounted) context.pushNamed(RouteConstants.reviewBooking);
       isLoading.value = true;
       final response = await deliveryRepo.getOrderDetail(id);
       ApiResponseHandler.handleResponse(
@@ -85,22 +78,15 @@ class ReviewBookingScreenController extends GetxController {
         successSnackbarHide: true,
         response: response,
         onSuccess: (message, response) {
-          log(response.data.toString());
+          debugPrint("Order Detail Data: ${response.data}");
           orderDetail.value = OrderDetailModel.fromJson(response.data);
         },
       );
     } catch (e, stackTrace) {
-      log(e.toString());
-      log(stackTrace.toString());
+      debugPrint("API Error: getOrderDetail | $e");
+      debugPrint("Stacktrace: $stackTrace");
     } finally {
       isLoading.value = false;
     }
-  }
-
-  // ********************** Widget LifeCycle *********************
-  @override
-  void onClose() {
-    feedbackController.dispose();
-    super.onClose();
   }
 }

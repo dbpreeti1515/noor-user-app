@@ -10,39 +10,46 @@ import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
+// Controller managing the user registration and account creation process
 class SignupController extends GetxController {
-  //--------------------------------------repo--------------------------------------
+  //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
   final UserPreferences _userPreferences = UserPreferences();
-  //--------------------------------variables/contr----------------------------------
-  final isChecked = false.obs;
-  final isObscure = true.obs;
-  final isConfirmObscure = true.obs;
-  final fullNameController = TextEditingController();
-  final emailController = TextEditingController();
-  final phoneController = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+
+  //------------------------------------------variables & observables---------------------
+  final RxBool isChecked = false.obs;
+  final RxBool isObscure = true.obs;
+  final RxBool isConfirmObscure = true.obs;
+  final TextEditingController fullNameController = TextEditingController();
+  final TextEditingController emailController = TextEditingController();
+  final PhoneController phoneController = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
   );
-  final passwordController = TextEditingController();
-  final confirmPasswordController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
-  //-----------------------------------------helper function----------------------------
-  toggleCheckbox() {
-    isChecked.value = !isChecked.value;
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onClose() {
+    fullNameController.dispose();
+    emailController.dispose();
+    phoneController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+    super.onClose();
   }
 
-  togglePasswordVisibility() {
-    isObscure.value = !isObscure.value;
-  }
+  //------------------------------------------ui related methods--------------------------
+  void toggleCheckbox() => isChecked.value = !isChecked.value;
+  void togglePasswordVisibility() => isObscure.value = !isObscure.value;
+  void toggleConfirmPasswordVisibility() =>
+      isConfirmObscure.value = !isConfirmObscure.value;
 
-  toggleConfirmPasswordVisibility() {
-    isConfirmObscure.value = !isConfirmObscure.value;
-  }
-
-  //-------------------------------------------------api call for signup--------------------
+  //------------------------------------------api call for signup--------------------------
   Future<bool> signup(BuildContext context) async {
     FullScreenLoader.show();
-    String? token = await FirebaseMessaging.instance.getToken();
+    final String? token = await FirebaseMessaging.instance.getToken();
 
     try {
       final Map<String, dynamic> data = {
@@ -54,40 +61,40 @@ class SignupController extends GetxController {
         ApiParams.key.termsAndConditions: isChecked.value,
         ApiParams.key.deviceToken: token ?? '',
       };
-      debugPrint(
-        "data is -----------------signuppppppppppppp----------------$data",
-      );
+
+      debugPrint("API Request: Signup | Data: $data");
+
       bool signupSuccess = false;
       final response = await _authRepository.register(data);
+
       if (!context.mounted) return false;
+
       signupSuccess = ApiResponseHandler.handleResponse(
         response: response,
         context: context,
         onSuccess: (message, response) async {
-          debugPrint(
-            "data is -----------------signup----------------${response.data}",
-          );
-
           if (response.data != null) {
-            SignUpModel user = SignUpModel.fromJson(response.data);
+            final SignUpModel user = SignUpModel.fromJson(response.data);
             _userPreferences.setUserId(user.sId ?? '');
             _userPreferences.setUserName(user.fullName ?? '');
-            _userPreferences.saveTokens(response.token!);
-            // _userPreferences.setDeviceId(user.deviceId ?? '');.
+            if (response.token != null) {
+              _userPreferences.saveTokens(response.token!);
+            }
           }
         },
       );
+
       return signupSuccess;
     } catch (e) {
+      debugPrint("API Error: Signup | Exception: $e");
       return false;
     } finally {
       FullScreenLoader.stopLoading();
     }
   }
 
-  //------------------------------------dispose--------------------------------
-
-  clearControllers() {
+  //------------------------------------------clear / reset functions---------------------
+  void clearControllers() {
     fullNameController.clear();
     emailController.clear();
     passwordController.clear();

@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:get_storage/get_storage.dart';
@@ -8,43 +6,33 @@ import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 
+// Controller managing app-wide language settings and localization
 class LanguageController extends GetxController {
+  //------------------------------------------properties----------------------------------
+  final ProfileRepo _profileRepo = ProfileRepo();
+  final UserPreferences _userPreferences = UserPreferences();
   late final GetStorage storage;
+  final List<String> languages = const ['English', 'Arabic', 'Urdu'];
+  final List<String> languageCodes = const ['en', 'ar', 'ur'];
 
   LanguageController({GetStorage? storage}) {
     this.storage = storage ?? GetStorage();
   }
+
+  //------------------------------------------variables & observables---------------------
   final RxBool isLoading = false.obs;
+  final RxInt selectedLanguageIndex = 0.obs;
+  final RxString selectedLanguage = ''.obs;
+  final Rx<Locale> appLocale = const Locale('en').obs;
 
-  var selectedLanguageIndex = 0.obs;
-  var selectedLanguage = ''.obs;
-  var appLocale = const Locale('en').obs;
-
-  final List<String> languages = ['English', 'Arabic', 'Urdu'];
-  final List<String> languageCodes = ['en', 'ar', 'ur'];
-
+  //------------------------------------------lifecycle methods---------------------------
   @override
   void onInit() {
     super.onInit();
     _loadSavedLanguageSafely();
   }
 
-  void _loadSavedLanguageSafely() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final savedLang = storage.read('language') ?? 'en';
-      final index = languageCodes.indexOf(savedLang);
-
-      if (index != -1) {
-        selectedLanguageIndex.value = index;
-        selectedLanguage.value = languages[index];
-        appLocale.value = Locale(savedLang);
-
-        // ✅ SAFE now
-        // Get.updateLocale(appLocale.value);
-      }
-    });
-  }
-
+  //------------------------------------------ui related methods--------------------------
   void updateLanguageLocally(String langCode) {
     final index = languageCodes.indexOf(langCode);
     final newLocale = Locale(langCode);
@@ -59,17 +47,29 @@ class LanguageController extends GetxController {
     Get.updateLocale(newLocale);
   }
 
-  // ******************* Repository *******************
-  final ProfileRepo _profileRepo = ProfileRepo();
-  final UserPreferences _userPreferences = UserPreferences();
+  //------------------------------------------business logic functions--------------------
+  void _loadSavedLanguageSafely() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final savedLang = storage.read('language') ?? 'en';
+      final index = languageCodes.indexOf(savedLang);
 
-  // ******************* Api call *******************
+      if (index != -1) {
+        selectedLanguageIndex.value = index;
+        selectedLanguage.value = languages[index];
+        appLocale.value = Locale(savedLang);
+      }
+    });
+  }
+
+  //------------------------------------------api call functions--------------------------
   Future<void> updateLanguageApi(BuildContext context, int index) async {
     try {
       isLoading.value = true;
       final body = {ApiParams.key.language: languageCodes[index]};
       final response = await _profileRepo.updateLanguage(body);
-      if (!context.mounted) return;
+      if (!context.mounted) {
+        return;
+      }
       ApiResponseHandler.handleResponse(
         response: response,
         context: context,
@@ -84,13 +84,11 @@ class LanguageController extends GetxController {
           appLocale.value = newLocale;
 
           _userPreferences.setLanguage(selectedLangCode);
-
-          // ✅ User-triggered → always safe
           Get.updateLocale(newLocale);
         },
       );
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: updateLanguageApi | $e");
     } finally {
       isLoading.value = false;
     }

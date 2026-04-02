@@ -2,9 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 
+// Controller managing the user's wallet balance and transactions
 class WalletController extends GetxController {
-  var balance = 110.00.obs;
-  var transactions =
+  //------------------------------------------variables & observables---------------------
+  final RxDouble balance = 110.00.obs;
+  final RxString inputAmount = "0.00".obs;
+  final RxList<TransactionModel> transactions =
       <TransactionModel>[
         TransactionModel(
           title: 'Money Withdraws',
@@ -64,8 +67,7 @@ class WalletController extends GetxController {
         ),
       ].obs;
 
-  var inputAmount = "0.00".obs;
-
+  //------------------------------------------ui related methods--------------------------
   void onKeyTap(String value) {
     if (inputAmount.value == "0" || inputAmount.value == "0.00") {
       inputAmount.value = value;
@@ -86,6 +88,7 @@ class WalletController extends GetxController {
     }
   }
 
+  //------------------------------------------business logic functions--------------------
   void addMoney(BuildContext context) {
     double? amount = double.tryParse(inputAmount.value);
     if (amount != null && amount > 0) {
@@ -100,14 +103,14 @@ class WalletController extends GetxController {
           type: TransactionType.addMoney,
         ),
       );
-      inputAmount.value = "0.00"; // Reset after success
+      inputAmount.value = "0.00";
       context.pop();
     }
   }
 
   Future<bool> refreshWallet() async {
     try {
-      await Future.delayed(Duration(seconds: 1));
+      await Future.delayed(const Duration(seconds: 1));
       balance.refresh();
       transactions.refresh();
       return true;
@@ -117,6 +120,7 @@ class WalletController extends GetxController {
   }
 }
 
+//------------------------------------------models & enums------------------------------
 enum TransactionType {
   withdraw,
   penalty,

@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -9,18 +8,10 @@ import 'package:seer_app/features/profile/models/notification_model.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 
+// Controller managing notification settings, permissions, and synchronization with backend
 class NotificationScreenController extends GetxController
     with WidgetsBindingObserver {
-  // ---------------- State ----------------
-  final RxBool allNotification = false.obs;
-  final RxBool chatNotification = false.obs;
-
-  final RxBool isUpdatingAllNotification = false.obs;
-  final RxBool isUpdatingChatNotification = false.obs;
-
-  final RxBool isNotificationPermissionGranted = false.obs;
-  final RxString permissionMessage = ''.obs;
-
+  //------------------------------------------properties----------------------------------
   late final ProfileRepo profileRepo;
   late final UserPreferences userPreferences;
 
@@ -32,23 +23,47 @@ class NotificationScreenController extends GetxController
     this.userPreferences = userPreferences ?? UserPreferences();
   }
 
-  // ---------------- User Preference Flag ----------------
-  Future<bool> hasUserManagedNotifications() async {
-    return await userPreferences.getUserManagedNotifications();
+  //------------------------------------------variables & observables---------------------
+  final RxBool allNotification = false.obs;
+  final RxBool chatNotification = false.obs;
+  final RxBool isUpdatingAllNotification = false.obs;
+  final RxBool isUpdatingChatNotification = false.obs;
+  final RxBool isNotificationPermissionGranted = false.obs;
+  final RxString permissionMessage = ''.obs;
+
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    WidgetsBinding.instance.addObserver(this);
+    getNotificationSettings().then((_) {
+      syncPermissionWithBackend();
+    });
   }
 
-  Future<void> markUserManagedNotifications() async {
-    await userPreferences.setUserManagedNotifications(true);
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      syncPermissionWithBackend();
+    }
   }
 
-  // ---------------- User Toggles ----------------
+  @override
+  void onClose() {
+    WidgetsBinding.instance.removeObserver(this);
+    super.onClose();
+  }
 
+  //------------------------------------------ui related methods--------------------------
   Future<void> toggleAllNotification(bool value) async {
-    if (!isNotificationPermissionGranted.value) return;
-    if (isUpdatingAllNotification.value) return;
+    if (!isNotificationPermissionGranted.value) {
+      return;
+    }
+    if (isUpdatingAllNotification.value) {
+      return;
+    }
 
     isUpdatingAllNotification.value = true;
-
     try {
       allNotification.value = value;
       await markUserManagedNotifications();
@@ -59,11 +74,14 @@ class NotificationScreenController extends GetxController
   }
 
   Future<void> toggleChatNotification(bool value) async {
-    if (!isNotificationPermissionGranted.value) return;
-    if (isUpdatingChatNotification.value) return;
+    if (!isNotificationPermissionGranted.value) {
+      return;
+    }
+    if (isUpdatingChatNotification.value) {
+      return;
+    }
 
     isUpdatingChatNotification.value = true;
-
     try {
       chatNotification.value = value;
       await markUserManagedNotifications();
@@ -73,21 +91,25 @@ class NotificationScreenController extends GetxController
     }
   }
 
-  // ---------------- Permission ----------------
-
-  Future<void> checkNotificationPermission() async {
-    final status = await Permission.notification.status;
-    isNotificationPermissionGranted.value = status.isGranted;
-
-    permissionMessage.value =
-        status.isGranted ? '' : L10n.tr.notificationPermissionMessage;
-  }
-
   Future<void> openNotificationSettings() async {
     await openAppSettings();
   }
 
-  // ---------------- Sync Logic (CORE) ----------------
+  //------------------------------------------business logic functions--------------------
+  Future<bool> hasUserManagedNotifications() async {
+    return await userPreferences.getUserManagedNotifications();
+  }
+
+  Future<void> markUserManagedNotifications() async {
+    await userPreferences.setUserManagedNotifications(true);
+  }
+
+  Future<void> checkNotificationPermission() async {
+    final status = await Permission.notification.status;
+    isNotificationPermissionGranted.value = status.isGranted;
+    permissionMessage.value =
+        status.isGranted ? '' : L10n.tr.notificationPermissionMessage;
+  }
 
   Future<void> syncPermissionWithBackend() async {
     await checkNotificationPermission();
@@ -109,6 +131,7 @@ class NotificationScreenController extends GetxController
     }
   }
 
+  //------------------------------------------api call functions--------------------------
   Future<void> getNotificationSettings() async {
     try {
       ApiResponseHandler.handleResponse(
@@ -121,8 +144,8 @@ class NotificationScreenController extends GetxController
           chatNotification.value = model.chatNotifications ?? false;
         },
       );
-    } catch (e, stackTrace) {
-      log('Error getting notification settings: $e', stackTrace: stackTrace);
+    } catch (e) {
+      debugPrint("API Error: getNotificationSettings | $e");
     }
   }
 
@@ -132,8 +155,7 @@ class NotificationScreenController extends GetxController
         ApiParams.key.allNotification: allNotification.value,
         ApiParams.key.chatNotification: chatNotification.value,
       };
-      bool loginSuccess = false;
-      loginSuccess = ApiResponseHandler.handleResponse(
+      bool status = ApiResponseHandler.handleResponse(
         shouldShowSnackbar: false,
         successSnackbarHide: true,
         response: await profileRepo.updateNotificationSettings(data),
@@ -141,33 +163,10 @@ class NotificationScreenController extends GetxController
           getNotificationSettings();
         },
       );
-      return loginSuccess;
+      return status;
     } catch (e) {
+      debugPrint("API Error: updateNotificationSettings | $e");
       return false;
-    } finally {}
-  }
-
-  // ---------------- Lifecycle ----------------
-
-  @override
-  void onInit() {
-    super.onInit();
-    WidgetsBinding.instance.addObserver(this);
-    getNotificationSettings().then((_) {
-      syncPermissionWithBackend();
-    });
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.resumed) {
-      syncPermissionWithBackend();
     }
-  }
-
-  @override
-  void onClose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.onClose();
   }
 }

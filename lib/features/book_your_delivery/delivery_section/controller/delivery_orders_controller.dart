@@ -1,31 +1,38 @@
-import 'dart:developer';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/models/delivery_model.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_section/repositories/delivery_repo.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
+// Controller managing the delivery orders list with multiple statuses and pagination
 class DeliveryOrdersController extends GetxController {
-  // ******************************* Dependencies ******************************
+  //------------------------------------------properties----------------------------------
   final DeliveryRepo deliveryRepo = DeliveryRepo();
 
-  // ******************************* Rx Variables ******************************
+  //------------------------------------------variables & observables---------------------
   final RxBool isLoading = false.obs;
   final RxBool isMoreLoading = false.obs;
-
   final RxList<DeliveryStatusData> activeOrders = <DeliveryStatusData>[].obs;
   final RxList<DeliveryStatusData> completedOrders = <DeliveryStatusData>[].obs;
   final RxList<DeliveryStatusData> cancelOrders = <DeliveryStatusData>[].obs;
+  final RxList<DeliveryStatusData> pendingOrders = <DeliveryStatusData>[].obs;
 
   int _activePage = 1;
   int _completedPage = 1;
   int _cancelledPage = 1;
-
   bool _hasNextActive = true;
   bool _hasNextCompleted = true;
   bool _hasNextCancelled = true;
 
-  // ******************************* API Methods *******************************
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    getActiveOrders();
+  }
+
+  //------------------------------------------api call functions--------------------------
   Future<void> getActiveOrders({bool isRefresh = true}) async {
     if (isRefresh) {
       _activePage = 1;
@@ -44,7 +51,7 @@ class DeliveryOrdersController extends GetxController {
         activeOrders,
         _activePage,
       );
-      log(_activePage.toString());
+      debugPrint("Active Page: $_activePage");
     } finally {
       isLoading.value = false;
       isMoreLoading.value = false;
@@ -105,6 +112,32 @@ class DeliveryOrdersController extends GetxController {
     }
   }
 
+  Future<void> getPendingOrders({bool isRefresh = true}) async {
+    if (isRefresh) {
+      _activePage = 1;
+      _hasNextActive = true;
+      pendingOrders.clear();
+      isLoading.value = true;
+    } else {
+      if (!_hasNextActive || isMoreLoading.value) return;
+      _activePage++;
+      isMoreLoading.value = true;
+    }
+
+    try {
+      _hasNextActive = await _fetchDeliveryList(
+        OrderStatus.pending,
+        pendingOrders,
+        _activePage,
+      );
+      debugPrint("Pending Page: $_activePage");
+    } finally {
+      isLoading.value = false;
+      isMoreLoading.value = false;
+    }
+  }
+
+  //------------------------------------------helper functions----------------------------
   Future<bool> _fetchDeliveryList(
     OrderStatus status,
     RxList<DeliveryStatusData> targetList,
@@ -130,9 +163,7 @@ class DeliveryOrdersController extends GetxController {
               bool alreadyExists = targetList.any(
                 (existing) => existing.sId == item.sId,
               );
-              if (!alreadyExists) {
-                targetList.add(item);
-              }
+              if (!alreadyExists) targetList.add(item);
             }
           }
           final pagination = deliveryModel?.pagination;
@@ -143,45 +174,9 @@ class DeliveryOrdersController extends GetxController {
         },
       );
     } catch (e, stackTrace) {
-      log(e.toString());
-      log(stackTrace.toString());
+      debugPrint("API Error: _fetchDeliveryList | $e");
+      debugPrint("Stacktrace: $stackTrace");
     }
     return hasNext;
-  }
-
-  // Temp method
-
-  final RxList<DeliveryStatusData> pendingOrders = <DeliveryStatusData>[].obs;
-
-  Future<void> getPendingOrders({bool isRefresh = true}) async {
-    if (isRefresh) {
-      _activePage = 1;
-      _hasNextActive = true;
-      pendingOrders.clear();
-      isLoading.value = true;
-    } else {
-      if (!_hasNextActive || isMoreLoading.value) return;
-      _activePage++;
-      isMoreLoading.value = true;
-    }
-
-    try {
-      _hasNextActive = await _fetchDeliveryList(
-        OrderStatus.pending,
-        pendingOrders,
-        _activePage,
-      );
-      log(_activePage.toString());
-    } finally {
-      isLoading.value = false;
-      isMoreLoading.value = false;
-    }
-  }
-
-  // ******************************* LifeCycle *******************************
-  @override
-  void onInit() {
-    super.onInit();
-    getActiveOrders();
   }
 }

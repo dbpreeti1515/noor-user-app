@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -8,18 +6,26 @@ import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
+// Controller managing the help and support submission flow
 class HelpSupportController extends GetxController {
-  // ------------------- TextEditingController -------------------
-  TextEditingController messageController = TextEditingController();
+  //------------------------------------------properties----------------------------------
+  final ProfileRepo repo = ProfileRepo();
+  final TextEditingController messageController = TextEditingController();
 
-  // ------------------- Repo ------------------------
-  final repo = ProfileRepo();
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onClose() {
+    messageController.dispose();
+    super.onClose();
+  }
 
-  // ------------------- Help Support ------------------------
+  //------------------------------------------api call functions--------------------------
   Future<void> submitHelpSupport(BuildContext context) async {
     try {
       FullScreenLoader.show();
-      final data = {ApiParams.key.message: messageController.text};
+      final Map<String, String> data = {
+        ApiParams.key.message: messageController.text,
+      };
       final response = await repo.helpSupport(data);
       if (context.mounted) {
         ApiResponseHandler.handleResponse(
@@ -31,9 +37,8 @@ class HelpSupportController extends GetxController {
           },
         );
       }
-    } catch (e, st) {
-      log("*****************${e.toString()}");
-      log("*****************${st.toString()}");
+    } catch (e) {
+      debugPrint("API Error: submitHelpSupport | $e");
     } finally {
       FullScreenLoader.stopLoading();
     }

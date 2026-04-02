@@ -1,26 +1,32 @@
 import 'package:get/get.dart';
 import 'package:seer_app/features/book_your_delivery/delivery_dashboard/controllers/wallet_controller.dart';
 
+// Controller managing the user's transaction history with pagination
 class TransactionHistoryController extends GetxController {
-  var allTransactions = <TransactionModel>[].obs;
-  var isLoading = false.obs;
-  var hasMore = true.obs;
-  int currentPage = 1;
+  //------------------------------------------properties----------------------------------
   final int pageSize = 10;
 
+  //------------------------------------------variables & observables---------------------
+  final RxList<TransactionModel> allTransactions = <TransactionModel>[].obs;
+  final RxBool isLoading = false.obs;
+  final RxBool hasMore = true.obs;
+  int currentPage = 1;
+
+  //------------------------------------------lifecycle methods---------------------------
   @override
   void onInit() {
     super.onInit();
     loadTransactions();
   }
 
+  //------------------------------------------business logic functions--------------------
   Future<void> loadTransactions() async {
     if (isLoading.value || !hasMore.value) return;
 
     isLoading.value = true;
 
     // Simulate API call delay
-    await Future.delayed(Duration(seconds: 1));
+    await Future.delayed(const Duration(seconds: 1));
 
     // Dummy data generation for pagination
     List<TransactionModel> newItems = _generateDummyTransactions(
@@ -28,17 +34,27 @@ class TransactionHistoryController extends GetxController {
       pageSize,
     );
 
-    if (newItems.length < pageSize) {
-      hasMore.value = false;
-    }
+    if (newItems.length < pageSize) hasMore.value = false;
 
     allTransactions.addAll(newItems);
     currentPage++;
     isLoading.value = false;
   }
 
+  Future<bool> refreshTransactions() async {
+    try {
+      allTransactions.clear();
+      currentPage = 1;
+      hasMore.value = true;
+      await loadTransactions();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  //------------------------------------------helper functions----------------------------
   List<TransactionModel> _generateDummyTransactions(int page, int size) {
-    // This matches the provided image for the first page
     if (page == 1) {
       return [
         TransactionModel(
@@ -112,17 +128,5 @@ class TransactionHistoryController extends GetxController {
             index % 2 == 0 ? TransactionType.revenue : TransactionType.expense,
       );
     });
-  }
-
-  Future<bool> refreshTransactions() async {
-    try {
-      allTransactions.clear();
-      currentPage = 1;
-      hasMore.value = true;
-      await loadTransactions();
-      return true;
-    } catch (e) {
-      return false;
-    }
   }
 }

@@ -6,20 +6,24 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
 import 'package:seer_app/features/common/common_models/get_product_list_model.dart';
 import 'package:seer_app/features/explore_market_place/home_dashboard_section/repositories/market_place_dashboard_repo.dart';
 
+// Controller managing product search functionality with debouncing and pagination
 class MarketSearchProductController extends GetxController {
+  //------------------------------------------properties----------------------------------
   final MarketPlaceDashboardRepo _repo = MarketPlaceDashboardRepo();
   final TextEditingController searchController = TextEditingController();
   final ScrollController scrollController = ScrollController();
+  final int _limit = 10;
 
+  //------------------------------------------variables & observables---------------------
   final RxList<GetProductListModel> productList = <GetProductListModel>[].obs;
   final RxBool isLoading = false.obs;
   final RxBool isMoreLoading = false.obs;
 
   Timer? _debounce;
   int _page = 1;
-  final int _limit = 10;
   bool _hasMore = true;
 
+  //------------------------------------------lifecycle methods---------------------------
   @override
   void onInit() {
     super.onInit();
@@ -37,8 +41,11 @@ class MarketSearchProductController extends GetxController {
     super.onClose();
   }
 
+  //------------------------------------------business logic functions--------------------
   void _onSearchChanged() {
-    if (_debounce?.isActive ?? false) _debounce!.cancel();
+    if (_debounce?.isActive ?? false) {
+      _debounce!.cancel();
+    }
     _debounce = Timer(const Duration(milliseconds: 500), () {
       if (searchController.text.trim().isNotEmpty) {
         _fetchProducts(isInitial: true);
@@ -49,8 +56,8 @@ class MarketSearchProductController extends GetxController {
   }
 
   void _onScroll() {
-    if (scrollController.position.pixels >=
-            scrollController.position.maxScrollExtent - 200 &&
+    final double threshold = scrollController.position.maxScrollExtent - 200;
+    if (scrollController.position.pixels >= threshold &&
         !isLoading.value &&
         !isMoreLoading.value &&
         _hasMore) {
@@ -58,8 +65,12 @@ class MarketSearchProductController extends GetxController {
     }
   }
 
+  //------------------------------------------api call functions--------------------------
   Future<void> _fetchProducts({bool isInitial = false}) async {
-    if (searchController.text.trim().isEmpty) return;
+    final String query = searchController.text.trim();
+    if (query.isEmpty) {
+      return;
+    }
 
     if (isInitial) {
       isLoading.value = true;
@@ -74,7 +85,7 @@ class MarketSearchProductController extends GetxController {
       final GetProductList response = await _repo.getProductList(
         page: _page,
         limit: _limit,
-        search: searchController.text.trim(),
+        search: query,
       );
 
       final apiResponse = ApiResponse(
@@ -112,14 +123,14 @@ class MarketSearchProductController extends GetxController {
         },
       );
     } catch (e) {
-      // Handle error quietly or show simple snackbar if needed
+      debugPrint("API Error: _fetchProducts | $e");
     } finally {
       isLoading.value = false;
       isMoreLoading.value = false;
     }
   }
 
-  //-------clear
+  //------------------------------------------clear / reset functions---------------------
   void clearSearch() {
     searchController.clear();
     productList.clear();

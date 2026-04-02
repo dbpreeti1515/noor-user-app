@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -13,8 +12,10 @@ import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
+// Controller managing the comprehensive business and individual information for seller registration
 class BusinessInfoController extends GetxController {
-  // ************************* TextEditingControllers *************************
+  //------------------------------------------properties----------------------------------
+  final SellerRegistrationRepo repo = SellerRegistrationRepo();
   final TextEditingController shopNameController = TextEditingController();
   final TextEditingController businessEmailController = TextEditingController();
   final ExpandedDropdownController dropdownController =
@@ -25,19 +26,34 @@ class BusinessInfoController extends GetxController {
   final TextEditingController streetController = TextEditingController();
   final TextEditingController postCodeController = TextEditingController();
   final PhoneController phoneNumberController = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
   );
   final TextEditingController nationalIdController = TextEditingController();
   final TextEditingController taxIdentificationNumberController =
       TextEditingController();
-  final dateController = DateInputController();
+  final DateInputController dateController = DateInputController();
 
-  // ************************* Variables *************************
-  final isChecked = false.obs;
+  //------------------------------------------variables & observables---------------------
+  final RxBool isChecked = false.obs;
   final Rx<File?> identityImages = Rx<File?>(null);
   final Rx<File?> businessLogo = Rx<File?>(null);
 
-  // ************************* Functions *************************
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onClose() {
+    shopNameController.dispose();
+    businessEmailController.dispose();
+    vatRegistrationNumberController.dispose();
+    cityController.dispose();
+    streetController.dispose();
+    postCodeController.dispose();
+    phoneNumberController.dispose();
+    nationalIdController.dispose();
+    taxIdentificationNumberController.dispose();
+    super.onClose();
+  }
+
+  //------------------------------------------ui related methods--------------------------
   Future<void> pickImage() async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -66,16 +82,11 @@ class BusinessInfoController extends GetxController {
     businessLogo.value = null;
   }
 
-  // ************************** Repository *************************
-  final SellerRegistrationRepo repo = SellerRegistrationRepo();
-
-  // ************************** Api Integration *************************
+  //------------------------------------------api call functions--------------------------
   Future<void> submitSellerRegistration(BuildContext context) async {
     try {
       FullScreenLoader.show();
       final businessController = Get.find<BusinessInfoController>();
-
-      // Stage 1 Data (Personal)
       String dob1 =
           businessController.dateController.textEditingController.text;
       if (dob1.isNotEmpty) {
@@ -84,14 +95,8 @@ class BusinessInfoController extends GetxController {
           dob1 = "${parts[2]}-${parts[1]}-${parts[0]}";
         }
       }
-
-      // Stage 2 & 3 & 4 Data (Business/Legal) - Aggregate from EditBusinessInfoController
-
       final Map<String, dynamic> data = {
-        // Stage 1
         ApiParams.key.dateOfBirth: dob1,
-
-        // Stage 2
         ApiParams.key.businessEmail:
             businessController.businessEmailController.text,
         ApiParams.key.businessShopName:
@@ -105,18 +110,14 @@ class BusinessInfoController extends GetxController {
         ApiParams.key.postalCode: businessController.postCodeController.text,
         ApiParams.key.businessPhoneNumber:
             businessController.phoneNumberController.value.international,
-
-        // Stage 3 & 4
         ApiParams.key.nationalId: businessController.nationalIdController.text,
         ApiParams.key.taxIdentificationNumber:
             businessController.taxIdentificationNumberController.text,
         ApiParams.key.termsAndConditions:
             businessController.isChecked.value.toString(),
       };
-      log("@@@@@@@@@@@@@@@@@@@@${data.toString()}");
-
+      debugPrint("Registration Data: $data");
       Map<String, File> files = {};
-      // Stage 2 & 3 Images
       if (businessController.businessLogo.value != null) {
         files[ApiParams.key.businessLogo] =
             businessController.businessLogo.value!;
@@ -125,7 +126,6 @@ class BusinessInfoController extends GetxController {
         files[ApiParams.key.nationalIdImage] =
             businessController.identityImages.value!;
       }
-
       final response = await repo.sellerRegistration(data, files: files);
       if (context.mounted) {
         ApiResponseHandler.handleResponse(
@@ -133,19 +133,19 @@ class BusinessInfoController extends GetxController {
           shouldShowSnackbar: true,
           context: context,
           onSuccess: (message, response) {
-            log(response.toString());
+            debugPrint("Registration Success: $response");
             context.goNamed(RouteConstants.sellerBottomBar);
           },
         );
       }
     } catch (e) {
-      debugPrint("Error in Seller Registration Refactor: $e");
+      debugPrint("API Error: submitSellerRegistration | $e");
     } finally {
       FullScreenLoader.stopLoading();
     }
   }
 
-  // ************************* clear Controllers *************************
+  //------------------------------------------clear / reset functions---------------------
   void clearControllers() {
     businessEmailController.clear();
     shopNameController.clear();
@@ -153,7 +153,10 @@ class BusinessInfoController extends GetxController {
     cityController.clear();
     streetController.clear();
     postCodeController.clear();
-    phoneNumberController.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    phoneNumberController.value = const PhoneNumber(
+      isoCode: IsoCode.IN,
+      nsn: '',
+    );
     nationalIdController.clear();
     taxIdentificationNumberController.clear();
     dropdownController.valueSelected.value = '';

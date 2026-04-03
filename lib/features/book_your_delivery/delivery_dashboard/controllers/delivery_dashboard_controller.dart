@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -18,102 +16,137 @@ import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
+// Controller managing the delivery dashboard, vehicle selection, and trip creation
 class DeliveryDashboardController extends GetxController {
+  //------------------------------------------properties----------------------------------
   final UserPreferences userPreferences = UserPreferences();
+  final DeliveryDashRepo _repo = DeliveryDashRepo();
+  final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
-  TripModel tripModel = TripModel();
+  //------------------------------------------variables & observables---------------------
+  final TripModel tripModel = TripModel();
+  final RxInt rebuildTrigger = 0.obs;
+  final RxBool isLoading = false.obs;
+  final RxBool hasAmountError = false.obs;
+  final RxBool hasCurrencyError = false.obs;
+  final RxString savedTripId = ''.obs;
 
-  ///------Rebuild-----------
-  RxInt rebuildTrigger = 0.obs;
+  // Vehicle Selection Variables
+  final RxList<VehicleModel> vehicleList = <VehicleModel>[].obs;
+  final RxList<TruckDetails> subVehicleList = <TruckDetails>[].obs;
+  final RxInt selectedMainVehicleIndex = (-1).obs;
+  final RxInt selectedSubVehicleIndex = (-1).obs;
+  final RxBool isVehicleConfirmed = false.obs;
 
-  void forceRebuild() {
-    rebuildTrigger.value++;
-  }
-
-  ///-----------------Pickup Details-----------------
-  final formKey = GlobalKey<FormState>();
-  RxBool hasAmountError = false.obs;
-  RxBool hasCurrencyError = false.obs;
-
-  final bidAmountController = TextEditingController().obs;
-  // final selectedCurrency = "SAR".obs;
-  // final List<String> currencyList = ["SAR", "AED", "USD", "INR", "KWD"];
-
-  final senderNameController = TextEditingController().obs;
-  final senderPhoneController = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  // Form Field Controllers
+  final Rx<TextEditingController> bidAmountController =
+      TextEditingController().obs;
+  final Rx<TextEditingController> senderNameController =
+      TextEditingController().obs;
+  final PhoneController senderPhoneController = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
   );
-  final pickupDateController = DateInputController().obs;
-  final pickupTimeController = TextEditingController().obs;
-  final pickupLocationController = TextEditingController().obs;
+  final Rx<DateInputController> pickupDateController =
+      DateInputController().obs;
+  final Rx<TextEditingController> pickupTimeController =
+      TextEditingController().obs;
+  final Rx<TextEditingController> pickupLocationController =
+      TextEditingController().obs;
 
-  ///-----------------DropOff Details-----------------
-  ///----1st-------
-  final receiverNameController1 = TextEditingController().obs;
-  final receiverPhoneController1 = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  // Drop-Off 1 Controllers
+  final Rx<TextEditingController> receiverNameController1 =
+      TextEditingController().obs;
+  final PhoneController receiverPhoneController1 = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
   );
-  final dropOffLocationController1 = TextEditingController().obs;
-  final orderTypeController1 = TextEditingController().obs;
-  final weightController1 = TextEditingController().obs;
-  final lengthController1 = TextEditingController().obs;
-  final widthController1 = TextEditingController().obs;
-  final heightController1 = TextEditingController().obs;
-  final descriptionController1 = TextEditingController().obs;
+  final Rx<TextEditingController> dropOffLocationController1 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> orderTypeController1 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> weightController1 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> lengthController1 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> widthController1 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> heightController1 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> descriptionController1 =
+      TextEditingController().obs;
 
-  ///----2nd-------
-  final receiverNameController2 = TextEditingController().obs;
-  final receiverPhoneController2 = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+  // Drop-Off 2 Controllers
+  final RxList<int> dropOffList = <int>[].obs;
+  final Rx<TextEditingController> receiverNameController2 =
+      TextEditingController().obs;
+  final PhoneController receiverPhoneController2 = PhoneController(
+    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
   );
-  final dropOffLocationController2 = TextEditingController().obs;
-  final orderTypeController2 = TextEditingController().obs;
-  final weightController2 = TextEditingController().obs;
-  final lengthController2 = TextEditingController().obs;
-  final widthController2 = TextEditingController().obs;
-  final heightController2 = TextEditingController().obs;
-  final descriptionController2 = TextEditingController().obs;
-
-  ///---------------------get trip--------------
-  RxString savedTripId = ''.obs;
-
-  Future<void> loadTripId() async {
-    final id = await userPreferences.getTripId();
-    savedTripId.value = id ?? '';
-  }
-
-  //------------------------------ Rx Variables ----------------
-  final vehicleList = <VehicleModel>[].obs;
-  final subVehicleList = <TruckDetails>[].obs;
+  final Rx<TextEditingController> dropOffLocationController2 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> orderTypeController2 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> weightController2 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> lengthController2 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> widthController2 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> heightController2 =
+      TextEditingController().obs;
+  final Rx<TextEditingController> descriptionController2 =
+      TextEditingController().obs;
   final RxList<OrderType> orderTypeList = <OrderType>[].obs;
 
-  var selectedMainVehicleIndex = (-1).obs;
-  var selectedSubVehicleIndex = (-1).obs;
-  var isVehicleConfirmed = false.obs;
-  final dropOffList = <int>[].obs;
-  final RxBool isLoading = false.obs;
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    getOrderTypes();
+    getVehicleTypes();
+    loadTripId();
+  }
 
-  //------------------------------ Helper Functions ----------------
+  @override
+  void onClose() {
+    bidAmountController.value.dispose();
+    senderNameController.value.dispose();
+    senderPhoneController.dispose();
+    pickupDateController.value.textEditingController.dispose();
+    pickupTimeController.value.dispose();
+    pickupLocationController.value.dispose();
+    receiverNameController1.value.dispose();
+    receiverPhoneController1.dispose();
+    dropOffLocationController1.value.dispose();
+    orderTypeController1.value.dispose();
+    weightController1.value.dispose();
+    lengthController1.value.dispose();
+    widthController1.value.dispose();
+    heightController1.value.dispose();
+    descriptionController1.value.dispose();
+    receiverNameController2.value.dispose();
+    receiverPhoneController2.dispose();
+    dropOffLocationController2.value.dispose();
+    orderTypeController2.value.dispose();
+    weightController2.value.dispose();
+    lengthController2.value.dispose();
+    widthController2.value.dispose();
+    heightController2.value.dispose();
+    descriptionController2.value.dispose();
+    super.onClose();
+  }
 
-  /// Select a main vehicle category and reset sub-vehicle selection
+  //------------------------------------------ui related methods--------------------------
+  void forceRebuild() => rebuildTrigger.value++;
   void selectMainVehicle(int index) {
     selectedMainVehicleIndex.value = index;
     selectedSubVehicleIndex.value = -1;
-
-    final vehicle = vehicleList[index];
-
-    // Assign sub vehicles
-    subVehicleList.assignAll(vehicle.truckDetails ?? []);
+    subVehicleList.assignAll(vehicleList[index].truckDetails ?? []);
   }
 
-  /// Confirm the selection
   void confirmVehicle() {
-    if (selectedSubVehicleIndex.value != -1) {
-      isVehicleConfirmed.value = true;
-    }
+    if (selectedSubVehicleIndex.value != -1) isVehicleConfirmed.value = true;
   }
 
-  /// Reset selection to allow changing vehicle
   void changeVehicle() {
     selectedMainVehicleIndex.value = -1;
     selectedSubVehicleIndex.value = -1;
@@ -121,13 +154,51 @@ class DeliveryDashboardController extends GetxController {
   }
 
   void addDropOff() {
-    if (dropOffList.isEmpty) {
-      dropOffList.add(2);
+    if (dropOffList.isEmpty) dropOffList.add(2);
+  }
+
+  void removeDropOff(int index) => dropOffList.remove(index);
+
+  void validateAndNavigateToReview(BuildContext context) {
+    if (!isFormValid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Please complete all required fields')),
+      );
+      return;
+    }
+
+    try {
+      if (Get.isRegistered<BiddingController>()) {
+        final biddingController = Get.find<BiddingController>();
+        final tripStatus = biddingController.tripData.value?.status;
+        if (tripStatus == 'pending' &&
+            biddingController.isBiddingAvailable.value) {
+          showPendingTripDialog(context);
+          return;
+        }
+      }
+    } catch (e) {
+      debugPrint("Error checking active trip status: $e");
+    }
+    context.pushNamed(RouteConstants.homeReviewBooking);
+  }
+
+  void showPendingTripDialog(BuildContext context) =>
+      PendingTripDialog.show(context);
+
+  void validateAndSubmit(BuildContext context) {
+    if (formKey.currentState!.validate()) {
+      hasAmountError.value = false;
+      createTrip(context);
+    } else {
+      hasAmountError.value = true;
     }
   }
 
-  void removeDropOff(int index) {
-    dropOffList.remove(index);
+  //------------------------------------------business logic functions--------------------
+  Future<void> loadTripId() async {
+    final id = await userPreferences.getTripId();
+    savedTripId.value = id ?? '';
   }
 
   bool hasSecondDropOffDetails() {
@@ -142,37 +213,7 @@ class DeliveryDashboardController extends GetxController {
         descriptionController2.value.text.trim().isNotEmpty;
   }
 
-  void clearControllers() {
-    senderNameController.value.clear();
-    senderPhoneController.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
-    pickupDateController.value.textEditingController.clear();
-    pickupTimeController.value.clear();
-    pickupLocationController.value.clear();
-    orderTypeController1.value.clear();
-    weightController1.value.clear();
-    lengthController1.value.clear();
-    widthController1.value.clear();
-    heightController1.value.clear();
-    descriptionController1.value.clear();
-    receiverNameController1.value.clear();
-    receiverPhoneController1.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
-    dropOffLocationController1.value.clear();
-    orderTypeController2.value.clear();
-    weightController2.value.clear();
-    lengthController2.value.clear();
-    widthController2.value.clear();
-    heightController2.value.clear();
-    descriptionController2.value.clear();
-    receiverNameController2.value.clear();
-    receiverPhoneController2.value = PhoneNumber(isoCode: IsoCode.IN, nsn: '');
-    dropOffLocationController2.value.clear();
-    changeVehicle();
-    dropOffList.clear();
-    bidAmountController.value.clear();
-  }
-
-  // --- Validation Getters ---
-
+  // Validation Getters
   bool get isPickupValid {
     return senderNameController.value.text.trim().isNotEmpty &&
         senderPhoneController.value.nsn.trim().isNotEmpty &&
@@ -206,35 +247,30 @@ class DeliveryDashboardController extends GetxController {
         heightController2.value.text.trim().isNotEmpty;
   }
 
-  bool get isFormValid {
-    return isPickupValid &&
-        isDropOff1Valid &&
-        isDropOff2Valid &&
-        isVehicleConfirmed.value;
-  }
+  bool get isFormValid =>
+      isPickupValid &&
+      isDropOff1Valid &&
+      isDropOff2Valid &&
+      isVehicleConfirmed.value;
 
-  // ************************ Api Services ************************
-  final DeliveryDashRepo repo = DeliveryDashRepo();
-
-  // ************************ Api Calls ************************
+  //------------------------------------------api call functions--------------------------
   Future<void> getOrderTypes() async {
     isLoading.value = true;
     try {
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: false,
         successSnackbarHide: true,
-        response: await repo.getOrderTypes(),
+        response: await _repo.getOrderTypes(),
         onSuccess: (message, response) {
           final List list = response.data is List ? response.data : [];
-          log("Order Types List: $list");
-
+          debugPrint("Order Types List: $list");
           orderTypeList.assignAll(
             list.map((e) => OrderType.fromJson(e)).toList(),
           );
         },
       );
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: getOrderTypes | $e");
     } finally {
       isLoading.value = false;
     }
@@ -246,80 +282,19 @@ class DeliveryDashboardController extends GetxController {
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: false,
         successSnackbarHide: true,
-        response: await repo.getVehicleTypes(),
+        response: await _repo.getVehicleTypes(),
         onSuccess: (message, response) {
           final List list = response.data;
-          log(list.toString());
-
+          debugPrint("Vehicle List: $list");
           vehicleList.assignAll(
             list.map((e) => VehicleModel.fromJson(e)).toList(),
           );
         },
       );
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: getVehicleTypes | $e");
     } finally {
       isLoading.value = false;
-    }
-  }
-
-  void validateAndNavigateToReview(BuildContext context) {
-    // 1. Check if form is completely valid
-    if (!isFormValid) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please complete all required fields')),
-      );
-      return;
-    }
-
-    // 2. Check if a trip is already pending using BiddingController
-    // This requires BiddingController to be initialized (which it should be if savedTripId had data)
-    try {
-      if (Get.isRegistered<BiddingController>()) {
-        final biddingController = Get.find<BiddingController>();
-        final tripStatus = biddingController.tripData.value?.status;
-
-        // If trip status is pending and timer is still running
-        if (tripStatus == 'pending' &&
-            biddingController.isBiddingAvailable.value) {
-          showPendingTripDialog(context);
-          return;
-        }
-      }
-    } catch (e) {
-      log("Error checking active trip status: $e");
-    }
-
-    // 3. If valid and no pending trips, navigate to review booking screen
-    context.pushNamed(RouteConstants.homeReviewBooking);
-  }
-
-  void showPendingTripDialog(BuildContext context) {
-    PendingTripDialog.show(context);
-  }
-
-  void validateAndSubmit(BuildContext context) {
-    bool isValid = true;
-
-    // Validate Amount Field
-    if (!formKey.currentState!.validate()) {
-      hasAmountError.value = true;
-      isValid = false;
-    } else {
-      hasAmountError.value = false;
-    }
-
-    // Validate Currency Dropdown
-    // if (selectedCurrency.value.isEmpty || selectedCurrency.value == 'Select') {
-    //   hasCurrencyError.value = true;
-    //   isValid = false;
-    // } else {
-    //   hasCurrencyError.value = false;
-    // }
-
-    // Proceed if everything is valid
-    if (isValid) {
-      createTrip(context);
     }
   }
 
@@ -335,13 +310,11 @@ class DeliveryDashboardController extends GetxController {
       }
 
       final List<MapSD> deliveryLocation = [];
-
       String mapOrderType(String displayType) {
         final orderType = orderTypeList.firstWhereOrNull(
           (e) => e.label == displayType,
         );
-        if (orderType != null) return orderType.value ?? displayType;
-        return displayType.toLowerCase();
+        return orderType?.value ?? displayType.toLowerCase();
       }
 
       final MapSD drop1 = {
@@ -362,15 +335,9 @@ class DeliveryDashboardController extends GetxController {
         },
         ApiParams.key.productDescription: descriptionController1.value.text,
       };
-      log(
-        "@@@@@@@@@@@@@@@@@@@@@@@@@@11111111111111111111111111111111111111 ${drop1.toString()}",
-      );
       deliveryLocation.add(drop1);
 
-      final bool shouldSendSecondDropOff =
-          dropOffList.isNotEmpty && hasSecondDropOffDetails();
-
-      if (shouldSendSecondDropOff) {
+      if (dropOffList.isNotEmpty && hasSecondDropOffDetails()) {
         final MapSD drop2 = {
           ApiParams.key.location: dropOffLocationController2.value.text,
           ApiParams.key.coordinates: {
@@ -393,19 +360,10 @@ class DeliveryDashboardController extends GetxController {
                 num.tryParse(heightController2.value.text) ?? 0,
           },
           ApiParams.key.productDescription: descriptionController2.value.text,
-          // {
-          //   "en": descriptionController2.value.text,
-          //   "ar": descriptionController2.value.text,
-          //   "ur": descriptionController2.value.text,
-          // },
         };
-        log(
-          "@@@@@@@@@@@@@@@@@@@@@@@@@@22222222222222222222222222222222222222 ${drop2.toString()}",
-        );
         deliveryLocation.add(drop2);
       }
 
-      // 3. Prepare Trip Body
       final String selectedVehicleId =
           selectedSubVehicleIndex.value != -1
               ? subVehicleList[selectedSubVehicleIndex.value].sId ?? ""
@@ -413,10 +371,8 @@ class DeliveryDashboardController extends GetxController {
 
       final MapSD body = {
         ApiParams.key.truck: selectedVehicleId,
-        // ApiParams.key.description: "Delivery of furniture to two locations",
         ApiParams.key.currency: "﷼",
-        ApiParams.key.totalDistance: 5.5, //temp const set
-
+        ApiParams.key.totalDistance: 5.5,
         ApiParams.key.bidAmount:
             num.tryParse(bidAmountController.value.text) ?? 0,
         ApiParams.key.pickupLocation: {
@@ -432,19 +388,19 @@ class DeliveryDashboardController extends GetxController {
         },
         ApiParams.key.deliveryLocation: deliveryLocation,
       };
-      log("@@@@@@@@@@@@@@@@@@@@@@@@@@ ${body.toString()}");
+
+      debugPrint("API Request: createTrip | Body: $body");
       ApiResponseHandler.handleResponse(
         shouldShowSnackbar: true,
         successSnackbarHide: false,
-        response: await repo.createTrip(body: body),
+        response: await _repo.createTrip(body: body),
         onSuccess: (message, response) async {
           final tripId = response.data['_id'];
           await userPreferences.setTripId(tripId);
           savedTripId.value = tripId;
+          debugPrint("Trip Created Successfully | ID: $tripId");
 
-          log("Trip Created Success: ${response.data}");
           clearControllers();
-
           final biddingController = Get.find<BiddingController>();
           final bottomBarController = Get.find<BottomBarController>();
 
@@ -452,24 +408,52 @@ class DeliveryDashboardController extends GetxController {
           biddingController.getTripDetails(tripId);
           bottomBarController.changeIndex(3);
           biddingController.startTimer();
-          if (context.mounted) {
-            context.pop();
-          }
+          if (context.mounted) context.pop();
         },
       );
     } catch (e) {
-      log("Create Trip Error: ${e.toString()}");
+      debugPrint("API Error: createTrip | $e");
     } finally {
       isLoading.value = false;
     }
   }
 
-  // ************************* App Cycle ************************
-  @override
-  void onInit() {
-    super.onInit();
-    getOrderTypes();
-    getVehicleTypes();
-    loadTripId();
+  //------------------------------------------clear / reset functions---------------------
+  void clearControllers() {
+    senderNameController.value.clear();
+    senderPhoneController.value = const PhoneNumber(
+      isoCode: IsoCode.IN,
+      nsn: '',
+    );
+    pickupDateController.value.textEditingController.clear();
+    pickupTimeController.value.clear();
+    pickupLocationController.value.clear();
+    orderTypeController1.value.clear();
+    weightController1.value.clear();
+    lengthController1.value.clear();
+    widthController1.value.clear();
+    heightController1.value.clear();
+    descriptionController1.value.clear();
+    receiverNameController1.value.clear();
+    receiverPhoneController1.value = const PhoneNumber(
+      isoCode: IsoCode.IN,
+      nsn: '',
+    );
+    dropOffLocationController1.value.clear();
+    orderTypeController2.value.clear();
+    weightController2.value.clear();
+    lengthController2.value.clear();
+    widthController2.value.clear();
+    heightController2.value.clear();
+    descriptionController2.value.clear();
+    receiverNameController2.value.clear();
+    receiverPhoneController2.value = const PhoneNumber(
+      isoCode: IsoCode.IN,
+      nsn: '',
+    );
+    dropOffLocationController2.value.clear();
+    changeVehicle();
+    dropOffList.clear();
+    bidAmountController.value.clear();
   }
 }

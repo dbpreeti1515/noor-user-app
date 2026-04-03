@@ -11,14 +11,13 @@ import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/dateFormater/date_input_controller.dart';
 import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 
+// Controller managing the editing of seller-specific profile details
 class EditSellerDetailController extends GetxController {
-  // ************************* Repositories *************************
+  //------------------------------------------properties----------------------------------
   final ProfileRepo _profileRepo = ProfileRepo();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-
-  // ************************* Controllers *************************
-  final sellerController = Get.find<SellerProfileController>();
-  // ************************* TextEditingControllers *************************
+  final SellerProfileController sellerController =
+      Get.find<SellerProfileController>();
   final TextEditingController shopNameController = TextEditingController();
   final TextEditingController businessEmailController = TextEditingController();
   final ExpandedDropdownController dropdownController =
@@ -29,22 +28,48 @@ class EditSellerDetailController extends GetxController {
   final TextEditingController streetController = TextEditingController();
   final TextEditingController postCodeController = TextEditingController();
   final PhoneController phoneNumberController = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
   );
   final TextEditingController nationalIdController = TextEditingController();
   final TextEditingController taxIdentificationNumberController =
       TextEditingController();
-  final dateController = DateInputController();
+  final DateInputController dateController = DateInputController();
 
-  // ************************* Variables *************************
-  final isChecked = false.obs;
+  //------------------------------------------variables & observables---------------------
+  final RxBool isChecked = false.obs;
   final Rx<File?> identityImages = Rx<File?>(null);
   final Rx<File?> businessLogo = Rx<File?>(null);
   final RxString businessLogoUrl = ''.obs;
   final RxString identityImageUrl = ''.obs;
   final RxBool isLoading = false.obs;
 
-  // ************************* Functions *************************
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    _loadSellerData();
+    ever(sellerController.sellerModel, (seller) {
+      if (seller != null && seller.sellerId != null) {
+        _populateFields(seller);
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    shopNameController.dispose();
+    businessEmailController.dispose();
+    vatRegistrationNumberController.dispose();
+    cityController.dispose();
+    streetController.dispose();
+    postCodeController.dispose();
+    phoneNumberController.dispose();
+    nationalIdController.dispose();
+    taxIdentificationNumberController.dispose();
+    super.onClose();
+  }
+
+  //------------------------------------------ui related methods--------------------------
   Future<void> pickImage() async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -75,12 +100,40 @@ class EditSellerDetailController extends GetxController {
     businessLogoUrl.value = '';
   }
 
-  // ************************* Update Seller Profile *************************
+  //------------------------------------------business logic functions--------------------
+  void _loadSellerData() {
+    final seller = sellerController.sellerModel.value;
+    if (seller != null) {
+      _populateFields(seller);
+    }
+  }
+
+  void _populateFields(dynamic seller) {
+    shopNameController.text = seller.businessShopName ?? "";
+    businessEmailController.text = seller.businessEmail ?? "";
+    vatRegistrationNumberController.text = seller.vatRegistrationNumber ?? "";
+    cityController.text = seller.city ?? "";
+    streetController.text = seller.street ?? "";
+    postCodeController.text = seller.postalCode ?? "";
+    phoneNumberController.value = PhoneNumber.parse(
+      seller.businessPhoneNumber ?? '',
+      destinationCountry: IsoCode.IN,
+    );
+    nationalIdController.text = seller.nationalId ?? "";
+    taxIdentificationNumberController.text =
+        seller.taxIdentificationNumber ?? "";
+    dropdownController.valueSelected.value = seller.businessType ?? "";
+    if (seller.nationalIdImage != null && seller.nationalIdImage!.isNotEmpty) {
+      identityImageUrl.value = seller.nationalIdImage!.first;
+    }
+    businessLogoUrl.value = seller.businessLogo ?? "";
+  }
+
+  //------------------------------------------api call functions--------------------------
   Future<void> updateSellerProfile(BuildContext context) async {
     if (formKey.currentState!.validate()) {
       try {
         isLoading.value = true;
-
         final Map<String, String> body = {
           ApiParams.key.businessShopName: shopNameController.text,
           ApiParams.key.businessType: dropdownController.valueSelected.value,
@@ -114,71 +167,15 @@ class EditSellerDetailController extends GetxController {
         ApiResponseHandler.handleResponse(
           response: response,
           onSuccess: (message, res) {
-            sellerController.getSellerProfile(); // Refresh profile data
+            sellerController.getSellerProfile();
             context.pop();
           },
         );
       } catch (e) {
-        debugPrint("Error updating seller profile: $e");
+        debugPrint("API Error: updateSellerProfile | $e");
       } finally {
         isLoading.value = false;
       }
-    }
-  }
-
-  // ************************* Widget Life Cycle *************************
-  @override
-  void onInit() {
-    super.onInit();
-    _loadSellerData();
-    ever(sellerController.sellerModel, (seller) {
-      if (seller != null && seller.sellerId != null) {
-        shopNameController.text = seller.businessShopName ?? "";
-        businessEmailController.text = seller.businessEmail ?? "";
-        vatRegistrationNumberController.text =
-            seller.vatRegistrationNumber ?? "";
-        cityController.text = seller.city ?? "";
-        streetController.text = seller.street ?? "";
-        postCodeController.text = seller.postalCode ?? "";
-        phoneNumberController.value = PhoneNumber.parse(
-          seller.businessPhoneNumber ?? '',
-          destinationCountry: IsoCode.IN,
-        );
-        nationalIdController.text = seller.nationalId ?? "";
-        taxIdentificationNumberController.text =
-            seller.taxIdentificationNumber ?? "";
-        dropdownController.valueSelected.value = seller.businessType ?? "";
-        if (seller.nationalIdImage != null &&
-            seller.nationalIdImage!.isNotEmpty) {
-          identityImageUrl.value = seller.nationalIdImage!.first;
-        }
-        businessLogoUrl.value = seller.businessLogo ?? "";
-      }
-    });
-  }
-
-  void _loadSellerData() {
-    final seller = sellerController.sellerModel.value;
-    if (seller != null) {
-      shopNameController.text = seller.businessShopName ?? "";
-      businessEmailController.text = seller.businessEmail ?? "";
-      vatRegistrationNumberController.text = seller.vatRegistrationNumber ?? "";
-      cityController.text = seller.city ?? "";
-      streetController.text = seller.street ?? "";
-      postCodeController.text = seller.postalCode ?? "";
-      phoneNumberController.value = PhoneNumber.parse(
-        seller.businessPhoneNumber ?? "",
-        destinationCountry: IsoCode.IN,
-      );
-      nationalIdController.text = seller.nationalId ?? "";
-      taxIdentificationNumberController.text =
-          seller.taxIdentificationNumber ?? "";
-      dropdownController.valueSelected.value = seller.businessType ?? "";
-      if (seller.nationalIdImage != null &&
-          seller.nationalIdImage!.isNotEmpty) {
-        identityImageUrl.value = seller.nationalIdImage!.first;
-      }
-      businessLogoUrl.value = seller.businessLogo ?? "";
     }
   }
 }

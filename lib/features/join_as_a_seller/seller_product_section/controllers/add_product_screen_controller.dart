@@ -1,4 +1,3 @@
-import 'dart:developer';
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -17,12 +16,28 @@ import 'package:seer_app/features/join_as_a_seller/seller_product_section/reposi
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 
+// Controller managing the product addition and editing screen for sellers
 class AddProductScreenController extends GetxController {
-  // ---------------------- Dependencies ----------------------
+  //------------------------------------------properties----------------------------------
   final MarketDashboardController marketDashboardController = Get.put(
     MarketDashboardController(),
   );
-  final marketCategoryController = Get.put(MarketCategoryController());
+  final MarketCategoryController marketCategoryController = Get.put(
+    MarketCategoryController(),
+  );
+  final ProductRepo productRepo = ProductRepo();
+  final TextEditingController productNameController = TextEditingController();
+  final TextEditingController descriptionController = TextEditingController();
+  final TextEditingController priceController = TextEditingController();
+  final ExpandedDropdownController dropdownController = Get.put(
+    ExpandedDropdownController(),
+  );
+  final ExpandedDropdownController subCategoryDropdownController = Get.put(
+    ExpandedDropdownController(),
+    tag: 'subcategory',
+  );
+  final int _subCategoryLimit = 10;
+
   SellerProductController get sellerProductController {
     if (Get.isRegistered<SellerProductController>()) {
       return Get.find<SellerProductController>();
@@ -31,45 +46,56 @@ class AddProductScreenController extends GetxController {
     }
   }
 
-  final productRepo = ProductRepo();
+  //------------------------------------------variables & observables---------------------
   final RxBool isAdding = false.obs;
   final RxBool isDeleting = false.obs;
-
-  //------------------------------controller----------------
-  final productNameController = TextEditingController();
-  final descriptionController = TextEditingController();
-  final priceController = TextEditingController();
-  final dropdownController = Get.put(ExpandedDropdownController());
-  final subCategoryDropdownController = Get.put(
-    ExpandedDropdownController(),
-    tag: 'subcategory',
-  );
-
-  // -------------------Variables-------------------
   final RxList<String> categoryOptions = <String>[].obs;
   final RxList<String> subCategoryOptions = <String>[].obs;
   final RxList<SubCategoryData> fullSubCategoryList = <SubCategoryData>[].obs;
-
-  RxString selectedCategoryId = "".obs;
-  RxString selectedSubCategoryId = "".obs;
-  RxString selectedCategoryName = "".obs;
-  RxString selectedSubCategoryName = "".obs;
-
-  // for selected an images
-  final images = <dynamic>[].obs;
+  final RxString selectedCategoryId = "".obs;
+  final RxString selectedSubCategoryId = "".obs;
+  final RxString selectedCategoryName = "".obs;
+  final RxString selectedSubCategoryName = "".obs;
+  final RxList<dynamic> images = <dynamic>[].obs;
   final RxBool isAvailable = true.obs;
   final RxBool isSubCategoryLoading = false.obs;
   final RxBool isMoreSubCategoryLoading = false.obs;
 
   int _subCategoryPage = 1;
   bool _hasMoreSubCategories = true;
-  final int _subCategoryLimit = 10;
-
-  // Store original product for change detection
   SellerProductModel? originalProduct;
   bool _isInitializing = false;
 
-  // -------------------Methods-------------------
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    _updateCategories(marketDashboardController.categories);
+    ever(marketDashboardController.categories, _updateCategories);
+    if (marketDashboardController.categories.isEmpty) {
+      marketDashboardController.getCategories();
+    }
+    ever(dropdownController.valueSelected, (categoryName) {
+      if (categoryName.isNotEmpty) {
+        onCategorySelected(categoryName, clearSubCategory: !_isInitializing);
+      }
+    });
+    ever(subCategoryDropdownController.valueSelected, (subCategoryName) {
+      if (subCategoryName.isNotEmpty) {
+        onSubCategorySelected(subCategoryName);
+      }
+    });
+  }
+
+  @override
+  void onClose() {
+    productNameController.dispose();
+    descriptionController.dispose();
+    priceController.dispose();
+    super.onClose();
+  }
+
+  //------------------------------------------ui related methods--------------------------
   Future<void> pickImage() async {
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
@@ -111,20 +137,24 @@ class AddProductScreenController extends GetxController {
     dropdownController.valueSelected.value = product.category?.name ?? '';
     selectedCategoryId.value = product.category?.id ?? '';
     selectedCategoryName.value = product.category?.name ?? '';
-
-    // Initialize subcategory
     selectedSubCategoryId.value = product.subCategoryId ?? '';
-    // Name will be set after fetchSubCategories matches the ID
     selectedSubCategoryName.value = '';
     subCategoryDropdownController.valueSelected.value = '';
-
     isAvailable.value = product.inStock ?? true;
-
-    // Handle images if they are URLs
     if (product.images != null) {
       images.assignAll(product.images!);
     }
     _isInitializing = false;
+  }
+
+  //------------------------------------------business logic functions--------------------
+  void _updateCategories(List<CategoriesModel> categories) {
+    categoryOptions.assignAll(
+      categories
+          .map((e) => e.name ?? "")
+          .where((name) => name.isNotEmpty)
+          .toList(),
+    );
   }
 
   AddProductModel createProductModel() {
@@ -141,13 +171,80 @@ class AddProductScreenController extends GetxController {
     );
   }
 
+  Future<void> onCategorySelected(
+    String categoryName, {
+    bool clearSubCategory = true,
+  }) async {
+    selectedCategoryName.value = categoryName;
+    final category = marketDashboardController.categories.firstWhere(
+      (element) => element.name == categoryName,
+      orElse: () => CategoriesModel(),
+    );
+    selectedCategoryId.value = category.sId ?? "";
+    if (clearSubCategory) {
+      selectedSubCategoryId.value = "";
+      selectedSubCategoryName.value = "";
+      subCategoryDropdownController.valueSelected.value = "";
+      subCategoryOptions.clear();
+    }
+    if (selectedCategoryId.value.isNotEmpty) {
+      _subCategoryPage = 1;
+      _hasMoreSubCategories = true;
+      if (clearSubCategory) {
+        subCategoryOptions.clear();
+      }
+      await fetchSubCategories(isInitial: true);
+    }
+  }
+
+  void onSubCategorySelected(String subCategoryName) {
+    selectedSubCategoryName.value = subCategoryName;
+    final subCategory = fullSubCategoryList.firstWhere(
+      (element) => element.name == subCategoryName,
+      orElse: () => SubCategoryData(),
+    );
+    selectedSubCategoryId.value = subCategory.sId ?? "";
+  }
+
+  //------------------------------------------api call functions--------------------------
+  Future<void> addProduct(BuildContext context) async {
+    if (images.isEmpty) {
+      AppSnackBar.showToast(message: "Please select at least one image");
+      return;
+    }
+    isAdding.value = true;
+    update();
+    final Map<String, dynamic> body = {
+      ApiParams.key.name: productNameController.text,
+      ApiParams.key.description: descriptionController.text,
+      ApiParams.key.category: selectedCategoryId.value,
+      ApiParams.key.subCategory: selectedSubCategoryId.value,
+      ApiParams.key.price: priceController.text,
+    };
+    try {
+      final response = await productRepo.addProduct(body: body, images: images);
+      ApiResponseHandler.handleResponse(
+        response: response,
+        onSuccess: (message, data) {
+          if (Get.isRegistered<SellerProductController>()) {
+            Get.find<SellerProductController>().onRefresh();
+          }
+          context.pop();
+        },
+      );
+    } catch (e) {
+      AppSnackBar.showToast(message: "Error adding product: $e");
+      debugPrint("API Error: addProduct | $e");
+    } finally {
+      isAdding.value = false;
+      update();
+    }
+  }
+
   Future<void> updateProduct(BuildContext context, String productId) async {
     isAdding.value = true;
     update();
-
     final Map<String, dynamic> body = {};
-
-    // Field Change Detection logic
     if (productNameController.text != (originalProduct?.name ?? '')) {
       body[ApiParams.key.name] = productNameController.text;
     }
@@ -166,29 +263,18 @@ class AddProductScreenController extends GetxController {
     if (isAvailable.value != (originalProduct?.inStock ?? true)) {
       body[ApiParams.key.inStock] = isAvailable.value;
     }
-
-    // Separate existing image URLs from newly picked files
     List<String> remainingUrls = images.whereType<String>().toList();
     List<String> originalUrls = originalProduct?.images ?? [];
     List<File> fileImages = images.whereType<File>().toList();
-
-    // Only send oldImages if something changed in the image list
     bool imagesChanged =
         originalUrls.length != remainingUrls.length ||
         !originalUrls.every((url) => remainingUrls.contains(url));
-
-    log("update product body (filtered): ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠ $body");
-    log("oldImages to keep: $remainingUrls");
-    log("new file images: ${fileImages.length}");
-
-    // If no changes at all, return
     if (body.isEmpty && !imagesChanged && fileImages.isEmpty) {
       isAdding.value = false;
       update();
       context.pop();
       return;
     }
-
     try {
       final response = await productRepo.updateProduct(
         productId: productId,
@@ -208,7 +294,7 @@ class AddProductScreenController extends GetxController {
       );
     } catch (e) {
       AppSnackBar.showToast(message: "Error updating product: $e");
-      log("Error updating product: $e");
+      debugPrint("API Error: updateProduct | $e");
     } finally {
       isAdding.value = false;
       update();
@@ -225,7 +311,6 @@ class AddProductScreenController extends GetxController {
       final response = await productRepo.deleteProduct(
         productId: product.id ?? "NA",
       );
-      log("delete product response:😃😃😃😃😃🤣 $response");
       ApiResponseHandler.handleResponse(
         response: response,
         onSuccess: (message, data) {
@@ -245,89 +330,22 @@ class AddProductScreenController extends GetxController {
     }
   }
 
-  // ------------------- Repositories -------------------
-
-  // -------------------- App LifeCycle --------------------
-  @override
-  void onInit() {
-    super.onInit();
-    _updateCategories(marketDashboardController.categories);
-    ever(marketDashboardController.categories, _updateCategories);
-    if (marketDashboardController.categories.isEmpty) {
-      marketDashboardController.getCategories();
-    }
-
-    // Listen to category selection changes
-    ever(dropdownController.valueSelected, (categoryName) {
-      if (categoryName.isNotEmpty) {
-        onCategorySelected(categoryName, clearSubCategory: !_isInitializing);
-      }
-    });
-
-    // Listen to subcategory selection changes
-    ever(subCategoryDropdownController.valueSelected, (subCategoryName) {
-      if (subCategoryName.isNotEmpty) {
-        onSubCategorySelected(subCategoryName);
-      }
-    });
-  }
-
-  void _updateCategories(List<CategoriesModel> categories) {
-    categoryOptions.assignAll(
-      categories
-          .map((e) => e.name ?? "")
-          .where((name) => name.isNotEmpty)
-          .toList(),
-    );
-  }
-
-  /// Handles category selection and triggers subcategory fetching.
-  Future<void> onCategorySelected(
-    String categoryName, {
-    bool clearSubCategory = true,
-  }) async {
-    selectedCategoryName.value = categoryName;
-
-    // Find category ID
-    final category = marketDashboardController.categories.firstWhere(
-      (element) => element.name == categoryName,
-      orElse: () => CategoriesModel(),
-    );
-    selectedCategoryId.value = category.sId ?? "";
-
-    if (clearSubCategory) {
-      // Clear subcategory selection
-      selectedSubCategoryId.value = "";
-      selectedSubCategoryName.value = "";
-      subCategoryDropdownController.valueSelected.value = "";
-      subCategoryOptions.clear();
-    }
-
-    if (selectedCategoryId.value.isNotEmpty) {
-      _subCategoryPage = 1;
-      _hasMoreSubCategories = true;
-      if (clearSubCategory) subCategoryOptions.clear();
-      await fetchSubCategories(isInitial: true);
-    }
-  }
-
-  /// Fetches subcategories with pagination.
   Future<void> fetchSubCategories({bool isInitial = true}) async {
     if (isInitial) {
       isSubCategoryLoading.value = true;
     } else {
-      if (!_hasMoreSubCategories || isMoreSubCategoryLoading.value) return;
+      if (!_hasMoreSubCategories || isMoreSubCategoryLoading.value) {
+        return;
+      }
       isMoreSubCategoryLoading.value = true;
     }
     update();
-
     try {
       final response = await marketCategoryController.repo.getSubCategories(
         id: selectedCategoryId.value,
         page: _subCategoryPage,
         limit: _subCategoryLimit,
       );
-
       ApiResponseHandler.handleResponse(
         response: response,
         shouldShowSnackbar: false,
@@ -337,18 +355,14 @@ class AddProductScreenController extends GetxController {
           );
           final List<SubCategoryData> newSubCats =
               subCatModel.data ?? <SubCategoryData>[];
-
           final List<String> newNames =
               newSubCats
                   .map((e) => e.name ?? "")
                   .where((name) => name.isNotEmpty)
                   .toList();
-
           if (isInitial) {
             subCategoryOptions.assignAll(newNames);
             fullSubCategoryList.assignAll(newSubCats);
-
-            // Match subcategory ID to name if we're initializing
             if (selectedSubCategoryId.value.isNotEmpty &&
                 selectedSubCategoryName.value.isEmpty) {
               final matched = newSubCats.firstWhere(
@@ -365,7 +379,6 @@ class AddProductScreenController extends GetxController {
             subCategoryOptions.addAll(newNames);
             fullSubCategoryList.addAll(newSubCats);
           }
-
           if (subCatModel.pagination != null) {
             final currentPage =
                 subCatModel.pagination?.currentPage ?? _subCategoryPage;
@@ -384,59 +397,10 @@ class AddProductScreenController extends GetxController {
         },
       );
     } catch (e) {
-      log("Error fetching subcategories: $e");
+      debugPrint("API Error: fetchSubCategories | $e");
     } finally {
       isSubCategoryLoading.value = false;
       isMoreSubCategoryLoading.value = false;
-      update();
-    }
-  }
-
-  /// Handles subcategory selection and stores the details.
-  void onSubCategorySelected(String subCategoryName) {
-    selectedSubCategoryName.value = subCategoryName;
-
-    final subCategory = fullSubCategoryList.firstWhere(
-      (element) => element.name == subCategoryName,
-      orElse: () => SubCategoryData(),
-    );
-    selectedSubCategoryId.value = subCategory.sId ?? "";
-  }
-
-  Future<void> addProduct(BuildContext context) async {
-    if (images.isEmpty) {
-      AppSnackBar.showToast(message: "Please select at least one image");
-      return;
-    }
-
-    isAdding.value = true;
-    update();
-
-    final Map<String, dynamic> body = {
-      ApiParams.key.name: productNameController.text,
-      ApiParams.key.description: descriptionController.text,
-      ApiParams.key.category: selectedCategoryId.value,
-      ApiParams.key.subCategory: selectedSubCategoryId.value,
-      ApiParams.key.price: priceController.text,
-    };
-    log("body ☠☠☠☠☠☠☠☠☠☠☠☠☠☠👻☠☠: $body");
-
-    try {
-      final response = await productRepo.addProduct(body: body, images: images);
-      ApiResponseHandler.handleResponse(
-        response: response,
-        onSuccess: (message, data) {
-          if (Get.isRegistered<SellerProductController>()) {
-            Get.find<SellerProductController>().onRefresh();
-          }
-          context.pop();
-        },
-      );
-    } catch (e) {
-      AppSnackBar.showToast(message: "Error adding product: $e");
-      log("Error adding product: $e");
-    } finally {
-      isAdding.value = false;
       update();
     }
   }

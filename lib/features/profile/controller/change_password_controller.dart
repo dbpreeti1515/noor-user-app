@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -9,41 +7,53 @@ import 'package:seer_app/features/profile/repository/profile_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
+// Controller managing the password update flow for the user profile
 class ChangePasswordController extends GetxController {
-  var isObscure = true.obs;
-  var isObscurenewpass = true.obs;
-  var isObscureConfirm = true.obs;
-  final currentPasswordController = TextEditingController();
-  final newPasswordController = TextEditingController();
-  final confirmPasswordController = TextEditingController();
+  //------------------------------------------properties----------------------------------
+  final ProfileRepo repo = ProfileRepo();
+  final TextEditingController currentPasswordController =
+      TextEditingController();
+  final TextEditingController newPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
-  togglePasswordVisibility() {
+  //------------------------------------------variables & observables---------------------
+  final RxBool isObscure = true.obs;
+  final RxBool isObscurenewpass = true.obs;
+  final RxBool isObscureConfirm = true.obs;
+
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onClose() {
+    currentPasswordController.dispose();
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
+    super.onClose();
+  }
+
+  //------------------------------------------ui related methods--------------------------
+  void togglePasswordVisibility() {
     isObscure.value = !isObscure.value;
   }
 
-  toggleNewPasswordVisibility() {
+  void toggleNewPasswordVisibility() {
     isObscurenewpass.value = !isObscurenewpass.value;
   }
 
-  toggleConfirmPasswordVisibility() {
+  void toggleConfirmPasswordVisibility() {
     isObscureConfirm.value = !isObscureConfirm.value;
   }
 
-  // ****************** Dependencies ******************
-  final ProfileRepo repo = ProfileRepo();
-
-  // ****************** Api Calls ******************
+  //------------------------------------------api call functions--------------------------
   Future<void> updatePassword(BuildContext context) async {
     try {
       FullScreenLoader.show();
-
       final Map<String, String> data = {
         ApiParams.key.currentPassword: currentPasswordController.text.trim(),
         ApiParams.key.newPassword: newPasswordController.text.trim(),
       };
 
       final response = await repo.updatePassword(data);
-
       if (context.mounted) {
         ApiResponseHandler.handleResponse(
           response: response,
@@ -58,13 +68,13 @@ class ChangePasswordController extends GetxController {
         );
       }
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: updatePassword | $e");
     } finally {
       FullScreenLoader.stopLoading();
     }
   }
 
-  // ---------------------- clear Contrllers ----------------------
+  //------------------------------------------clear / reset functions---------------------
   void clearControllers() {
     currentPasswordController.clear();
     newPasswordController.clear();

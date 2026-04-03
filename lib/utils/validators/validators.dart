@@ -42,7 +42,10 @@ class Validator {
 
   // VALIDATE CONTACT NUMBER
   static String? validateContactNo(String? value) {
-    if (value == null || value.isEmpty || value.length < 10 || value.length > 20) {
+    if (value == null ||
+        value.isEmpty ||
+        value.length < 10 ||
+        value.length > 20) {
       return L10n.tr.vtrInvalidContact;
     }
     return null;
@@ -242,7 +245,7 @@ class Validator {
     if (year == null) {
       return 'Invalid year';
     }
-    
+
     final currentYear = DateTime.now().year % 100; // Get last two digits
     if (year < currentYear) {
       return 'Card has expired';

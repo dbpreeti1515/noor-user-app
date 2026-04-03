@@ -72,76 +72,86 @@ void showDriverDetailBottomSheet(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Container(
-                              alignment: Alignment.center,
-                              height: sizer.w(65),
-                              width: sizer.w(65),
-                              decoration: BoxDecoration(shape: BoxShape.circle),
-                              clipBehavior: Clip.antiAlias,
-                              child:
-                                  driver?.personalimage != null
-                                      ? Image.network(
-                                        driver!.personalimage!,
-                                        fit: BoxFit.cover,
-                                        height: sizer.w(65),
-                                        loadingBuilder: (
-                                          context,
-                                          child,
-                                          loadingProgress,
-                                        ) {
-                                          if (loadingProgress == null) {
-                                            return child;
-                                          }
-                                          return Center(
-                                            child: Container(
-                                              width: sizer.w(52),
-                                              height: sizer.w(52),
-                                              padding: EdgeInsets.all(
-                                                sizer.w(10),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                alignment: Alignment.center,
+                                height: sizer.w(65),
+                                width: sizer.w(65),
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                ),
+                                clipBehavior: Clip.antiAlias,
+                                child:
+                                    driver?.personalimage != null
+                                        ? Image.network(
+                                          driver!.personalimage!,
+                                          fit: BoxFit.cover,
+                                          height: sizer.w(65),
+                                          loadingBuilder: (
+                                            context,
+                                            child,
+                                            loadingProgress,
+                                          ) {
+                                            if (loadingProgress == null) {
+                                              return child;
+                                            }
+                                            return Center(
+                                              child: Container(
+                                                width: sizer.w(52),
+                                                height: sizer.w(52),
+                                                padding: EdgeInsets.all(
+                                                  sizer.w(10),
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: Colors.transparent,
+                                                  borderRadius:
+                                                      BorderRadius.circular(
+                                                        100,
+                                                      ),
+                                                ),
+                                                child: CircularProgressIndicator(
+                                                  strokeWidth: 1.5,
+                                                  color:
+                                                      AppColor.containerColor2,
+                                                  value:
+                                                      loadingProgress
+                                                                  .expectedTotalBytes !=
+                                                              null
+                                                          ? loadingProgress
+                                                                  .cumulativeBytesLoaded /
+                                                              loadingProgress
+                                                                  .expectedTotalBytes!
+                                                          : null,
+                                                ),
                                               ),
-                                              decoration: BoxDecoration(
-                                                color: Colors.transparent,
-                                                borderRadius:
-                                                    BorderRadius.circular(100),
-                                              ),
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 1.5,
-                                                color: AppColor.containerColor2,
-                                                value:
-                                                    loadingProgress
-                                                                .expectedTotalBytes !=
-                                                            null
-                                                        ? loadingProgress
-                                                                .cumulativeBytesLoaded /
-                                                            loadingProgress
-                                                                .expectedTotalBytes!
-                                                        : null,
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                        errorBuilder: (
-                                          context,
-                                          error,
-                                          stackTrace,
-                                        ) {
-                                          return Icon(Icons.person);
-                                        },
-                                      )
-                                      : Icon(Icons.person),
-                            ),
-                            SizedBox(height: sizer.h(8)),
-                            MyMontserratText(
-                              text: driver?.fullName ?? "No Name",
-                              color: AppColor.black,
-                              fontSize: sizer.w(20),
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ],
+                                            );
+                                          },
+                                          errorBuilder: (
+                                            context,
+                                            error,
+                                            stackTrace,
+                                          ) {
+                                            return Icon(Icons.person);
+                                          },
+                                        )
+                                        : Icon(Icons.person),
+                              ),
+                              SizedBox(height: sizer.h(8)),
+                              MyMontserratText(
+                                text: driver?.fullName ?? "No Name",
+                                color: AppColor.black,
+                                fontSize: sizer.w(20),
+                                fontWeight: FontWeight.w600,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ],
+                          ),
                         ),
                         Container(
                           height: sizer.h(65),
@@ -240,22 +250,20 @@ void showDriverDetailBottomSheet(
                         ),
                       )
                     else
-                      ...reviews
-                          .map(
-                            (review) => Padding(
-                              padding: EdgeInsets.only(bottom: sizer.h(8)),
-                              child: _reviewTile(
-                                context,
-                                name: review.fullName ?? "Anonymous",
-                                imageUrl:
-                                    review.personalimage ??
-                                    'https://cdn-icons-png.flaticon.com/512/149/149071.png',
-                                rating: review.ratings?.toInt() ?? 0,
-                                comment: review.comment ?? "No comment",
-                              ),
-                            ),
-                          )
-                          .toList(),
+                      ...reviews.map(
+                        (review) => Padding(
+                          padding: EdgeInsets.only(bottom: sizer.h(8)),
+                          child: _reviewTile(
+                            context,
+                            name: review.fullName ?? "Anonymous",
+                            imageUrl:
+                                review.personalimage ??
+                                'https://cdn-icons-png.flaticon.com/512/149/149071.png',
+                            rating: review.ratings?.toInt() ?? 0,
+                            comment: review.comment ?? "No comment",
+                          ),
+                        ),
+                      ),
 
                     SizedBox(height: sizer.w(11)),
 

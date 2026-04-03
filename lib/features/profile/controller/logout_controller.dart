@@ -8,25 +8,33 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/profile/controller/myprofile_screen_controller.dart';
 
+// Controller managing the user logout and account deletion processes
 class LogoutController extends GetxController {
+  //------------------------------------------properties----------------------------------
   final UserPreferences _userPreferences = UserPreferences();
-  var isLoading = false.obs;
-  AuthRepository authRepository = AuthRepository();
+  final AuthRepository authRepository = AuthRepository();
 
+  //------------------------------------------variables & observables---------------------
+  final RxBool isLoading = false.obs;
+
+  //------------------------------------------api call functions--------------------------
   Future<void> logout(BuildContext context) async {
     try {
       isLoading.value = true;
-      String? userId = await _userPreferences.getUserId();
+      final String? userId = await _userPreferences.getUserId();
 
       if (userId == null) {
         debugPrint("Logout error: userId is null");
         return;
       }
 
-      Map<String, String> body = {"userId": userId};
-
+      final Map<String, String> body = {"userId": userId};
       final response = await authRepository.logout(body);
-      if (!context.mounted) return;
+
+      if (!context.mounted) {
+        return;
+      }
+
       ApiResponseHandler.handleResponse(
         response: response,
         context: context,
@@ -35,9 +43,7 @@ class LogoutController extends GetxController {
         onSuccess: (message, response) async {
           await _userPreferences.clearAll();
           Get.deleteAll();
-
-          debugPrint("Logout successful -----------------------😎😎😎 ");
-
+          debugPrint("Logout successful -----------------------😎 ");
           if (context.mounted) {
             context.goNamed(RouteConstants.login);
           }
@@ -47,7 +53,7 @@ class LogoutController extends GetxController {
         },
       );
     } catch (e) {
-      debugPrint("Logout error: $e");
+      debugPrint("API Error: logout | $e");
     } finally {
       isLoading.value = false;
     }
@@ -65,7 +71,7 @@ class LogoutController extends GetxController {
       }
       debugPrint("Delete account successful -----------------------😎😎😎 ");
     } catch (e) {
-      debugPrint("Delete account error: $e");
+      debugPrint("API Error: deleteAccount | $e");
     } finally {
       isLoading.value = false;
     }

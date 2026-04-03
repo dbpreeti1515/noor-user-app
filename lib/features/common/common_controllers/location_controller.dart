@@ -1,25 +1,28 @@
-import 'dart:developer';
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/services/location_service.dart';
 import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 
+// Controller managing device location fetching and address reverse geocoding
 class LocationController extends GetxController {
-  var isLoading = false.obs;
-  var address = ''.obs;
-  var latitude = 0.0.obs;
-  var longitude = 0.0.obs;
+  //------------------------------------------variables & observables---------------------
+  final RxBool isLoading = false.obs;
+  final RxString address = ''.obs;
+  final RxDouble latitude = 0.0.obs;
+  final RxDouble longitude = 0.0.obs;
 
+  //------------------------------------------lifecycle methods---------------------------
   @override
   void onInit() {
-    fetchLocation(openSettins: false);
+    fetchLocation(openSettings: false);
     super.onInit();
   }
 
-  Future<void> fetchLocation({bool openSettins = true}) async {
+  //------------------------------------------business logic functions--------------------
+  Future<void> fetchLocation({bool openSettings = true}) async {
     try {
       isLoading.value = true;
-
       final position = await LocationService.getCurrentPosition();
       latitude.value = position.latitude;
       longitude.value = position.longitude;
@@ -29,16 +32,15 @@ class LocationController extends GetxController {
         position.longitude,
       );
     } on LocationPermissionDeniedException catch (e) {
-      log(e.toString());
+      debugPrint("Location Permission Denied: ${e.toString()}");
       address.value = L10n.tr.locationNotFound;
-
-      // Show toast message for permission denied
       AppSnackBar.showToast(message: e.message);
 
-      // Open app settings so user can enable permission manually
-      openSettins ? await LocationService.openAppSettings() : null;
+      if (openSettings) {
+        await LocationService.openAppSettings();
+      }
     } catch (e) {
-      log(e.toString());
+      debugPrint("Error fetching location: $e");
       address.value = L10n.tr.locationNotFound;
     } finally {
       isLoading.value = false;

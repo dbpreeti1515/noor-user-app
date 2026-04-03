@@ -1,18 +1,26 @@
-import 'dart:developer';
-
+import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/common/common_models/user_model.dart';
 import 'package:seer_app/features/profile/repository/profile_repo.dart';
 
+// Controller managing the currently logged-in user's profile data
 class CurrentUserController extends GetxController {
-  // ************************ Repositories ************************
+  //------------------------------------------properties----------------------------------
   final ProfileRepo repo = ProfileRepo();
+
+  //------------------------------------------variables & observables---------------------
   final RxBool isLoading = false.obs;
+  final Rxn<CurrentUserData> userModel = Rxn<CurrentUserData>();
 
-  // ************************ Variables ************************
-  var userModel = Rxn<CurrentUserData>();
+  //------------------------------------------lifecycle methods---------------------------
+  @override
+  void onInit() {
+    super.onInit();
+    getCurrentUser();
+  }
 
+  //------------------------------------------api call functions--------------------------
   Future<void> getCurrentUser() async {
     try {
       isLoading.value = true;
@@ -26,20 +34,14 @@ class CurrentUserController extends GetxController {
         },
       );
     } catch (e) {
-      log(e.toString());
+      debugPrint("API Error: getCurrentUser | $e");
     } finally {
       isLoading.value = false;
     }
   }
 
+  //------------------------------------------clear / reset functions---------------------
   void clearUserData() {
     userModel.value = null;
-  }
-
-  // ************************ LifeCycle ************************
-  @override
-  void onInit() {
-    super.onInit();
-    getCurrentUser();
   }
 }

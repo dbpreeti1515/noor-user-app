@@ -448,5 +448,17 @@
   "noReviewsForThisDriver": "اس ڈرائیور کے لیے کوئی جائزے نہیں ہیں",
   "selectDriver": "ڈرائیور منتخب کریں",
   "bidPrice": "نیلامی کی قیمت",
-  "noDesription": "کوئی تفصیلات دستیاب نہیں"
-  }
+  "noDesription": "کوئی تفصیلات دستیاب نہیں",
+  "descriptionMustBeAtLeast5Characters": "تفصیلات کم از کم 5 حروف کی ہونی چاہئیں",
+  "maximum250CharactersAllowed": "زیادہ سے زیادہ 250 حروف کی اجازت ہے",
+  "descriptionCannotBeOnlyNumbers": "تفصیلات صرف نمبر نہیں ہو سکتی",
+  "enterAValidDescription": "ایک درست تفصیل درج کریں",
+  "cannotExceed1000cm": "1000 سینٹی میٹر سے زیادہ نہیں ہو سکتا",
+  "mustBeGreaterThan0": "0 سے زیادہ ہونا چاہیے",
+  "enterValid": "درج کریں",
+  "maximumWeightIs50000kg": "زیادہ سے زیادہ وزن 50000 کلوگرام ہے",
+  "minimumWeightIs05kg": "کم سے کم وزن 0.5 کلوگرام ہے",
+  "enterValidWeight": "درست وزن درج کریں",
+  "selectVehicleToContinue": "براہِ کرم جاری رکھنے کے لیے گاڑی منتخب کریں",
+  "tripCompletedChatStatus": "یہ ٹرپ مکمل ہو چکا ہے، اب آپ چیٹ نہیں کر سکتے۔" 
+}

@@ -448,5 +448,17 @@
   "noReviewsForThisDriver": "No reviews for this driver",
   "selectDriver": "Select Driver",
   "bidPrice": "Bid Price",
-  "noDesription": "No desription"
-}
+  "noDesription": "No desription",
+  "descriptionMustBeAtLeast5Characters": "Description must be at least 5 characters",
+  "maximum250CharactersAllowed": "Maximum 250 characters allowed",
+  "descriptionCannotBeOnlyNumbers": "Description cannot be only numbers",
+  "enterAValidDescription": "Enter a valid description",
+  "cannotExceed1000cm": "Cannot exceed 1000 cm",
+  "mustBeGreaterThan0": "Must be greater than 0",
+  "enterValid": "Enter valid",
+  "maximumWeightIs50000kg": "Maximum weight is 50,000 kg",
+  "minimumWeightIs05kg": "Minimum weight is 0.5 kg",
+  "enterValidWeight": "Enter valid weight",
+  "selectVehicleToContinue": "Please select a vehicle to continue",
+  "tripCompletedChatStatus": "Trip Complete: You cannot chat, only see old messages"
+} 

@@ -336,17 +336,24 @@ class AppRouter {
           String id = '';
           String name = '';
           String imageUrl = '';
+          bool completed = false;
 
           if (extra is Map<String, dynamic>) {
             id = extra['id'] as String? ?? '';
             name = extra['name'] as String? ?? '';
             imageUrl = extra['imageUrl'] as String? ?? '';
+            completed = extra['completed'] as bool? ?? false;
           }
 
           return _buildTransitionPage(
             context,
             state,
-            TripChatScreen(tripId: id, name: name, imageUrl: imageUrl),
+            TripChatScreen(
+              tripId: id,
+              name: name,
+              imageUrl: imageUrl,
+              completed: completed,
+            ),
           );
         },
       ),

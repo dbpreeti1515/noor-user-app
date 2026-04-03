@@ -2802,6 +2802,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No desription'**
   String get noDesription;
+
+  /// No description provided for @descriptionMustBeAtLeast5Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Description must be at least 5 characters'**
+  String get descriptionMustBeAtLeast5Characters;
+
+  /// No description provided for @maximum250CharactersAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum 250 characters allowed'**
+  String get maximum250CharactersAllowed;
+
+  /// No description provided for @descriptionCannotBeOnlyNumbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Description cannot be only numbers'**
+  String get descriptionCannotBeOnlyNumbers;
+
+  /// No description provided for @enterAValidDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid description'**
+  String get enterAValidDescription;
+
+  /// No description provided for @cannotExceed1000cm.
+  ///
+  /// In en, this message translates to:
+  /// **'Cannot exceed 1000 cm'**
+  String get cannotExceed1000cm;
+
+  /// No description provided for @mustBeGreaterThan0.
+  ///
+  /// In en, this message translates to:
+  /// **'Must be greater than 0'**
+  String get mustBeGreaterThan0;
+
+  /// No description provided for @enterValid.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid'**
+  String get enterValid;
+
+  /// No description provided for @maximumWeightIs50000kg.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum weight is 50,000 kg'**
+  String get maximumWeightIs50000kg;
+
+  /// No description provided for @minimumWeightIs05kg.
+  ///
+  /// In en, this message translates to:
+  /// **'Minimum weight is 0.5 kg'**
+  String get minimumWeightIs05kg;
+
+  /// No description provided for @enterValidWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter valid weight'**
+  String get enterValidWeight;
+
+  /// No description provided for @selectVehicleToContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a vehicle to continue'**
+  String get selectVehicleToContinue;
+
+  /// No description provided for @tripCompletedChatStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Trip Complete: You cannot chat, only see old messages'**
+  String get tripCompletedChatStatus;
 }
 
 class _AppLocalizationsDelegate

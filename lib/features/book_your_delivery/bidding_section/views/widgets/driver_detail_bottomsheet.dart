@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_rating_bar/flutter_rating_bar.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -189,30 +190,37 @@ void showDriverDetailBottomSheet(
                           ),
                         ),
                       ],
-                    ),
+                    ).animate().fade(duration: 400.ms).slideY(begin: 0.2),
 
                     SizedBox(height: sizer.h(9)),
 
                     /// Info Rows
-                    _infoRow(
-                      L10n.tr.totalDeliveries,
-                      driver?.totalDeliveries ?? "N/A",
-                      context,
-                    ),
-                    _infoRow(
-                      L10n.tr.experience,
-                      driver?.experience ?? "N/A",
-                      context,
-                    ),
-                    _infoRow(
-                      L10n.tr.licensePlateNumber,
-                      driver?.licensePlate ?? "N/A",
-                      context,
-                    ),
-                    _infoRow(
-                      L10n.tr.vehicleType,
-                      controller.tripData.value?.truck?.name ?? "N/A",
-                      context,
+                    Column(
+                      children: [
+                            _infoRow(
+                              L10n.tr.totalDeliveries,
+                              driver?.totalDeliveries ?? "N/A",
+                              context,
+                            ),
+                            _infoRow(
+                              L10n.tr.experience,
+                              driver?.experience ?? "N/A",
+                              context,
+                            ),
+                            _infoRow(
+                              L10n.tr.licensePlateNumber,
+                              driver?.licensePlate ?? "N/A",
+                              context,
+                            ),
+                            _infoRow(
+                              L10n.tr.vehicleType,
+                              controller.tripData.value?.truck?.name ?? "N/A",
+                              context,
+                            ),
+                          ]
+                          .animate(interval: 50.ms)
+                          .fade(duration: 400.ms)
+                          .slideX(begin: 0.1),
                     ),
 
                     SizedBox(height: sizer.h(23)),
@@ -223,7 +231,7 @@ void showDriverDetailBottomSheet(
                       fontWeight: FontWeight.w400,
                       color: AppColor.grey,
                       maxLines: 4,
-                    ),
+                    ).animate().fade(delay: 200.ms),
 
                     SizedBox(height: sizer.h(23)),
 
@@ -235,7 +243,7 @@ void showDriverDetailBottomSheet(
                         color: AppColor.mainBlack,
                         fontWeight: FontWeight.w700,
                       ),
-                    ),
+                    ).animate().fade(delay: 300.ms),
                     const SizedBox(height: 12),
 
                     if (reviews.isEmpty)
@@ -248,21 +256,28 @@ void showDriverDetailBottomSheet(
                             fontSize: sizer.w(14),
                           ),
                         ),
-                      )
+                      ).animate().fade(delay: 400.ms)
                     else
-                      ...reviews.map(
-                        (review) => Padding(
-                          padding: EdgeInsets.only(bottom: sizer.h(8)),
-                          child: _reviewTile(
-                            context,
-                            name: review.fullName ?? "Anonymous",
-                            imageUrl:
-                                review.personalimage ??
-                                'https://cdn-icons-png.flaticon.com/512/149/149071.png',
-                            rating: review.ratings?.toInt() ?? 0,
-                            comment: review.comment ?? "No comment",
-                          ),
-                        ),
+                      Column(
+                        children: reviews
+                            .map(
+                              (review) => Padding(
+                                padding: EdgeInsets.only(bottom: sizer.h(8)),
+                                child: _reviewTile(
+                                  context,
+                                  name: review.fullName ?? "Anonymous",
+                                  imageUrl:
+                                      review.personalimage ??
+                                      'https://cdn-icons-png.flaticon.com/512/149/149071.png',
+                                  rating: review.ratings?.toInt() ?? 0,
+                                  comment: review.comment ?? "No comment",
+                                ),
+                              ),
+                            )
+                            .toList()
+                            .animate(interval: 100.ms)
+                            .fade()
+                            .slideY(begin: 0.1),
                       ),
 
                     SizedBox(height: sizer.w(11)),
@@ -280,6 +295,10 @@ void showDriverDetailBottomSheet(
                         isEnable: true,
                         textColor: AppColor.bgColor,
                         borderRadius: 10,
+                      ).animate().scale(
+                        delay: 300.ms,
+                        duration: 200.ms,
+                        curve: Curves.easeOutBack,
                       ),
                     ),
                     SizedBox(height: sizer.w(11)),

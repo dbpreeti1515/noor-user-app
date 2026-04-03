@@ -9,7 +9,6 @@ import 'package:seer_app/features/book_your_delivery/delivery_section/views/widg
 import 'package:seer_app/utils/components/appbar/simple_appbar.dart';
 import 'package:seer_app/utils/components/container/status_container.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
-import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/shimmer/review_booking_shimmer.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
@@ -45,18 +44,17 @@ class ReviewBookingScreen extends StatelessWidget {
           trailingWidget: Obx(() {
             final orderDetail = controller.orderDetail.value;
             if (controller.isLoading.value) {
-              return Padding(
-                padding: EdgeInsets.only(right: sizer.w(16)),
-                child: AppShimerEffect.buildDefaultShimmer(
-                  width: sizer.w(132),
-                  height: sizer.h(34),
-                ),
-              );
+              // return Padding(
+              //   padding: EdgeInsets.only(right: sizer.w(16)),
+              //   child: AppShimerEffect.buildDefaultShimmer(
+              //     width: sizer.w(132),
+              //     height: sizer.h(34),
+              //   ),
+              // );
             }
             return orderDetail?.status == "completed" ||
                     orderDetail?.status == "cancelled" ||
-                    orderDetail?.status == "active" ||
-                    orderDetail?.status == "pending"
+                    orderDetail?.status == "active"
                 ? SizedBox.shrink()
                 : SizedBox.shrink();
             // : Padding(
@@ -154,20 +152,19 @@ class ReviewBookingScreen extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(width: sizer.w(13)),
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    MyMontserratText(
-                                      text:
-                                          orderDetail.selectedBid?.bidderName ??
-                                          '',
-                                      color: AppColor.black,
-                                      fontWeight: FontWeight.w500,
-                                      fontSize: sizer.w(17),
-                                    ),
-                                  ],
+                                Expanded(
+                                  child: MyMontserratText(
+                                    text:
+                                        orderDetail.selectedBid?.bidderName ??
+                                        '',
+                                    color: AppColor.black,
+                                    fontWeight: FontWeight.w500,
+                                    fontSize: sizer.w(17),
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
                                 ),
-                                Spacer(),
+                                SizedBox(width: sizer.w(10)),
                                 GestureDetector(
                                   onTap: () {
                                     context.pushNamed(
@@ -180,6 +177,8 @@ class ReviewBookingScreen extends StatelessWidget {
                                             orderDetail
                                                 .selectedBid
                                                 ?.bidderProfilePicture,
+                                        'completed':
+                                            orderDetail.status == "completed",
                                       },
                                     );
                                   },

@@ -1420,4 +1420,43 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noDesription => 'No desription';
+
+  @override
+  String get descriptionMustBeAtLeast5Characters =>
+      'Description must be at least 5 characters';
+
+  @override
+  String get maximum250CharactersAllowed => 'Maximum 250 characters allowed';
+
+  @override
+  String get descriptionCannotBeOnlyNumbers =>
+      'Description cannot be only numbers';
+
+  @override
+  String get enterAValidDescription => 'Enter a valid description';
+
+  @override
+  String get cannotExceed1000cm => 'Cannot exceed 1000 cm';
+
+  @override
+  String get mustBeGreaterThan0 => 'Must be greater than 0';
+
+  @override
+  String get enterValid => 'Enter valid';
+
+  @override
+  String get maximumWeightIs50000kg => 'Maximum weight is 50,000 kg';
+
+  @override
+  String get minimumWeightIs05kg => 'Minimum weight is 0.5 kg';
+
+  @override
+  String get enterValidWeight => 'Enter valid weight';
+
+  @override
+  String get selectVehicleToContinue => 'Please select a vehicle to continue';
+
+  @override
+  String get tripCompletedChatStatus =>
+      'Trip Complete: You cannot chat, only see old messages';
 }

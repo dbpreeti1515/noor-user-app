@@ -85,10 +85,7 @@ class AddProductBottomsheet {
                           labalText: L10n.tr.approximateWeight,
                           keyboardType: TextInputType.number,
                           validator:
-                              (value) => Validator.nullValidator(
-                                value,
-                                messege: L10n.tr.weightIsRequired,
-                              ),
+                              (value) => Validator.weightValidator(value),
                         ),
                         SizedBox(height: sizer.h(8)),
 
@@ -122,9 +119,9 @@ class AddProductBottomsheet {
                                   labalText: L10n.tr.length,
                                   keyboardType: TextInputType.number,
                                   validator:
-                                      (value) => Validator.nullValidator(
+                                      (value) => Validator.dimensionValidator(
                                         value,
-                                        messege: L10n.tr.lengthIsRequired,
+                                        L10n.tr.length,
                                       ),
                                 ),
                               ),
@@ -141,9 +138,9 @@ class AddProductBottomsheet {
                                   labalText: L10n.tr.width,
                                   keyboardType: TextInputType.number,
                                   validator:
-                                      (value) => Validator.nullValidator(
+                                      (value) => Validator.dimensionValidator(
                                         value,
-                                        messege: L10n.tr.widthIsRequired,
+                                        L10n.tr.width,
                                       ),
                                 ),
                               ),
@@ -161,9 +158,9 @@ class AddProductBottomsheet {
                                   labalText: L10n.tr.height,
                                   keyboardType: TextInputType.number,
                                   validator:
-                                      (value) => Validator.nullValidator(
+                                      (value) => Validator.dimensionValidator(
                                         value,
-                                        messege: L10n.tr.heightIsRequired,
+                                        L10n.tr.height,
                                       ),
                                 ),
                               ),
@@ -182,10 +179,7 @@ class AddProductBottomsheet {
                           maxLines: 4,
                           isNotesField: true,
                           validator:
-                              (value) => Validator.nullValidator(
-                                value,
-                                messege: L10n.tr.descriptionIsRequired,
-                              ),
+                              (value) => Validator.descriptionValidator(value),
                         ),
                         SizedBox(height: sizer.h(30)),
                         SafeArea(

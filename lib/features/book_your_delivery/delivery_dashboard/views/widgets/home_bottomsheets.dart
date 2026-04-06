@@ -130,12 +130,8 @@ class HomeBottomSheets {
                         hintTextColor: AppColor.textGrey,
                         labalSize: sizer.w(14),
                         keyboardType: TextInputType.text,
-                      
-                        validator:
-                            (value) => Validator.nullValidator(
-                              value,
-                              messege: L10n.tr.nameIsRequired,
-                            ),
+
+                        validator: (value) => Validator.validateFullName(value),
                       ),
                       SizedBox(height: sizer.h(9)),
                       MyMontserratText(

@@ -42,11 +42,11 @@ class DeliveryRepo {
 
   Future<ApiResponse> feedback({
     required String tripId,
-    required String userId,
+    // required String userId,
     required MapSD body,
   }) async {
     final response = await _services.sendHttpRequest(
-      endpoints: "${ApiConstants.endPoints.driverRating}/$tripId/$userId",
+      endpoints: "${ApiConstants.endPoints.driverRating}/$tripId",
       method: HttpMethod.post,
       includeHeaders: true,
       body: body,

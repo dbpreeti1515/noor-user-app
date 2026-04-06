@@ -298,6 +298,7 @@ class DeliveryDashboard extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: sizer.h(18)),
+
                   Obx(() {
                     return Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -387,6 +388,45 @@ class DeliveryDashboard extends StatelessWidget {
                           },
                         ),
                       ),
+                    );
+                  }),
+                  SizedBox(height: sizer.h(18)),
+
+                  /// 🔥 PREMIUM ERROR UI
+                  Obx(() {
+                    deliveryController.rebuildTrigger.value;
+
+                    return AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      child:
+                          deliveryController.shouldShowVehicleWarning
+                              ? Container(
+                                key: const ValueKey("vehicle_error"),
+                                padding: EdgeInsets.all(sizer.w(10)),
+                                decoration: BoxDecoration(
+                                  color: AppColor.redAlert.withOpacity(0.08),
+                                  borderRadius: BorderRadius.circular(10),
+                                ),
+                                child: Row(
+                                  children: [
+                                    Icon(
+                                      Icons.info_outline,
+                                      color: AppColor.redAlert,
+                                      size: sizer.w(16),
+                                    ),
+                                    SizedBox(width: sizer.w(6)),
+                                    Expanded(
+                                      child: MyMontserratText(
+                                        text: L10n.tr.selectVehicleToContinue,
+                                        fontSize: sizer.w(12),
+                                        color: AppColor.redAlert,
+                                        fontWeight: FontWeight.w500,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              )
+                              : const SizedBox.shrink(),
                     );
                   }),
 

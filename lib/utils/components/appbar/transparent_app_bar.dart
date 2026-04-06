@@ -65,7 +65,8 @@ class TransparentAppBar extends StatelessWidget {
           child: SizedBox(
             height: kToolbarHeight,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 showLocationIcon
                     ? SvgPicture.asset(
@@ -156,14 +157,14 @@ class TransparentAppBar extends StatelessWidget {
                         ),
                       ),
                     ),
-                SizedBox(width: sizer.w(9)),
+                // SizedBox(width: sizer.w(9)),
                 Expanded(
                   flex: 2,
                   child: InkWell(
                     onTap: onTap,
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisAlignment: MainAxisAlignment.start,
                       children: [
                         InkWell(
                           onTap:

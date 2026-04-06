@@ -448,5 +448,17 @@
   "noReviewsForThisDriver": "لا توجد مراجعات لهذا السائق",
   "selectDriver": "اختر السائق",
   "bidPrice": "سعر المزاد",
-  "noDesription": "کوئی تفصیلات دستیاب نہیں"
+  "noDesription": "کوئی تفصیلات دستیاب نہیں",
+  "descriptionMustBeAtLeast5Characters": "يجب أن يكون الوصف 5 أحرف على الأقل",
+  "maximum250CharactersAllowed": "الحد الأقصى 250 حرفًا",
+  "descriptionCannotBeOnlyNumbers": "لا يمكن أن يكون الوصف أرقامًا فقط",
+  "enterAValidDescription": "أدخل وصفًا صالحًا",
+  "cannotExceed1000cm": "لا يمكن أن يتجاوز 1000 سم",
+  "mustBeGreaterThan0": "يجب أن يكون أكبر من 0",
+  "enterValid": "أدخل صالح",
+  "maximumWeightIs50000kg": "الحد الأقصى للوزن 50000 كجم",
+  "minimumWeightIs05kg": "الحد الأدنى للوزن 0.5 كجم",
+  "enterValidWeight": "أدخل وزنًا صالحًا",
+  "selectVehicleToContinue": "يرجى اختيار السيارة للمتابعة",
+  "tripCompletedChatStatus": "اكتملت الرحلة: لا يمكنك الدردشة، يمكنك فقط رؤية الرسائل القديمة"
 }

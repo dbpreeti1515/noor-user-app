@@ -1409,4 +1409,44 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get noDesription => 'کوئی تفصیلات دستیاب نہیں';
+
+  @override
+  String get descriptionMustBeAtLeast5Characters =>
+      'تفصیلات کم از کم 5 حروف کی ہونی چاہئیں';
+
+  @override
+  String get maximum250CharactersAllowed =>
+      'زیادہ سے زیادہ 250 حروف کی اجازت ہے';
+
+  @override
+  String get descriptionCannotBeOnlyNumbers => 'تفصیلات صرف نمبر نہیں ہو سکتی';
+
+  @override
+  String get enterAValidDescription => 'ایک درست تفصیل درج کریں';
+
+  @override
+  String get cannotExceed1000cm => '1000 سینٹی میٹر سے زیادہ نہیں ہو سکتا';
+
+  @override
+  String get mustBeGreaterThan0 => '0 سے زیادہ ہونا چاہیے';
+
+  @override
+  String get enterValid => 'درج کریں';
+
+  @override
+  String get maximumWeightIs50000kg => 'زیادہ سے زیادہ وزن 50000 کلوگرام ہے';
+
+  @override
+  String get minimumWeightIs05kg => 'کم سے کم وزن 0.5 کلوگرام ہے';
+
+  @override
+  String get enterValidWeight => 'درست وزن درج کریں';
+
+  @override
+  String get selectVehicleToContinue =>
+      'براہِ کرم جاری رکھنے کے لیے گاڑی منتخب کریں';
+
+  @override
+  String get tripCompletedChatStatus =>
+      'یہ ٹرپ مکمل ہو چکا ہے، اب آپ چیٹ نہیں کر سکتے۔';
 }

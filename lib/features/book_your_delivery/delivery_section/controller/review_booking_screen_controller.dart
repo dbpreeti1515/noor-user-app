@@ -39,12 +39,13 @@ class ReviewBookingScreenController extends GetxController {
       isLoading.value = true;
       final response = await deliveryRepo.feedback(
         tripId: tripId,
-        userId: userId,
+        // userId: userId,
         body: {
           ApiParams.key.rating: rating.value,
           ApiParams.key.comment: feedbackController.text,
         },
       );
+      debugPrint("Feedback Submitted Successfully ${response.data}");
 
       if (context.mounted) {
         ApiResponseHandler.handleResponse(
@@ -53,6 +54,8 @@ class ReviewBookingScreenController extends GetxController {
           context: context,
           response: response,
           onSuccess: (message, response) {
+            debugPrint("Feedback Submitted Successfully");
+            debugPrint("Feedback Submitted Successfully ${response.data}");
             Future.delayed(const Duration(milliseconds: 500), () {
               if (context.mounted) context.pop();
             });

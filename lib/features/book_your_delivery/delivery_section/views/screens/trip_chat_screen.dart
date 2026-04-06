@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
@@ -13,15 +14,18 @@ import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
 
 class TripChatScreen extends StatefulWidget {
   final String tripId;
   final String name;
   final String imageUrl;
+  final bool completed;
   const TripChatScreen({
     required this.tripId,
     required this.name,
     required this.imageUrl,
+    this.completed = false,
     super.key,
   });
 
@@ -36,10 +40,9 @@ class _TripChatScreenState extends State<TripChatScreen> {
 
   @override
   void dispose() {
-    controller.scrollController.dispose();
     controller.closeSocket();
-    Get.delete<TripChatScreenController>();
     super.dispose();
+    Get.delete<TripChatScreenController>();
   }
 
   @override
@@ -218,91 +221,137 @@ class _TripChatScreenState extends State<TripChatScreen> {
               );
             }),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: AppColor.white,
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(sizer.w(13)),
-                topRight: Radius.circular(sizer.w(13)),
-              ),
-              boxShadow: const [
-                BoxShadow(
-                  color: AppColor.sheltenGrey,
-                  blurRadius: 6,
-                  offset: Offset(0, 3),
+          widget.completed
+              ? Container(
+                width: double.infinity,
+                padding: EdgeInsets.symmetric(
+                  vertical: sizer.h(15),
+                  horizontal: sizer.w(20),
                 ),
-              ],
-            ),
-            padding: EdgeInsets.symmetric(
-              horizontal: sizer.w(17),
-              vertical: sizer.h(9),
-            ),
-            child: SafeArea(
-              child: Row(
-                children: [
-                  Expanded(
-                    child: Container(
-                      padding: EdgeInsets.symmetric(horizontal: sizer.w(17)),
-                      decoration: BoxDecoration(
-                        color: AppColor.textfieldColor.withAlpha(
-                          (.1 * 255).round(),
-                        ),
-                        borderRadius: BorderRadius.circular(sizer.w(13)),
-                        border: Border.all(
-                          width: sizer.w(0.1),
-                          color: AppColor.textBlackColor,
+                decoration: BoxDecoration(
+                  color: AppColor.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.05),
+                      blurRadius: 10,
+                      offset: const Offset(0, -5),
+                    ),
+                  ],
+                ),
+                child: SafeArea(
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      Icon(
+                        Icons.lock_outline,
+                        size: sizer.w(20),
+                        color: AppColor.sheltenGrey,
+                      ),
+                      SizedBox(width: sizer.w(3)),
+                      Flexible(
+                        child: MyMontserratText(
+                          text: L10n.tr.tripCompletedChatStatus,
+                          color: AppColor.sheltenGrey,
+                          fontSize: sizer.w(13),
+                          fontWeight: FontWeight.w500,
+                          textAlign: TextAlign.center,
                         ),
                       ),
-                      child: TextField(
-                        controller: controller.messagesController,
-                        style: TextStyle(
-                          fontSize: sizer.w(15),
-                          color: AppColor.textBlackColor,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: 'Write your message here...',
-                          border: InputBorder.none,
-                          hintStyle: TextStyle(
-                            color: AppColor.textGreyColor,
-                            fontSize: sizer.w(15),
+                    ],
+                  ),
+                ),
+              ).animate().fade(duration: 300.ms).moveY(begin: 20, end: 0)
+              : Container(
+                decoration: BoxDecoration(
+                  color: AppColor.white,
+                  borderRadius: BorderRadius.only(
+                    topLeft: Radius.circular(sizer.w(13)),
+                    topRight: Radius.circular(sizer.w(13)),
+                  ),
+                  boxShadow: const [
+                    BoxShadow(
+                      color: AppColor.sheltenGrey,
+                      blurRadius: 6,
+                      offset: Offset(0, 3),
+                    ),
+                  ],
+                ),
+                padding: EdgeInsets.symmetric(
+                  horizontal: sizer.w(17),
+                  vertical: sizer.h(9),
+                ),
+                child: SafeArea(
+                  child: Row(
+                    children: [
+                      Expanded(
+                        child: Container(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: sizer.w(17),
+                          ),
+                          decoration: BoxDecoration(
+                            color: AppColor.textfieldColor.withAlpha(
+                              (.1 * 255).round(),
+                            ),
+                            borderRadius: BorderRadius.circular(sizer.w(13)),
+                            border: Border.all(
+                              width: sizer.w(0.1),
+                              color: AppColor.textBlackColor,
+                            ),
+                          ),
+                          child: TextField(
+                            controller: controller.messagesController,
+                            style: TextStyle(
+                              fontSize: sizer.w(15),
+                              color: AppColor.textBlackColor,
+                            ),
+                            decoration: InputDecoration(
+                              hintText: 'Write your message here...',
+                              border: InputBorder.none,
+                              hintStyle: TextStyle(
+                                color: AppColor.textGreyColor,
+                                fontSize: sizer.w(15),
+                              ),
+                            ),
+                            cursorColor: AppColor.greenText,
                           ),
                         ),
-                        cursorColor: AppColor.greenText,
                       ),
-                    ),
-                  ),
-                  SizedBox(width: sizer.w(13)),
-                  GestureDetector(
-                    onTap: () {
-                      if (controller.messagesController.text
-                          .trim()
-                          .isNotEmpty) {
-                        controller.sendTripChat(tripId: widget.tripId);
-                        Future.delayed(const Duration(milliseconds: 300), () {
-                          if (controller.scrollController.hasClients) {
-                            controller.scrollController.animateTo(
-                              0,
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeOut,
+                      SizedBox(width: sizer.w(13)),
+                      GestureDetector(
+                        onTap: () {
+                          if (controller.messagesController.text
+                              .trim()
+                              .isNotEmpty) {
+                            controller.sendTripChat(tripId: widget.tripId);
+                            Future.delayed(
+                              const Duration(milliseconds: 300),
+                              () {
+                                if (controller.scrollController.hasClients) {
+                                  controller.scrollController.animateTo(
+                                    0,
+                                    duration: const Duration(milliseconds: 300),
+                                    curve: Curves.easeOut,
+                                  );
+                                }
+                              },
                             );
                           }
-                        });
-                      }
-                    },
-                    child: CircleAvatar(
-                      backgroundColor: AppColor.greenText,
-                      radius: sizer.w(26),
-                      child: const Icon(
-                        Icons.send,
-                        color: Colors.white,
-                        size: 20,
+                        },
+                        child: CircleAvatar(
+                          backgroundColor: AppColor.greenText,
+                          radius: sizer.w(26),
+                          child: const Icon(
+                            Icons.send,
+                            color: Colors.white,
+                            size: 20,
+                          ),
+                        ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
         ],
       ),
     );

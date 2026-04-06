@@ -85,6 +85,82 @@ class Validator {
     return null;
   }
 
+  /// 🔹 WEIGHT VALIDATION (0.5 – 50,000 kg)
+  static String? weightValidator(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.weightIsRequired;
+    }
+
+    final weight = double.tryParse(value);
+
+    if (weight == null) {
+      return L10n.tr.enterValidWeight;
+    }
+
+    if (weight < 0.5) {
+      return L10n.tr.minimumWeightIs05kg;
+    }
+
+    if (weight > 50000) {
+      return L10n.tr.maximumWeightIs50000kg;
+    }
+
+    return null;
+  }
+
+  /// 🔹 DIMENSION VALIDATION (1 – 1000 cm)
+  static String? dimensionValidator(String? value, String fieldName) {
+    if (value == null || value.trim().isEmpty) {
+      return "$fieldName ${L10n.tr.vtrFieldRequired}";
+    }
+
+    final dimension = double.tryParse(value);
+
+    if (dimension == null) {
+      return "${L10n.tr.enterValid} $fieldName";
+    }
+
+    if (dimension <= 0) {
+      return "$fieldName ${L10n.tr.mustBeGreaterThan0}";
+    }
+
+    if (dimension > 1000) {
+      return "$fieldName ${L10n.tr.cannotExceed1000cm}";
+    }
+
+    return null;
+  }
+
+  static String? descriptionValidator(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.descriptionIsRequired;
+    }
+
+    final trimmed = value.trim();
+
+    // ❌ Too short
+    if (trimmed.length < 5) {
+      return L10n.tr.descriptionMustBeAtLeast5Characters;
+    }
+
+    // ❌ Too long
+    if (trimmed.length > 250) {
+      return L10n.tr.maximum250CharactersAllowed;
+    }
+
+    // ❌ Only numbers
+    if (RegExp(r'^[0-9]+$').hasMatch(trimmed)) {
+      return L10n.tr.descriptionCannotBeOnlyNumbers;
+    }
+
+    // ❌ Only special characters
+    if (RegExp(r'^[^a-zA-Z0-9]+$').hasMatch(trimmed)) {
+      return L10n.tr.enterAValidDescription;
+    }
+
+    return null;
+  }
+
   static String? helpSupport(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.vtrMsgRequired;

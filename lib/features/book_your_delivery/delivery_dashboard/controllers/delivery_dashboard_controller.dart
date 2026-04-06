@@ -253,6 +253,11 @@ class DeliveryDashboardController extends GetxController {
       isDropOff2Valid &&
       isVehicleConfirmed.value;
 
+  bool get shouldShowVehicleWarning =>
+      pickupLocationController.value.text.trim().isNotEmpty &&
+      dropOffLocationController1.value.text.trim().isNotEmpty &&
+      !isVehicleConfirmed.value;
+
   //------------------------------------------api call functions--------------------------
   Future<void> getOrderTypes() async {
     isLoading.value = true;

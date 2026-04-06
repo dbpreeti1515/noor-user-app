@@ -1418,4 +1418,43 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get noDesription => 'کوئی تفصیلات دستیاب نہیں';
+
+  @override
+  String get descriptionMustBeAtLeast5Characters =>
+      'يجب أن يكون الوصف 5 أحرف على الأقل';
+
+  @override
+  String get maximum250CharactersAllowed => 'الحد الأقصى 250 حرفًا';
+
+  @override
+  String get descriptionCannotBeOnlyNumbers =>
+      'لا يمكن أن يكون الوصف أرقامًا فقط';
+
+  @override
+  String get enterAValidDescription => 'أدخل وصفًا صالحًا';
+
+  @override
+  String get cannotExceed1000cm => 'لا يمكن أن يتجاوز 1000 سم';
+
+  @override
+  String get mustBeGreaterThan0 => 'يجب أن يكون أكبر من 0';
+
+  @override
+  String get enterValid => 'أدخل صالح';
+
+  @override
+  String get maximumWeightIs50000kg => 'الحد الأقصى للوزن 50000 كجم';
+
+  @override
+  String get minimumWeightIs05kg => 'الحد الأدنى للوزن 0.5 كجم';
+
+  @override
+  String get enterValidWeight => 'أدخل وزنًا صالحًا';
+
+  @override
+  String get selectVehicleToContinue => 'يرجى اختيار السيارة للمتابعة';
+
+  @override
+  String get tripCompletedChatStatus =>
+      'اكتملت الرحلة: لا يمكنك الدردشة، يمكنك فقط رؤية الرسائل القديمة';
 }

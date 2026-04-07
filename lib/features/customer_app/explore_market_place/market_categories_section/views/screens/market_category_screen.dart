@@ -65,7 +65,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                   profileColor: AppColor.greenText,
                   notificationIcon: false,
                   profileTap: () {
-                    context.push(AppRouter.profile);
+                    context.pushNamed(RouteConstants.profile);
                   },
                 ),
               ),

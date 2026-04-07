@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/company_driver/booking_section/controllers/bookings_controller.dart';
 import 'package:seer_app/features/company_driver/booking_section/views/widgets/booking_trip_widget.dart';
-import 'package:seer_app/features/company_driver/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/tabbar/tab_bar_controller.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -101,5 +101,3 @@ class TripsTabBar extends StatelessWidget {
     );
   }
 }
-
-

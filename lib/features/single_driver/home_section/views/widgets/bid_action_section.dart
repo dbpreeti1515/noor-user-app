@@ -55,7 +55,7 @@ class BidActionSection extends StatelessWidget {
                         : AppColor.grey.withAlpha(50),
                 height: height ?? sizer.w(51.6),
                 controller: controller.bidAmountController,
-                hintText: L10n.tr.sd_bidAmount,
+                hintText: L10n.tr.bidAmount,
                 keyboardType: TextInputType.number,
                 prefixIcon: Row(
                   mainAxisSize: MainAxisSize.min,
@@ -107,7 +107,7 @@ class BidActionSection extends StatelessWidget {
                   },
                   width: sizer.w(100),
                   height: height ?? sizer.w(51.6),
-                  text: L10n.tr.sd_submit,
+                  text: L10n.tr.submit,
                   backgroundColor: AppColor.greenText,
                   textColor: AppColor.white,
                   borderRadius: sizer.w(8.6),
@@ -118,7 +118,7 @@ class BidActionSection extends StatelessWidget {
                     controller.toggleBidButton();
                     controller.bidAmountController.clear();
                   },
-                  text: L10n.tr.sd_cancel,
+                  text: L10n.tr.cancel,
                   height: height ?? sizer.w(51.6),
                   width: sizer.w(100),
                   textColor: AppColor.white,

@@ -152,7 +152,7 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
                             text:
                                 AppLocalizations.of(
                                   context,
-                                )!.noInternetConnection,
+                                )!.errNoInternet,
                             fontSize: sizer.w(24),
                             fontWeight: FontWeight.bold,
                             color: AppColor.black,
@@ -164,7 +164,7 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
                             text:
                                 AppLocalizations.of(
                                   context,
-                                )!.pleaseCheckYourInternetConnectionAndTryAgain,
+                                )!.noInternetDescription,
                             fontSize: sizer.w(16),
                             color: AppColor.textGrey,
                             textAlign: TextAlign.center,

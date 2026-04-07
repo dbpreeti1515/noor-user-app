@@ -143,7 +143,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                 return Center(
                   child: GestureDetector(
                     onTap: () {
-                      controller.messagesController.text = L10n.tr.dr_hi;
+                      controller.messagesController.text = L10n.tr.hi;
                       controller.sendTripChat(tripId: widget.tripId);
                       controller.messagesController.clear();
                     },
@@ -164,7 +164,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                             ),
                             children: [
                               TextSpan(
-                                text: "${L10n.tr.dr_say} ",
+                                text: "${L10n.tr.say} ",
                                 style: GoogleFonts.montserrat(
                                   color: AppColor.sheltenGrey,
                                   fontSize: sizer.w(18),
@@ -172,7 +172,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                                 ),
                               ),
                               TextSpan(
-                                text: "${L10n.tr.dr_hi}ðŸ‘‹",
+                                text: "${L10n.tr.hi}ðŸ‘‹",
                                 style: GoogleFonts.montserrat(
                                   color: AppColor.greenText,
                                   fontSize: sizer.w(18),
@@ -256,7 +256,7 @@ class _ChatDetailScreenState extends State<ChatDetailScreen> {
                           color: AppColor.textBlackColor,
                         ),
                         decoration: InputDecoration(
-                          hintText: L10n.tr.dr_writeYourMessageHere,
+                          hintText: L10n.tr.writeYourMessageHere,
                           border: InputBorder.none,
                           hintStyle: TextStyle(
                             color: AppColor.textGreyColor,

@@ -51,9 +51,9 @@ class TripDetailsCard extends StatelessWidget {
           SizedBox(height: sizer.w(20)),
           _buildDetailRow(sizer, L10n.tr.sd_vehicleInformation, vehicleInfo),
           SizedBox(height: sizer.w(15)),
-          _buildDetailRow(sizer, L10n.tr.sd_date, date),
+          _buildDetailRow(sizer, L10n.tr.date, date),
           SizedBox(height: sizer.w(15)),
-          _buildDetailRow(sizer, L10n.tr.sd_time, time),
+          _buildDetailRow(sizer, L10n.tr.time, time),
         ],
       ),
     );

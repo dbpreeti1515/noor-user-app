@@ -36,7 +36,7 @@ class ChatBubble extends StatelessWidget {
             Padding(
               padding: EdgeInsetsDirectional.only(end: sizer.w(17)),
               child: MyMontserratText(
-                text: L10n.tr.sd_you,
+                text: L10n.tr.you,
                 fontSize: sizer.w(15),
                 fontWeight: FontWeight.w500,
                 color: AppColor.textGreyColor,

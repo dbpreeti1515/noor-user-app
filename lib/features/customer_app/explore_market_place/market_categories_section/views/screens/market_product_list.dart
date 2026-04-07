@@ -73,7 +73,7 @@ class MarketProductList extends StatelessWidget {
                 if (controller.productList.isEmpty) {
                   return EmptyStateWidget(
                     title: L10n.tr.thereisnoprod,
-                    description: L10n.tr.thereAreNoProductsInThisSubcategoryYet,
+                    description: L10n.tr.thereisnoprodDesc,
                     iconPath: AppSvg.noProduct,
                   ).animate().fade().slideY(begin: 0.1);
                 }

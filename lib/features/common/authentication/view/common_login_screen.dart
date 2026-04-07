@@ -1,5 +1,3 @@
-import 'dart:developer';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -76,7 +74,7 @@ class CommonLoginScreen extends StatelessWidget {
                 // --------- Password Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: L10n.tr.contactPhoneNumber,
+                  text: L10n.tr.phoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: sizer.w(16),

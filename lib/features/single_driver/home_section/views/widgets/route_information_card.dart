@@ -186,36 +186,36 @@ class _RouteInformationItemState extends State<RouteInformationItem> {
                           if (widget.data.senderName != null || widget.data.phoneNumber != null) ...[
                              _buildGridRow(
                                sizer,
-                               label1: L10n.tr.sd_senderName,
+                               label1: L10n.tr.senderName,
                                value1: widget.data.senderName ?? '',
-                               label2: L10n.tr.sd_phoneNumber,
+                               label2: L10n.tr.phoneNumber,
                                value2: widget.data.phoneNumber ?? '',
                              ),
                             SizedBox(height: sizer.w(15)),
                           ],
                             _buildGridRow(
                               sizer,
-                              label1: L10n.tr.sd_pickupDate,
+                              label1: L10n.tr.dr_pickupDate,
                               value1: widget.data.pickupDate ?? '',
-                              label2: L10n.tr.sd_pickupTime,
+                              label2: L10n.tr.dr_pickupTime,
                               value2: widget.data.pickupTime ?? '',
                             ),
                           ] else ...[
                           if (widget.data.receiverName != null || widget.data.receiverNumber != null) ...[
                              _buildGridRow(
                                sizer,
-                               label1: L10n.tr.sd_receiverName,
+                               label1: L10n.tr.receiverName,
                                value1: widget.data.receiverName ?? '',
-                               label2: L10n.tr.sd_receiverNumber,
+                               label2: L10n.tr.receiverNumber,
                                value2: widget.data.receiverNumber ?? '',
                              ),
                              SizedBox(height: sizer.w(15)),
                           ],
                             _buildGridRow(
                               sizer,
-                              label1: L10n.tr.sd_orderType,
+                              label1: L10n.tr.orderType,
                               value1: widget.data.orderType ?? '',
-                              label2: L10n.tr.sd_approximateWeight,
+                              label2: L10n.tr.approximateWeight,
                               value2: widget.data.approximateWeight ?? '',
                             ),
                             SizedBox(height: sizer.w(15)),
@@ -227,7 +227,7 @@ class _RouteInformationItemState extends State<RouteInformationItem> {
                             SizedBox(height: sizer.w(15)),
                             _buildDataBlock(
                               sizer,
-                              L10n.tr.sd_deliveryProductDescription,
+                              L10n.tr.deliveryProductDescription,
                               widget.data.description ?? '',
                             ),
                           ],

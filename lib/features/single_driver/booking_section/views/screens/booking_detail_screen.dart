@@ -34,7 +34,7 @@ class BookingDetailScreen extends StatelessWidget {
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
-        title: L10n.tr.sd_bookingDetail,
+        title: L10n.tr.dr_bookingDetail,
         leadingIcon: Padding(
           padding: EdgeInsets.all(sizer.w(10)),
           child: SvgPicture.asset(AppSvg.backIcon),
@@ -128,7 +128,7 @@ class BookingDetailScreen extends StatelessWidget {
             child: Center(
               child: EmptyStateWidget(
                 iconPath: AppJson.noInternet,
-                title: L10n.tr.sd_somethingWentWrong,
+                title: L10n.tr.somethingWentWrong,
                 description: L10n.tr.sd_tripDetailNotFound,
                 isLottie: true,
               ),
@@ -141,16 +141,16 @@ class BookingDetailScreen extends StatelessWidget {
               children: [
                 SizedBox(height: sizer.h(20)),
                 ExpandableDeliveryCard(
-                  title: L10n.tr.sd_pickUp,
+                  title: L10n.tr.pickUp,
                   status:
                       data.pickupLocation?.status == "pending"
-                          ? L10n.tr.sd_pending
+                          ? L10n.tr.pending
                           : data.pickupLocation?.status == "arrived"
-                          ? L10n.tr.sd_arrived
+                          ? L10n.tr.dr_arrived
                           : data.pickupLocation?.status == "completed"
-                          ? L10n.tr.sd_completed
+                          ? L10n.tr.completed
                           : data.pickupLocation?.status == "cancelled"
-                          ? L10n.tr.sd_cancel
+                          ? L10n.tr.cancel
                           : data.pickupLocation?.status,
                   statusColor: ColorUtils.getTripLocationStatusColor(
                     TripEnumUtils.getTripEnum(data.pickupLocation?.status),
@@ -173,16 +173,16 @@ class BookingDetailScreen extends StatelessWidget {
                       children: [
                         SizedBox(height: sizer.h(18.64)),
                         ExpandableDeliveryCard(
-                          title: L10n.tr.sd_dropOff,
+                          title: L10n.tr.dropOff,
                           status:
                               delivery.status == "pending"
-                                  ? L10n.tr.sd_pending
+                                  ? L10n.tr.pending
                                   : delivery.status == "arrived"
-                                  ? L10n.tr.sd_arrived
+                                  ? L10n.tr.dr_arrived
                                   : delivery.status == "completed"
-                                  ? L10n.tr.sd_completed
+                                  ? L10n.tr.completed
                                   : delivery.status == "cancelled"
-                                  ? L10n.tr.sd_cancel
+                                  ? L10n.tr.cancel
                                   : delivery.status,
                           statusColor: ColorUtils.getTripLocationStatusColor(
                             TripEnumUtils.getTripEnum(delivery.status),
@@ -235,7 +235,7 @@ class BookingDetailScreen extends StatelessWidget {
                     ? bookingDetailController.startTrip(data?.id ?? "", context)
                     : context.pushNamed(AppRoutes.bookingMapDetail);
               },
-              text: L10n.tr.sd_startTrip,
+              text: L10n.tr.dr_startTrip,
               backgroundColor: AppColor.greenText,
               textColor: AppColor.white,
             ).animate().fade(delay: 100.ms).moveY(begin: 10, end: 0);

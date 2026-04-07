@@ -168,9 +168,9 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                       widget.senderNumber != null) ...[
                     _buildGridRow(
                       sizer,
-                      label1: L10n.tr.dr_senderName,
+                      label1: L10n.tr.senderName,
                       value1: widget.senderName ?? '',
-                      label2: L10n.tr.dr_phoneNumber,
+                      label2: L10n.tr.phoneNumber,
                       value2: widget.senderNumber ?? '',
                     ),
                     SizedBox(height: sizer.h(19)),
@@ -188,18 +188,18 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                       widget.receiverNumber != null) ...[
                     _buildGridRow(
                       sizer,
-                      label1: L10n.tr.dr_receiverName,
+                      label1: L10n.tr.receiverName,
                       value1: widget.receiverName ?? '',
-                      label2: L10n.tr.dr_receiverNumber,
+                      label2: L10n.tr.receiverNumber,
                       value2: widget.receiverNumber ?? '',
                     ),
                     SizedBox(height: sizer.h(19)),
                   ],
                   _buildGridRow(
                     sizer,
-                    label1: L10n.tr.dr_orderType,
+                    label1: L10n.tr.orderType,
                     value1: widget.orderType ?? '',
-                    label2: L10n.tr.dr_approximateWeight,
+                    label2: L10n.tr.approximateWeight,
                     value2: widget.approximateWeight ?? '',
                   ),
                   SizedBox(height: sizer.h(19)),
@@ -211,7 +211,7 @@ class _ExpandableDeliveryCardState extends State<ExpandableDeliveryCard>
                   SizedBox(height: sizer.h(19)),
                   _buildDataBlock(
                     sizer,
-                    L10n.tr.dr_deliveryProductDescription,
+                    L10n.tr.deliveryProductDescription,
                     widget.description ?? '',
                   ),
                 ],

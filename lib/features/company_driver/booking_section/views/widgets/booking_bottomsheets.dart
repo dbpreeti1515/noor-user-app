@@ -51,7 +51,7 @@ class BookingBottomSheet extends StatelessWidget {
           return _buildArrivedCard(
             context,
             L10n.tr.dr_pickup,
-            L10n.tr.dr_arrivedAtPickup,
+            L10n.tr.dr_arrivedPickUp,
             AppSvg.pickUp,
             detail?.customerName ?? L10n.tr.dr_customer,
             detail?.customerPhoneNumber ?? "N/A",
@@ -86,7 +86,7 @@ class BookingBottomSheet extends StatelessWidget {
           }
           return _buildArrivedCard(
             context,
-            L10n.tr.dr_dropoff,
+            L10n.tr.dropOff,
             L10n.tr.dr_arrivedAtDrop,
             AppSvg.dropOff,
             drop.name,
@@ -328,7 +328,7 @@ class BookingBottomSheet extends StatelessWidget {
                         child: Padding(
                           padding: EdgeInsets.only(top: sizer.h(8)),
                           child: ExpandableDeliveryCard(
-                            title: L10n.tr.dr_dropoff,
+                            title: L10n.tr.dropOff,
                             address: drop.address,
                             svgIconPath: AppSvg.dropOff,
                             isExpandable: false,

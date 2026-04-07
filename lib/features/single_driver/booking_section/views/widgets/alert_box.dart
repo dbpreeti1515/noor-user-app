@@ -104,7 +104,7 @@ Widget alertBox(BuildContext context, {required Function()? submitTap}) {
             ),
             SizedBox(height: sizer.h(16)),
             CustomTextField(
-              hintText: L10n.tr.sd_additionalComment,
+              hintText: L10n.tr.additionalComment,
               // isNotesField: true,
               maxLines: 3,
               minLines: 3,
@@ -117,7 +117,7 @@ Widget alertBox(BuildContext context, {required Function()? submitTap}) {
                     onTap: () {
                       context.pop();
                     },
-                    text: L10n.tr.sd_cancel,
+                    text: L10n.tr.cancel,
                     backgroundColor: AppColor.white,
                     textColor: AppColor.primaryColor2,
                     borderSide: BorderSide(color: AppColor.primaryColor2),
@@ -128,7 +128,7 @@ Widget alertBox(BuildContext context, {required Function()? submitTap}) {
                 Expanded(
                   child: ReusableButton(
                     onTap: submitTap,
-                    text: L10n.tr.sd_submit,
+                    text: L10n.tr.submit,
                     backgroundColor: AppColor.primaryColor2,
                     textColor: AppColor.white,
                   ),

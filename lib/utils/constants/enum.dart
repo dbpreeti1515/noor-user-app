@@ -43,5 +43,5 @@ enum BookingStage {
   tripCompleted,
 }
 
-enum UserRole { customer, driver, singleDriver }
+// enum UserRole { customer, driver, singleDriver }
 

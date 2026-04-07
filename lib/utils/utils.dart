@@ -96,10 +96,6 @@ class OrderDetailUtils {
   }
 }
 
-
-
-
-
 class ColorUtils {
   static BookingTripsStatus getStatusValue(String? status) {
     if (status == null) return BookingTripsStatus.pending;
@@ -121,8 +117,6 @@ class ColorUtils {
         return AppColor.redIcon;
       case BookingTripsStatus.arrived:
         return AppColor.primaryColor1;
-      default:
-        return AppColor.hightlightIcon;
     }
   }
 
@@ -145,8 +139,6 @@ class ColorUtils {
       case TripEnums.cancel:
       case TripEnums.cancelled:
         return AppColor.redIcon;
-      default:
-        return AppColor.hightlightIcon;
     }
   }
 }

@@ -5,7 +5,7 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/common/authentication/models/sign_up_model.dart';
 import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
-import 'package:seer_app/features/customer_app/profile/controller/language_controller.dart';
+import 'package:seer_app/features/common/profile_section/controller/common_language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
@@ -101,15 +101,16 @@ class CommonOtpVerificationController extends GetxController {
             final SignUpModel user = SignUpModel.fromJson(response.data);
             _userPreferences.setUserId(user.sId ?? '');
             _userPreferences.setUserName(user.fullName ?? '');
+            _userPreferences.saveRole(user.role ?? '');
 
             if (user.language != null && user.language!.isNotEmpty) {
-              if (Get.isRegistered<LanguageController>()) {
-                Get.find<LanguageController>().updateLanguageLocally(
+              if (Get.isRegistered<CommonLanguageController>()) {
+                Get.find<CommonLanguageController>().updateLanguageLocally(
                   user.language!,
                 );
               } else {
                 Get.put(
-                  LanguageController(),
+                  CommonLanguageController(),
                 ).updateLanguageLocally(user.language!);
               }
             }

@@ -50,7 +50,7 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
       backgroundColor: AppColor.white,
       appBar: SimpleAppbar(
         title:
-            widget.origin == 'withdraw' ? L10n.tr.sd_withdraw : L10n.tr.sd_addMoney,
+            widget.origin == 'withdraw' ? L10n.tr.withdraw : L10n.tr.addMoney,
         leadingIcon: Icon(
           Icons.arrow_back,
           color: AppColor.black,
@@ -129,7 +129,7 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
                             margin: EdgeInsets.symmetric(vertical: sizer.h(10)),
                           ),
                           MyMontserratText(
-                            text: L10n.tr.sd_myAvailableBalance,
+                            text: L10n.tr.myAvailableBalance,
                             fontSize: sizer.w(14),
                             color: AppColor.textGrey,
                             fontWeight: FontWeight.w400,
@@ -185,8 +185,8 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
                               },
                       text:
                           widget.origin == 'withdraw'
-                              ? L10n.tr.sd_withdraw
-                              : L10n.tr.sd_addMoney,
+                              ? L10n.tr.withdraw
+                              : L10n.tr.addMoney,
                       backgroundColor: AppColor.primaryColor2,
                       textColor: AppColor.white,
                     ),

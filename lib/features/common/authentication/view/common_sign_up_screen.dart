@@ -48,11 +48,13 @@ class CommonSignUpScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: sizer.h(84)),
-                SvgPicture.asset(
-                  AppSvg.appLogo,
-                  height: sizer.h(62),
-                  width: sizer.w(222),
+                SafeArea(
+                  bottom: false,
+                  child: SvgPicture.asset(
+                    AppSvg.appLogo,
+                    height: sizer.h(62),
+                    width: sizer.w(222),
+                  ),
                 ),
                 SizedBox(height: sizer.h(28)),
                 MyMontserratText(
@@ -67,7 +69,7 @@ class CommonSignUpScreen extends StatelessWidget {
                   fontWeight: FontWeight.w500,
                   color: AppColor.textGreyColor,
                 ),
-                SizedBox(height: sizer.h(28)),
+                SizedBox(height: sizer.h(10)),
 
                 CustomTextField(
                   labalText: L10n.tr.fullname,
@@ -103,7 +105,7 @@ class CommonSignUpScreen extends StatelessWidget {
                 // --------- Password Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,
-                  text: L10n.tr.contactPhoneNumber,
+                  text: L10n.tr.phoneNumber,
                   fontWeight: FontWeight.w600,
                   color: AppColor.textBlackColor,
                   fontSize: sizer.w(16),
@@ -147,7 +149,7 @@ class CommonSignUpScreen extends StatelessWidget {
                   () => CustomTextField(
                     controller: controller.confirmPasswordController,
                     labalText: L10n.tr.confirmpassword,
-                    hintText: L10n.tr.confirmPasswordHint,
+                    hintText: L10n.tr.confirmpassword,
                     keyboardType: TextInputType.visiblePassword,
                     isPassword: controller.isConfirmObscure.value,
                     borderRadius: sizer.w(13),
@@ -210,8 +212,8 @@ class CommonSignUpScreen extends StatelessWidget {
                     ),
                   ],
                 ),
-                SizedBox(height: sizer.h(60)),
-                // --------- Login Button ---------
+                SizedBox(height: sizer.h(40)),
+                // --------- Send Otp Button ---------
                 ReusableButton(
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
@@ -270,7 +272,7 @@ class CommonSignUpScreen extends StatelessWidget {
                     ],
                   ),
                 ),
-                SizedBox(height: sizer.h(100)),
+                SizedBox(height: sizer.h(50)),
               ],
             ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),
           ),

@@ -23,6 +23,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 import 'package:seer_app/utils/components/app_bar/transparent_app_bar.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketDashboard extends StatefulWidget {
   const MarketDashboard({super.key});
@@ -69,7 +70,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
                   profileColor: AppColor.greenText,
                   notificationIcon: false,
                   profileTap: () {
-                    context.push(AppRouter.profile);
+                    context.pushNamed(RouteConstants.profile);
                   },
                 ),
               ),

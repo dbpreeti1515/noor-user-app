@@ -2,23 +2,25 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_profile_screen.dart';
 import 'package:seer_app/features/company_driver/booking_section/views/screens/booking_screen.dart';
 import 'package:seer_app/features/company_driver/bottom_bar/controller/bottom_bar_controller.dart';
-import 'package:seer_app/features/company_driver/profile/views/screens/profile_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 
-class DriverBottomBarScreen extends StatelessWidget {
-  DriverBottomBarScreen({super.key});
+class CompanyDriverBottomBarScreen extends StatelessWidget {
+  CompanyDriverBottomBarScreen({super.key});
 
-  final DriverBottomBarController controller = Get.put(DriverBottomBarController());
+  final DriverBottomBarController controller = Get.put(
+    DriverBottomBarController(),
+  );
 
   final List<Widget> pages = [
     DriverBookingScreen(),
     // ChatListScreen(),
-    DriverProfileScreen(),
+    CommonProfileScreen(),
   ];
 
   @override
@@ -94,7 +96,7 @@ class DriverBottomBarScreen extends StatelessWidget {
                     //           : AppSvg.blackChat,
                     //     ),
                     //   ),
-                    //   label: L10n.tr.dr_chat,
+                    //   label: L10n.tr.chat,
                     // ),
                     BottomNavigationBarItem(
                       icon: Padding(
@@ -105,7 +107,7 @@ class DriverBottomBarScreen extends StatelessWidget {
                               : AppSvg.blackProfile,
                         ),
                       ),
-                      label: L10n.tr.dr_profile,
+                      label: L10n.tr.profile,
                     ),
                   ],
                 ),
@@ -117,16 +119,3 @@ class DriverBottomBarScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-

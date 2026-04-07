@@ -12,8 +12,8 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 
 // ignore: must_be_immutable
-class OnboardingScreen extends StatelessWidget {
-  OnboardingScreen({super.key});
+class CompanyOnboardingScreen extends StatelessWidget {
+  CompanyOnboardingScreen({super.key});
   OnbaordingController controller = Get.put(OnbaordingController());
 
   @override
@@ -137,7 +137,7 @@ class OnboardingScreen extends StatelessWidget {
                       },
                       width: sizer.w(150),
                       borderRadius: sizer.w(25),
-                      text: isLastPage ? L10n.tr.dr_getStarted : L10n.tr.dr_next,
+                      text: isLastPage ? L10n.tr.getStarted : L10n.tr.next,
                       backgroundColor: AppColor.primaryColor2,
                       textColor: AppColor.primaryColor1,
                     );
@@ -240,15 +240,3 @@ class OnboardingInfo extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-

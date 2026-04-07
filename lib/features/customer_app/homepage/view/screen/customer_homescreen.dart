@@ -1,5 +1,4 @@
-﻿import 'package:seer_app/utils/routes/app_routes.dart';
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -30,10 +29,10 @@ class CustomerHomeScreen extends StatelessWidget {
         child: TransparentAppBar(
           iconColor: AppColor.shelterBlack,
           profileTap: () {
-            context.pushNamed(AppRoutes.profile);
+            context.pushNamed(RouteConstants.profile);
           },
           notificationTap: () {
-            context.pushNamed(AppRoutes.emptyNotifications);
+            context.pushNamed(RouteConstants.notificationList);
           },
         ),
       ),
@@ -55,7 +54,7 @@ class CustomerHomeScreen extends StatelessWidget {
               children: [
                 CustomContainer(
                   onTap: () {
-                    context.goNamed(RouteConstants.customerbottombar);
+                    context.goNamed(RouteConstants.customerbottomBar);
                   },
                   title: L10n.tr.bookYour,
                   title2: L10n.tr.delivery,

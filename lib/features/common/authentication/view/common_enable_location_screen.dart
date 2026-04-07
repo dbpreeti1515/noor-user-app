@@ -1,4 +1,5 @@
-import 'package:seer_app/utils/routes/app_routes.dart';
+import 'dart:developer';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
@@ -11,12 +12,17 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class CommonEnableLocationScreen extends StatelessWidget {
   const CommonEnableLocationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final UserPreferences prefs = UserPreferences();
+    final String? role = prefs.getRoleSync();
+    log("👤 Current User Role: $role");
+
     if (!Get.isRegistered<CommonLocationAccessController>(
       tag: 'location_controller',
     )) {
@@ -53,7 +59,7 @@ class CommonEnableLocationScreen extends StatelessWidget {
             ),
             MyMontserratText(
               textAlign: TextAlign.start,
-              text: L10n.tr.sd_enableLocation,
+              text: L10n.tr.dr_enableLocation,
               fontSize: sizer.w(32),
               fontWeight: FontWeight.w700,
               color: AppColor.textColor,
@@ -71,16 +77,16 @@ class CommonEnableLocationScreen extends StatelessWidget {
               onTap: () {
                 controller.requestLocationPermission(context);
               },
-              text: L10n.tr.sd_enable,
+              text: L10n.tr.dr_enable,
               backgroundColor: AppColor.primaryColor2,
               textColor: AppColor.primaryColor1,
             ),
             SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap: () {
-                context.go(AppRouter.accountVerification);
+                context.goNamed(RouteConstants.customerHomeScreen);
               },
-              text: L10n.tr.sd_maybeLater,
+              text: L10n.tr.dr_maybeLater,
               backgroundColor: AppColor.white,
               textColor: AppColor.greenText,
               borderSide: BorderSide(

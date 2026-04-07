@@ -233,7 +233,7 @@ class BidAmountWidget extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           MyMontserratText(
-            text: L10n.tr.sd_bidAmount,
+            text: L10n.tr.bidAmount,
             color: AppColor.greenText,
             fontSize: sizer.w(12.9),
             fontWeight: FontWeight.w600,

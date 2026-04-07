@@ -77,7 +77,7 @@ class _SellerRegistration3VerifyScreenState
                 //   onRemoveImage: controller.removeImage,
                 //   validator: (images) {
                 //     if (images == null || images.isEmpty) {
-                //       return L10n.tr.pleaseUploadAtLeastOneImage;
+                //       return L10n.tr.vtrUploadOneImage;
                 //     }
                 //     return null;
                 //   },

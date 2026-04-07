@@ -105,7 +105,7 @@ class CommonCreatePasswordScreen extends StatelessWidget {
                           ),
                       borderRadius: sizer.w(13),
                       controller: controller.confirmPasswordController,
-                      hintText: L10n.tr.confirmPasswordHint,
+                      hintText: L10n.tr.confirmpassword,
                       keyboardType: TextInputType.visiblePassword,
                       isPassword: controller.isObscureConfirm.value,
                       prefixIcon: SvgPicture.asset(
@@ -135,7 +135,7 @@ class CommonCreatePasswordScreen extends StatelessWidget {
                         );
                         if (success) {
                           if (context.mounted) {
-                            context.goNamed(AppRoutes.customerLogin);
+                            context.goNamed(RouteConstants.login);
                           }
                         }
                       }

@@ -13,9 +13,3 @@ class CustomerBottomBarController extends GetxController {
     super.onInit();
   }
 }
-
-
-
-
-
-

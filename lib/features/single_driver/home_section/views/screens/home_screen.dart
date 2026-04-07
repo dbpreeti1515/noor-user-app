@@ -33,8 +33,8 @@ class _SingleDriverHomeScreenState extends State<SingleDriverHomeScreen> {
     BookingDetailController(),
   );
 
-  final CurrentUserController profileController = Get.put(
-    CurrentUserController(),
+  final CurrentSingleDriverController profileController = Get.put(
+    CurrentSingleDriverController(),
   );
 
   final RefreshController _refreshController = RefreshController(
@@ -76,15 +76,30 @@ class _SingleDriverHomeScreenState extends State<SingleDriverHomeScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 AppBarHeader(
-                  driverName: profileController.userModel.value?.fullName,
-                  phoneNumber: profileController.userModel.value?.phoneNumber,
-                  imageUrl: profileController.userModel.value?.profilePicture,
+                  driverName:
+                      profileController
+                          .currentUserController
+                          .userModel
+                          .value
+                          ?.fullName,
+                  phoneNumber:
+                      profileController
+                          .currentUserController
+                          .userModel
+                          .value
+                          ?.phoneNumber,
+                  imageUrl:
+                      profileController
+                          .currentUserController
+                          .userModel
+                          .value
+                          ?.profilePicture,
                   notificationTap: () {
                     // Close dashboard overlay before navigating
                     if (controller.isDashboardOpen.value) {
                       controller.removeDashboardOverlay();
                     }
-                    context.pushNamed(AppRoutes.demoNotification);
+                    context.pushNamed(AppRoutes.notificationList);
                   },
                 ),
                 SizedBox(height: sizer.h(10)), // 430 * 0.02
@@ -259,7 +274,7 @@ class _SingleDriverHomeScreenState extends State<SingleDriverHomeScreen> {
                                                           .toString(),
                                                   locations: [
                                                     DeliveryLocation(
-                                                      title: L10n.tr.sd_pickUp,
+                                                      title: L10n.tr.pickUp,
                                                       subTitle:
                                                           bid
                                                               .pickupLocation
@@ -273,9 +288,7 @@ class _SingleDriverHomeScreenState extends State<SingleDriverHomeScreen> {
                                                             e,
                                                           ) => DeliveryLocation(
                                                             title:
-                                                                L10n
-                                                                    .tr
-                                                                    .sd_dropOff,
+                                                                L10n.tr.dropOff,
                                                             subTitle:
                                                                 e.location ??
                                                                 '',
@@ -340,7 +353,7 @@ class NoBidsPlaceholder extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           SizedBox(height: sizer.h(150)),
-          SvgPicture.asset(AppSvg.emptyBid),
+          SvgPicture.asset(AppSvg.noVehicle),
           SizedBox(height: sizer.h(18.64)), // 932 * .02
           MyMontserratText(
             text: isOffline ? L10n.tr.sd_offline : L10n.tr.sd_noBidYet,

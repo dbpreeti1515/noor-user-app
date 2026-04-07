@@ -258,7 +258,7 @@ class TransparentAppBar extends StatelessWidget {
                           onTap:
                               notificationTap ??
                               () {
-                                context.pushNamed(AppRoutes.emptyNotifications);
+                                context.pushNamed(AppRoutes.notificationList);
                               },
                           child: Container(
                             height: sizer.h(44),

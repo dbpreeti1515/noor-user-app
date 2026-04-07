@@ -417,7 +417,7 @@ class BookingBottomSheetController extends GetxController {
       AppSnackBar.showSnackbar(
         context: context,
         title: L10n.tr.dr_error,
-        message: L10n.tr.dr_pleaseUploadAtLeastOneImage,
+        message: L10n.tr.vtrUploadOneImage,
         type: SnackbarType.error,
       );
       return false;

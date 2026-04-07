@@ -15,8 +15,8 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/features/common/notification/controller/notification_controller.dart';
 
-class Notifications extends StatelessWidget {
-  const Notifications({super.key});
+class NotificationScreen extends StatelessWidget {
+  const NotificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -141,9 +141,3 @@ class Notifications extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-

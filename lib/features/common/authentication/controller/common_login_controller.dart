@@ -7,9 +7,10 @@ import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/common/authentication/models/login_model.dart';
 import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
-import 'package:seer_app/features/customer_app/profile/controller/language_controller.dart';
+import 'package:seer_app/features/common/profile_section/controller/common_language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 // Controller managing the user login process and session persistence
@@ -68,15 +69,16 @@ class CommonLoginController extends GetxController {
 
           _userPreferences.setUserId(authModel.sId ?? '');
           _userPreferences.setUserName(authModel.fullName ?? '');
+          _userPreferences.saveRole(authModel.role ?? role);
 
           if (authModel.language != null && authModel.language!.isNotEmpty) {
-            if (Get.isRegistered<LanguageController>()) {
-              Get.find<LanguageController>().updateLanguageLocally(
+            if (Get.isRegistered<CommonLanguageController>()) {
+              Get.find<CommonLanguageController>().updateLanguageLocally(
                 authModel.language!,
               );
             } else {
               Get.put(
-                LanguageController(),
+                CommonLanguageController(),
               ).updateLanguageLocally(authModel.language!);
             }
           }
@@ -86,10 +88,12 @@ class CommonLoginController extends GetxController {
           }
 
           if (authModel.isVerified == true) {
-            context.pushReplacementNamed(RouteConstants.customerhomescreen);
+            if (role == UserType.customer.name) {
+              context.pushReplacementNamed(RouteConstants.accountVerification);
+            }
           } else if (authModel.isVerified == false) {
             context.pushNamed(
-              AppRoutes.otpVerification,
+              RouteConstants.otpVerification,
               extra: {'number': phoneController.value.international},
             );
           }

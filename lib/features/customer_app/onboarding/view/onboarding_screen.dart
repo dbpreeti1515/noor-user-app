@@ -12,8 +12,8 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
 // ignore: must_be_immutable
-class OnboardingScreen extends StatelessWidget {
-  OnboardingScreen({super.key});
+class CustomerOnboardingScreen extends StatelessWidget {
+  CustomerOnboardingScreen({super.key});
   OnbaordingController controller = Get.put(OnbaordingController());
 
   @override
@@ -262,10 +262,3 @@ class OnboardingInfo extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

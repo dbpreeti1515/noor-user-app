@@ -57,7 +57,7 @@ class AnimationOnboarding extends StatelessWidget {
             child: Padding(
               padding: EdgeInsets.symmetric(
                 horizontal: sizer.w(24),
-                vertical: sizer.h(50),
+                vertical: sizer.h(15),
               ),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.end,
@@ -78,7 +78,7 @@ class AnimationOnboarding extends StatelessWidget {
                     color: AppColor.primaryColor1,
                   ),
 
-                  SizedBox(height: sizer.w(50)),
+                  SizedBox(height: sizer.w(20)),
                   ReusableButton2(
                     onTap: () {
                       context.goNamed(
@@ -87,7 +87,7 @@ class AnimationOnboarding extends StatelessWidget {
                       );
                     },
                     // text: L10n.tr.getStarted,
-                    text: "Continue As Customer",
+                    text: L10n.tr.continueAsCustomer,
                     textColor: AppColor.white,
                     borderRadius: sizer.w(8),
                   ),
@@ -101,7 +101,7 @@ class AnimationOnboarding extends StatelessWidget {
                       );
                     },
                     // text: L10n.tr.getStarted,
-                    text: "Continue as driver",
+                    text: L10n.tr.continueAsDriver,
                     textColor: AppColor.white,
                     borderRadius: sizer.w(8),
                   ),
@@ -115,8 +115,7 @@ class AnimationOnboarding extends StatelessWidget {
                       );
                     },
                     // text: L10n.tr.getStarted,
-                    text: "Continue as Company",
-
+                    text: L10n.tr.continueAsCompany,
                     textColor: AppColor.white,
                     borderRadius: sizer.w(8),
                   ),

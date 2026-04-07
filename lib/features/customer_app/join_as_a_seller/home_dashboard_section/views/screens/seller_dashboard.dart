@@ -129,7 +129,7 @@ class SellerDashboard extends StatelessWidget {
         actions: [
           InkWell(
             onTap: () {
-              context.pushNamed(AppRoutes.emptyNotifications);
+              context.pushNamed(AppRoutes.notificationList);
             },
             child: SizedBox(
               child: SvgPicture.asset(

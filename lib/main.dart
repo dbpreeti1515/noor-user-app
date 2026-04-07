@@ -9,7 +9,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/data/notificationSection/notification_service.dart';
 import 'package:seer_app/features/common/common_controllers/connectivity_controller.dart';
-import 'package:seer_app/features/customer_app/profile/controller/language_controller.dart';
+import 'package:seer_app/features/common/profile_section/controller/common_language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/components/internet_check/internet_check_wrapper.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -24,7 +24,7 @@ void main() async {
 
   await GetStorage.init();
   await AppLocalStorage.init('seer_app');
-  Get.put(LanguageController());
+  Get.put(CommonLanguageController());
   Get.put(ConnectivityController(), permanent: true);
 
   FirebaseMessaging.onBackgroundMessage(firebaseMessagingBackgroundHandler);
@@ -49,7 +49,7 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final languageController = Get.put(LanguageController());
+    final languageController = Get.put(CommonLanguageController());
 
     SystemChrome.setEnabledSystemUIMode(
       SystemUiMode.manual,

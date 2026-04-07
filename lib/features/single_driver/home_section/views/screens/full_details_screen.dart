@@ -75,7 +75,7 @@ class FullDetailsScreen extends StatelessWidget {
                       RouteInformationCard(
                         items: [
                           RouteItemData(
-                            title: L10n.tr.sd_pickUp,
+                            title: L10n.tr.pickUp,
                             address:
                                 bidDetailsData.pickupLocation?.location ?? '',
                             iconPath: AppSvg.pickUp,
@@ -89,7 +89,7 @@ class FullDetailsScreen extends StatelessWidget {
                           ),
                           ...?bidDetailsData.deliveryLocation?.map(
                             (loc) => RouteItemData(
-                              title: L10n.tr.sd_dropOff,
+                              title: L10n.tr.dropOff,
                               address: loc.location ?? '',
                               iconPath: AppSvg.dropOff,
                               isPickUp: false,

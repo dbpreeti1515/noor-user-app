@@ -36,7 +36,7 @@ class _WalletScreenState extends State<WalletScreen> {
     final walletController = Get.put(WalletController());
     return Scaffold(
       backgroundColor: AppColor.white,
-      appBar: SimpleAppbar(title: L10n.tr.sd_wallet),
+      appBar: SimpleAppbar(title: L10n.tr.wallet),
       body: ListView(
         shrinkWrap: true,
         physics: AlwaysScrollableScrollPhysics(),
@@ -55,7 +55,7 @@ class _WalletScreenState extends State<WalletScreen> {
                       extra: {'origin': 'withdraw'},
                     );
                   },
-                  text: L10n.tr.sd_withdraw,
+                  text: L10n.tr.withdraw,
                   textColor: AppColor.greenText,
                   buttonColor: Color(0xFFE8F5E9),
                   borderRadius: 10,
@@ -68,7 +68,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   onTap: () {
                     context.pushNamed(AppRoutes.addMoney);
                   },
-                  text: L10n.tr.sd_addMoney,
+                  text: L10n.tr.addMoney,
                   textColor: AppColor.white,
                   buttonColor: AppColor.greenText,
                   borderRadius: 10,
@@ -82,7 +82,7 @@ class _WalletScreenState extends State<WalletScreen> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               MyMontserratText(
-                text: L10n.tr.sd_transaction,
+                text: L10n.tr.transaction,
                 fontSize: sizer.w(16),
                 fontWeight: FontWeight.w600,
                 color: AppColor.black,
@@ -92,7 +92,7 @@ class _WalletScreenState extends State<WalletScreen> {
                   context.pushNamed(AppRoutes.seeAllTransactions);
                 },
                 child: MyMontserratText(
-                  text: L10n.tr.sd_seeAll,
+                  text: L10n.tr.seeAll,
                   fontSize: sizer.w(14),
                   fontWeight: FontWeight.w500,
                   color: AppColor.greenText,
@@ -140,7 +140,7 @@ class _WalletScreenState extends State<WalletScreen> {
           ),
           SizedBox(height: sizer.h(4)),
           MyMontserratText(
-            text: L10n.tr.sd_myAvailableBalance,
+            text: L10n.tr.myAvailableBalance,
             fontSize: sizer.w(14),
             color: AppColor.greenText,
             fontWeight: FontWeight.w600,

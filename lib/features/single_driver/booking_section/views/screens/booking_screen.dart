@@ -30,8 +30,8 @@ class _SingleDriverBookingScreenState extends State<SingleDriverBookingScreen> {
   Widget build(BuildContext context) {
     final List<String> tabs = [
       L10n.tr.sd_scheduled,
-      L10n.tr.sd_completed,
-      L10n.tr.sd_cancelled,
+      L10n.tr.completed,
+      L10n.tr.cancelled,
     ];
     final List<Widget> tabViews = [
       BookingTripWidget(
@@ -53,7 +53,7 @@ class _SingleDriverBookingScreenState extends State<SingleDriverBookingScreen> {
 
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
-      appBar: SimpleAppbar(title: L10n.tr.sd_bookings),
+      appBar: SimpleAppbar(title: L10n.tr.dr_bookings),
       body: CustomTabBar(tabs: tabs.map((e) => Tab(text: e)).toList(), tabViews: tabViews),
     );
   }

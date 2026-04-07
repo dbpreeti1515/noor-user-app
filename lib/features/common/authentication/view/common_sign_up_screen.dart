@@ -216,7 +216,7 @@ class CommonSignUpScreen extends StatelessWidget {
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
                       if (controller.isChecked.value == true) {
-                        bool success = await controller.signup(context);
+                        bool success = await controller.signup(context, role);
                         if (success) {
                           if (context.mounted) {
                             context.pushNamed(

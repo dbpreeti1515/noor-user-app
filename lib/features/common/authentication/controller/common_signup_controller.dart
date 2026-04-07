@@ -8,7 +8,6 @@ import 'package:seer_app/features/common/authentication/models/sign_up_model.dar
 import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
-import 'package:seer_app/utils/constants/enum.dart';
 
 // Controller managing the user registration and account creation process
 class CommonSignupController extends GetxController {
@@ -47,7 +46,7 @@ class CommonSignupController extends GetxController {
       isConfirmObscure.value = !isConfirmObscure.value;
 
   //------------------------------------------api call for signup--------------------------
-  Future<bool> signup(BuildContext context) async {
+  Future<bool> signup(BuildContext context, String role) async {
     FullScreenLoader.show();
     final String? token = await FirebaseMessaging.instance.getToken();
 
@@ -57,7 +56,7 @@ class CommonSignupController extends GetxController {
         ApiParams.key.email: emailController.text.trim(),
         ApiParams.key.phoneNumber: phoneController.value.international.trim(),
         ApiParams.key.password: passwordController.text.trim(),
-        ApiParams.key.role: UserType.customer.name,
+        ApiParams.key.role: role,
         ApiParams.key.termsAndConditions: isChecked.value,
         ApiParams.key.deviceToken: token ?? '',
       };

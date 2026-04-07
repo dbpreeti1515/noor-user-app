@@ -60,7 +60,7 @@ class _OtpVerificationCardState extends State<OtpVerificationCard> {
               mainAxisSize: MainAxisSize.min,
               children: [
                 MyMontserratText(
-                  text: L10n.tr.dr_otpVerification,
+                  text: L10n.tr.otpVerification,
                   fontSize: sizer.w(23.65),
                   color: AppColor.greenText,
                   fontWeight: FontWeight.w600,
@@ -120,7 +120,7 @@ class _OtpVerificationCardState extends State<OtpVerificationCard> {
                 Obx(
                   () => ReusableButton2(
                     onTap: () => ctrl.nextStage(context),
-                    text: L10n.tr.dr_verifyOtp,
+                    text: L10n.tr.verifyOtp,
                     isLoading: ctrl.isLoading.value,
                     textColor: AppColor.white,
                     isEnable: ctrl.otpText.value.length == 4,

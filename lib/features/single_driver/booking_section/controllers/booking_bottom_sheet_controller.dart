@@ -332,8 +332,8 @@ class BookingBottomSheetController extends GetxController {
     if (tripId == null) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_tripIdNotFound,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.dr_tripIdNotFound,
         type: SnackbarType.error,
       );
       return;
@@ -345,7 +345,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_success,
+          title: L10n.tr.dr_success,
           message: response.message,
           type: SnackbarType.success,
         );
@@ -354,7 +354,7 @@ class BookingBottomSheetController extends GetxController {
         if (context.mounted) {
           AppSnackBar.showSnackbar(
             context: context,
-            title: L10n.tr.sd_error,
+            title: L10n.tr.dr_error,
             message: response.message,
             type: SnackbarType.error,
           );
@@ -364,7 +364,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_error,
+          title: L10n.tr.dr_error,
           message: e.toString(),
           type: SnackbarType.error,
         );
@@ -383,8 +383,8 @@ class BookingBottomSheetController extends GetxController {
     if (tripId == null) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_tripIdNotFound,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.dr_tripIdNotFound,
         type: SnackbarType.error,
       );
       return false;
@@ -394,8 +394,8 @@ class BookingBottomSheetController extends GetxController {
     if (images.isEmpty) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_pleaseUploadAtLeastOneImage,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.vtrUploadOneImage,
         type: SnackbarType.error,
       );
       return false;
@@ -412,7 +412,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_success,
+          title: L10n.tr.dr_success,
           message: response.message,
           type: SnackbarType.success,
         );
@@ -421,7 +421,7 @@ class BookingBottomSheetController extends GetxController {
         if (context.mounted) {
           AppSnackBar.showSnackbar(
             context: context,
-            title: L10n.tr.sd_error,
+            title: L10n.tr.dr_error,
             message: response.message,
             type: SnackbarType.error,
           );
@@ -431,7 +431,7 @@ class BookingBottomSheetController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
+        title: L10n.tr.dr_error,
         message: e.toString(),
         type: SnackbarType.error,
       );
@@ -449,8 +449,8 @@ class BookingBottomSheetController extends GetxController {
     if (tripId == null) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_tripIdNotFound,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.dr_tripIdNotFound,
         type: SnackbarType.error,
       );
       return false;
@@ -459,8 +459,8 @@ class BookingBottomSheetController extends GetxController {
     if (otp.length < 4) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_pleaseEnterAValid4DigitOtp,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.dr_pleaseEnterAValid4DigitOtp,
         type: SnackbarType.error,
       );
       return false;
@@ -476,7 +476,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_success,
+          title: L10n.tr.dr_success,
           message: response.message,
           type: SnackbarType.success,
         );
@@ -490,7 +490,7 @@ class BookingBottomSheetController extends GetxController {
         if (context.mounted) {
           AppSnackBar.showSnackbar(
             context: context,
-            title: L10n.tr.sd_error,
+            title: L10n.tr.dr_error,
             message: response.message,
             type: SnackbarType.error,
           );
@@ -500,7 +500,7 @@ class BookingBottomSheetController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
+        title: L10n.tr.dr_error,
         message: e.toString(),
         type: SnackbarType.error,
       );
@@ -567,8 +567,8 @@ class BookingBottomSheetController extends GetxController {
     if (tripId == null || deliveryIndex == null) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_tripOrDeliveryDetailsMissing,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.dr_tripOrDeliveryDetailsMissing,
         type: SnackbarType.error,
       );
       return false;
@@ -583,7 +583,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_success,
+          title: L10n.tr.dr_success,
           message: response.message,
           type: SnackbarType.success,
         );
@@ -596,7 +596,7 @@ class BookingBottomSheetController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
+        title: L10n.tr.dr_error,
         message: e.toString(),
         type: SnackbarType.error,
       );
@@ -615,8 +615,8 @@ class BookingBottomSheetController extends GetxController {
     if (tripId == null || deliveryIndex == null) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
-        message: L10n.tr.sd_tripOrDeliveryDetailsMissing,
+        title: L10n.tr.dr_error,
+        message: L10n.tr.dr_tripOrDeliveryDetailsMissing,
         type: SnackbarType.error,
       );
       return false;
@@ -625,7 +625,7 @@ class BookingBottomSheetController extends GetxController {
     if (otp.length < 4) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
+        title: L10n.tr.dr_error,
         message: L10n.tr.sd_pleaseEnterValidOtp,
         type: SnackbarType.error,
       );
@@ -645,7 +645,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_success,
+          title: L10n.tr.dr_success,
           message: response.message,
           type: SnackbarType.success,
         );
@@ -662,7 +662,7 @@ class BookingBottomSheetController extends GetxController {
         if (context.mounted) {
           AppSnackBar.showSnackbar(
             context: context,
-            title: L10n.tr.sd_error,
+            title: L10n.tr.dr_error,
             message: response.message,
             type: SnackbarType.error,
           );
@@ -672,7 +672,7 @@ class BookingBottomSheetController extends GetxController {
     } catch (e) {
       AppSnackBar.showSnackbar(
         context: context,
-        title: L10n.tr.sd_error,
+        title: L10n.tr.dr_error,
         message: e.toString(),
         type: SnackbarType.error,
       );
@@ -703,7 +703,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted && response.status == Status.success) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_success,
+          title: L10n.tr.dr_success,
           message: response.message,
           type: SnackbarType.success,
         );
@@ -711,7 +711,7 @@ class BookingBottomSheetController extends GetxController {
         if (context.mounted) {
           AppSnackBar.showSnackbar(
             context: context,
-            title: L10n.tr.sd_error,
+            title: L10n.tr.dr_error,
             message: response.message,
             type: SnackbarType.error,
           );
@@ -721,7 +721,7 @@ class BookingBottomSheetController extends GetxController {
       if (context.mounted) {
         AppSnackBar.showSnackbar(
           context: context,
-          title: L10n.tr.sd_error,
+          title: L10n.tr.dr_error,
           message: e.toString(),
           type: SnackbarType.error,
         );

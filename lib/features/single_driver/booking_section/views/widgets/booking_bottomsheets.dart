@@ -1,5 +1,3 @@
-import 'package:seer_app/utils/routes/app_routes.dart';
-
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -22,6 +20,7 @@ import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/constants/enum.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class BookingBottomSheet extends StatelessWidget {
   final BookingBottomSheetController controller = Get.put(
@@ -52,10 +51,10 @@ class BookingBottomSheet extends StatelessWidget {
         case BookingStage.arrivedAtPickup:
           return _buildArrivedCard(
             context,
-            L10n.tr.sd_pickup,
-            L10n.tr.sd_arrivedAtPickup,
+            L10n.tr.pickUp,
+            L10n.tr.dr_arrivedPickUp,
             AppSvg.pickUp,
-            detail?.customerName ?? L10n.tr.sd_customer,
+            detail?.customerName ?? L10n.tr.dr_customer,
             detail?.customerPhoneNumber ?? "N/A",
             detail?.pickupLocation?.location ?? "N/A",
             detail?.customerProfilePicture,
@@ -65,7 +64,7 @@ class BookingBottomSheet extends StatelessWidget {
           return _buildUploadCard(
             context,
             L10n.tr.sd_attachDocs,
-            detail?.customerName ?? L10n.tr.sd_customer,
+            detail?.customerName ?? L10n.tr.dr_customer,
             detail?.customerPhoneNumber ?? "N/A",
             controller.pickUpImages,
             detail?.customerProfilePicture,
@@ -74,7 +73,7 @@ class BookingBottomSheet extends StatelessWidget {
         case BookingStage.verifyPickUpOtp:
           return OtpVerificationCard(
             key: const ValueKey('pickup_otp'),
-            instruction: L10n.tr.sd_senderOtpNotice,
+            instruction: L10n.tr.dr_senderOtpNotice,
             controller: controller,
           );
 
@@ -88,8 +87,8 @@ class BookingBottomSheet extends StatelessWidget {
           }
           return _buildArrivedCard(
             context,
-            L10n.tr.sd_dropoff,
-            L10n.tr.sd_arrivedAtDrop,
+            L10n.tr.dropOff,
+            L10n.tr.dr_arrivedAtDrop,
             AppSvg.dropOff,
             drop.name,
             drop.phone,
@@ -114,7 +113,7 @@ class BookingBottomSheet extends StatelessWidget {
             key: ValueKey(
               'drop_otp_${controller.currentDropPoint?.originalIndex}',
             ),
-            instruction: L10n.tr.sd_receiverOtpNotice,
+            instruction: L10n.tr.dr_receiverOtpNotice,
             controller: controller,
           );
 
@@ -300,14 +299,14 @@ class BookingBottomSheet extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           MyMontserratText(
-            text: L10n.tr.sd_selectDeliveryAddress,
+            text: L10n.tr.dr_selectDeliveryAddress,
             fontSize: sizer.w(15.91),
             color: AppColor.greenText,
             fontWeight: FontWeight.w600,
           ),
           SizedBox(height: sizer.w(4.3)),
           MyMontserratText(
-            text: L10n.tr.sd_selectAddressDesc,
+            text: L10n.tr.dr_selectAddressDesc,
             fontSize: sizer.w(13.76),
             color: AppColor.black,
             maxLines: 2,
@@ -330,7 +329,7 @@ class BookingBottomSheet extends StatelessWidget {
                         child: Padding(
                           padding: EdgeInsets.only(top: sizer.h(8)),
                           child: ExpandableDeliveryCard(
-                            title: L10n.tr.sd_dropoff,
+                            title: L10n.tr.dropOff,
                             address: drop.address,
                             svgIconPath: AppSvg.dropOff,
                             isExpandable: false,
@@ -356,7 +355,7 @@ class BookingBottomSheet extends StatelessWidget {
             child: Obx(
               () => ReusableButton2(
                 onTap: () => controller.nextStage(context),
-                text: L10n.tr.sd_selectAndStartDelivery,
+                text: L10n.tr.dr_selectAndStartDelivery,
                 textColor: AppColor.white,
                 isEnable: controller.isDropSelected.value,
               ),
@@ -381,7 +380,7 @@ class BookingBottomSheet extends StatelessWidget {
           ),
           SizedBox(height: sizer.h(18.64)),
           MyMontserratText(
-            text: L10n.tr.sd_tripCompleted,
+            text: L10n.tr.dr_tripCompleted,
             fontSize: sizer.w(19.78),
             color: AppColor.greenText,
             fontWeight: FontWeight.bold,
@@ -389,7 +388,7 @@ class BookingBottomSheet extends StatelessWidget {
           ),
           SizedBox(height: sizer.w(4.3)),
           MyMontserratText(
-            text: L10n.tr.sd_tripCompletedDesc,
+            text: L10n.tr.dr_tripCompletedDesc,
             fontSize: sizer.w(13.76),
             color: AppColor.sheltenGrey,
             fontWeight: FontWeight.w400,
@@ -405,9 +404,9 @@ class BookingBottomSheet extends StatelessWidget {
                 final bookingController = Get.put(BookingsController());
                 bookingController.getScheduleTrips(isRefresh: true);
                 homeController.hasShownNoBidSheet = false;
-                context.go(AppRouter.bottomBar);
+                context.goNamed(RouteConstants.driverbottomBar);
               },
-              text: L10n.tr.sd_returnToHome,
+              text: L10n.tr.dr_returnToHome,
               textColor: AppColor.white,
               isEnable: true,
             ),

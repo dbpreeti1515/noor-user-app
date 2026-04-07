@@ -137,7 +137,7 @@ class TripContainer extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       MyMontserratText(
-                        text: '${L10n.tr.sd_tripId} : ${tripId ?? ''}',
+                        text: '${L10n.tr.dr_tripId} : ${tripId ?? ''}',
                         color: AppColor.greenText,
                         fontSize: sizer.w(12),
                       ),

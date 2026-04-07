@@ -76,6 +76,7 @@ class CommonSignupController extends GetxController {
             final SignUpModel user = SignUpModel.fromJson(response.data);
             _userPreferences.setUserId(user.sId ?? '');
             _userPreferences.setUserName(user.fullName ?? '');
+            _userPreferences.saveRole(user.role ?? role);
             if (response.token != null) {
               _userPreferences.saveTokens(response.token!);
             }

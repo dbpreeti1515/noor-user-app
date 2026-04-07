@@ -20,7 +20,7 @@ class BookingMapScreen extends StatelessWidget {
     final sizer = AppSizer(context);
     return Scaffold(
       appBar: SimpleAppbar(
-        title: L10n.tr.sd_onTheWay,
+        title: L10n.tr.dr_onTheWay,
         leadingIcon: SvgPicture.asset(AppSvg.backIcon),
         trailingIcon: InkWell(
           onTap: () {
@@ -34,7 +34,7 @@ class BookingMapScreen extends StatelessWidget {
       ),
       body: Obx(() {
         if (!controller.isLocationGranted.value) {
-          return Center(child: Text(L10n.tr.sd_locationPermissionNotGranted));
+          return Center(child: Text(L10n.tr.dr_locationPermissionNotGranted));
         }
 
         return GoogleMap(

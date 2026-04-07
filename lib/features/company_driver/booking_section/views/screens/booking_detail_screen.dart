@@ -57,9 +57,9 @@ class BookingDetailScreen extends StatelessWidget {
             return MyMontserratText(
               text:
                   statusString == "completed"
-                      ? L10n.tr.dr_completed
+                      ? L10n.tr.completed
                       : statusString == "cancel"
-                      ? L10n.tr.dr_cancel
+                      ? L10n.tr.cancel
                       : "",
               color: ColorUtils.getTripStatusColor(statusEnum),
               fontSize: sizer.w(15),
@@ -97,7 +97,7 @@ class BookingDetailScreen extends StatelessWidget {
             child: Center(
               child: EmptyStateWidget(
                 iconPath: AppJson.noInternet,
-                title: L10n.tr.dr_somethingWentWrong,
+                title: L10n.tr.somethingWentWrong,
                 description: L10n.tr.dr_tripDetailNotFound,
                 isLottie: true,
               ),
@@ -110,16 +110,16 @@ class BookingDetailScreen extends StatelessWidget {
               children: [
                 SizedBox(height: sizer.h(20)),
                 ExpandableDeliveryCard(
-                  title: L10n.tr.dr_pickUp,
+                  title: L10n.tr.pickUp,
                   status:
                       data.pickupLocation?.status == "pending"
-                          ? L10n.tr.dr_pending
+                          ? L10n.tr.pending
                           : data.pickupLocation?.status == "arrived"
                           ? L10n.tr.dr_arrived
                           : data.pickupLocation?.status == "completed"
-                          ? L10n.tr.dr_completed
+                          ? L10n.tr.completed
                           : data.pickupLocation?.status == "cancelled"
-                          ? L10n.tr.dr_cancel
+                          ? L10n.tr.cancel
                           : data.pickupLocation?.status,
                   statusColor: ColorUtils.getTripLocationStatusColor(
                     TripEnumUtils.getTripEnum(data.pickupLocation?.status),
@@ -142,16 +142,16 @@ class BookingDetailScreen extends StatelessWidget {
                       children: [
                         SizedBox(height: sizer.h(18.64)),
                         ExpandableDeliveryCard(
-                          title: L10n.tr.dr_dropOff,
+                          title: L10n.tr.dropOff,
                           status:
                               delivery.status == "pending"
-                                  ? L10n.tr.dr_pending
+                                  ? L10n.tr.pending
                                   : delivery.status == "arrived"
                                   ? L10n.tr.dr_arrived
                                   : delivery.status == "completed"
-                                  ? L10n.tr.dr_completed
+                                  ? L10n.tr.completed
                                   : delivery.status == "cancelled"
-                                  ? L10n.tr.dr_cancel
+                                  ? L10n.tr.cancel
                                   : delivery.status,
                           statusColor: ColorUtils.getTripLocationStatusColor(
                             TripEnumUtils.getTripEnum(delivery.status),

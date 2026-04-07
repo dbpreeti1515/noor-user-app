@@ -301,7 +301,7 @@ class CustumerCard extends StatelessWidget {
       subtitle:
           (number != null && number!.isNotEmpty)
               ? MyMontserratText(
-                text: '${L10n.tr.dr_contactNumber} : $number',
+                text: '${L10n.tr.contactNumber} : $number',
                 color: AppColor.textGrey,
                 fontSize: sizer.w(11.61),
                 fontWeight: FontWeight.w500,

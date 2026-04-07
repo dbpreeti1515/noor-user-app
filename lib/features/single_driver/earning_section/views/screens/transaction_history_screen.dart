@@ -18,7 +18,7 @@ class TransactionHistoryScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: SimpleAppbar(
-        title: L10n.tr.sd_addMoney,
+        title: L10n.tr.addMoney,
         leadingIcon: Icon(
           Icons.arrow_back,
           color: AppColor.black,
@@ -36,7 +36,7 @@ class TransactionHistoryScreen extends StatelessWidget {
               sizer.h(10),
             ),
             child: MyMontserratText(
-              text: L10n.tr.sd_transaction,
+              text: L10n.tr.transaction,
               fontSize: sizer.w(16),
               fontWeight: FontWeight.w600,
               color: AppColor.black,

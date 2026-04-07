@@ -141,7 +141,7 @@ class MultiImagePickerFormField extends StatelessWidget {
                 child: Text(
                   field.errorText ??
                       errorText ??
-                      L10n.tr.pleaseUploadAtLeastOneImage,
+                      L10n.tr.vtrUploadOneImage,
                   style: TextStyle(
                     color: AppColor.redAlert,
                     fontSize: sizer.w(12),

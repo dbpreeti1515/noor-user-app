@@ -75,7 +75,7 @@ class CommonForgotPassScreen extends StatelessWidget {
                   SizedBox(height: sizer.h(28)),
                   MyMontserratText(
                     textAlign: TextAlign.center,
-                    text: L10n.tr.contactPhoneNumber,
+                    text: L10n.tr.phoneNumber,
                     fontWeight: FontWeight.w600,
                     color: AppColor.textBlackColor,
                     fontSize: sizer.w(16),

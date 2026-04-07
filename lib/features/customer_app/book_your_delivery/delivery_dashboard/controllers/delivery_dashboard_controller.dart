@@ -407,7 +407,7 @@ class DeliveryDashboardController extends GetxController {
 
           clearControllers();
           final biddingController = Get.find<BiddingController>();
-          final bottomBarController = Get.find<BottomBarController>();
+          final bottomBarController = Get.find<CustomerBottomBarController>();
 
           biddingController.isBiddingAvailable.value = true;
           biddingController.getTripDetails(tripId);

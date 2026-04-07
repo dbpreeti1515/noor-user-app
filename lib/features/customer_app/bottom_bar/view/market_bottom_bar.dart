@@ -1,4 +1,3 @@
-import 'package:seer_app/utils/routes/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -11,11 +10,14 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class MarketBottomBar extends StatelessWidget {
   MarketBottomBar({super.key});
 
-  final BottomBarController controller = Get.put(BottomBarController());
+  final CustomerBottomBarController controller = Get.put(
+    CustomerBottomBarController(),
+  );
 
   final List<Widget> pages = [
     MarketDashboard(),
@@ -68,7 +70,7 @@ class MarketBottomBar extends StatelessWidget {
 
                 onTap: (index) {
                   if (index == 0) {
-                    context.go(AppRouter.CustomerHomeScreen);
+                    context.goNamed(RouteConstants.customerHomeScreen);
                     controller.changeIndex(1);
                   } else {
                     controller.changeIndex(index);

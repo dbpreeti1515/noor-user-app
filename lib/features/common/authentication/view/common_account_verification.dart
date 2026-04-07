@@ -3,11 +3,13 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class CommonAccountVerificationScreen extends StatelessWidget {
@@ -16,6 +18,9 @@ class CommonAccountVerificationScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
+    final UserPreferences prefs = UserPreferences();
+    final String? role = prefs.getRoleSync();
+
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       body: Padding(
@@ -74,7 +79,9 @@ class CommonAccountVerificationScreen extends StatelessWidget {
             SafeArea(
               child: ReusableButton2(
                 onTap: () {
-                  context.goNamed(AppRoutes.customerHomeScreen);
+                  role == UserType.customer.name
+                      ? context.goNamed(RouteConstants.customerHomeScreen)
+                      : context.goNamed(RouteConstants.enableLocation);
                 },
                 isEnable: true,
                 text: L10n.tr.verifyViaAbsher,

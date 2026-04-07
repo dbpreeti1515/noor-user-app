@@ -4,16 +4,16 @@ class Validator {
   // VALIDATE EMAIL
   static String? validateEmail(String? value) {
     if (value == null || value.isEmpty) {
-      return L10n.tr.vtrEnterEmail;
+      return L10n.tr.errInvalidEmail;
     }
     final regex = RegExp(r'^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$');
-    return !regex.hasMatch(value) ? L10n.tr.vtrInvalidEmail : null;
+    return !regex.hasMatch(value) ? L10n.tr.errInvalidEmail : null;
   }
 
   // VALIDATE PASSWORD
   static String? validatePassword(String? value) {
     if (value == null || value.isEmpty) {
-      return L10n.tr.vtrPasswordRequired;
+      return L10n.tr.validationenterpassword;
     } else if (value.length < 8) {
       return L10n.tr.vtrPasswordTooShort;
     } else if (!RegExp(r'(?=.*[A-Z])').hasMatch(value)) {
@@ -32,10 +32,10 @@ class Validator {
 
   static String? validateFullName(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return L10n.tr.vtrEnterFullName;
+      return L10n.tr.validationenterfullname;
     }
     if (!RegExp(r'^[a-zA-Z\s]{2,50}$').hasMatch(value.trim())) {
-      return L10n.tr.vtrInvalidFullName;
+      return L10n.tr.validationenterfullname;
     }
     return null;
   }

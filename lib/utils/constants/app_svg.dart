@@ -79,13 +79,11 @@ class AppSvg {
   static const String wonABid = 'assets/svgs/won_a_bid.svg';
   static const String greenEarning = 'assets/svgs/green_earning.svg';
   static const String blackEarning = 'assets/svgs/black_earning.svg';
-  static const String truck = 'assets/svgs/truck.svg';
-  static const String emptyBid = 'assets/svgs/empty_bid.svg';
   static const String snackBarIcon = 'assets/svgs/snackBar_icon.svg';
-  static const String location2 = 'assets/svgs/location2.svg';
+  static const String location2 = 'assets/svgs/location_2.svg';
   static const String callButton = 'assets/svgs/call_button.svg';
   static const String verificationTruck = 'assets/svgs/verification_truck.svg';
-  static const String logo = 'assets/svgs/logo.svg';
+  static const String driverLogo = 'assets/svgs/driver_logo.svg';
   static const String enableLocation = 'assets/svgs/enable_location.svg';
   static const String blackProfile = 'assets/svgs/black_profile.svg';
   static const String greenProfile = 'assets/svgs/green_profile.svg';

@@ -85,10 +85,10 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
           failedIcon: null,
           idleIcon: null,
           loadingIcon: CircularProgressIndicator(color: AppColor.primaryColor2),
-          // idleText: L10n.tr.sd_pullDownToRefresh,
+          // idleText: L10n.tr.pullDownToRefresh,
           idleText: "",
           canLoadingText: "",
-          loadingText: L10n.tr.sd_loading,
+          loadingText: L10n.tr.dr_loading,
           noDataText: "",
           failedText: "",
           textStyle: GoogleFonts.montserrat(
@@ -115,7 +115,7 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                       child: Center(
                         child: EmptyStateWidget(
                           iconPath: AppSvg.noProduct,
-                          title: L10n.tr.sd_noTripFound,
+                          title: L10n.tr.dr_noTripFound,
                           description: L10n.tr.sd_noTripFoundDescription,
                         ),
                       ),
@@ -141,13 +141,13 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                       child: TripContainer(
                         tagText:
                             booking.status == "in_delivery"
-                                ? L10n.tr.sd_inDelivery
+                                ? L10n.tr.inDelivery
                                 : booking.status == "accepted"
-                                ? L10n.tr.sd_accepted
+                                ? L10n.tr.accepted
                                 : booking.status == "completed"
-                                ? L10n.tr.sd_completed
+                                ? L10n.tr.completed
                                 : booking.status == "cancelled"
-                                ? L10n.tr.sd_cancelled
+                                ? L10n.tr.cancelled
                                 : booking.status,
                         tripId: booking.tripuuid ?? "",
                         tagColor: ColorUtils.getStatusValue(booking.status),

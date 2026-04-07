@@ -106,12 +106,21 @@ class UserPreferences {
   // LEGACY STORAGE: ROLE, SHELTER
   // --------------------------
 
-  Future<void> setUserRole(String role) async {
+  Future<void> saveRole(String role) async {
     await _storage.writeData('role', role);
+    log("👤 User Role Saved --> $role");
   }
 
-  Future<String?> getUserRole() async {
+  Future<String?> getRole() async {
     return _storage.readData<String>('role');
+  }
+
+  String? getRoleSync() {
+    return _storage.readData<String>('role');
+  }
+
+  Future<void> removeRole() async {
+    await _storage.removeData('role');
   }
 
   Future<void> setUserId(String id) async {
@@ -210,7 +219,8 @@ class UserPreferences {
 
   Future<void> clearAll() async {
     final isFirst = await getIsFirstTime();
-
+    await removeRole();
+    await removeSelectedRole();
     await _storage.clearAll();
     await removeTokens();
     await removeDeviceToken();
@@ -276,7 +286,3 @@ class UserPreferences {
     return _storage.readData<bool>('bidShowSwitch') ?? false;
   }
 }
-
-
-
-

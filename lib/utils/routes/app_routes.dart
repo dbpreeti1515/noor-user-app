@@ -8,24 +8,25 @@ import 'package:seer_app/features/common/authentication/view/common_forgot_passw
 import 'package:seer_app/features/common/authentication/view/common_login_screen.dart';
 import 'package:seer_app/features/common/authentication/view/common_otp_verification.dart';
 import 'package:seer_app/features/common/authentication/view/common_sign_up_screen.dart';
+import 'package:seer_app/features/common/notification/views/notifications.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_change_language_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_change_password_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_edit_business_information.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_help_support_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_notification_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_privacy_policy_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_profile_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_refund_policy_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_terms_and_condition_screen.dart';
 import 'package:seer_app/features/common/splash/splashScreen/views/splash_screen_view.dart';
-import 'package:seer_app/features/customer_app/bottom_bar/view/bottom_bar.dart'
-    as customer;
-import 'package:seer_app/features/customer_app/bottom_bar/view/market_bottom_bar.dart'
-    as customer;
-import 'package:seer_app/features/customer_app/bottom_bar/view/seller_bottom_bar.dart'
-    as customer;
-import 'package:seer_app/features/customer_app/profile/views/screens/my_profile_screen.dart';
-import 'package:seer_app/features/company_driver/authentication/views/screens/login_screen.dart'
-    as company_driver;
-import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart'
-    as company_driver;
-import 'package:seer_app/features/single_driver/bottom_bar/view/bottom_bar.dart'
-    as single_driver;
-import 'package:seer_app/features/single_driver/booking_section/views/screens/booking_screen.dart'
-    as single_driver;
-import 'package:seer_app/features/single_driver/home_section/views/screens/home_screen.dart'
-    as single_driver;
+import 'package:seer_app/features/common/profile_section/views/screens/common_my_profile_screen.dart';
+import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart';
+import 'package:seer_app/features/company_driver/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart';
+import 'package:seer_app/features/customer_app/bottom_bar/view/market_bottom_bar.dart';
+import 'package:seer_app/features/customer_app/bottom_bar/view/seller_bottom_bar.dart';
+import 'package:seer_app/features/customer_app/homepage/view/screen/homescreen.dart';
+import 'package:seer_app/features/single_driver/bottom_bar/view/single_bottom_bar.dart';
 import 'package:seer_app/features/common/onboarding/view/animation_onboarding.dart';
 import 'package:seer_app/utils/components/back_button_handler/back_button_handler.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -73,20 +74,11 @@ class AppRouter {
   }
 
   // Compatibility Accessors
-  static String get driverBottomBar => AppRoutes.driverBottomBar;
-  static String get CustomerHomeScreen => AppRoutes.customerHomeScreen;
-  static String get profile => AppRoutes.profile;
   static String get searchProduct => AppRoutes.searchProduct;
   static String get marketSubCategory => AppRoutes.marketSubCategory;
-  static String get marketBottomBar => AppRoutes.marketBottomBar;
   static String get addProduct => AppRoutes.addProduct;
-  static String get accountVerification => AppRoutes.accountVerification;
-  static String get otpVerification => AppRoutes.otpVerification;
-  static String get bottomBar => AppRoutes.bottomBar;
-  static String get homescreen => AppRoutes.homescreen;
   static String get fullDetailsScreen => AppRoutes.fullDetailsScreen;
   static String get bookingDetails => AppRoutes.bookingDetails;
-  static String get enableLocation => AppRoutes.enableLocation;
 
   static final GoRouter router = GoRouter(
     navigatorKey: navigatorKey,
@@ -107,9 +99,22 @@ class AppRouter {
                 _buildTransitionPage(context, state, AnimationOnboarding()),
       ),
 
-      ////////////////////////////////////////////////
+      GoRoute(
+        name: RouteConstants.customerOnboarding,
+        path: AppRoutes.customerOnboarding,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CompanyOnboardingScreen()),
+      ),
 
-      // --- Customer Auth ---
+      GoRoute(
+        name: RouteConstants.driversOnboarding,
+        path: AppRoutes.driversOnboarding,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CompanyOnboardingScreen()),
+      ),
+      // --- Common Auth  ---
       GoRoute(
         name: RouteConstants.login,
         path: AppRoutes.login,
@@ -204,51 +209,168 @@ class AppRouter {
             ),
       ),
 
-      ////////////////////////////////////////////////////////////
-      ///
-      ///
-      ///
-
-      // --- Customer Dashboard ---
+      // ------------ Common Profile Routes----------------
       GoRoute(
-        path: AppRoutes.customerDashboard,
-        builder: (context, state) => customer.BottomBarScreen(),
+        name: RouteConstants.editProfile,
+        path: AppRoutes.editProfile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CommonEditProfileScreen()),
       ),
+
       GoRoute(
+        name: RouteConstants.profile,
+        path: AppRoutes.profile,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CommonProfileScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.editBusinessInformation,
+        path: AppRoutes.editBusinessInformation,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonEditBusinessInformationScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.changeLanguage,
+        path: AppRoutes.changeLanguage,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonChangeLanguageScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.changePassword,
+        path: AppRoutes.changePassword,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonChangePasswordScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.privacyPolicy,
+        path: AppRoutes.privacyPolicy,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonPrivacyPolicyScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.refundPolicy,
+        path: AppRoutes.refundPolicy,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonRefundPolicyScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.helpSupport,
+        path: AppRoutes.helpSupport,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CommonHelpSupportScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.termsAndCondition,
+        path: AppRoutes.termsAndCondition,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonTermsAndConditionScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.notification,
+        path: AppRoutes.notification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonNotificationScreen(),
+            ),
+      ),
+
+      GoRoute(
+        name: RouteConstants.notificationList,
+        path: AppRoutes.notificationList,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, NotificationScreen()),
+      ),
+
+      // -------------------- Customer Routes --------------------
+      GoRoute(
+        name: RouteConstants.customerHomeScreen,
+        path: AppRoutes.customerHomeScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerHomeScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.customerbottomBar,
+        path: AppRoutes.customerbottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerBottomBarScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.marketBottomBar,
         path: AppRoutes.marketBottomBar,
-        builder: (context, state) => customer.MarketBottomBar(),
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketBottomBar()),
       ),
+
       GoRoute(
+        name: RouteConstants.sellerBottomBar,
         path: AppRoutes.sellerBottomBar,
-        builder: (context, state) => customer.SellerBottomBar(),
-      ),
-      GoRoute(
-        path: AppRoutes.myProfile,
-        builder: (context, state) => MyCustomerProfileScreen(),
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerBottomBar()),
       ),
 
-      // --- Company Driver ---
+      // -------------------- Company Routes --------------------
       GoRoute(
-        path: AppRoutes.companyDriverLogin,
-        builder: (context, state) => company_driver.DriverLoginScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.companyDriverDashboard,
-        builder: (context, state) => company_driver.DriverBottomBarScreen(),
+        name: RouteConstants.companybottomBar,
+        path: AppRoutes.companybottomBar,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CompanyDriverBottomBarScreen(),
+            ),
       ),
 
-      // --- Single Driver ---
+      // -------------------- Driver Routes --------------------
       GoRoute(
-        path: AppRoutes.singleDriverDashboard,
-        builder: (context, state) => single_driver.BottomBarScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.sdHomeScreen,
-        builder: (context, state) => single_driver.SingleDriverHomeScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.driverBookingScreen,
-        builder: (context, state) => single_driver.SingleDriverBookingScreen(),
+        name: RouteConstants.driverbottomBar,
+        path: AppRoutes.driverBottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SingleBottomBarScreen()),
       ),
     ],
   );

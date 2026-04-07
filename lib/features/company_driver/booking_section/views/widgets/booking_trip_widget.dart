@@ -144,13 +144,13 @@ class _BookingTripWidgetState extends State<BookingTripWidget> {
                       child: TripContainer(
                         tagText:
                             booking.status == "in_delivery"
-                                ? L10n.tr.dr_inDelivery
+                                ? L10n.tr.inDelivery
                                 : booking.status == "accepted"
-                                ? L10n.tr.dr_accepted
+                                ? L10n.tr.accepted
                                 : booking.status == "completed"
-                                ? L10n.tr.dr_completed
+                                ? L10n.tr.completed
                                 : booking.status == "cancelled"
-                                ? L10n.tr.dr_cancelled
+                                ? L10n.tr.cancelled
                                 : booking.status,
                         tripId: booking.tripuuid ?? "",
                         tagColor: ColorUtils.getStatusValue(booking.status),

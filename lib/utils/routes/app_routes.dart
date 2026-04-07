@@ -28,12 +28,8 @@ import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashb
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_review_booking.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_order_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_trip_chat_screen.dart';
-import 'package:seer_app/features/customer_app/bottom_bar/view/customer_bottom_bar.dart';
-
-import 'package:seer_app/features/customer_app/bottom_bar/view/customer_market_bottom_bar.dart'
-    as customer;
-import 'package:seer_app/features/customer_app/bottom_bar/view/Customer_seller_bottom_bar.dart'
-    as customer;
+import 'package:seer_app/features/customer_app/bottom_bar/view/Customer_seller_bottom_bar.dart';
+import 'package:seer_app/features/customer_app/bottom_bar/view/customer_market_bottom_bar.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/search_product.dart';
@@ -50,24 +46,10 @@ import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registrat
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
-import 'package:seer_app/features/customer_app/profile/views/screens/my_profile_screen.dart';
-import 'package:seer_app/features/company_driver/authentication/views/screens/login_screen.dart'
-    as company_driver;
-import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart'
-    as company_driver;
-import 'package:seer_app/features/single_driver/bottom_bar/view/bottom_bar.dart'
-    as single_driver;
-import 'package:seer_app/features/single_driver/booking_section/views/screens/booking_screen.dart'
-    as single_driver;
-import 'package:seer_app/features/single_driver/home_section/views/screens/home_screen.dart'
-    as single_driver;
 import 'package:seer_app/features/common/profile_section/views/screens/common_my_profile_screen.dart';
 import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/company_driver/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart';
-import 'package:seer_app/features/customer_app/bottom_bar/view/market_bottom_bar.dart';
-import 'package:seer_app/features/customer_app/bottom_bar/view/seller_bottom_bar.dart';
-import 'package:seer_app/features/customer_app/homepage/view/screen/homescreen.dart';
 import 'package:seer_app/features/single_driver/bottom_bar/view/single_bottom_bar.dart';
 import 'package:seer_app/features/common/onboarding/view/animation_onboarding.dart';
 import 'package:seer_app/utils/components/back_button_handler/back_button_handler.dart';
@@ -272,27 +254,21 @@ class AppRouter {
         path: AppRoutes.customerbottombar,
         pageBuilder:
             (context, state) =>
-                _buildTransitionPage(context, state, CustomerBottomBar()),
+                _buildTransitionPage(context, state, CustomerBottomBarScreen()),
       ),
       GoRoute(
         name: RouteConstants.customerSellerBottomBar,
         path: AppRoutes.customerSellerBottomBar,
         pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              customer.CustomerSellerBottomBar(),
-            ),
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerSellerBottomBar()),
       ),
       GoRoute(
         name: RouteConstants.customerMarketBottomBar,
         path: AppRoutes.customerMarketBottomBar,
         pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              customer.CustomerMarketBottomBar(),
-            ),
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerMarketBottomBar()),
       ),
 
       ///
@@ -636,6 +612,9 @@ class AppRouter {
               state,
               CommonTermsAndConditionScreen(),
             ),
+      ),
+
+      GoRoute(
         name: RouteConstants.sellerregistration1,
         path: AppRoutes.sellerregistration1,
         pageBuilder:
@@ -652,6 +631,9 @@ class AppRouter {
               state,
               SellerRegistration2BusinessScreen(),
             ),
+      ),
+
+      GoRoute(
         name: RouteConstants.notification,
         path: AppRoutes.notification,
         pageBuilder:
@@ -688,44 +670,12 @@ class AppRouter {
       ///
       ///////////////////////////Customer//////////////////////////////
       // --- Customer Dashboard ---
+      GoRoute(
         name: RouteConstants.notificationList,
         path: AppRoutes.notificationList,
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, NotificationScreen()),
-      ),
-
-      // -------------------- Customer Routes --------------------
-      GoRoute(
-        name: RouteConstants.customerHomeScreen,
-        path: AppRoutes.customerHomeScreen,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, CustomerHomeScreen()),
-      ),
-
-      GoRoute(
-        name: RouteConstants.customerbottomBar,
-        path: AppRoutes.customerbottomBar,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, CustomerBottomBarScreen()),
-      ),
-
-      GoRoute(
-        name: RouteConstants.marketBottomBar,
-        path: AppRoutes.marketBottomBar,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, MarketBottomBar()),
-      ),
-
-      GoRoute(
-        name: RouteConstants.sellerBottomBar,
-        path: AppRoutes.sellerBottomBar,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, SellerBottomBar()),
       ),
 
       // -------------------- Company Routes --------------------

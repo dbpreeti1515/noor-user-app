@@ -54,7 +54,7 @@ class CustomerHomeScreen extends StatelessWidget {
               children: [
                 CustomContainer(
                   onTap: () {
-                    context.goNamed(RouteConstants.customerbottomBar);
+                    context.goNamed(RouteConstants.customerbottombar);
                   },
                   title: L10n.tr.bookYour,
                   title2: L10n.tr.delivery,

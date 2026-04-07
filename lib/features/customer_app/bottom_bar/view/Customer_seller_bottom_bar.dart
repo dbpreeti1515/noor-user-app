@@ -12,7 +12,7 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class SellerBottomBar extends StatelessWidget {
+class CustomerSellerBottomBar extends StatelessWidget {
   final CustomerBottomBarController controller = Get.put(
     CustomerBottomBarController(),
   );
@@ -63,7 +63,7 @@ class SellerBottomBar extends StatelessWidget {
                 currentIndex: controller.selectedIndex.value,
                 onTap: (index) {
                   if (index == 0) {
-                    context.goNamed(RouteConstants.customerHomeScreen);
+                    context.goNamed(RouteConstants.customerhomescreen);
                     controller.changeIndex(1);
                   } else {
                     controller.changeIndex(index);

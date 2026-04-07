@@ -84,7 +84,7 @@ class CommonEnableLocationScreen extends StatelessWidget {
             SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap: () {
-                context.goNamed(RouteConstants.customerHomeScreen);
+                context.goNamed(RouteConstants.customerhomescreen);
               },
               text: L10n.tr.dr_maybeLater,
               backgroundColor: AppColor.white,

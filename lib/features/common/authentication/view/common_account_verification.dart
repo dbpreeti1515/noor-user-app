@@ -80,7 +80,7 @@ class CommonAccountVerificationScreen extends StatelessWidget {
               child: ReusableButton2(
                 onTap: () {
                   role == UserType.customer.name
-                      ? context.goNamed(RouteConstants.customerHomeScreen)
+                      ? context.goNamed(RouteConstants.customerhomescreen)
                       : context.goNamed(RouteConstants.enableLocation);
                 },
                 isEnable: true,

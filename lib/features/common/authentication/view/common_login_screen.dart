@@ -161,7 +161,6 @@ class CommonLoginScreen extends StatelessWidget {
                             RouteConstants.signup,
                             extra: {'role': role},
                           );
-                          log("role --------------------${role}");
                         },
                         child: MyMontserratText(
                           text: L10n.tr.signup,

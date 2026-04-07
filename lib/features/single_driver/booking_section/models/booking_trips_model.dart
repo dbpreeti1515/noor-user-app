@@ -215,12 +215,3 @@ class PickupLocation {
     "time": time,
   };
 }
-
-
-
-
-
-
-
-
-

@@ -33,7 +33,7 @@ class AppBarHeader extends StatelessWidget {
             children: [
               GestureDetector(
                 onTap: () {
-                  final controller = Get.find<BottomBarController>();
+                  final controller = Get.find<CustomerBottomBarController>();
                   controller.changeIndex(3);
                 },
                 child: Container(
@@ -142,6 +142,3 @@ class AppBarHeader extends StatelessWidget {
     );
   }
 }
-
-
-

@@ -18,6 +18,46 @@ class RouteConstants {
   static const String singleDriverLogin = 'sdLogin';
   static const String singleDriverSignup = 'sdSignup';
   static const String singleDriverDashboard = 'sdDashboard';
+
+  ////////////////////////cutomer app//////////////////////
+  static const String customerhomescreen = 'customer_homescreen';
+  static const String customerbottombar = 'customer_bottom_bar';
+  static const String customerMarketBottomBar = 'customer_market_bottom_bar';
+  static const String customerSellerBottomBar = 'customer_seller_bottom_bar';
+
+  //delivery
+  static const String customerDeliveryDashboard = 'customer_delivery_dashboard';
+  static const String customerOrderScreen = 'customer_order_screen';
+  static const String customerReviewBooking = 'customer_review_booking';
+  static const String customerBiddingScreen = 'customer_bidding_screen';
+  static const String customerAddMoneyScreen = 'customer_add_money_screen';
+  static const String customerHomeReviewBookingScreen =
+      'customer_home_review_booking_screen';
+  static const String customerTransactionHistoryScreen =
+      'customer_transaction_history_screen';
+  static const String customerWalletScreen = 'customer_wallet_screen';
+  static const String customerTripChatScreen = 'customer_trip_chat_screen';
+
+  //marketplace
+  static const String marketDashboard = 'market_dashboard';
+  static const String marketproductDetail = 'market_product_detail';
+  static const String searchProduct = 'search_product';
+  static const String marketCategory = 'market_category_screen';
+  static const String marketProductList = 'market_product_list';
+  static const String marketSubCategory = 'market_subcategory_screen';
+  static const String marketChatDetail = 'market_chat_detail';
+
+  //seller
+  static const String sellerScreen = 'seller_dashboard';
+  static const String sellerChatDetails = '/seller_chat_details_screen';
+  static const String sellerregistration1 = 'seller_registration1_screen';
+  static const String sellerregistration2 =
+      'seller_registration2_business_screen';
+  static const String sellerregistration3 =
+      'seller_registration3_verify_screen';
+  static const String sellerregistration4 = 'seller_registration4_tax_screen';
+  static const String sellerBottomBar = 'seller_bottom_bar';
+  static const String addProduct = 'add_product';
 }
 
 class AppRoutes {
@@ -40,37 +80,26 @@ class AppRoutes {
   static const String customerLogin = '/customerLogin';
   static const String customerSignup = '/customerSignup';
 
-
   // Customer Dashboard & Modules
-  static const String customerDashboard = '/customerDashboard';
-  static const String customerHomeScreen = '/customerHomeScreen';
-  static const String homescreen = '/homescreen';
-  static const String bottomBar = '/bottomBar';
+  // static const String customerDashboard = '/customerDashboard';
+  // static const String customerHomeScreen = '/customerHomeScreen';
+  // static const String homescreen = '/homescreen';
+  // static const String bottomBar = '/bottomBar';
   static const String deliveryDashboard = '/deliveryDashboard';
   static const String walletScreen = '/walletScreen';
   static const String addMoney = '/addMoney';
   static const String seeAllTransactions = '/seeAllTransactions';
   static const String moyasarPayment = '/moyasarPayment';
-  static const String reviewBooking = '/reviewBooking';
-  static const String homeReviewBooking = '/homeReviewBooking';
-
-  // Marketplace
-  static const String marketBottomBar = '/marketBottomBar';
-  static const String marketDashboard = '/marketDashboard';
-  static const String marketproductDetail = '/marketproductDetail';
-  static const String marketCategory = '/marketCategory';
-  static const String marketSubCategory = '/marketSubCategory';
-  static const String searchProduct = '/searchProduct';
-  static const String marketProductList = '/marketProductList';
-  static const String marketChatDetail = '/marketChatDetail';
+  // static const String reviewBooking = '/reviewBooking';
+  // static const String homeReviewBooking = '/homeReviewBooking';
 
   // Seller
-  static const String sellerScreen = '/sellerScreen';
-  static const String sellerBottomBar = '/sellerBottomBar';
-  static const String addProduct = '/addProduct';
-  static const String sellerregistration2 = '/sellerregistration2';
-  static const String sellerregistration3 = '/sellerregistration3';
-  static const String sellerregistration4 = '/sellerregistration4';
+
+  // static const String sellerBottomBar = '/sellerBottomBar';
+  // static const String addProduct = '/addProduct';
+  // static const String sellerregistration2 = '/sellerregistration2';
+  // static const String sellerregistration3 = '/sellerregistration3';
+  // static const String sellerregistration4 = '/sellerregistration4';
 
   // Profile
   static const String myProfile = '/myProfile';
@@ -111,5 +140,47 @@ class AppRoutes {
 
   // Compatibility Aliases
   static const String tripChat = '/tripChat';
-  static const String sellerChatDetails = '/sellerChatDetails';
+
+  //-------------------------Cutomer side------------------------
+  static const String customerhomescreen = '/customer_homescreen';
+  static const String customerbottombar = '/customer_bottom_bar';
+  static const String customerMarketBottomBar = '/customer_market_bottom_bar';
+  static const String customerSellerBottomBar = '/customer_seller_bottom_bar';
+
+  //--------------------------delivery side---------------------
+
+  static const String customerDeliveryDashboard =
+      '/customer_delivery_dashboard';
+  static const String customerOrderScreen = '/customer_order_screen';
+  static const String customerReviewBooking = '/customer_review_booking';
+  static const String customerBiddingScreen = '/customer_bidding_screen';
+  static const String customerAddMoneyScreen = '/customer_add_money_screen';
+  static const String customerHomeReviewBookingScreen =
+      '/customer_home_review_booking_screen';
+  static const String customerTransactionHistoryScreen =
+      '/customer_transaction_history_screen';
+  static const String customerWalletScreen = '/customer_wallet_screen';
+  static const String customerTripChatScreen = '/customer_trip_chat_screen';
+
+  //--------------------------market section---------------------
+
+  static const String marketDashboard = '/market_dashboard';
+  static const String marketproductDetail = '/market_product_detail';
+  static const String marketCategory = '/market_category_screen';
+  static const String marketSubCategory = '/market_subcategory_screen';
+  static const String marketChatDetail = '/market_chat_detail';
+  static const String marketProductList = '/market_product_list';
+  static const String searchProduct = '/search_product';
+
+  //--------------------------seller section---------------------
+
+  static const String sellerScreen = '/seller_dashboard';
+  static const String sellerChatDetails = '/seller_chat_details_screen';
+  static const String sellerregistration1 = '/seller_registration1_screen';
+  static const String sellerregistration2 =
+      '/seller_registration2_business_screen';
+  static const String sellerregistration3 =
+      '/seller_registration3_verify_screen';
+  static const String sellerregistration4 = '/seller_registration4_tax_screen';
+  static const String addProduct = '/add_product';
 }

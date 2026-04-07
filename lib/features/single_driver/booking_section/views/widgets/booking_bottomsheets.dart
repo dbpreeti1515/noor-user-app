@@ -22,6 +22,7 @@ import 'package:seer_app/utils/constants/app_images.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/constants/enum.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class BookingBottomSheet extends StatelessWidget {
   final BookingBottomSheetController controller = Get.put(
@@ -405,7 +406,7 @@ class BookingBottomSheet extends StatelessWidget {
                 final bookingController = Get.put(BookingsController());
                 bookingController.getScheduleTrips(isRefresh: true);
                 homeController.hasShownNoBidSheet = false;
-                context.go(AppRouter.bottomBar);
+                context.goNamed(RouteConstants.customerbottombar);
               },
               text: L10n.tr.sd_returnToHome,
               textColor: AppColor.white,

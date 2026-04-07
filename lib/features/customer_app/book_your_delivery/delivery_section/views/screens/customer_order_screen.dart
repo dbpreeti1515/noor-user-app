@@ -2,20 +2,20 @@ import 'package:seer_app/utils/components/tabbar/custom_tabbar.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/controller/delivery_orders_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/controller/customer_delivery_orders_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/widgets/active_order_screen.dart';
 import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/tabbar/tab_bar_controller.dart';
 
-class OrderScreen extends StatefulWidget {
-  const OrderScreen({super.key});
+class CustomerOrderScreen extends StatefulWidget {
+  const CustomerOrderScreen({super.key});
 
   @override
-  State<OrderScreen> createState() => _OrderScreenState();
+  State<CustomerOrderScreen> createState() => _CustomerOrderScreenState();
 }
 
-class _OrderScreenState extends State<OrderScreen> {
-  final deliveryOrdersController = Get.put(DeliveryOrdersController());
+class _CustomerOrderScreenState extends State<CustomerOrderScreen> {
+  final deliveryOrdersController = Get.put(CustomerDeliveryOrdersController());
   final tabBarController = Get.put(TabBarController());
   Worker? _tabWorker;
 
@@ -79,13 +79,3 @@ class _OrderScreenState extends State<OrderScreen> {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-

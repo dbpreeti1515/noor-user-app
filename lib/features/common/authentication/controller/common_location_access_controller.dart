@@ -54,7 +54,7 @@ class CommonLocationAccessController extends GetxController {
 
       if (status.isGranted) {
         if (context.mounted) {
-          goRoute(context, AppRoutes.bottomBar);
+          goRoute(context, RouteConstants.customerbottombar);
           // goRoute(context, AppRoutes.accountVerification);
         }
       } else if (status.isPermanentlyDenied) {

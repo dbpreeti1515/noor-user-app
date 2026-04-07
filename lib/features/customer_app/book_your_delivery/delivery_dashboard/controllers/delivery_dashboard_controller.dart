@@ -5,11 +5,11 @@ import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/model/order_type_model.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/model/trip_model.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/model/vehicle_model.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/repositories/customer_delivery_dash_repo.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/widgets/pending_trip_dialog.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
@@ -20,7 +20,7 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 class DeliveryDashboardController extends GetxController {
   //------------------------------------------properties----------------------------------
   final UserPreferences userPreferences = UserPreferences();
-  final DeliveryDashRepo _repo = DeliveryDashRepo();
+  final CustomerDeliveryDashRepo _repo = CustomerDeliveryDashRepo();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
   //------------------------------------------variables & observables---------------------
@@ -168,8 +168,8 @@ class DeliveryDashboardController extends GetxController {
     }
 
     try {
-      if (Get.isRegistered<BiddingController>()) {
-        final biddingController = Get.find<BiddingController>();
+      if (Get.isRegistered<CustomerBiddingController>()) {
+        final biddingController = Get.find<CustomerBiddingController>();
         final tripStatus = biddingController.tripData.value?.status;
         if (tripStatus == 'pending' &&
             biddingController.isBiddingAvailable.value) {
@@ -180,7 +180,7 @@ class DeliveryDashboardController extends GetxController {
     } catch (e) {
       debugPrint("Error checking active trip status: $e");
     }
-    context.pushNamed(AppRoutes.homeReviewBooking);
+    context.pushNamed(RouteConstants.customerReviewBooking);
   }
 
   void showPendingTripDialog(BuildContext context) =>
@@ -406,8 +406,8 @@ class DeliveryDashboardController extends GetxController {
           debugPrint("Trip Created Successfully | ID: $tripId");
 
           clearControllers();
-          final biddingController = Get.find<BiddingController>();
-          final bottomBarController = Get.find<BottomBarController>();
+          final biddingController = Get.find<CustomerBiddingController>();
+          final bottomBarController = Get.find<CustomerBottomBarController>();
 
           biddingController.isBiddingAvailable.value = true;
           biddingController.getTripDetails(tripId);

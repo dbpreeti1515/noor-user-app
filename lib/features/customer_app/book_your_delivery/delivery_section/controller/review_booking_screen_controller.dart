@@ -8,7 +8,7 @@ import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 // Controller managing the order review, feedback submission, and detailed view
-class ReviewBookingScreenController extends GetxController {
+class CustomerReviewBookingScreenController extends GetxController {
   //------------------------------------------properties----------------------------------
   final DeliveryRepo deliveryRepo = DeliveryRepo();
 
@@ -73,7 +73,8 @@ class ReviewBookingScreenController extends GetxController {
 
   Future<void> getOrderDetail(BuildContext context, String id) async {
     try {
-      if (context.mounted) context.pushNamed(AppRoutes.reviewBooking);
+      if (context.mounted)
+        context.pushNamed(RouteConstants.customerReviewBooking);
       isLoading.value = true;
       final response = await deliveryRepo.getOrderDetail(id);
       ApiResponseHandler.handleResponse(

@@ -74,7 +74,7 @@ class CommonAccountVerificationScreen extends StatelessWidget {
             SafeArea(
               child: ReusableButton2(
                 onTap: () {
-                  context.goNamed(AppRoutes.customerHomeScreen);
+                  context.goNamed(RouteConstants.customerhomescreen);
                 },
                 isEnable: true,
                 text: L10n.tr.verifyViaAbsher,

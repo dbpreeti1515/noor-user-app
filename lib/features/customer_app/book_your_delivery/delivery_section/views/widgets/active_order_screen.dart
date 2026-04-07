@@ -5,7 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/controller/delivery_orders_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/controller/customer_delivery_orders_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/controller/review_booking_screen_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/models/delivery_model.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/widgets/order_card.dart';
@@ -34,15 +34,14 @@ class ActiveOrderScreen extends StatefulWidget {
 }
 
 class _ActiveOrderScreenState extends State<ActiveOrderScreen> {
-  final DeliveryOrdersController deliveryOrdersController =
-      Get.find<DeliveryOrdersController>();
+  final CustomerDeliveryOrdersController deliveryOrdersController =
+      Get.find<CustomerDeliveryOrdersController>();
   final RefreshController _refreshController = RefreshController(
     initialRefresh: false,
   );
   final ScrollController _scrollController = ScrollController();
-  final ReviewBookingScreenController reviewBookingScreenController = Get.put(
-    ReviewBookingScreenController(),
-  );
+  final CustomerReviewBookingScreenController reviewBookingScreenController =
+      Get.put(CustomerReviewBookingScreenController());
 
   @override
   void dispose() {
@@ -142,10 +141,3 @@ class _ActiveOrderScreenState extends State<ActiveOrderScreen> {
     });
   }
 }
-
-
-
-
-
-
-

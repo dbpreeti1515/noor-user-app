@@ -134,7 +134,7 @@ class BusinessInfoController extends GetxController {
           context: context,
           onSuccess: (message, response) {
             debugPrint("Registration Success: $response");
-            context.goNamed(AppRoutes.sellerBottomBar);
+            context.goNamed(AppRoutes.customerSellerBottomBar);
           },
         );
       }

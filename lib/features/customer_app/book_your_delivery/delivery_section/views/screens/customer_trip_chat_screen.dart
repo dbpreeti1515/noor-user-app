@@ -16,12 +16,12 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/formatters/formatter.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 
-class TripChatScreen extends StatefulWidget {
+class CustomerTripChatScreen extends StatefulWidget {
   final String tripId;
   final String name;
   final String imageUrl;
   final bool completed;
-  const TripChatScreen({
+  const CustomerTripChatScreen({
     required this.tripId,
     required this.name,
     required this.imageUrl,
@@ -30,10 +30,10 @@ class TripChatScreen extends StatefulWidget {
   });
 
   @override
-  State<TripChatScreen> createState() => _TripChatScreenState();
+  State<CustomerTripChatScreen> createState() => _CustomerTripChatScreenState();
 }
 
-class _TripChatScreenState extends State<TripChatScreen> {
+class _CustomerTripChatScreenState extends State<CustomerTripChatScreen> {
   final TripChatScreenController controller = Get.put(
     TripChatScreenController(),
   );
@@ -357,11 +357,3 @@ class _TripChatScreenState extends State<TripChatScreen> {
     );
   }
 }
-
-
-
-
-
-
-
-

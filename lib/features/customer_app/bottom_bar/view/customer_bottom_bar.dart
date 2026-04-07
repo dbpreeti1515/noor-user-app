@@ -1,31 +1,43 @@
-import 'package:seer_app/utils/routes/app_routes.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_delivery_dashboard.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/controller/bottom_bar_controller.dart';
-import 'package:seer_app/features/customer_app/join_as_a_seller/seller_chat_section/views/seller_chat_list_screen.dart';
-import 'package:seer_app/features/customer_app/join_as_a_seller/home_dashboard_section/views/screens/seller_dashboard.dart';
-import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/views/screens/seller_product.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/screens/customer_bidding_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_order_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
-class SellerBottomBar extends StatelessWidget {
-  final BottomBarController controller = Get.put(BottomBarController());
+class CustomerBottomBar extends StatelessWidget {
+  final CustomerBottomBarController controller = Get.put(
+    CustomerBottomBarController(),
+  );
+  final DeliveryDashboardController deliveryController = Get.put(
+    DeliveryDashboardController(),
+  );
+  final CustomerBiddingController biddingController = Get.put(
+    CustomerBiddingController(),
+  );
 
   final List<Widget> pages = [
-    SellerDashboard(),
-    SellerProduct(),
-    SellerChatListScreen(),
+    CustomerDeliveryDashboard(),
+    CustomerOrderScreen(),
+    CustomerBiddingScreen(),
+    // ChatListScreen(),
   ];
 
-  SellerBottomBar({super.key});
+  CustomerBottomBar({super.key});
 
   @override
   Widget build(BuildContext context) {
     final AppSizer appSizer = AppSizer(context);
+
     return Obx(
       () => Theme(
         data: Theme.of(context).copyWith(
@@ -61,7 +73,7 @@ class SellerBottomBar extends StatelessWidget {
                 currentIndex: controller.selectedIndex.value,
                 onTap: (index) {
                   if (index == 0) {
-                    context.go(AppRouter.CustomerHomeScreen);
+                    context.goNamed(RouteConstants.customerhomescreen);
                     controller.changeIndex(1);
                   } else {
                     controller.changeIndex(index);
@@ -105,17 +117,24 @@ class SellerBottomBar extends StatelessWidget {
                           ? AppSvg.greenDelivery
                           : AppSvg.blackDelivery,
                     ),
-                    label: L10n.tr.product,
+                    label: L10n.tr.delivery,
                   ),
-
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
                       controller.selectedIndex.value == 3
-                          ? AppSvg.greenChat
-                          : AppSvg.blackChat,
+                          ? AppSvg.greenBidding
+                          : AppSvg.blackBidding,
                     ),
-                    label: L10n.tr.chatting,
+                    label: L10n.tr.bidding,
                   ),
+                  // BottomNavigationBarItem(
+                  //   icon: SvgPicture.asset(
+                  //     controller.selectedIndex.value == 4
+                  //         ? AppSvg.greenChat
+                  //         : AppSvg.blackChat,
+                  //   ),
+                  //   label: L10n.tr.chatting,
+                  // ),
                 ],
               ),
             ),

@@ -1,4 +1,4 @@
-class BidModel {
+class CustomerBidModel {
   String? id;
   Driver? driver;
   double? bidAmount;
@@ -7,7 +7,7 @@ class BidModel {
   List<ReviewModel>? reviews;
   String? currency;
 
-  BidModel({
+  CustomerBidModel({
     this.id,
     this.driver,
     this.bidAmount,
@@ -17,7 +17,7 @@ class BidModel {
     this.currency,
   });
 
-  factory BidModel.fromJson(Map<String, dynamic> json) {
+  factory CustomerBidModel.fromJson(Map<String, dynamic> json) {
     // The JSON might be the full response data {bidder: {...}, reviews: [...]}
     // or it might be just the bidder object itself.
     Map<String, dynamic> bidderData;
@@ -59,7 +59,7 @@ class BidModel {
       );
     }
 
-    return BidModel(
+    return CustomerBidModel(
       id: bidderData['_id']?.toString(),
       driver: driver,
       bidAmount: double.tryParse(bidderData['bidAmount']?.toString() ?? '0'),
@@ -200,9 +200,3 @@ class ReviewModel {
     };
   }
 }
-
-
-
-
-
-

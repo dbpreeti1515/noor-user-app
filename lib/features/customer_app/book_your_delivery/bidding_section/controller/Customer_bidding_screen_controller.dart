@@ -4,19 +4,19 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/services/socket/socket_service.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/model/bid_model.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/model/Customer_bid_model.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/model/trip_model.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/repositories/delivery_dash_repo.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/repositories/customer_delivery_dash_repo.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/widgets/timer_ended_bottomsheet.dart';
 
 // Controller managing the bidding process between customers and drivers
-class BiddingController extends GetxController {
+class CustomerBiddingController extends GetxController {
   //------------------------------------------properties----------------------------------
-  final DeliveryDashRepo _repo = DeliveryDashRepo();
+  final CustomerDeliveryDashRepo _repo = CustomerDeliveryDashRepo();
   final SocketService _socketService = SocketService();
   Timer? _timer;
 
@@ -29,8 +29,8 @@ class BiddingController extends GetxController {
   final RxInt minutes = 30.obs;
   final RxInt seconds = 59.obs;
   final Rx<TripData?> tripData = Rx<TripData?>(null);
-  final RxList<BidModel> driverBids = <BidModel>[].obs;
-  final Rx<BidModel?> selectedBidDetail = Rx<BidModel?>(null);
+  final RxList<CustomerBidModel> driverBids = <CustomerBidModel>[].obs;
+  final Rx<CustomerBidModel?> selectedBidDetail = Rx<CustomerBidModel?>(null);
   final RxBool isBidDetailLoading = false.obs;
 
   //------------------------------------------lifecycle methods---------------------------
@@ -177,7 +177,7 @@ class BiddingController extends GetxController {
           return;
         }
 
-        final newBid = BidModel.fromJson(bidData);
+        final newBid = CustomerBidModel.fromJson(bidData);
         int index = driverBids.indexWhere((element) => element.id == newBid.id);
 
         if (index != -1) {
@@ -280,11 +280,11 @@ class BiddingController extends GetxController {
                         }
                       }
                       if (item is Map) {
-                        return BidModel.fromJson(
+                        return CustomerBidModel.fromJson(
                           Map<String, dynamic>.from(item),
                         );
                       }
-                      return BidModel();
+                      return CustomerBidModel();
                     }).toList();
               }
 
@@ -341,7 +341,7 @@ class BiddingController extends GetxController {
             }
 
             if (data is Map) {
-              selectedBidDetail.value = BidModel.fromJson(
+              selectedBidDetail.value = CustomerBidModel.fromJson(
                 Map<String, dynamic>.from(data),
               );
             }
@@ -386,7 +386,10 @@ class BiddingController extends GetxController {
     }
   }
 
-  Future<void> initiatePayment(BuildContext context, BidModel bidDetail) async {
+  Future<void> initiatePayment(
+    BuildContext context,
+    CustomerBidModel bidDetail,
+  ) async {
     final driver = bidDetail.driver;
     int amountInHalalas = 0;
     try {

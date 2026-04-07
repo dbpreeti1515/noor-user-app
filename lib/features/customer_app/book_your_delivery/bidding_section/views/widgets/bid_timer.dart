@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -26,7 +26,7 @@ class BidTimerWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.find<BiddingController>();
+    final controller = Get.find<CustomerBiddingController>();
 
     return Container(
       height: sizer.h(75),
@@ -197,7 +197,7 @@ void showTimerEndedBottomSheet(BuildContext context) {
                   SizedBox(height: sizer.h(19)),
                   ReusableButton2(
                     onTap: () {
-                      final controller = Get.find<BiddingController>();
+                      final controller = Get.find<CustomerBiddingController>();
                       controller.setBiddingAvailable();
                       context.pop();
                     },
@@ -217,10 +217,3 @@ void showTimerEndedBottomSheet(BuildContext context) {
     },
   );
 }
-
-
-
-
-
-
-

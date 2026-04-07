@@ -14,14 +14,14 @@ import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class WalletScreen extends StatefulWidget {
-  const WalletScreen({super.key});
+class CustomerWalletScreen extends StatefulWidget {
+  const CustomerWalletScreen({super.key});
 
   @override
-  State<WalletScreen> createState() => _WalletScreenState();
+  State<CustomerWalletScreen> createState() => _CustomerWalletScreenState();
 }
 
-class _WalletScreenState extends State<WalletScreen> {
+class _CustomerWalletScreenState extends State<CustomerWalletScreen> {
   final RefreshController _refreshController = RefreshController(
     initialRefresh: false,
   );

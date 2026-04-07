@@ -5,7 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
-import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/search_controller.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/market_search_controller.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/widgets/product_card.dart';
 import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';

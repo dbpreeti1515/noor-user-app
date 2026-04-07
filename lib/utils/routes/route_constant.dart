@@ -1,13 +1,33 @@
+class RouteConstants {
+  static const String initialRoute = 'initialRoute';
+  static const String animationOnboarding = 'animationOnboarding';
+  static const String customerLogin = 'customerLogin';
+  static const String customerSignup = 'customerSignup';
+
+  // Common Authentication Flow
+  static const String login = 'login';
+  static const String signup = 'signup';
+  static const String otpVerification = 'otpVerification';
+  static const String createPassword = 'createPassword';
+  static const String forgotPass = 'forgotPass';
+  static const String accountVerification = 'accountVerification';
+  static const String forgetOtpVerification = 'forgetOtpVerification';
+  static const String enableLocation = 'enableLocation';
+
+  // Single Driver Section
+  static const String singleDriverLogin = 'sdLogin';
+  static const String singleDriverSignup = 'sdSignup';
+  static const String singleDriverDashboard = 'sdDashboard';
+}
+
 class AppRoutes {
   // Splash & Auth
   static const String initialRoute = '/';
   static const String animationOnboarding = '/animationOnboarding';
   static const String onboarding = '/onboarding';
 
-  // Customer Auth Section
-  static const String customerLogin = '/customerLogin';
-  static const String customerSignup = '/customerSignup';
-
+  // Common Authentication Flow
+  static const String login = '/login';
   static const String signup = '/signup';
   static const String otpVerification = '/otpVerification';
   static const String createPassword = '/createPassword';
@@ -15,6 +35,11 @@ class AppRoutes {
   static const String accountVerification = '/accountVerification';
   static const String forgetOtpVerification = '/forgetOtpVerification';
   static const String enableLocation = '/enableLocation';
+
+  // Customer Auth Section
+  static const String customerLogin = '/customerLogin';
+  static const String customerSignup = '/customerSignup';
+
 
   // Customer Dashboard & Modules
   static const String customerDashboard = '/customerDashboard';
@@ -87,11 +112,4 @@ class AppRoutes {
   // Compatibility Aliases
   static const String tripChat = '/tripChat';
   static const String sellerChatDetails = '/sellerChatDetails';
-}
-
-class RouteConstants {
-  static const String initialRoute = '';
-  static const String animationOnboarding = 'animationOnboarding';
-  static const String customerLogin = 'customerLogin';
-  static const String customerSignup = 'customerSignup';
 }

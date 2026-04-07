@@ -3,10 +3,12 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/onboarding/controller/animation_onboarding_controller.dart';
+import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:video_player/video_player.dart';
 
@@ -79,7 +81,10 @@ class AnimationOnboarding extends StatelessWidget {
                   SizedBox(height: sizer.w(50)),
                   ReusableButton2(
                     onTap: () {
-                      context.goNamed(AppRoutes.customerLogin);
+                      context.goNamed(
+                        RouteConstants.signup,
+                        extra: {ApiParams.key.role: UserType.customer.name},
+                      );
                     },
                     // text: L10n.tr.getStarted,
                     text: "Continue As Customer",
@@ -90,7 +95,10 @@ class AnimationOnboarding extends StatelessWidget {
 
                   ReusableButton2(
                     onTap: () {
-                      context.goNamed(AppRoutes.singleDriverLogin);
+                      context.goNamed(
+                        RouteConstants.signup,
+                        extra: {ApiParams.key.role: UserType.driver.name},
+                      );
                     },
                     // text: L10n.tr.getStarted,
                     text: "Continue as driver",
@@ -101,7 +109,10 @@ class AnimationOnboarding extends StatelessWidget {
 
                   ReusableButton2(
                     onTap: () {
-                      context.goNamed(AppRoutes.companyDriverLogin);
+                      context.goNamed(
+                        RouteConstants.signup,
+                        extra: {ApiParams.key.role: UserType.company.name},
+                      );
                     },
                     // text: L10n.tr.getStarted,
                     text: "Continue as Company",

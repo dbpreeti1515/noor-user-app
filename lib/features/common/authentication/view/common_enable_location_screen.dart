@@ -5,29 +5,29 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/single_driver/authentication/controller/location_access_controller.dart';
+import 'package:seer_app/features/common/authentication/controller/common_location_access_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
-class EnableLocationScreen extends StatelessWidget {
-  const EnableLocationScreen({super.key});
+class CommonEnableLocationScreen extends StatelessWidget {
+  const CommonEnableLocationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    if (!Get.isRegistered<LocationAccessController>(
+    if (!Get.isRegistered<CommonLocationAccessController>(
       tag: 'location_controller',
     )) {
       Get.put(
-        LocationAccessController(),
+        CommonLocationAccessController(),
         tag: 'location_controller',
         permanent: true,
       );
     }
-    final LocationAccessController controller =
-        Get.find<LocationAccessController>(tag: 'location_controller');
+    final CommonLocationAccessController controller =
+        Get.find<CommonLocationAccessController>(tag: 'location_controller');
     final sizer = AppSizer(context);
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,

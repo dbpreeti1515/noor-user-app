@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/features/customer_app/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
 // Controller managing the password creation and reset flow
-class CreatePasswordController extends GetxController {
+class CommonCreatePasswordController extends GetxController {
   //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
 
@@ -70,11 +70,3 @@ class CreatePasswordController extends GetxController {
     confirmPasswordController.clear();
   }
 }
-
-
-
-
-
-
-
-

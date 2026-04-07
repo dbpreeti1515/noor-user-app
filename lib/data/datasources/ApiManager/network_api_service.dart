@@ -9,7 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
-import 'package:seer_app/features/customer_app/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';

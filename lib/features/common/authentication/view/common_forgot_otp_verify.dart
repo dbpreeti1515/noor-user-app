@@ -11,16 +11,21 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
-import 'package:seer_app/features/customer_app/authentication/controller/forget_otp_controller.dart';
+import 'package:seer_app/features/common/authentication/controller/common_forget_otp_controller.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
-class ForgetOtpVerificationScreen extends StatelessWidget {
+class CommonForgetOtpVerificationScreen extends StatelessWidget {
   final String phoneNumber;
-  const ForgetOtpVerificationScreen({super.key, required this.phoneNumber});
+  const CommonForgetOtpVerificationScreen({
+    super.key,
+    required this.phoneNumber,
+  });
 
   @override
   Widget build(BuildContext context) {
-    final ForgetOtpController controller = Get.put(ForgetOtpController());
+    final CommonForgetOtpController controller = Get.put(
+      CommonForgetOtpController(),
+    );
     final formKey = GlobalKey<FormState>();
     final sizer = AppSizer(context);
     return PopScope(

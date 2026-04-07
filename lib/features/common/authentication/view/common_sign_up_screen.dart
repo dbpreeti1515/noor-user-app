@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
@@ -6,7 +6,7 @@ import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/authentication/controller/signup_controller.dart';
+import 'package:seer_app/features/common/authentication/controller/common_signup_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_textfield.dart';
@@ -17,9 +17,10 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
-class CustomerSignupScreen extends StatelessWidget {
-  CustomerSignupScreen({super.key});
-  final SignupController controller = Get.put(SignupController());
+class CommonSignUpScreen extends StatelessWidget {
+  final String role;
+  CommonSignUpScreen({super.key, required this.role});
+  final CommonSignupController controller = Get.put(CommonSignupController());
 
   @override
   Widget build(BuildContext context) {
@@ -219,7 +220,7 @@ class CustomerSignupScreen extends StatelessWidget {
                         if (success) {
                           if (context.mounted) {
                             context.pushNamed(
-                              AppRoutes.otpVerification,
+                              RouteConstants.otpVerification,
                               extra: {
                                 'number':
                                     controller
@@ -253,7 +254,10 @@ class CustomerSignupScreen extends StatelessWidget {
                       ),
                       GestureDetector(
                         onTap: () {
-                          context.goNamed(AppRoutes.customerLogin);
+                          context.goNamed(
+                            RouteConstants.login,
+                            extra: {'role': role},
+                          );
                           controller.clearControllers();
                         },
                         child: MyMontserratText(

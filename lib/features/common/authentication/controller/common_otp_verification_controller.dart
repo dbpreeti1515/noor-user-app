@@ -2,18 +2,22 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
-import 'package:seer_app/features/customer_app/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
+import 'package:seer_app/features/common/authentication/models/sign_up_model.dart';
+import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/customer_app/profile/controller/language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 
-// Controller managing OTP verification for the forgot password flow
-class ForgetOtpController extends GetxController {
+// Controller managing OTP verification for the registration flow
+class CommonOtpVerificationController extends GetxController {
   //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
+  final UserPreferences _userPreferences = UserPreferences();
   static const int _initialCountdown = 30;
   Timer? _timer;
 
-  //------------------------------------------variables & controllers---------------------
+  //------------------------------------------variables & observables---------------------
   final RxBool canResendCode = false.obs;
   final RxBool hasError = false.obs;
   final RxInt countdown = _initialCountdown.obs;
@@ -86,12 +90,35 @@ class ForgetOtpController extends GetxController {
 
       bool isSuccess = false;
       final response = await _authRepository.verifyOtp(data);
+
       if (!context.mounted) return false;
 
       isSuccess = ApiResponseHandler.handleResponse(
         response: response,
         context: context,
-        onSuccess: (message, response) => clearText(),
+        onSuccess: (message, response) {
+          if (response.data != null) {
+            final SignUpModel user = SignUpModel.fromJson(response.data);
+            _userPreferences.setUserId(user.sId ?? '');
+            _userPreferences.setUserName(user.fullName ?? '');
+
+            if (user.language != null && user.language!.isNotEmpty) {
+              if (Get.isRegistered<LanguageController>()) {
+                Get.find<LanguageController>().updateLanguageLocally(
+                  user.language!,
+                );
+              } else {
+                Get.put(
+                  LanguageController(),
+                ).updateLanguageLocally(user.language!);
+              }
+            }
+          }
+
+          if (response.token != null) {
+            _userPreferences.saveTokens(response.token!);
+          }
+        },
       );
 
       return isSuccess;
@@ -102,15 +129,4 @@ class ForgetOtpController extends GetxController {
       FullScreenLoader.stopLoading();
     }
   }
-
-  //------------------------------------------clear / reset functions---------------------
-  void clearText() => otpController.clear();
 }
-
-
-
-
-
-
-
-

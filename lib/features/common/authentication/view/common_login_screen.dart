@@ -1,11 +1,13 @@
-﻿import 'package:flutter/material.dart';
+import 'dart:developer';
+
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/authentication/controller/login_controller.dart';
+import 'package:seer_app/features/common/authentication/controller/common_login_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_textfield.dart';
@@ -16,9 +18,10 @@ import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
-class CustomerLoginScreen extends StatelessWidget {
-  CustomerLoginScreen({super.key});
-  final LoginController controller = Get.put(LoginController());
+class CommonLoginScreen extends StatelessWidget {
+  final String role;
+  CommonLoginScreen({super.key, required this.role});
+  final CommonLoginController controller = Get.put(CommonLoginController());
 
   @override
   Widget build(BuildContext context) {
@@ -117,7 +120,7 @@ class CustomerLoginScreen extends StatelessWidget {
                     GestureDetector(
                       onTap: () {
                         controller.clearControllers();
-                        context.pushNamed(AppRoutes.forgotPass);
+                        context.pushNamed(RouteConstants.forgotPass);
                       },
                       child: MyMontserratText(
                         text: L10n.tr.forgotpass,
@@ -135,7 +138,7 @@ class CustomerLoginScreen extends StatelessWidget {
                 ReusableButton(
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
-                      await controller.login(context);
+                      await controller.login(context, role);
                     }
                   },
                   text: L10n.tr.login,
@@ -156,7 +159,10 @@ class CustomerLoginScreen extends StatelessWidget {
                       GestureDetector(
                         onTap: () {
                           controller.clearControllers();
-                          context.goNamed(AppRoutes.signup);
+                          context.goNamed(
+                            RouteConstants.signup,
+                            extra: {'role': role},
+                          );
                         },
                         child: MyMontserratText(
                           text: L10n.tr.signup,

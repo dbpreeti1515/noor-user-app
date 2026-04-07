@@ -4,14 +4,14 @@ import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
-import 'package:seer_app/features/customer_app/authentication/models/sign_up_model.dart';
-import 'package:seer_app/features/customer_app/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/common/authentication/models/sign_up_model.dart';
+import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
 // Controller managing the user registration and account creation process
-class SignupController extends GetxController {
+class CommonSignupController extends GetxController {
   //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
   final UserPreferences _userPreferences = UserPreferences();
@@ -102,12 +102,3 @@ class SignupController extends GetxController {
     confirmPasswordController.clear();
   }
 }
-
-
-
-
-
-
-
-
-

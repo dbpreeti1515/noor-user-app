@@ -1,10 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/features/common/authentication/view/common_account_verification.dart';
+import 'package:seer_app/features/common/authentication/view/common_create_password_screen.dart';
+import 'package:seer_app/features/common/authentication/view/common_enable_location_screen.dart';
+import 'package:seer_app/features/common/authentication/view/common_forgot_otp_verify.dart';
+import 'package:seer_app/features/common/authentication/view/common_forgot_password.dart';
+import 'package:seer_app/features/common/authentication/view/common_login_screen.dart';
+import 'package:seer_app/features/common/authentication/view/common_otp_verification.dart';
+import 'package:seer_app/features/common/authentication/view/common_sign_up_screen.dart';
 import 'package:seer_app/features/common/splash/splashScreen/views/splash_screen_view.dart';
-import 'package:seer_app/features/customer_app/authentication/views/screens/login_screen.dart'
-    as customer;
-import 'package:seer_app/features/customer_app/authentication/views/screens/signup_screen.dart'
-    as customer;
 import 'package:seer_app/features/customer_app/bottom_bar/view/bottom_bar.dart'
     as customer;
 import 'package:seer_app/features/customer_app/bottom_bar/view/market_bottom_bar.dart'
@@ -16,10 +20,6 @@ import 'package:seer_app/features/company_driver/authentication/views/screens/lo
     as company_driver;
 import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart'
     as company_driver;
-import 'package:seer_app/features/single_driver/authentication/views/screens/login_screen.dart'
-    as single_driver;
-import 'package:seer_app/features/single_driver/authentication/views/screens/signup_screen.dart'
-    as single_driver;
 import 'package:seer_app/features/single_driver/bottom_bar/view/bottom_bar.dart'
     as single_driver;
 import 'package:seer_app/features/single_driver/booking_section/views/screens/booking_screen.dart'
@@ -90,7 +90,6 @@ class AppRouter {
 
   static final GoRouter router = GoRouter(
     navigatorKey: navigatorKey,
-    initialLocation: AppRoutes.initialRoute,
     routes: [
       GoRoute(
         name: RouteConstants.initialRoute,
@@ -108,28 +107,107 @@ class AppRouter {
                 _buildTransitionPage(context, state, AnimationOnboarding()),
       ),
 
+      ////////////////////////////////////////////////
+
       // --- Customer Auth ---
       GoRoute(
-        name: RouteConstants.customerLogin,
-        path: AppRoutes.customerLogin,
-        pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              customer.CustomerLoginScreen(),
-            ),
+        name: RouteConstants.login,
+        path: AppRoutes.login,
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final role = data['role'] as String? ?? 'customer';
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonLoginScreen(role: role),
+          );
+        },
       ),
 
       GoRoute(
-        name: RouteConstants.customerSignup,
-        path: AppRoutes.customerSignup,
+        name: RouteConstants.signup,
+        path: AppRoutes.signup,
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final role = data['role'] as String? ?? 'customer';
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonSignUpScreen(role: role),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: RouteConstants.otpVerification,
+        path: AppRoutes.otpVerification,
         pageBuilder:
             (context, state) => _buildTransitionPage(
               context,
               state,
-              customer.CustomerSignupScreen(),
+              CommonOtpVerificationScreen(),
             ),
       ),
+      GoRoute(
+        name: RouteConstants.createPassword,
+        path: AppRoutes.createPassword,
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonCreatePasswordScreen(phoneNumber: phoneNumber),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: RouteConstants.forgotPass,
+        path: AppRoutes.forgotPass,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CommonForgotPassScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.forgetOtpVerification,
+        path: AppRoutes.forgetOtpVerification,
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonForgetOtpVerificationScreen(phoneNumber: phoneNumber),
+          );
+        },
+      ),
+      GoRoute(
+        name: RouteConstants.accountVerification,
+        path: AppRoutes.accountVerification,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonAccountVerificationScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.enableLocation,
+        path: AppRoutes.enableLocation,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonEnableLocationScreen(),
+            ),
+      ),
+
+      ////////////////////////////////////////////////////////////
+      ///
+      ///
+      ///
 
       // --- Customer Dashboard ---
       GoRoute(
@@ -160,14 +238,6 @@ class AppRouter {
       ),
 
       // --- Single Driver ---
-      GoRoute(
-        path: AppRoutes.singleDriverLogin,
-        builder: (context, state) => single_driver.SDLoginScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.singleDriverSignup,
-        builder: (context, state) => single_driver.SDSignupScreen(),
-      ),
       GoRoute(
         path: AppRoutes.singleDriverDashboard,
         builder: (context, state) => single_driver.BottomBarScreen(),

@@ -8,7 +8,7 @@ import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class LocationAccessController extends GetxController {
+class CommonLocationAccessController extends GetxController {
   @visibleForTesting
   Future<bool> isLocationServiceEnabled() {
     return Geolocator.isLocationServiceEnabled();

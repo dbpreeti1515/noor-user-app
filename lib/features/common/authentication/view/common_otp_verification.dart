@@ -5,7 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
-import 'package:seer_app/features/customer_app/authentication/controller/otp_verification_controller.dart';
+import 'package:seer_app/features/common/authentication/controller/common_otp_verification_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -16,11 +16,11 @@ import 'package:seer_app/utils/helper/helper_methods.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
-class OtpVerificationScreen extends StatelessWidget {
+class CommonOtpVerificationScreen extends StatelessWidget {
   final String? phoneNumber;
-  OtpVerificationScreen({super.key, this.phoneNumber});
-  final OtpVerificationController controller = Get.put(
-    OtpVerificationController(),
+  CommonOtpVerificationScreen({super.key, this.phoneNumber});
+  final CommonOtpVerificationController controller = Get.put(
+    CommonOtpVerificationController(),
   );
   @override
   Widget build(BuildContext context) {

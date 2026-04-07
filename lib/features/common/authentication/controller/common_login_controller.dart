@@ -5,16 +5,15 @@ import 'package:phone_form_field/phone_form_field.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
-import 'package:seer_app/features/customer_app/authentication/models/login_model.dart';
-import 'package:seer_app/features/customer_app/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/common/authentication/models/login_model.dart';
+import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/features/customer_app/profile/controller/language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
-import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 // Controller managing the user login process and session persistence
-class LoginController extends GetxController {
+class CommonLoginController extends GetxController {
   //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
   final UserPreferences _userPreferences = UserPreferences();
@@ -40,7 +39,7 @@ class LoginController extends GetxController {
   void toggleCheckbox() => isChecked.value = !isChecked.value;
 
   //------------------------------------------api call for login--------------------------
-  Future<bool> login(BuildContext context) async {
+  Future<bool> login(BuildContext context, String role) async {
     FullScreenLoader.show();
     final String? token = await FirebaseMessaging.instance.getToken();
 
@@ -48,7 +47,7 @@ class LoginController extends GetxController {
       final Map<String, String> data = {
         ApiParams.key.phoneNumber: phoneController.value.international,
         ApiParams.key.password: passwordController.text.trim(),
-        ApiParams.key.role: UserType.customer.name,
+        ApiParams.key.role: role,
         ApiParams.key.deviceToken: token ?? '',
       };
 

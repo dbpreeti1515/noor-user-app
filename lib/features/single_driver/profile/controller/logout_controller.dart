@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
-import 'package:seer_app/features/single_driver/authentication/repositories/auth_repository.dart';
+import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class LogoutController extends GetxController {

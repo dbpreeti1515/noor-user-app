@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
@@ -10,8 +10,8 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class AccountVerificationScreen extends StatelessWidget {
-  const AccountVerificationScreen({super.key});
+class CommonAccountVerificationScreen extends StatelessWidget {
+  const CommonAccountVerificationScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +40,7 @@ class AccountVerificationScreen extends StatelessWidget {
                   SizedBox(width: sizer.w(10)),
                   MyMontserratText(
                     textAlign: TextAlign.start,
-                    text: L10n.tr.sd_verifyViaAbsher,
+                    text: L10n.tr.verifyViaAbsher,
                     fontSize: sizer.w(24),
                     fontWeight: FontWeight.w700,
                     color: AppColor.greenText,
@@ -51,7 +51,7 @@ class AccountVerificationScreen extends StatelessWidget {
             ),
 
             MyMontserratText(
-              text: L10n.tr.sd_absherAccountVerification,
+              text: L10n.tr.abshirAccountVerification,
               fontSize: sizer.w(32),
               color: AppColor.textColor,
               fontWeight: FontWeight.w700,
@@ -74,10 +74,10 @@ class AccountVerificationScreen extends StatelessWidget {
             SafeArea(
               child: ReusableButton2(
                 onTap: () {
-                  context.goNamed(AppRoutes.bottomBar);
+                  context.goNamed(AppRoutes.customerHomeScreen);
                 },
                 isEnable: true,
-                text: L10n.tr.sd_verifyViaAbsher,
+                text: L10n.tr.verifyViaAbsher,
                 iconImage: SvgPicture.asset(
                   AppSvg.verifyIcon,
                   fit: BoxFit.scaleDown,

@@ -44,3 +44,7 @@ class BannerImage {
     return data;
   }
 }
+
+
+
+

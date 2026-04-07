@@ -1,4 +1,4 @@
-import 'package:seer_app/core/l10n/l10n_service.dart';
+﻿import 'package:seer_app/core/l10n/l10n_service.dart';
 
 class Validator {
   // VALIDATE EMAIL
@@ -78,14 +78,14 @@ class Validator {
   }
 
   // VALIDATE NULL VALUE
-  static String? nullValidator(String? value, {String? messege}) {
+  static String? nullValidator(String? value, {String? message}) {
     if (value == null || value.isEmpty) {
-      return messege ?? L10n.tr.vtrFieldRequired;
+      return message ?? L10n.tr.vtrFieldRequired;
     }
     return null;
   }
 
-  /// 🔹 WEIGHT VALIDATION (0.5 – 50,000 kg)
+  /// ðŸ”¹ WEIGHT VALIDATION (0.5 â€“ 50,000 kg)
   static String? weightValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.weightIsRequired;
@@ -108,7 +108,7 @@ class Validator {
     return null;
   }
 
-  /// 🔹 DIMENSION VALIDATION (1 – 1000 cm)
+  /// ðŸ”¹ DIMENSION VALIDATION (1 â€“ 1000 cm)
   static String? dimensionValidator(String? value, String fieldName) {
     if (value == null || value.trim().isEmpty) {
       return "$fieldName ${L10n.tr.vtrFieldRequired}";
@@ -138,22 +138,22 @@ class Validator {
 
     final trimmed = value.trim();
 
-    // ❌ Too short
+    // âŒ Too short
     if (trimmed.length < 5) {
       return L10n.tr.descriptionMustBeAtLeast5Characters;
     }
 
-    // ❌ Too long
+    // âŒ Too long
     if (trimmed.length > 250) {
       return L10n.tr.maximum250CharactersAllowed;
     }
 
-    // ❌ Only numbers
+    // âŒ Only numbers
     if (RegExp(r'^[0-9]+$').hasMatch(trimmed)) {
       return L10n.tr.descriptionCannotBeOnlyNumbers;
     }
 
-    // ❌ Only special characters
+    // âŒ Only special characters
     if (RegExp(r'^[^a-zA-Z0-9]+$').hasMatch(trimmed)) {
       return L10n.tr.enterAValidDescription;
     }
@@ -329,3 +329,7 @@ class Validator {
     return null;
   }
 }
+
+
+
+

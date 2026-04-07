@@ -1,8 +1,9 @@
-import 'dart:developer';
+﻿import 'dart:developer';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 
 class SocketService {
+  Function(dynamic)? onChatMessageReceived;
   static final SocketService _instance = SocketService._internal();
   factory SocketService() => _instance;
   SocketService._internal();
@@ -11,15 +12,19 @@ class SocketService {
 
   io.Socket? get socket => _socket;
 
+  bool get isConnected => _socket?.connected ?? false;
+
   // Initialize socket connection
-  Future<void> initSocket(String baseUrl, {Function? onConnect}) async {
+  Future<void> initSocket({dynamic userId, String? baseUrl, Function? onConnect}) async {
     if (socket != null && socket!.connected) return;
 
+    final String url = baseUrl ?? "https://seerbackend-syub5.ondigitalocean.app/"; // Default URL
+
     final token = await UserPreferences().getAccessToken();
-    log("Initializing Socket at: $baseUrl with token: $token");
+    log("Initializing Socket at: $url with token: $token");
 
     _socket = io.io(
-      baseUrl,
+      url,
       io.OptionBuilder()
           .setTransports(['websocket']) // Required for better stability
           .setAuth({'token': token})
@@ -45,7 +50,7 @@ class SocketService {
     });
 
     _socket!.onError((data) {
-      log('🔥 Socket Error: $data');
+      log('Ã°Å¸â€Â¥ Socket Error: $data');
     });
   }
 
@@ -75,10 +80,41 @@ class SocketService {
     _socket?.emit(event, data);
   }
 
+  // Join a chat room
+  void joinChatRoom(String roomId) {
+    if (_socket != null && _socket!.connected) {
+      log('Joining Chat Room: $roomId');
+      _socket!.emit('join_room', roomId);
+    }
+  }
+
+  // Join feed (driver specific)
+  void joinFeed(String userId) {
+    if (_socket != null && _socket!.connected) {
+      log('Joining Feed for User: $userId');
+      _socket!.emit('join_feed', userId);
+    }
+  }
+
+  // Generic event listener remover
+  void off(String event) {
+    _socket?.off(event);
+  }
+
+  void disconnect() {
+    _socket?.disconnect();
+  }
+
   // Close connection
   void dispose() {
-    _socket?.disconnect();
+    disconnect();
     _socket?.dispose();
     _socket = null;
   }
 }
+
+
+
+
+
+

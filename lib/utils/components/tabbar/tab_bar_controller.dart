@@ -26,3 +26,5 @@ class TabBarController extends GetxController
     super.onClose();
   }
 }
+
+

@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:io';
 import 'package:connectivity_plus/connectivity_plus.dart';
 
@@ -89,3 +89,6 @@ class ConnectivityService {
     _connectionController.close();
   }
 }
+
+
+

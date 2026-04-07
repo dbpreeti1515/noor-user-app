@@ -1,4 +1,4 @@
-class ApiConstants {
+﻿class ApiConstants {
   const ApiConstants._();
   static final baseUrls = _BaseUrls();
   static final endPoints = ApiEndPoints();
@@ -66,4 +66,29 @@ class ApiEndPoints {
   final String cancelTrip = "customer/trip/cancel";
   final String acceptBid = "customer/trip/accept-bid";
   final String getBanners = "banner";
+
+  // ************************* Driver & Single Driver *************************
+  final String getDriverBookings = "driver/bookings";
+  final String getDriverBookingDetail = "driver/bookings";
+  final String startTrip = "driver/trip/start";
+  final String arriveAtPickup = "driver/trip/arrive-pickup";
+  final String uploadProof = "driver/trip/upload-proof";
+  final String verifyPickupOtp = "driver/trip/verify-pickup-otp";
+  final String arrivedDelivery = "driver/trip/arrive-delivery";
+  final String verifyDeliveryOtp = "driver/trip/verify-delivery-otp";
+  final String resendTripOtp = "driver/trip/resend-otp";
+  final String getProfileEndpoint = "driver/profile";
+  final String notificationEndpoint = "users/notifications";
+  final String getActiveBids = "driver/trip/active-bids";
+  final String getActiveBidsDetails = "driver/trip/active-bids";
+  final String placeBid = "driver/trip/place-bid";
+  final String cencelTrip = "driver/trip/cancel"; // Kept typo for repo compatibility
+  final String getVehicle = "driver/vehicle";
+  final String dashboard = "driver/dashboard";
+  final String getAllmessages = "chat/trip"; // Alias for compatibility
+  final String sendMessage = "chat/trip";
+  final String helpSupport = "users/help-support";
 }
+
+
+

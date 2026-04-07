@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -93,5 +93,72 @@ class OrderDetailUtils {
       default:
         return (status ?? '').capitalizeFirst ?? status ?? '';
     }
+  }
+}
+
+
+
+
+
+class ColorUtils {
+  static BookingTripsStatus getStatusValue(String? status) {
+    if (status == null) return BookingTripsStatus.pending;
+    return BookingTripsStatus.values.firstWhere(
+      (e) => e.name.toLowerCase() == status.replaceAll('_', '').toLowerCase(),
+      orElse: () => BookingTripsStatus.pending,
+    );
+  }
+
+  static Color getTripStatusColor(BookingTripsStatus status) {
+    switch (status) {
+      case BookingTripsStatus.pending:
+      case BookingTripsStatus.scheduled:
+        return AppColor.hightlightIcon;
+      case BookingTripsStatus.completed:
+        return AppColor.greenText;
+      case BookingTripsStatus.cancel:
+      case BookingTripsStatus.cancelled:
+        return AppColor.redIcon;
+      case BookingTripsStatus.arrived:
+        return AppColor.primaryColor1;
+      default:
+        return AppColor.hightlightIcon;
+    }
+  }
+
+  static TripEnums getTripLocationStatusValue(String? status) {
+    if (status == null) return TripEnums.pending;
+    return TripEnums.values.firstWhere(
+      (e) => e.name.toLowerCase() == status.replaceAll('_', '').toLowerCase(),
+      orElse: () => TripEnums.pending,
+    );
+  }
+
+  static Color getTripLocationStatusColor(TripEnums status) {
+    switch (status) {
+      case TripEnums.pending:
+        return AppColor.hightlightIcon;
+      case TripEnums.arrived:
+        return AppColor.primaryColor1;
+      case TripEnums.completed:
+        return AppColor.greenText;
+      case TripEnums.cancel:
+      case TripEnums.cancelled:
+        return AppColor.redIcon;
+      default:
+        return AppColor.hightlightIcon;
+    }
+  }
+}
+
+class TripEnumUtils {
+  static TripEnums getTripEnum(String? status) {
+    if (status == null) return TripEnums.pending;
+    final normalized = status.toLowerCase();
+    if (normalized.contains('pending')) return TripEnums.pending;
+    if (normalized.contains('arrived')) return TripEnums.arrived;
+    if (normalized.contains('completed')) return TripEnums.completed;
+    if (normalized.contains('cancel')) return TripEnums.cancel;
+    return TripEnums.pending;
   }
 }

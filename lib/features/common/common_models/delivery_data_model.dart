@@ -37,3 +37,7 @@ class DeliveryDetailItemData {
     this.initiallyExpanded = false,
   });
 }
+
+
+
+

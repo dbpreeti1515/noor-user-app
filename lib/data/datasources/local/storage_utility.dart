@@ -56,3 +56,5 @@ class AppLocalStorage {
     await _storage.erase();
   }
 }
+
+

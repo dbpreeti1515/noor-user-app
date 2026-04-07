@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/routes/app_routes.dart';
 

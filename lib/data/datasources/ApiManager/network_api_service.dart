@@ -1,4 +1,4 @@
-// ignore_for_file: unrelated_type_equality_checks
+﻿// ignore_for_file: unrelated_type_equality_checks
 
 import 'dart:async';
 import 'dart:convert';
@@ -9,10 +9,10 @@ import 'package:flutter/foundation.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:http/http.dart' as http;
 import 'package:http_parser/http_parser.dart';
+import 'package:seer_app/features/customer_app/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/constants/enum.dart';
-import '../../../features/authentication/repositories/auth_repository.dart';
 import '../local/user_preference.dart';
 import '../../exceptions/app_exception.dart';
 
@@ -66,7 +66,7 @@ class NetworkApiServices {
 
     if (connectivityResult == ConnectivityResult.none) {
       if (onQueueRequest != null) {
-        debugPrint("📦 Offline → Queued request");
+        debugPrint("ðŸ“¦ Offline â†’ Queued request");
         return onQueueRequest!(
           url: baseUrl,
           method: method,
@@ -324,3 +324,5 @@ class NetworkApiServices {
     return json;
   }
 }
+
+

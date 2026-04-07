@@ -1,9 +1,9 @@
-import 'package:flutter/cupertino.dart';
+﻿import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
+import 'package:seer_app/utils/helper/debouncing.dart';
 import '../../constants/app_sizer.dart';
-import '../../constants/enum.dart';
-import 'app_debounce.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 
 final AppDebouncer _debouncer = AppDebouncer(milliseconds: 500);
 
@@ -42,7 +42,6 @@ class AppSnackBar {
     }
 
     OverlayEntry? overlayEntry;
-
     final snackBarContent = IntrinsicHeight(
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -114,7 +113,6 @@ class AppSnackBar {
         ],
       ),
     );
-
     final overlay = Overlay.of(context);
     overlayEntry = OverlayEntry(
       builder:
@@ -143,10 +141,8 @@ class AppSnackBar {
             ),
           ),
     );
-
     // Insert the overlay entry
     overlay.insert(overlayEntry!);
-
     // Remove the overlay after the snackbar duration
     Future.delayed(Duration(seconds: 3), () {
       if (overlayEntry != null) {
@@ -172,3 +168,6 @@ class AppSnackBar {
     });
   }
 }
+
+
+

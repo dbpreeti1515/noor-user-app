@@ -44,3 +44,6 @@ class ErrorException {}
 class ApiException extends AppException {
   ApiException([String? message]) : super(message, "");
 }
+
+
+

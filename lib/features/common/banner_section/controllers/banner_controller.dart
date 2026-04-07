@@ -51,3 +51,8 @@ class BannerController extends GetxController {
     }
   }
 }
+
+
+
+
+

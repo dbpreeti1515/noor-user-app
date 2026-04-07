@@ -3,12 +3,14 @@ class ApiResponse<T> {
   final String message;
   final TokenModel? token;
   final T? data;
+  final dynamic pagination;
 
   ApiResponse({
     required this.status,
     required this.message,
     this.token,
     this.data,
+    this.pagination,
   });
 
   static Status _parseStatus(dynamic status) {
@@ -49,6 +51,7 @@ class ApiResponse<T> {
       message: json['message'] ?? '',
       token: parsedToken,
       data: parsedData,
+      pagination: json['pagination'],
     );
   }
 
@@ -126,3 +129,5 @@ class TokenModel {
   @override
   String toString() => "TokenModel(accessToken: $accessToken)";
 }
+
+

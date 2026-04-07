@@ -1,7 +1,7 @@
-import 'dart:developer';
+﻿import 'dart:developer';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/common/common_models/common_chat_model.dart';
-import 'package:seer_app/features/explore_market_place/market_chatting_section/models/get_all_messages.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/market_chatting_section/models/get_all_messages.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
 
 import 'package:socket_io_client/socket_io_client.dart' as io;
@@ -28,7 +28,7 @@ class ChatService {
     }
 
     if (_socket != null && _socket!.connected) {
-      log("🔌 Socket already connected, ensuring listeners are active");
+      log("ðŸ”Œ Socket already connected, ensuring listeners are active");
       _setupListeners();
       return;
     }
@@ -106,7 +106,7 @@ class ChatService {
             final message = GetAllMessages.fromJson(
               Map<String, dynamic>.from(socketData['message']),
             );
-            log("📈 Received marketplace message: ${message.sId}");
+            log("ðŸ“ˆ Received marketplace message: ${message.sId}");
             onMarketplaceMessageReceived!(message);
           }
         } catch (e, stack) {
@@ -143,7 +143,7 @@ class ChatService {
   void joinMarketplaceChat(String conversationId) {
     log(":house: Joining marketplace chat room: $conversationId");
     if (_socket != null && _isConnected) {
-      log("📡 Emitting join_marketplace_chat for $conversationId");
+      log("ðŸ“¡ Emitting join_marketplace_chat for $conversationId");
       _socket?.emit('join_marketplace_chat', conversationId);
     } else {
       log(
@@ -151,7 +151,7 @@ class ChatService {
       );
       _socket?.once('connect', (_) {
         log(
-          "🔄 Socket connected! Retrying marketplace join for $conversationId",
+          "ðŸ”„ Socket connected! Retrying marketplace join for $conversationId",
         );
         _socket?.emit('join_marketplace_chat', conversationId);
       });
@@ -175,3 +175,7 @@ class ChatService {
     disconnect();
   }
 }
+
+
+
+

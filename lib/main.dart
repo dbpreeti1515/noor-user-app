@@ -9,7 +9,7 @@ import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/data/notificationSection/notification_service.dart';
 import 'package:seer_app/features/common/common_controllers/connectivity_controller.dart';
-import 'package:seer_app/features/profile/controller/language_controller.dart';
+import 'package:seer_app/features/customer_app/profile/controller/language_controller.dart';
 import 'package:seer_app/l10n/arb/app_localizations.dart';
 import 'package:seer_app/utils/components/internet_check/internet_check_wrapper.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';

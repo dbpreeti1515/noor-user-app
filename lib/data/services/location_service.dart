@@ -68,3 +68,6 @@ class LocationService {
     return "${place.locality}, ${place.administrativeArea}, ${place.country}";
   }
 }
+
+
+

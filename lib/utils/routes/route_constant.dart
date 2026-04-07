@@ -1,130 +1,97 @@
-class RouteConstants {
-  //-----------------------------------------reuben ----------------------------------------
-  static const String initialRoute = 'splash_screen';
-  static const String animationOnboarding = 'animation_onboarding';
-  static const String onboarding = 'onboarding_screen';
-  static const String accountVerification = 'account_verification_screen';
+class AppRoutes {
+  // Splash & Auth
+  static const String initialRoute = '/';
+  static const String animationOnboarding = '/animationOnboarding';
+  static const String onboarding = '/onboarding';
 
-  // Prashant
-  static const String homescreen = 'homescreen';
-  static const String deliveryDashboard = 'delivery_dashboard';
-  static const String login = 'login_screen';
-  static const String signup = 'signup_screen';
-  static const String bottomBar = 'bottom_bar';
-  static const String reviewBooking = 'review_booking';
+  // Customer Auth Section
+  static const String customerLogin = '/customerLogin';
+  static const String customerSignup = '/customerSignup';
 
-  static const String forgotPass = 'forgot_pass_screen';
-  static const String otpVerification = 'otp_verification_screen';
-  static const String createPassword = 'create_password_screen';
-  static const String forgetOtpVerification = 'forget_otp_verification_screen';
-  static const String profile = 'profile_screen';
-  static const String myProfile = 'my_profile_screen';
-  static const String changePassword = 'change_password_screen';
-  static const String privacyPolicy = 'privacy_policy_screen';
-  static const String refundPolicy = 'refund_policy_screen';
-  static const String moyasarPayment = 'moyasar_payment_screen';
-  static const String termsAndCondition = 'terms_and_condition_screen';
-  static const String notification = 'notification_screen';
-  static const String helpSupport = 'help_support_screen';
-  static const String feedback = 'feedback_screen';
-  static const String homeReviewBooking = 'review_booking_screen';
-  static const String sellerChatDetails = 'seller_chat_details_screen';
-  static const String tripChat = 'trip_chat_screen';
+  static const String signup = '/signup';
+  static const String otpVerification = '/otpVerification';
+  static const String createPassword = '/createPassword';
+  static const String forgotPass = '/forgotPass';
+  static const String accountVerification = '/accountVerification';
+  static const String forgetOtpVerification = '/forgetOtpVerification';
+  static const String enableLocation = '/enableLocation';
 
-  //-----------------------------------------market side -----------------------
-  static const String marketBottomBar = 'market_bottom_bar';
-  static const String marketDashboard = 'market_dashboard';
-  static const String marketproductDetail = 'market_product_detail';
-  static const String marketCategory = 'market_category_screen';
-  static const String marketSubCategory = 'market_subcategory_screen';
-  static const String marketChatDetail = 'market_chat_detail';
-  static const String searchProduct = 'search_product';
-  static const String marketProductList = 'market_product_list';
+  // Customer Dashboard & Modules
+  static const String customerDashboard = '/customerDashboard';
+  static const String customerHomeScreen = '/customerHomeScreen';
+  static const String homescreen = '/homescreen';
+  static const String bottomBar = '/bottomBar';
+  static const String deliveryDashboard = '/deliveryDashboard';
+  static const String walletScreen = '/walletScreen';
+  static const String addMoney = '/addMoney';
+  static const String seeAllTransactions = '/seeAllTransactions';
+  static const String moyasarPayment = '/moyasarPayment';
+  static const String reviewBooking = '/reviewBooking';
+  static const String homeReviewBooking = '/homeReviewBooking';
 
-  //-----------------------------------------seller side -----------------------
-  static const String sellerScreen = 'seller_screen';
-  static const String sellerregistration1 = 'seller_registration1_screen';
-  static const String sellerregistration2 =
-      'seller_registration2_business_screen';
-  static const String sellerregistration3 =
-      'seller_registration3_verify_screen';
-  static const String sellerregistration4 = 'seller_registration4_tax_screen';
+  // Marketplace
+  static const String marketBottomBar = '/marketBottomBar';
+  static const String marketDashboard = '/marketDashboard';
+  static const String marketproductDetail = '/marketproductDetail';
+  static const String marketCategory = '/marketCategory';
+  static const String marketSubCategory = '/marketSubCategory';
+  static const String searchProduct = '/searchProduct';
+  static const String marketProductList = '/marketProductList';
+  static const String marketChatDetail = '/marketChatDetail';
 
-  static const String sellerBottomBar = 'seller_bottom_bar';
-  static const String addProduct = 'add_product';
+  // Seller
+  static const String sellerScreen = '/sellerScreen';
+  static const String sellerBottomBar = '/sellerBottomBar';
+  static const String addProduct = '/addProduct';
+  static const String sellerregistration2 = '/sellerregistration2';
+  static const String sellerregistration3 = '/sellerregistration3';
+  static const String sellerregistration4 = '/sellerregistration4';
 
-  //-----------------------------------------empty notification -----------------------
-  static const String emptyNotifications = 'notifications';
+  // Profile
+  static const String myProfile = '/myProfile';
+  static const String profile = '/profile';
+  static const String editBusinessInformation = '/editBusinessInformation';
+  static const String changeLanguage = '/changeLanguage';
+  static const String changePassword = '/changePassword';
+  static const String privacyPolicy = '/privacyPolicy';
+  static const String refundPolicy = '/refundPolicy';
+  static const String helpSupport = '/helpSupport';
+  static const String termsAndCondition = '/termsAndCondition';
+  static const String notification = '/notification';
+  static const String languageScreen = '/changeLanguage';
+  static const String emptyNotifications = '/emptyNotifications';
+  static const String demoNotification = '/notification';
 
-  //-----------------------------------------profile -----------------------
-  static const String changeLanguage = 'change_language';
-  static const String walletScreen = 'wallet_screen';
-  static const String addMoney = 'add_money_screen';
-  static const String seeAllTransactions = 'see_all_transactions_screen';
-  static const String editBusinessInformation =
-      'edit_business_information_screen';
+  // Company Driver
+  static const String companyDriverLogin = '/driverLogin';
+  static const String driverLogin = '/driverLogin';
+  static const String companyDriverDashboard = '/driverDashboard';
+  static const String driverBottomBar = '/driverDashboard';
+  static const String driverBookingScreen = '/driverBookingScreen';
+  static const String viewDriverBooking = '/viewDriverBooking';
+  static const String bookingDetails = '/bookingDetails';
+  static const String bookingDetailScreen = '/bookingDetailScreen';
+  static const String bookingMapDetail = '/bookingMapDetail';
+  static const String chatDetailScreen = '/chatDetailScreen';
+
+  // Single Driver
+  static const String singleDriverLogin = '/sdLogin';
+  static const String sdLogin = '/sdLogin';
+  static const String singleDriverSignup = '/sdSignup';
+  static const String sdSignup = '/sdSignup';
+  static const String singleDriverDashboard = '/sdDashboard';
+  static const String sdHomeScreen = '/sdDashboard';
+  static const String fullDetailsScreen = '/sdDashboard';
+  static const String paymentSuccess = '/paymentSuccess';
+
+  // Compatibility Aliases
+  static const String tripChat = '/tripChat';
+  static const String sellerChatDetails = '/sellerChatDetails';
 }
 
-class AppRoutes {
-  //------------------------------------------ delivery side ---------------------------
-  static const String initialRoute = '/';
-  static const String animationOnboarding = '/animation_onboarding';
-  static const String onboarding = '/onboarding';
-  static const String accountVerification = '/account_verification';
-
-  // Prashant
-  static const String homescreen = '/homescreen';
-  static const String deliveryDashboard = '/delivery_dashboard';
-  static const String login = '/login';
-  static const String signup = '/signup';
-  static const String bottomBar = '/bottom_bar';
-  static const String reviewBooking = '/review_booking';
-
-  static const String forgotPass = '/forgot_pass';
-  static const String otpVerification = '/otp_verification';
-  static const String createPassword = '/create_password';
-  static const String forgetOtpVerification = '/forget_otp_verification';
-  static const String profile = '/profile';
-  static const String myProfile = '/my_profile';
-  static const String changePassword = '/change_password';
-  static const String privacyPolicy = '/privacy_policy';
-  static const String refundPolicy = '/refund_policy';
-  static const String moyasarPayment = '/moyasar_payment';
-  static const String termsAndCondition = '/terms_and_condition';
-  static const String notification = '/notification';
-  static const String helpSupport = '/help_support';
-  static const String feedback = '/feedback';
-  static const String homeReviewBooking = '/review_booking_screen';
-  static const String sellerChatDetails = '/seller_chat_details_screen';
-  static const String tripChat = '/trip_chat_screen';
-
-  //-------------------------market side------------------------
-  static const String marketBottomBar = '/market_bottom_bar';
-  static const String marketDashboard = '/market_dashboard';
-  static const String marketproductDetail = '/market_product_detail';
-  static const String marketCategory = '/market_category_screen';
-  static const String marketSubCategory = '/market_subcategory_screen';
-  static const String marketChatDetail = '/market_chat_detail';
-  static const String marketProductList = '/market_product_list';
-  static const String searchProduct = '/search_product';
-
-  //-------------------------seller side------------------------
-  static const String sellerScreen = '/seller_screen';
-  static const String sellerregistration1 = '/seller_registration1_screen';
-  static const String sellerregistration2 =
-      '/seller_registration2_business_screen';
-  static const String sellerregistration3 =
-      '/seller_registration3_verify_screen';
-  static const String sellerregistration4 = '/seller_registration4_tax_screen';
-
-  static const String sellerBottomBar = '/seller_bottom_bar';
-  static const String addProduct = '/add_product';
-  static const String emptyNotifications = '/notifications';
-
-  //-------------------------profile -----------------------
-  static const String changeLanguage = '/change_language';
-  static const String walletScreen = '/wallet_screen';
-  static const String addMoney = '/add_money';
-  static const String seeAllTransactions = '/see_all_transactions';
-  static const String editBusinessInformation = '/edit_business_information';
+class RouteConstants {
+  static const String initialRoute = '';
+  static const String animationOnboarding = 'animationOnboarding';
+  static const String customerLogin = 'customerLogin';
+  static const String customerSignup = 'customerSignup';
 }

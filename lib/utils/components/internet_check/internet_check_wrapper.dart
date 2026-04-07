@@ -194,3 +194,7 @@ class _InternetCheckWrapperState extends State<InternetCheckWrapper>
     });
   }
 }
+
+
+
+

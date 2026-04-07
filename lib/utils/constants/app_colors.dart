@@ -15,8 +15,15 @@ class AppColor {
   static const Color textFieldColor4 = Color(0xFFE0E0E0);
   static const Color lightGreenBg = Color(0xFFE8F5E9);
 
+  // Aliases for compatibility across modules
+  static const Color blackColor = Color(0xFF000000);
+  static const Color greyColor = Color(0xFF646464);
+  static const Color greenColor = Color(0xFF368F41);
+  static const Color whiteColor = Color(0xFFFFFFFF);
+  static const Color redColor = Color(0xFFE92D1F);
+
   //Prashant
-  static Color borderColor = Color(0XFFB1B1B1);
+  static const Color borderColor = Color(0XFFB1B1B1);
   static const Color textColor = Color(0XFF252525);
   static const Color primaryBlack = Color(0XFF2E2E2E);
   static const Color mainBlack = Color(0XFF333333);
@@ -31,25 +38,23 @@ class AppColor {
   static const Color redIcon = Color(0XFFE92D1F);
   static const Color lightGrey = Color(0XFFF5F5F5);
   static const Color redAlert = Color(0xFF9F0712);
-  // static const Color textGreyColor = Color(0xFF646464);
   static const Color texthighlight = Color(0xFFEBB814);
   static const Color hightlightIcon = Color(0xFFFACC15);
   static const Color shelterBlack = Color(0xFF212121);
   static const Color primaryColor4 = Color(0xFFB9E9FF);
-  static const Color primaryColor5 = Color(0xF004365F);
-  static const Color buttonColor = Color(0xF054A0FF);
-  static const Color ratingIcon = Color(0xF0DEDEDE);
-  static const Color disableGreen = Color(0xF0A7CFAC);
-  static const Color dividerColor = Color(0xF0B1B1B1);
-  static const Color containerColor = Color(0xF007BFF1);
-  static const Color blackfont = Color(0xF0151E23);
-  static const Color border2 = Color(0xF0E8E9EA);
-  static const Color containerColor2 = Color(0xF0EBB814);
-  static const Color naturalBlack = Color(0xF01C2229);
-  static const Color naturalGrey = Color(0xF097999D);
-  static const Color sheltenGrey = Color(0xF0606060);
-
-  static const Color chatSenderTimes = Color(0xF0F5F7FD);
+  static const Color primaryColor5 = Color(0xFF04365F);
+  static const Color buttonColor = Color(0xFF54A0FF);
+  static const Color ratingIcon = Color(0xFFDEDEDE);
+  static const Color disableGreen = Color(0xFFA7CFAC);
+  static const Color dividerColor = Color(0xFFB1B1B1);
+  static const Color containerColor = Color(0xFF07BFF1);
+  static const Color blackfont = Color(0xFF151E23);
+  static const Color border2 = Color(0xFFE8E9EA);
+  static const Color containerColor2 = Color(0xFFEBB814);
+  static const Color naturalBlack = Color(0xFF1C2229);
+  static const Color naturalGrey = Color(0xFF97999D);
+  static const Color sheltenGrey = Color(0xFF606060);
+  static const Color chatSenderTimes = Color(0xFFF5F7FD);
   static const Color chatContainer = Color(0xFFF2F2F2);
-  static const Color chatTime = Color(0xF08E8E8E);
+  static const Color chatTime = Color(0xFF8E8E8E);
 }

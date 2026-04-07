@@ -121,3 +121,5 @@ class _AnimatedSearchFieldState extends State<AnimatedSearchField> {
     );
   }
 }
+
+

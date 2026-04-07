@@ -45,3 +45,7 @@ class ConnectivityController extends GetxController {
     return status;
   }
 }
+
+
+
+

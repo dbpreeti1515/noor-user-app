@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
@@ -13,6 +14,7 @@ class SingleImagePickerFormField extends StatelessWidget {
   final String? Function(File?)? validator;
   final double? size;
   final String? imageUrl;
+  final String? labalText;
 
   const SingleImagePickerFormField({
     super.key,
@@ -22,6 +24,7 @@ class SingleImagePickerFormField extends StatelessWidget {
     this.validator,
     this.size,
     this.imageUrl,
+    this.labalText,
   });
 
   @override
@@ -35,10 +38,18 @@ class SingleImagePickerFormField extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
+            if (labalText != null) ...[
+              MyMontserratText(
+                text: labalText!,
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w500,
+                color: AppColor.textGreyColor,
+              ),
+              SizedBox(height: sizer.h(8)),
+            ],
             Obx(
               () =>
                   image.value == null && (imageUrl == null || imageUrl!.isEmpty)
-                      // ================= PICK IMAGE =================
                       ? GestureDetector(
                         onTap: () async {
                           await onPickImage();
@@ -64,7 +75,6 @@ class SingleImagePickerFormField extends StatelessWidget {
                           ),
                         ),
                       )
-                      // ================= IMAGE PREVIEW =================
                       : Stack(
                         children: [
                           Container(
@@ -90,65 +100,29 @@ class SingleImagePickerFormField extends StatelessWidget {
                                         width: boxSize,
                                         height: boxSize,
                                         fit: BoxFit.cover,
-                                        errorBuilder: (
-                                          context,
-                                          error,
-                                          stackTrace,
-                                        ) {
-                                          return Icon(Icons.error);
-                                        },
+                                        errorBuilder: (context, error, stackTrace) => Icon(Icons.error),
                                       )
                                       : Image.network(
                                         imageUrl!,
                                         width: boxSize,
                                         height: boxSize,
                                         fit: BoxFit.cover,
-                                        errorBuilder:
-                                            (context, error, stackTrace) =>
-                                                const Icon(Icons.error),
-
-                                        loadingBuilder: (
-                                          context,
-                                          child,
-                                          loadingProgress,
-                                        ) {
-                                          if (loadingProgress == null) {
-                                            return child;
-                                          }
-
+                                        errorBuilder: (context, error, stackTrace) => const Icon(Icons.error),
+                                        loadingBuilder: (context, child, loadingProgress) {
+                                          if (loadingProgress == null) return child;
                                           return Center(
-                                            child: Container(
-                                              width: sizer.w(52),
-                                              height: sizer.w(52),
-                                              padding: EdgeInsets.all(
-                                                sizer.w(10),
-                                              ),
-                                              decoration: BoxDecoration(
-                                                color: Colors.transparent,
-                                                borderRadius:
-                                                    BorderRadius.circular(100),
-                                              ),
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 1.5,
-                                                color: AppColor.containerColor2,
-                                                value:
-                                                    loadingProgress
-                                                                .expectedTotalBytes !=
-                                                            null
-                                                        ? loadingProgress
-                                                                .cumulativeBytesLoaded /
-                                                            loadingProgress
-                                                                .expectedTotalBytes!
-                                                        : null,
-                                              ),
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 1.5,
+                                              color: AppColor.containerColor2,
+                                              value: loadingProgress.expectedTotalBytes != null
+                                                  ? loadingProgress.cumulativeBytesLoaded / loadingProgress.expectedTotalBytes!
+                                                  : null,
                                             ),
                                           );
                                         },
                                       ),
                             ),
                           ),
-
-                          // ❌ Remove icon
                           Positioned(
                             top: sizer.w(4),
                             right: sizer.w(4),
@@ -159,34 +133,23 @@ class SingleImagePickerFormField extends StatelessWidget {
                               },
                               child: Container(
                                 decoration: BoxDecoration(
-                                  color: AppColor.black.withAlpha(
-                                    (.5 * 255).round(),
-                                  ),
+                                  color: AppColor.black.withAlpha((.5 * 255).round()),
                                   shape: BoxShape.circle,
                                 ),
                                 padding: const EdgeInsets.all(4),
-                                child: Icon(
-                                  Icons.close,
-                                  size: sizer.w(20),
-                                  color: AppColor.white,
-                                ),
+                                child: Icon(Icons.close, size: sizer.w(20), color: AppColor.white),
                               ),
                             ),
                           ),
                         ],
                       ),
             ),
-
-            // ================= ERROR TEXT =================
             if (field.hasError)
               Padding(
                 padding: EdgeInsets.only(top: sizer.w(6), left: sizer.w(8)),
                 child: Text(
                   field.errorText ?? '',
-                  style: TextStyle(
-                    color: AppColor.redAlert,
-                    fontSize: sizer.w(12),
-                  ),
+                  style: TextStyle(color: AppColor.redAlert, fontSize: sizer.w(12)),
                 ),
               ),
           ],

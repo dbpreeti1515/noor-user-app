@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/common/common_models/user_model.dart';
-import 'package:seer_app/features/profile/repository/profile_repo.dart';
+import 'package:seer_app/features/customer_app/profile/repository/profile_repo.dart';
 
 // Controller managing the currently logged-in user's profile data
 class CurrentUserController extends GetxController {
@@ -45,3 +45,8 @@ class CurrentUserController extends GetxController {
     userModel.value = null;
   }
 }
+
+
+
+
+

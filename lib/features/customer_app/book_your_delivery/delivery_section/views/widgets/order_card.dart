@@ -251,11 +251,3 @@ class OrderCard extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-

@@ -6,7 +6,7 @@ import 'package:seer_app/features/customer_app/book_your_delivery/delivery_secti
 import 'package:seer_app/utils/constants/enum.dart';
 
 // Controller managing the delivery orders list with multiple statuses and pagination
-class DeliveryOrdersController extends GetxController {
+class CustomerDeliveryOrdersController extends GetxController {
   //------------------------------------------properties----------------------------------
   final DeliveryRepo deliveryRepo = DeliveryRepo();
 
@@ -180,11 +180,3 @@ class DeliveryOrdersController extends GetxController {
     return hasNext;
   }
 }
-
-
-
-
-
-
-
-

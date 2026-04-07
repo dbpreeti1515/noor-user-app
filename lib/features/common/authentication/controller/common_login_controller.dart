@@ -86,7 +86,7 @@ class CommonLoginController extends GetxController {
           }
 
           if (authModel.isVerified == true) {
-            context.pushReplacementNamed(AppRoutes.customerHomeScreen);
+            context.pushReplacementNamed(RouteConstants.customerhomescreen);
           } else if (authModel.isVerified == false) {
             context.pushNamed(
               AppRoutes.otpVerification,

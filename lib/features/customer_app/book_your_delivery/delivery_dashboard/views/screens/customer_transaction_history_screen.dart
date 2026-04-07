@@ -12,15 +12,16 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 
-class TransactionHistoryScreen extends StatefulWidget {
-  const TransactionHistoryScreen({super.key});
+class CustomerTransactionHistoryScreen extends StatefulWidget {
+  const CustomerTransactionHistoryScreen({super.key});
 
   @override
-  State<TransactionHistoryScreen> createState() =>
-      _TransactionHistoryScreenState();
+  State<CustomerTransactionHistoryScreen> createState() =>
+      _CustomerTransactionHistoryScreenState();
 }
 
-class _TransactionHistoryScreenState extends State<TransactionHistoryScreen> {
+class _CustomerTransactionHistoryScreenState
+    extends State<CustomerTransactionHistoryScreen> {
   final RefreshController _refreshController = RefreshController();
   @override
   void dispose() {
@@ -224,11 +225,3 @@ Widget _buildShimmer(AppSizer sizer) {
         ),
   );
 }
-
-
-
-
-
-
-
-

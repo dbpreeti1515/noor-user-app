@@ -26,7 +26,7 @@ class SplashScreenController extends GetxController {
         }
       } else if (userId != null && userId.isNotEmpty) {
         if (selectedRole == 'customer') {
-          context.pushReplacement(AppRoutes.homescreen);
+          context.pushReplacement(RouteConstants.customerhomescreen);
         } else if (selectedRole == 'company_driver') {
           context.pushReplacement(AppRoutes.driverBookingScreen);
         } else if (selectedRole == 'single_driver') {

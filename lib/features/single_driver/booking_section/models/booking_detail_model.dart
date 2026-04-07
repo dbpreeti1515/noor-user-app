@@ -179,12 +179,3 @@ class PickupLocation {
     "proofPhotos": proofPhotos,
   };
 }
-
-
-
-
-
-
-
-
-

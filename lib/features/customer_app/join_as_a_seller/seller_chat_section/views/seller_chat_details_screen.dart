@@ -315,11 +315,3 @@ class _SellerChatDetailScreenState extends State<SellerChatDetailScreen> {
     );
   }
 }
-
-
-
-
-
-
-
-

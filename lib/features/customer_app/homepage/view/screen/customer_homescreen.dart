@@ -55,7 +55,7 @@ class CustomerHomeScreen extends StatelessWidget {
               children: [
                 CustomContainer(
                   onTap: () {
-                    context.go(AppRouter.bottomBar);
+                    context.goNamed(RouteConstants.customerbottombar);
                   },
                   title: L10n.tr.bookYour,
                   title2: L10n.tr.delivery,
@@ -63,7 +63,7 @@ class CustomerHomeScreen extends StatelessWidget {
 
                 CustomContainer(
                   onTap: () {
-                    context.go(AppRouter.marketBottomBar);
+                    context.goNamed(RouteConstants.customerMarketBottomBar);
                   },
                   title: L10n.tr.explore,
                   title2: L10n.tr.marketPlace,
@@ -75,8 +75,12 @@ class CustomerHomeScreen extends StatelessWidget {
                             ? () {}
                             : () {
                               controller.userModel.value?.isSeller == true
-                                  ? context.pushNamed(AppRoutes.sellerBottomBar)
-                                  : context.pushNamed(AppRoutes.sellerScreen);
+                                  ? context.pushNamed(
+                                    RouteConstants.customerSellerBottomBar,
+                                  )
+                                  : context.pushNamed(
+                                    RouteConstants.sellerregistration1,
+                                  );
                             },
                     title: L10n.tr.joinAsA,
                     title2: L10n.tr.seller,

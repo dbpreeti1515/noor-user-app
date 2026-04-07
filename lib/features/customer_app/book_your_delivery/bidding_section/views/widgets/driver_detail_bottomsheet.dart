@@ -10,11 +10,11 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
 
 void showDriverDetailBottomSheet(
   BuildContext context,
-  BiddingController controller,
+  CustomerBiddingController controller,
 ) {
   final sizer = AppSizer(context);
 
@@ -410,10 +410,3 @@ Widget _reviewTile(
     ),
   );
 }
-
-
-
-
-
-
-

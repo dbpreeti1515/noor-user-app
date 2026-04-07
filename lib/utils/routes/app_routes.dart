@@ -9,12 +9,37 @@ import 'package:seer_app/features/common/authentication/view/common_login_screen
 import 'package:seer_app/features/common/authentication/view/common_otp_verification.dart';
 import 'package:seer_app/features/common/authentication/view/common_sign_up_screen.dart';
 import 'package:seer_app/features/common/splash/splashScreen/views/splash_screen_view.dart';
-import 'package:seer_app/features/customer_app/bottom_bar/view/bottom_bar.dart'
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/screens/customer_bidding_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_add_money_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_delivery_dashboard.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_home_review_booking_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_transaction_history_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_wallet_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_review_booking.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_order_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_trip_chat_screen.dart';
+import 'package:seer_app/features/customer_app/bottom_bar/view/customer_bottom_bar.dart';
+
+import 'package:seer_app/features/customer_app/bottom_bar/view/customer_market_bottom_bar.dart'
     as customer;
-import 'package:seer_app/features/customer_app/bottom_bar/view/market_bottom_bar.dart'
+import 'package:seer_app/features/customer_app/bottom_bar/view/Customer_seller_bottom_bar.dart'
     as customer;
-import 'package:seer_app/features/customer_app/bottom_bar/view/seller_bottom_bar.dart'
-    as customer;
+import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/market_product_detail.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/search_product.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/market_categories_section/views/screens/market_product_list.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/market_categories_section/views/screens/subcategory_screen.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/market_chatting_section/views/screens/market_detail_chat.dart';
+import 'package:seer_app/features/customer_app/homepage/view/screen/customer_homescreen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/home_dashboard_section/views/screens/seller_dashboard.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_chat_section/views/seller_chat_details_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/views/screens/add_product_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registration2_business_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/customer_app/profile/views/screens/my_profile_screen.dart';
 import 'package:seer_app/features/company_driver/authentication/views/screens/login_screen.dart'
     as company_driver;
@@ -74,16 +99,13 @@ class AppRouter {
 
   // Compatibility Accessors
   static String get driverBottomBar => AppRoutes.driverBottomBar;
-  static String get CustomerHomeScreen => AppRoutes.customerHomeScreen;
   static String get profile => AppRoutes.profile;
   static String get searchProduct => AppRoutes.searchProduct;
   static String get marketSubCategory => AppRoutes.marketSubCategory;
-  static String get marketBottomBar => AppRoutes.marketBottomBar;
   static String get addProduct => AppRoutes.addProduct;
   static String get accountVerification => AppRoutes.accountVerification;
   static String get otpVerification => AppRoutes.otpVerification;
-  static String get bottomBar => AppRoutes.bottomBar;
-  static String get homescreen => AppRoutes.homescreen;
+
   static String get fullDetailsScreen => AppRoutes.fullDetailsScreen;
   static String get bookingDetails => AppRoutes.bookingDetails;
   static String get enableLocation => AppRoutes.enableLocation;
@@ -204,24 +226,340 @@ class AppRouter {
             ),
       ),
 
-      ////////////////////////////////////////////////////////////
+      ///////////////////////////////////////////////////////////////////////////////////
       ///
       ///
-      ///
+      ////////////////////////////////Customer///////////////////////////////////////////
+      GoRoute(
+        name: RouteConstants.customerhomescreen,
+        path: AppRoutes.customerhomescreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerHomeScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.customerbottombar,
+        path: AppRoutes.customerbottombar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerBottomBar()),
+      ),
+      GoRoute(
+        name: RouteConstants.customerSellerBottomBar,
+        path: AppRoutes.customerSellerBottomBar,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              customer.CustomerSellerBottomBar(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.customerMarketBottomBar,
+        path: AppRoutes.customerMarketBottomBar,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              customer.CustomerMarketBottomBar(),
+            ),
+      ),
 
+      ///
+      ////////////////////////////////delivery///////////////////////////////////////////
+      GoRoute(
+        name: RouteConstants.customerDeliveryDashboard,
+        path: AppRoutes.customerDeliveryDashboard,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CustomerDeliveryDashboard(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.customerOrderScreen,
+        path: AppRoutes.customerOrderScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerOrderScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.customerReviewBooking,
+        path: AppRoutes.customerReviewBooking,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CustomerReviewBookingScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.customerTripChatScreen,
+        path: AppRoutes.customerTripChatScreen,
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+
+          String id = '';
+          String name = '';
+          String imageUrl = '';
+          bool completed = false;
+
+          if (extra is Map<String, dynamic>) {
+            id = extra['id'] as String? ?? '';
+            name = extra['name'] as String? ?? '';
+            imageUrl = extra['imageUrl'] as String? ?? '';
+            completed = extra['completed'] as bool? ?? false;
+          }
+
+          return _buildTransitionPage(
+            context,
+            state,
+            CustomerTripChatScreen(
+              tripId: id,
+              name: name,
+              imageUrl: imageUrl,
+              completed: completed,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        name: RouteConstants.customerBiddingScreen,
+        path: AppRoutes.customerBiddingScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerBiddingScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.customerAddMoneyScreen,
+        path: AppRoutes.customerAddMoneyScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerAddMoneyScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.customerHomeReviewBookingScreen,
+        path: AppRoutes.customerHomeReviewBookingScreen,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CustomerHomeReviewBookingScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.customerTransactionHistoryScreen,
+        path: AppRoutes.customerTransactionHistoryScreen,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CustomerTransactionHistoryScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.customerWalletScreen,
+        path: AppRoutes.customerWalletScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CustomerWalletScreen()),
+      ),
+
+      ///
+      ////////////////////////////////market section///////////////////////////////////
+      ///
+      GoRoute(
+        name: RouteConstants.marketChatDetail,
+        path: AppRoutes.marketChatDetail,
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+
+          String id = '';
+          String name = '';
+          String imageUrl = '';
+
+          if (extra is Map<String, dynamic>) {
+            id = extra['id'] as String? ?? '';
+            name = extra['name'] as String? ?? '';
+            imageUrl = extra['imageUrl'] as String? ?? '';
+          }
+
+          return _buildTransitionPage(
+            context,
+            state,
+            MarketDetailChatScreen(
+              conversationId: id,
+              name: name,
+              imageUrl: imageUrl,
+            ),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: RouteConstants.marketDashboard,
+        path: AppRoutes.marketDashboard,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketDashboard()),
+      ),
+      GoRoute(
+        name: RouteConstants.marketproductDetail,
+        path: AppRoutes.marketproductDetail,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketProductDetail()),
+      ),
+      GoRoute(
+        name: RouteConstants.searchProduct,
+        path: AppRoutes.searchProduct,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SearchProduct()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.marketCategory,
+        path: AppRoutes.marketCategory,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, MarketCategoryScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.marketSubCategory,
+        path: AppRoutes.marketSubCategory,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>;
+          final id = extra['categoryId'] as String;
+          final name = extra['name'] as String;
+          final image = extra['image'] as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            SubcategoryScreen(
+              categoryId: id,
+              categoryName: name,
+              categoryImage: image,
+            ),
+          );
+        },
+      ),
+
+      GoRoute(
+        name: RouteConstants.marketProductList,
+        path: AppRoutes.marketProductList,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          final id = extra?['subCategoryId'] as String?;
+          final categoryId = extra?['categoryId'] as String?;
+          final name = extra?['name'] as String?;
+          return _buildTransitionPage(
+            context,
+            state,
+            MarketProductList(
+              subCategoryId: id,
+              subCategoryName: name,
+              categoryId: categoryId,
+            ),
+          );
+        },
+      ),
+
+      ///
+      ////////////////////////////////seller section///////////////////////////////////
+      ///
+      GoRoute(
+        name: RouteConstants.sellerScreen,
+        path: AppRoutes.sellerScreen,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerDashboard()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.sellerChatDetails,
+        path: AppRoutes.sellerChatDetails,
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+
+          String id = '';
+          String name = '';
+          String imageUrl = '';
+
+          if (extra is Map<String, dynamic>) {
+            id = extra['id'] as String? ?? '';
+            name = extra['name'] as String? ?? '';
+            imageUrl = extra['imageUrl'] as String? ?? '';
+          }
+          return _buildTransitionPage(
+            context,
+            state,
+            SellerChatDetailScreen(
+              conversationId: id,
+              name: name,
+              imageUrl: imageUrl,
+            ),
+          );
+        },
+      ),
+      GoRoute(
+        name: RouteConstants.addProduct,
+        path: AppRoutes.addProduct,
+        pageBuilder: (context, state) {
+          final product = state.extra as SellerProductModel?;
+          return _buildTransitionPage(
+            context,
+            state,
+            AddProductScreen(product: product),
+          );
+        },
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration1,
+        path: AppRoutes.sellerregistration1,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SellerScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration2,
+        path: AppRoutes.sellerregistration2,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration2BusinessScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration3,
+        path: AppRoutes.sellerregistration3,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration3VerifyScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.sellerregistration4,
+        path: AppRoutes.sellerregistration4,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              SellerRegistration4TaxScreen(),
+            ),
+      ),
+
+      ////////////////////////////////////////////////////////////////
+      ///
+      ///
+      ///////////////////////////Customer//////////////////////////////
       // --- Customer Dashboard ---
-      GoRoute(
-        path: AppRoutes.customerDashboard,
-        builder: (context, state) => customer.BottomBarScreen(),
-      ),
-      GoRoute(
-        path: AppRoutes.marketBottomBar,
-        builder: (context, state) => customer.MarketBottomBar(),
-      ),
-      GoRoute(
-        path: AppRoutes.sellerBottomBar,
-        builder: (context, state) => customer.SellerBottomBar(),
-      ),
       GoRoute(
         path: AppRoutes.myProfile,
         builder: (context, state) => MyCustomerProfileScreen(),

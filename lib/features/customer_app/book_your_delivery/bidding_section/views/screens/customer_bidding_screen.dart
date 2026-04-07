@@ -5,7 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/widgets/bid_timer.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/widgets/bidding_shimmer.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/widgets/driver_bids_tile.dart';
@@ -25,13 +25,13 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:intl/intl.dart';
 
-class BiddingScreen extends StatelessWidget {
-  const BiddingScreen({super.key});
+class CustomerBiddingScreen extends StatelessWidget {
+  const CustomerBiddingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
-    final controller = Get.find<BiddingController>();
+    final controller = Get.find<CustomerBiddingController>();
     final deliveryController = Get.find<DeliveryDashboardController>();
     return Scaffold(
       appBar: SimpleAppbar(

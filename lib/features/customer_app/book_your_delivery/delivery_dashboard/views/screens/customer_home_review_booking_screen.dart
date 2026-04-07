@@ -2,7 +2,7 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
 import 'package:seer_app/features/common/common_models/delivery_data_model.dart';
 import 'package:seer_app/utils/components/common_component/delivery_detail_card.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
@@ -16,15 +16,15 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
-class HomeReviewBookingScreen extends StatelessWidget {
-  const HomeReviewBookingScreen({super.key});
+class CustomerHomeReviewBookingScreen extends StatelessWidget {
+  const CustomerHomeReviewBookingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final deliveryController = Get.find<DeliveryDashboardController>();
 
-    Get.put(BiddingController());
+    Get.put(CustomerBiddingController());
     return Scaffold(
       resizeToAvoidBottomInset: true,
       backgroundColor: AppColor.bgColor,
@@ -399,12 +399,3 @@ class LabelValueRow extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-

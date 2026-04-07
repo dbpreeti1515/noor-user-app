@@ -3,7 +3,7 @@ import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/utils/api_constants/api_constants.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 
-class DeliveryDashRepo {
+class CustomerDeliveryDashRepo {
   final NetworkApiServices _services = NetworkApiServices();
 
   Future<ApiResponse> getVehicleTypes() async {
@@ -81,12 +81,3 @@ class DeliveryDashRepo {
     return ApiResponse.fromJson(response, (d) => d);
   }
 }
-
-
-
-
-
-
-
-
-

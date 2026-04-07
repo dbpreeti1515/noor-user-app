@@ -2,28 +2,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:seer_app/features/customer_app/explore_market_place/market_chatting_section/views/screens/market_chat_list.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/controller/bottom_bar_controller.dart';
-import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/screens/market_dashboard.dart';
-import 'package:seer_app/features/customer_app/explore_market_place/market_categories_section/views/screens/market_category_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_chat_section/views/seller_chat_list_screen.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/home_dashboard_section/views/screens/seller_dashboard.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/views/screens/seller_product.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-class MarketBottomBar extends StatelessWidget {
-  MarketBottomBar({super.key});
-
+class SellerBottomBar extends StatelessWidget {
   final CustomerBottomBarController controller = Get.put(
     CustomerBottomBarController(),
   );
 
   final List<Widget> pages = [
-    MarketDashboard(),
-    MarketCategoryScreen(),
-    MarketChatListScreen(),
+    SellerDashboard(),
+    SellerProduct(),
+    SellerChatListScreen(),
   ];
+
+  CustomerSellerBottomBar({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -36,12 +36,7 @@ class MarketBottomBar extends StatelessWidget {
           splashFactory: NoSplash.splashFactory,
         ),
         child: Scaffold(
-          body:
-              controller.selectedIndex.value >= 1 &&
-                      controller.selectedIndex.value <= pages.length
-                  ? pages[controller.selectedIndex.value - 1]
-                  : Center(child: Text(L10n.tr.invalidTabIndex)),
-
+          body: pages[controller.selectedIndex.value - 1],
           bottomNavigationBar: Container(
             decoration: BoxDecoration(
               color: Colors.white,
@@ -62,12 +57,10 @@ class MarketBottomBar extends StatelessWidget {
               ),
               child: BottomNavigationBar(
                 type: BottomNavigationBarType.fixed,
-
                 backgroundColor: Colors.white,
                 selectedItemColor: AppColor.greenText,
                 unselectedItemColor: Colors.grey,
                 currentIndex: controller.selectedIndex.value,
-
                 onTap: (index) {
                   if (index == 0) {
                     context.goNamed(RouteConstants.customerHomeScreen);
@@ -111,11 +104,12 @@ class MarketBottomBar extends StatelessWidget {
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
                       controller.selectedIndex.value == 2
-                          ? AppSvg.greenCategory
-                          : AppSvg.blackCategory,
+                          ? AppSvg.greenDelivery
+                          : AppSvg.blackDelivery,
                     ),
-                    label: L10n.tr.categories,
+                    label: L10n.tr.product,
                   ),
+
                   BottomNavigationBarItem(
                     icon: SvgPicture.asset(
                       controller.selectedIndex.value == 3

@@ -202,9 +202,3 @@ class SellerPagination {
     };
   }
 }
-
-
-
-
-
-

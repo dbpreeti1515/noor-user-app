@@ -13,15 +13,15 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 
-class AddMoneyScreen extends StatefulWidget {
+class CustomerAddMoneyScreen extends StatefulWidget {
   final String? origin;
-  const AddMoneyScreen({super.key, this.origin});
+  const CustomerAddMoneyScreen({super.key, this.origin});
 
   @override
-  State<AddMoneyScreen> createState() => _AddMoneyScreenState();
+  State<CustomerAddMoneyScreen> createState() => _AddMoneyScreenState();
 }
 
-class _AddMoneyScreenState extends State<AddMoneyScreen> {
+class _AddMoneyScreenState extends State<CustomerAddMoneyScreen> {
   late TextEditingController amountController;
   final walletController = Get.find<WalletController>();
 
@@ -253,11 +253,3 @@ class _AddMoneyScreenState extends State<AddMoneyScreen> {
     });
   }
 }
-
-
-
-
-
-
-
-

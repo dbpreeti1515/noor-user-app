@@ -21,8 +21,8 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 
 import 'package:seer_app/utils/components/app_bar/transparent_app_bar.dart';
 
-class DeliveryDashboard extends StatelessWidget {
-  DeliveryDashboard({super.key});
+class CustomerDeliveryDashboard extends StatelessWidget {
+  CustomerDeliveryDashboard({super.key});
 
   final CurrentUserController controller = Get.find<CurrentUserController>();
 

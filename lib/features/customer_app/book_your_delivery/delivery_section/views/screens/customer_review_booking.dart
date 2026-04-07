@@ -22,14 +22,14 @@ import 'package:seer_app/utils/formatters/formatter.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/utils.dart';
 
-class ReviewBookingScreen extends StatelessWidget {
-  const ReviewBookingScreen({super.key});
+class CustomerReviewBookingScreen extends StatelessWidget {
+  const CustomerReviewBookingScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
 
-    final controller = Get.find<ReviewBookingScreenController>();
+    final controller = Get.find<CustomerReviewBookingScreenController>();
 
     return PopScope(
       onPopInvokedWithResult: (didPop, result) {

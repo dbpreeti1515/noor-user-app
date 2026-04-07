@@ -1,36 +1,54 @@
+<<<<<<<< HEAD:lib/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart
+========
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_delivery_dashboard.dart';
+>>>>>>>> f7fce5d96b69c019a82f168540908c23511fa99b:lib/features/customer_app/bottom_bar/view/customer_bottom_bar.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/controller/bottom_bar_controller.dart';
-// import 'package:seer_app/features/customer_app/book_your_delivery/chatting_section/views/screens/chat_list_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/delivery_dashboard.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/bidding_screen_controller.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/screens/bidding_screen.dart';
-import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/order_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/screens/customer_bidding_screen.dart';
+import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_order_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
+<<<<<<<< HEAD:lib/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart
 class CustomerBottomBarScreen extends StatelessWidget {
+========
+class CustomerBottomBar extends StatelessWidget {
+>>>>>>>> f7fce5d96b69c019a82f168540908c23511fa99b:lib/features/customer_app/bottom_bar/view/customer_bottom_bar.dart
   final CustomerBottomBarController controller = Get.put(
     CustomerBottomBarController(),
   );
   final DeliveryDashboardController deliveryController = Get.put(
     DeliveryDashboardController(),
   );
-  final BiddingController biddingController = Get.put(BiddingController());
+  final CustomerBiddingController biddingController = Get.put(
+    CustomerBiddingController(),
+  );
 
   final List<Widget> pages = [
+<<<<<<<< HEAD:lib/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart
     DeliveryDashboard(),
     OrderScreen(),
     BiddingScreen(),
   ];
 
   CustomerBottomBarScreen({super.key});
+========
+    CustomerDeliveryDashboard(),
+    CustomerOrderScreen(),
+    CustomerBiddingScreen(),
+    // ChatListScreen(),
+  ];
+
+  CustomerBottomBar({super.key});
+>>>>>>>> f7fce5d96b69c019a82f168540908c23511fa99b:lib/features/customer_app/bottom_bar/view/customer_bottom_bar.dart
 
   @override
   Widget build(BuildContext context) {
@@ -71,7 +89,11 @@ class CustomerBottomBarScreen extends StatelessWidget {
                 currentIndex: controller.selectedIndex.value,
                 onTap: (index) {
                   if (index == 0) {
+<<<<<<<< HEAD:lib/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart
                     context.goNamed(RouteConstants.customerHomeScreen);
+========
+                    context.goNamed(RouteConstants.customerhomescreen);
+>>>>>>>> f7fce5d96b69c019a82f168540908c23511fa99b:lib/features/customer_app/bottom_bar/view/customer_bottom_bar.dart
                     controller.changeIndex(1);
                   } else {
                     controller.changeIndex(index);

@@ -68,7 +68,7 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
             child: MyMontserratText(
               text: title.toString(),
               color: AppColor.textBlackColor,
-              fontSize: sizer.w(15),
+              fontSize: sizer.w(20),
               fontWeight: FontWeight.w600,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
@@ -104,8 +104,6 @@ class SimpleAppbar extends StatelessWidget implements PreferredSizeWidget {
     final view = WidgetsBinding.instance.platformDispatcher.views.first;
     final screenHeight = view.physicalSize.height / view.devicePixelRatio;
 
-    return Size.fromHeight(screenHeight * 0.08);
+    return Size.fromHeight(screenHeight * 0.085);
   }
 }
-
-

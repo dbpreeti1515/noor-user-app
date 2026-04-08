@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_profile_screen.dart';
-import 'package:seer_app/features/single_driver/booking_section/views/screens/booking_screen.dart';
+import 'package:seer_app/features/single_driver/booking_section/views/screens/single_booking_screen.dart';
 import 'package:seer_app/features/single_driver/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/single_driver/earning_section/views/screens/wallet_screen.dart';
 import 'package:seer_app/features/single_driver/home_section/views/screens/home_screen.dart';

@@ -13,9 +13,7 @@ class SplashScreenController extends GetxController {
   void startSplashTimer(BuildContext context) {
     Timer(const Duration(milliseconds: 3500), () async {
       final bool isFirstTime = await _userPreferences.getIsFirstTime();
-      final String? userId =
-          await _userPreferences.getUserId() ??
-          await _userPreferences.getDriverId();
+      final String? userId = await _userPreferences.getUserId();
       final String? role = _userPreferences.getRoleSync();
 
       if (!context.mounted) {

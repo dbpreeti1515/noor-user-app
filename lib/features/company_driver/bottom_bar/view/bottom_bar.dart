@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_profile_screen.dart';
-import 'package:seer_app/features/company_driver/booking_section/views/screens/booking_screen.dart';
+import 'package:seer_app/features/company_driver/booking_section/views/screens/company_booking_screen.dart';
 import 'package:seer_app/features/company_driver/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
@@ -18,7 +18,7 @@ class CompanyDriverBottomBarScreen extends StatelessWidget {
   );
 
   final List<Widget> pages = [
-    DriverBookingScreen(),
+    CompanyDriverBookingScreen(),
     // ChatListScreen(),
     CommonProfileScreen(),
   ];

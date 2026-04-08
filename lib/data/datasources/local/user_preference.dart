@@ -3,7 +3,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:get_storage/get_storage.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_model.dart';
-
 import 'storage_utility.dart';
 
 class UserPreferences {
@@ -139,62 +138,6 @@ class UserPreferences {
     return _storage.readData<String>('user_name');
   }
 
-  // --------------------------
-  // DRIVER & SINGLE DRIVER STORAGE
-  // --------------------------
-
-  Future<void> setDriverId(String id) async {
-    await _storage.writeData('driver_id', id);
-  }
-
-  Future<String?> getDriverId() async {
-    return _storage.readData<String>('driver_id');
-  }
-
-  Future<void> setDriverName(String name) async {
-    await _storage.writeData('driver_name', name);
-  }
-
-  Future<String?> getDriverName() async {
-    return _storage.readData<String>('driver_name');
-  }
-
-  Future<void> setDriverEmail(String email) async {
-    await _storage.writeData('driver_email', email);
-  }
-
-  Future<String?> getDriverEmail() async {
-    return _storage.readData<String>('driver_email');
-  }
-
-  Future<void> setDriverPhone(String phone) async {
-    await _storage.writeData('driver_phone', phone);
-  }
-
-  Future<String?> getDriverPhone() async {
-    return _storage.readData<String>('driver_phone');
-  }
-
-  Future<void> setDriverImage(String image) async {
-    await _storage.writeData('driver_image', image);
-  }
-
-  Future<String?> getDriverImage() async {
-    return _storage.readData<String>('driver_image');
-  }
-
-  Future<void> setDriverStatus(bool status) async {
-    await _storage.writeData('driver_status', status);
-  }
-
-  Future<bool> getDriverStatus() async {
-    return _storage.readData<bool>('driver_status') ?? false;
-  }
-
-  // --------------------------
-  // USER ROLE (Customer, Company Driver, Single Driver)
-  // --------------------------
-
   Future<void> setSelectedRole(String role) async {
     await _storage.writeData('selected_role', role);
     log("ðŸ‘¤ Selected Role Saved --> $role");
@@ -224,8 +167,6 @@ class UserPreferences {
     await _storage.clearAll();
     await removeTokens();
     await removeDeviceToken();
-
-    // Keep onboarding state
     await setIsFirstTime(isFirst);
   }
 

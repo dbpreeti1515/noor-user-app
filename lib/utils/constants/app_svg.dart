@@ -79,7 +79,7 @@ class AppSvg {
   static const String wonABid = 'assets/svgs/won_a_bid.svg';
   static const String greenEarning = 'assets/svgs/green_earning.svg';
   static const String blackEarning = 'assets/svgs/black_earning.svg';
-  static const String snackBarIcon = 'assets/svgs/snackBar_icon.svg';
+  static const String snackBarIcon = "assets/svgs/snackbar_icon.svg";
   static const String location2 = 'assets/svgs/location_2.svg';
   static const String callButton = 'assets/svgs/call_button.svg';
   static const String verificationTruck = 'assets/svgs/verification_truck.svg';

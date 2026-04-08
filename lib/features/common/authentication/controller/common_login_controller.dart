@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
@@ -10,7 +12,6 @@ import 'package:seer_app/features/common/authentication/repositories/auth_reposi
 import 'package:seer_app/features/common/profile_section/controller/common_language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
-import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 // Controller managing the user login process and session persistence
@@ -40,7 +41,7 @@ class CommonLoginController extends GetxController {
   void toggleCheckbox() => isChecked.value = !isChecked.value;
 
   //------------------------------------------api call for login--------------------------
-  Future<bool> login(BuildContext context, String role) async {
+  Future<void> login(BuildContext context, String role) async {
     FullScreenLoader.show();
     final String? token = await FirebaseMessaging.instance.getToken();
 
@@ -52,14 +53,11 @@ class CommonLoginController extends GetxController {
         ApiParams.key.deviceToken: token ?? '',
       };
 
-      debugPrint("API Request: Login | Data: $data");
+      log("API Request: Login | Data: $data");
 
-      bool loginSuccess = false;
       final response = await _authRepository.login(data);
 
-      if (!context.mounted) return false;
-
-      loginSuccess = ApiResponseHandler.handleResponse(
+      ApiResponseHandler.handleResponse(
         response: response,
         context: context,
         onSuccess: (message, response) async {
@@ -88,10 +86,8 @@ class CommonLoginController extends GetxController {
           }
 
           if (authModel.isVerified == true) {
-            if (role == UserType.customer.name) {
-              context.pushReplacementNamed(RouteConstants.accountVerification);
-            }
-          } else if (authModel.isVerified == false) {
+            context.pushReplacementNamed(RouteConstants.accountVerification);
+          } else {
             context.pushNamed(
               RouteConstants.otpVerification,
               extra: {'number': phoneController.value.international},
@@ -101,11 +97,8 @@ class CommonLoginController extends GetxController {
           clearControllers();
         },
       );
-
-      return loginSuccess;
     } catch (e) {
       debugPrint("API Error: Login | Exception: $e");
-      return false;
     } finally {
       FullScreenLoader.stopLoading();
     }

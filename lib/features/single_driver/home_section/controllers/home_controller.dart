@@ -68,7 +68,7 @@ class HomeController extends GetxController {
     SocketService().initSocket(
       baseUrl: baseUrl,
       onConnect: () {
-        SocketService().joinFeed(UserPreferences().getUserId().toString());
+        SocketService().joinFeed();
       },
     );
 
@@ -345,20 +345,3 @@ class HomeController extends GetxController {
     super.onClose();
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

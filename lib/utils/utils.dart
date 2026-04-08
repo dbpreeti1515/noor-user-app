@@ -116,7 +116,7 @@ class ColorUtils {
       case BookingTripsStatus.cancelled:
         return AppColor.redIcon;
       case BookingTripsStatus.arrived:
-        return AppColor.primaryColor1;
+        return AppColor.containerColor1;
     }
   }
 
@@ -133,7 +133,7 @@ class ColorUtils {
       case TripEnums.pending:
         return AppColor.hightlightIcon;
       case TripEnums.arrived:
-        return AppColor.primaryColor1;
+        return AppColor.containerColor1;
       case TripEnums.completed:
         return AppColor.greenText;
       case TripEnums.cancel:
@@ -145,12 +145,17 @@ class ColorUtils {
 
 class TripEnumUtils {
   static TripEnums getTripEnum(String? status) {
-    if (status == null) return TripEnums.pending;
-    final normalized = status.toLowerCase();
-    if (normalized.contains('pending')) return TripEnums.pending;
-    if (normalized.contains('arrived')) return TripEnums.arrived;
-    if (normalized.contains('completed')) return TripEnums.completed;
-    if (normalized.contains('cancel')) return TripEnums.cancel;
-    return TripEnums.pending;
+    switch (status) {
+      case 'pending':
+        return TripEnums.pending;
+      case 'arrived':
+        return TripEnums.arrived;
+      case 'completed':
+        return TripEnums.completed;
+      case 'cancel':
+        return TripEnums.cancel;
+      default:
+        return TripEnums.pending;
+    }
   }
 }

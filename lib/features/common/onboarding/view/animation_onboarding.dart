@@ -110,7 +110,7 @@ class AnimationOnboarding extends StatelessWidget {
                   ReusableButton2(
                     onTap: () {
                       context.goNamed(
-                        RouteConstants.signup,
+                        RouteConstants.login,
                         extra: {ApiParams.key.role: UserType.company.name},
                       );
                     },

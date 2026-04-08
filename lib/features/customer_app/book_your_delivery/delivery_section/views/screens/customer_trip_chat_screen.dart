@@ -181,7 +181,7 @@ class _CustomerTripChatScreenState extends State<CustomerTripChatScreen> {
                                 ),
                               ),
                               TextSpan(
-                                text: "${L10n.tr.hi}ðŸ‘‹",
+                                text: "${L10n.tr.hi} 👋",
                                 style: GoogleFonts.montserrat(
                                   color: AppColor.greenText,
                                   fontSize: sizer.w(18),

@@ -275,10 +275,3 @@ class MarketProductDetail extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

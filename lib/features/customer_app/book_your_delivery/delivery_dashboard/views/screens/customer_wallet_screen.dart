@@ -79,7 +79,7 @@ class _CustomerWalletScreenState extends State<CustomerWalletScreen> {
                   child: ReusableButton2(
                     onTap: () {
                       context.pushNamed(
-                        AppRoutes.addMoney,
+                        RouteConstants.customerAddMoneyScreen,
                         extra: {'origin': 'withdraw'},
                       );
                     },
@@ -94,7 +94,7 @@ class _CustomerWalletScreenState extends State<CustomerWalletScreen> {
                 Expanded(
                   child: ReusableButton2(
                     onTap: () {
-                      context.pushNamed(AppRoutes.addMoney);
+                      context.pushNamed(RouteConstants.customerAddMoneyScreen);
                     },
                     text: L10n.tr.addMoney,
                     textColor: AppColor.white,
@@ -117,7 +117,7 @@ class _CustomerWalletScreenState extends State<CustomerWalletScreen> {
                 ),
                 GestureDetector(
                   onTap: () {
-                    context.pushNamed(AppRoutes.seeAllTransactions);
+                    // context.pushNamed(AppRoutes.seeAllTransactions);
                   },
                   child: MyMontserratText(
                     text: L10n.tr.seeAll,
@@ -189,7 +189,7 @@ class _CustomerWalletScreenState extends State<CustomerWalletScreen> {
                 ),
                 SizedBox(width: sizer.w(4)),
                 MyMontserratText(
-                  text: 'ï·¼',
+                  text: '﷼',
                   fontSize: sizer.w(32),
                   fontWeight: FontWeight.w600,
                   color: AppColor.black,
@@ -262,7 +262,7 @@ class _CustomerWalletScreenState extends State<CustomerWalletScreen> {
               ),
               SizedBox(width: sizer.w(2)),
               MyMontserratText(
-                text: 'ï·¼',
+                text: '﷼',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: amountColor,

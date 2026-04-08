@@ -160,7 +160,7 @@ class _WalletScreenState extends State<WalletScreen> {
                 ),
                 SizedBox(width: sizer.w(4)),
                 MyMontserratText(
-                  text: 'ï·¼',
+                  text: '﷼',
                   fontSize: sizer.w(32),
                   fontWeight: FontWeight.w600,
                   color: AppColor.black,
@@ -233,7 +233,7 @@ class _WalletScreenState extends State<WalletScreen> {
               ),
               SizedBox(width: sizer.w(2)),
               MyMontserratText(
-                text: 'ï·¼',
+                text: '﷼',
                 fontSize: sizer.w(14),
                 fontWeight: FontWeight.w600,
                 color: amountColor,

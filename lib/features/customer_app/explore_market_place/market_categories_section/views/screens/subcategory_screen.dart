@@ -133,7 +133,7 @@ class SubcategoryScreen extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                       onTap: () {
                         context.pushNamed(
-                          AppRoutes.marketProductList,
+                          RouteConstants.marketProductList,
                           extra: {
                             'categoryId': controller.categoryId,
                             'subCategoryId': subCategory.sId,

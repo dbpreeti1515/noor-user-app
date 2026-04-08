@@ -69,11 +69,12 @@ class MoyasarPaymentScreen extends StatelessWidget {
                           paymentAmount,
                           paymentDescription,
                         ),
-                        onPaymentResult: (result) => controller.onCardResult(
-                          result,
-                          context,
-                          paymentAmount,
-                        ),
+                        onPaymentResult:
+                            (result) => controller.onCardResult(
+                              result,
+                              context,
+                              paymentAmount,
+                            ),
                       ),
                       const SizedBox(height: 30),
                     ],
@@ -94,10 +95,3 @@ class MoyasarPaymentScreen extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

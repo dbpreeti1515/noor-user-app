@@ -15,10 +15,16 @@ class SocketService {
   bool get isConnected => _socket?.connected ?? false;
 
   // Initialize socket connection
-  Future<void> initSocket({dynamic userId, String? baseUrl, Function? onConnect}) async {
+  Future<void> initSocket({
+    dynamic userId,
+    String? baseUrl,
+    Function? onConnect,
+  }) async {
     if (socket != null && socket!.connected) return;
 
-    final String url = baseUrl ?? "https://seerbackend-syub5.ondigitalocean.app/"; // Default URL
+    final String url =
+        baseUrl ??
+        "https://seerbackend-syub5.ondigitalocean.app/"; // Default URL
 
     final token = await UserPreferences().getAccessToken();
     log("Initializing Socket at: $url with token: $token");
@@ -112,9 +118,3 @@ class SocketService {
     _socket = null;
   }
 }
-
-
-
-
-
-

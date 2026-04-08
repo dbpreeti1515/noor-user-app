@@ -25,6 +25,7 @@ import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashb
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_home_review_booking_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_transaction_history_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_wallet_screen.dart';
+import 'package:seer_app/features/customer_app/payment/views/screens/moyasar_payment_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_review_booking.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_order_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_section/views/screens/customer_trip_chat_screen.dart';
@@ -372,6 +373,23 @@ class AppRouter {
         pageBuilder:
             (context, state) =>
                 _buildTransitionPage(context, state, CustomerWalletScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.moyasarPayment,
+        path: AppRoutes.moyasarPayment,
+        pageBuilder: (context, state) {
+          final extra = state.extra as Map<String, dynamic>?;
+          final amount = extra?['amount'] as int? ?? 0;
+          final description = extra?['description'] as String? ?? 'Payment';
+          return _buildTransitionPage(
+            context,
+            state,
+            MoyasarPaymentScreen(
+              paymentAmount: amount,
+              paymentDescription: description,
+            ),
+          );
+        },
       ),
 
       ///

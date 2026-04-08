@@ -15,6 +15,7 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class SellerProduct extends StatefulWidget {
   const SellerProduct({super.key});
@@ -59,7 +60,7 @@ class _SellerProductState extends State<SellerProduct> {
         shape: const CircleBorder(),
         backgroundColor: AppColor.greenText,
         onPressed: () async {
-          final result = await context.push(AppRouter.addProduct);
+          final result = await context.pushNamed(RouteConstants.addProduct);
           if (result != null) {
             bool success = await controller.onRefresh();
             if (success) {

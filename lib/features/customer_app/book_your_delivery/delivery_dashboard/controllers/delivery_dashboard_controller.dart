@@ -180,7 +180,7 @@ class DeliveryDashboardController extends GetxController {
     } catch (e) {
       debugPrint("Error checking active trip status: $e");
     }
-    context.pushNamed(RouteConstants.customerReviewBooking);
+    context.pushNamed(RouteConstants.customerHomeReviewBookingScreen);
   }
 
   void showPendingTripDialog(BuildContext context) =>
@@ -376,7 +376,7 @@ class DeliveryDashboardController extends GetxController {
 
       final MapSD body = {
         ApiParams.key.truck: selectedVehicleId,
-        ApiParams.key.currency: "ï·¼",
+        ApiParams.key.currency: '﷼',
         ApiParams.key.totalDistance: 5.5,
         ApiParams.key.bidAmount:
             num.tryParse(bidAmountController.value.text) ?? 0,

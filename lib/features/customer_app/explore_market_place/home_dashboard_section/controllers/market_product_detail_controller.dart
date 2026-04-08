@@ -33,7 +33,7 @@ class MarketProductDetailController extends GetxController {
   Future<void> getProductDetail(BuildContext context, String id) async {
     try {
       if (context.mounted) {
-        context.pushNamed(AppRoutes.marketproductDetail);
+        context.pushNamed(RouteConstants.marketproductDetail);
       }
       isLoading.value = true;
       final response = await repo.getProductDetail(id: id);
@@ -72,7 +72,7 @@ class MarketProductDetailController extends GetxController {
           log("----------------- Buy Product ---- $data");
           if (context.mounted) {
             await context.pushNamed(
-              AppRoutes.marketChatDetail,
+              RouteConstants.marketChatDetail,
               extra: {
                 'id': data.messages?[0].conversationId,
                 'name': productDetail.value.sellerId?.name,

@@ -168,7 +168,7 @@ class CustomerReviewBookingScreen extends StatelessWidget {
                                 GestureDetector(
                                   onTap: () {
                                     context.pushNamed(
-                                      AppRoutes.tripChat,
+                                      RouteConstants.customerTripChatScreen,
                                       extra: {
                                         'id': orderDetail.id,
                                         'name':
@@ -206,7 +206,7 @@ class CustomerReviewBookingScreen extends StatelessWidget {
                                 ),
                                 MyMontserratText(
                                   text:
-                                      "${orderDetail.selectedBid?.finalAmount ?? ''}ï·¼",
+                                      "${orderDetail.selectedBid?.finalAmount ?? ''}﷼",
                                   color: AppColor.greenText,
                                   fontSize: sizer.w(22),
                                 ),

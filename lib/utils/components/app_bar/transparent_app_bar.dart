@@ -80,7 +80,7 @@ class TransparentAppBar extends StatelessWidget {
                     )
                     : GestureDetector(
                       onTap: () {
-                        context.pushNamed(AppRoutes.profile);
+                        context.pushNamed(RouteConstants.profile);
                       },
                       child: Container(
                         width: sizer.w(52),
@@ -258,7 +258,9 @@ class TransparentAppBar extends StatelessWidget {
                           onTap:
                               notificationTap ??
                               () {
-                                context.pushNamed(AppRoutes.notificationList);
+                                context.pushNamed(
+                                  RouteConstants.notificationList,
+                                );
                               },
                           child: Container(
                             height: sizer.h(44),

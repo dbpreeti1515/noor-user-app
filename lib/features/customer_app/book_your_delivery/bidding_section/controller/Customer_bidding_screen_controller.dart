@@ -400,7 +400,7 @@ class CustomerBiddingController extends GetxController {
     }
 
     final result = await context.pushNamed<bool>(
-      AppRoutes.moyasarPayment,
+      RouteConstants.moyasarPayment,
       extra: {
         'amount': amountInHalalas,
         'description': 'Driver Payment: ${driver?.fullName ?? "No Name"}',

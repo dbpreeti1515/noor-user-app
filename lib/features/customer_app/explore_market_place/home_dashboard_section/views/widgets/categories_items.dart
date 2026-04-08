@@ -10,6 +10,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class CategoryListView extends StatelessWidget {
   CategoryListView({super.key});
@@ -42,8 +43,8 @@ class CategoryListView extends StatelessWidget {
               iconPath: item.icon!,
               label: item.name!,
               onTap: () {
-                context.push(
-                  AppRouter.marketSubCategory,
+                context.pushNamed(
+                  RouteConstants.marketSubCategory,
                   extra: {
                     'categoryId': item.sId,
                     'name': item.name,

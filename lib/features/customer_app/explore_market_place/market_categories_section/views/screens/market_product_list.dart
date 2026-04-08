@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
@@ -105,7 +105,10 @@ class MarketProductList extends StatelessWidget {
                             context,
                             product.sId ?? '',
                           ),
-                      imageUrl: product.images?.first ?? '',
+                      imageUrl:
+                          (product.images != null && product.images!.isNotEmpty)
+                              ? product.images!.first
+                              : '',
                       inStock: product.inStock ?? false,
                       productName: product.name ?? '',
                       price: product.price?.toStringAsFixed(2) ?? '',
@@ -120,11 +123,3 @@ class MarketProductList extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-

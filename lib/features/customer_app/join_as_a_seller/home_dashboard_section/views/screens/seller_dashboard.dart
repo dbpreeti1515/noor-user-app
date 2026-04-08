@@ -32,7 +32,7 @@ class SellerDashboard extends StatelessWidget {
         automaticallyImplyLeading: false,
         title: InkWell(
           onTap: () {
-            context.pushNamed(AppRoutes.profile, extra: "seller");
+            context.pushNamed(RouteConstants.profile, extra: "seller");
           },
           child: Row(
             children: [
@@ -129,7 +129,7 @@ class SellerDashboard extends StatelessWidget {
         actions: [
           InkWell(
             onTap: () {
-              context.pushNamed(AppRoutes.notificationList);
+              context.pushNamed(RouteConstants.notificationList);
             },
             child: SizedBox(
               child: SvgPicture.asset(
@@ -259,7 +259,7 @@ class SellerDashboard extends StatelessWidget {
                                 return ChatTile(
                                   onTap: () {
                                     context.pushNamed(
-                                      AppRoutes.sellerChatDetails,
+                                      RouteConstants.sellerChatDetails,
                                       extra: {
                                         'id': chat.sId,
                                         'name': chat.chatPartner?.name,

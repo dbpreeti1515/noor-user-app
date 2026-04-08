@@ -69,12 +69,12 @@ class CustomerDeliveryDashboard extends StatelessWidget {
 
           return TransparentAppBar(
             onTap: () {
-              context.pushNamed(AppRoutes.profile);
+              // context.pushNamed(RouteConstants.profile);
             },
             profilePic: user?.profilePicture ?? '',
             walletIcon: true,
             walletTap: () {
-              context.pushNamed(AppRoutes.walletScreen);
+              context.pushNamed(RouteConstants.customerWalletScreen);
             },
             showLocationIcon: false,
             title: user?.fullName ?? '',
@@ -333,8 +333,11 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                           children: List.generate(3, (index) {
                             return Padding(
                               padding: EdgeInsets.only(right: sizer.w(10)),
-                              child: AppShimerEffect.buildVehicleShimmer(
-                                context,
+                              child: SizedBox(
+                                width: sizer.w(215),
+                                child: AppShimerEffect.buildVehicleShimmer(
+                                  context,
+                                ),
                               ),
                             );
                           }),

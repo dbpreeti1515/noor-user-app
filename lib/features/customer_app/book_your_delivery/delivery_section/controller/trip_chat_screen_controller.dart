@@ -136,12 +136,3 @@ class TripChatScreenController extends GetxController {
     }
   }
 }
-
-
-
-
-
-
-
-
-

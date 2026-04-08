@@ -87,7 +87,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
 
                     child: AnimatedSearchField(
                       onTap: () {
-                        context.push(AppRouter.searchProduct);
+                        context.pushNamed(RouteConstants.searchProduct);
                       },
                       hintTexts: [
                         L10n.tr.findSearchProduct,

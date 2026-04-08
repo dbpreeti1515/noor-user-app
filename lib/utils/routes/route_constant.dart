@@ -45,6 +45,8 @@ class RouteConstants {
       'customer_transaction_history_screen';
   static const String customerWalletScreen = 'customer_wallet_screen';
   static const String customerTripChatScreen = 'customer_trip_chat_screen';
+  //payment
+  static const String moyasarPayment = 'moyasar_payment_screen';
 
   //marketplace
   static const String marketDashboard = 'market_dashboard';

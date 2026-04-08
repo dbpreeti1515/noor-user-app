@@ -82,7 +82,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
 
                     child: AnimatedSearchField(
                       onTap: () {
-                        context.push(AppRouter.searchProduct);
+                        context.pushNamed(RouteConstants.searchProduct);
                       },
                       hintTexts: [
                         L10n.tr.findSearchProduct,
@@ -287,8 +287,8 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                   if (subIndex == currentItemCount - 1) {
                                     return SeeAllCategoryContainer(
                                       onTap: () {
-                                        context.push(
-                                          AppRouter.marketSubCategory,
+                                        context.pushNamed(
+                                          RouteConstants.marketSubCategory,
                                           extra: {
                                             'categoryId': group.id,
                                             'name': group.name,
@@ -306,7 +306,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                                     title: subCategory.name ?? "Unknown",
                                     onTap: () {
                                       context.pushNamed(
-                                        AppRoutes.marketProductList,
+                                        RouteConstants.marketProductList,
                                         extra: {
                                           'categoryId': group.id,
                                           'subCategoryId': subCategory.sId,

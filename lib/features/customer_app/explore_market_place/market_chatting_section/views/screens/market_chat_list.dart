@@ -100,7 +100,7 @@ class _MarketChatListScreenState extends State<MarketChatListScreen> {
                         return ChatTile(
                           onTap: () {
                             context.pushNamed(
-                              AppRoutes.marketChatDetail,
+                              RouteConstants.marketChatDetail,
                               extra: {
                                 'id': chat.sId,
                                 'name': chat.chatPartner?.name,

@@ -113,7 +113,7 @@ class _AddMoneyScreenState extends State<CustomerAddMoneyScreen> {
                                 ),
                                 // SizedBox(width: sizer.w(6)),
                                 Text(
-                                  'ï·¼',
+                                  '﷼',
                                   style: GoogleFonts.montserrat(
                                     fontSize: sizer.w(48),
                                     fontWeight: FontWeight.w700,
@@ -243,7 +243,7 @@ class _AddMoneyScreenState extends State<CustomerAddMoneyScreen> {
                     : [],
           ),
           child: MyMontserratText(
-            text: '$amount ï·¼',
+            text: '$amount ﷼',
             fontSize: sizer.w(16),
             fontWeight: FontWeight.w600,
             color: isSelected ? AppColor.white : AppColor.black,

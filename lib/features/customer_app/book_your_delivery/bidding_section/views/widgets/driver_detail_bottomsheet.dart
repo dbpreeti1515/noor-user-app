@@ -72,125 +72,131 @@ void showDriverDetailBottomSheet(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Container(
-                                alignment: Alignment.center,
-                                height: sizer.w(65),
-                                width: sizer.w(65),
-                                decoration: BoxDecoration(
-                                  shape: BoxShape.circle,
-                                ),
-                                clipBehavior: Clip.antiAlias,
-                                child:
-                                    driver?.personalimage != null
-                                        ? Image.network(
-                                          driver!.personalimage!,
-                                          fit: BoxFit.cover,
-                                          height: sizer.w(65),
-                                          loadingBuilder: (
-                                            context,
-                                            child,
-                                            loadingProgress,
-                                          ) {
-                                            if (loadingProgress == null) {
-                                              return child;
-                                            }
-                                            return Center(
-                                              child: Container(
-                                                width: sizer.w(52),
-                                                height: sizer.w(52),
-                                                padding: EdgeInsets.all(
-                                                  sizer.w(10),
-                                                ),
-                                                decoration: BoxDecoration(
-                                                  color: Colors.transparent,
-                                                  borderRadius:
-                                                      BorderRadius.circular(
-                                                        100,
-                                                      ),
-                                                ),
-                                                child: CircularProgressIndicator(
-                                                  strokeWidth: 1.5,
-                                                  color:
-                                                      AppColor.containerColor2,
-                                                  value:
-                                                      loadingProgress
-                                                                  .expectedTotalBytes !=
-                                                              null
-                                                          ? loadingProgress
-                                                                  .cumulativeBytesLoaded /
-                                                              loadingProgress
-                                                                  .expectedTotalBytes!
-                                                          : null,
-                                                ),
-                                              ),
-                                            );
-                                          },
-                                          errorBuilder: (
-                                            context,
-                                            error,
-                                            stackTrace,
-                                          ) {
-                                            return Icon(Icons.person);
-                                          },
-                                        )
-                                        : Icon(Icons.person),
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Container(
+                                    alignment: Alignment.center,
+                                    height: sizer.w(65),
+                                    width: sizer.w(65),
+                                    decoration: BoxDecoration(
+                                      shape: BoxShape.circle,
+                                    ),
+                                    clipBehavior: Clip.antiAlias,
+                                    child:
+                                        driver?.personalimage != null
+                                            ? Image.network(
+                                              driver!.personalimage!,
+                                              fit: BoxFit.cover,
+                                              height: sizer.w(65),
+                                              loadingBuilder: (
+                                                context,
+                                                child,
+                                                loadingProgress,
+                                              ) {
+                                                if (loadingProgress == null) {
+                                                  return child;
+                                                }
+                                                return Center(
+                                                  child: Container(
+                                                    width: sizer.w(52),
+                                                    height: sizer.w(52),
+                                                    padding: EdgeInsets.all(
+                                                      sizer.w(10),
+                                                    ),
+                                                    decoration: BoxDecoration(
+                                                      color: Colors.transparent,
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                            100,
+                                                          ),
+                                                    ),
+                                                    child: CircularProgressIndicator(
+                                                      strokeWidth: 1.5,
+                                                      color:
+                                                          AppColor
+                                                              .containerColor2,
+                                                      value:
+                                                          loadingProgress
+                                                                      .expectedTotalBytes !=
+                                                                  null
+                                                              ? loadingProgress
+                                                                      .cumulativeBytesLoaded /
+                                                                  loadingProgress
+                                                                      .expectedTotalBytes!
+                                                              : null,
+                                                    ),
+                                                  ),
+                                                );
+                                              },
+                                              errorBuilder: (
+                                                context,
+                                                error,
+                                                stackTrace,
+                                              ) {
+                                                return Icon(Icons.person);
+                                              },
+                                            )
+                                            : Icon(Icons.person),
+                                  ),
+                                  SizedBox(height: sizer.h(8)),
+                                  MyMontserratText(
+                                    text: driver?.fullName ?? "No Name",
+                                    color: AppColor.black,
+                                    fontSize: sizer.w(20),
+                                    fontWeight: FontWeight.w600,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                ],
                               ),
-                              SizedBox(height: sizer.h(8)),
-                              MyMontserratText(
-                                text: driver?.fullName ?? "No Name",
-                                color: AppColor.black,
-                                fontSize: sizer.w(20),
-                                fontWeight: FontWeight.w600,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                            ],
-                          ),
-                        ),
-                        Container(
-                          height: sizer.h(65),
-                          width: sizer.w(140),
-                          alignment: Alignment.center,
-                          padding: EdgeInsets.symmetric(
-                            horizontal: sizer.w(8),
-                            vertical: sizer.h(4),
-                          ),
-                          decoration: BoxDecoration(
-                            color: AppColor.greenText.withAlpha(
-                              (.08 * 255).round(),
                             ),
-                            borderRadius: BorderRadius.circular(sizer.w(12)),
-                          ),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              FittedBox(
-                                child: MyMontserratText(
-                                  text:
-                                      "${bidDetail.bidAmount} ${controller.tripData.value?.currency ?? ''}",
-                                  fontSize: sizer.w(20),
-                                  color: AppColor.greenText,
-                                  fontWeight: FontWeight.w700,
+                            Container(
+                              height: sizer.h(65),
+                              width: sizer.w(140),
+                              alignment: Alignment.center,
+                              padding: EdgeInsets.symmetric(
+                                horizontal: sizer.w(8),
+                                vertical: sizer.h(4),
+                              ),
+                              decoration: BoxDecoration(
+                                color: AppColor.greenText.withAlpha(
+                                  (.08 * 255).round(),
+                                ),
+                                borderRadius: BorderRadius.circular(
+                                  sizer.w(12),
                                 ),
                               ),
-                              MyMontserratText(
-                                text: L10n.tr.bidPrice,
-                                fontSize: sizer.w(12),
-                                color: AppColor.textGrey,
-                                fontWeight: FontWeight.w600,
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  FittedBox(
+                                    child: MyMontserratText(
+                                      text:
+                                          "${bidDetail.bidAmount} ${controller.tripData.value?.currency ?? ''}",
+                                      fontSize: sizer.w(20),
+                                      color: AppColor.greenText,
+                                      fontWeight: FontWeight.w700,
+                                    ),
+                                  ),
+                                  MyMontserratText(
+                                    text: L10n.tr.bidPrice,
+                                    fontSize: sizer.w(12),
+                                    color: AppColor.textGrey,
+                                    fontWeight: FontWeight.w600,
+                                  ),
+                                ],
                               ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ).animate().fade(duration: 400.ms).slideY(begin: 0.2),
+                            ),
+                          ],
+                        )
+                        .animate()
+                        .fadeIn(duration: 400.ms)
+                        .slideY(begin: 0.1, curve: Curves.easeOutQuad),
 
                     SizedBox(height: sizer.h(9)),
 
@@ -219,44 +225,55 @@ void showDriverDetailBottomSheet(
                             ),
                           ]
                           .animate(interval: 50.ms)
-                          .fade(duration: 400.ms)
-                          .slideX(begin: 0.1),
+                          .fadeIn(duration: 400.ms)
+                          .slideY(begin: 0.1, curve: Curves.easeOutQuad),
                     ),
 
                     SizedBox(height: sizer.h(23)),
 
                     MyMontserratText(
-                      text: driver?.bio ?? L10n.tr.noDesription,
-                      fontSize: sizer.w(14),
-                      fontWeight: FontWeight.w400,
-                      color: AppColor.grey,
-                      maxLines: 4,
-                    ).animate().fade(delay: 200.ms),
+                          text: driver?.bio ?? L10n.tr.noDesription,
+                          fontSize: sizer.w(14),
+                          fontWeight: FontWeight.w400,
+                          color: AppColor.grey,
+                          maxLines: 4,
+                        )
+                        .animate()
+                        .fadeIn(delay: 200.ms)
+                        .slideY(begin: 0.1, curve: Curves.easeOutQuad),
 
                     SizedBox(height: sizer.h(23)),
 
                     Align(
-                      alignment: Alignment.centerLeft,
-                      child: MyMontserratText(
-                        text: L10n.tr.userReviews,
-                        fontSize: sizer.w(14),
-                        color: AppColor.mainBlack,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ).animate().fade(delay: 300.ms),
+                          alignment: Alignment.centerLeft,
+                          child: MyMontserratText(
+                            text: L10n.tr.userReviews,
+                            fontSize: sizer.w(14),
+                            color: AppColor.mainBlack,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        )
+                        .animate()
+                        .fadeIn(delay: 250.ms)
+                        .slideY(begin: 0.1, curve: Curves.easeOutQuad),
                     const SizedBox(height: 12),
 
                     if (reviews.isEmpty)
                       Padding(
-                        padding: EdgeInsets.symmetric(vertical: sizer.h(20)),
-                        child: Center(
-                          child: MyMontserratText(
-                            text: L10n.tr.noReviewsForThisDriver,
-                            color: AppColor.grey,
-                            fontSize: sizer.w(14),
-                          ),
-                        ),
-                      ).animate().fade(delay: 400.ms)
+                            padding: EdgeInsets.symmetric(
+                              vertical: sizer.h(20),
+                            ),
+                            child: Center(
+                              child: MyMontserratText(
+                                text: L10n.tr.noReviewsForThisDriver,
+                                color: AppColor.grey,
+                                fontSize: sizer.w(14),
+                              ),
+                            ),
+                          )
+                          .animate()
+                          .fadeIn(delay: 300.ms)
+                          .slideY(begin: 0.1, curve: Curves.easeOutQuad)
                     else
                       Column(
                         children: reviews
@@ -275,31 +292,35 @@ void showDriverDetailBottomSheet(
                               ),
                             )
                             .toList()
-                            .animate(interval: 100.ms)
-                            .fade()
-                            .slideY(begin: 0.1),
+                            .animate(interval: 70.ms)
+                            .fadeIn(duration: 400.ms)
+                            .slideY(begin: 0.1, curve: Curves.easeOutQuad),
                       ),
 
                     SizedBox(height: sizer.w(11)),
 
                     Obx(
                       () => ReusableButton2(
-                        onTap: () {
-                          controller.initiatePayment(context, bidDetail);
-                        },
-                        height: sizer.h(56),
-                        width: sizer.w(430),
+                            onTap: () {
+                              controller.initiatePayment(context, bidDetail);
+                            },
+                            height: sizer.h(56),
+                            width: sizer.w(430),
 
-                        text: L10n.tr.selectDriver,
-                        isLoading: controller.isLoading.value,
-                        isEnable: true,
-                        textColor: AppColor.bgColor,
-                        borderRadius: 10,
-                      ).animate().scale(
-                        delay: 300.ms,
-                        duration: 200.ms,
-                        curve: Curves.easeOutBack,
-                      ),
+                            text: L10n.tr.selectDriver,
+                            isLoading: controller.isLoading.value,
+                            isEnable: true,
+                            textColor: AppColor.bgColor,
+                            borderRadius: 10,
+                          )
+                          .animate()
+                          .fadeIn(delay: 350.ms)
+                          .slideY(
+                            begin: 0.2,
+                            duration: 200.ms,
+                            curve: Curves.easeOutQuad,
+                          )
+                          .scale(duration: 200.ms, curve: Curves.easeOutBack),
                     ),
                     SizedBox(height: sizer.w(11)),
                   ],

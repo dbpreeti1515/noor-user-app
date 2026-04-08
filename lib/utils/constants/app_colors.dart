@@ -48,6 +48,7 @@ class AppColor {
   static const Color disableGreen = Color(0xFFA7CFAC);
   static const Color dividerColor = Color(0xFFB1B1B1);
   static const Color containerColor = Color(0xFF07BFF1);
+  static const Color containerColor1 = Color(0xFF007BFF);
   static const Color blackfont = Color(0xFF151E23);
   static const Color border2 = Color(0xFFE8E9EA);
   static const Color containerColor2 = Color(0xFFEBB814);
@@ -57,4 +58,5 @@ class AppColor {
   static const Color chatSenderTimes = Color(0xFFF5F7FD);
   static const Color chatContainer = Color(0xFFF2F2F2);
   static const Color chatTime = Color(0xFF8E8E8E);
+  static const Color transBlack = Color(0xF01A0505);
 }

@@ -68,27 +68,26 @@ class ApiEndPoints {
   final String getBanners = "banner";
 
   // ************************* Driver & Single Driver *************************
+  final String getActiveBids = "users/bids";
+  final String getActiveBidsDetails = "users/bids";
+  final String placeBid = "users/bid-on-trip";
+  final String dashboard = "driver/dashboard";
   final String getDriverBookings = "driver/bookings";
-  final String getDriverBookingDetail = "driver/bookings";
-  final String startTrip = "driver/trip/start";
-  final String arriveAtPickup = "driver/trip/arrive-pickup";
-  final String uploadProof = "driver/trip/upload-proof";
-  final String verifyPickupOtp = "driver/trip/verify-pickup-otp";
-  final String arrivedDelivery = "driver/trip/arrive-delivery";
-  final String verifyDeliveryOtp = "driver/trip/verify-delivery-otp";
-  final String resendTripOtp = "driver/trip/resend-otp";
+  final String getDriverBookingDetail = "driver/booking";
+
+  // Trip Flow
+  final String startTrip = "driver/bookings/tripId/start-trip";
+  final String arriveAtPickup = "driver/bookings/tripId/arrived-pickup";
+  final String uploadProof = "driver/bookings/tripId/upload-document";
+  final String verifyPickupOtp = "driver/bookings/tripId/verify-pickup-otp";
+  final String arrivedDelivery = "driver/bookings/tripId/arrived-delivery";
+  final String verifyDeliveryOtp = "driver/bookings/tripId/verify-delivery-otp";
+  final String resendTripOtp = "driver/bookings/tripId/resend-otp";
+  final String cencelTrip = "driver/bookings/tripId/cancel-trip";
+
   final String getProfileEndpoint = "driver/profile";
   final String notificationEndpoint = "users/notifications";
-  final String getActiveBids = "driver/trip/active-bids";
-  final String getActiveBidsDetails = "driver/trip/active-bids";
-  final String placeBid = "driver/trip/place-bid";
-  final String cencelTrip = "driver/trip/cancel"; // Kept typo for repo compatibility
-  final String getVehicle = "driver/vehicle";
-  final String dashboard = "driver/dashboard";
-  final String getAllmessages = "chat/trip"; // Alias for compatibility
+  final String getAllmessages = "chat/trip";
   final String sendMessage = "chat/trip";
   final String helpSupport = "users/help-support";
 }
-
-
-

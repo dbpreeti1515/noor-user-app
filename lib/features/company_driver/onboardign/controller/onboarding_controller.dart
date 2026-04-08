@@ -1,9 +1,7 @@
 ﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/company_driver/onboardign/model/onboarding_item.dart';
 
 import 'package:seer_app/data/datasources/local/user_preference.dart';
@@ -51,7 +49,7 @@ class OnbaordingController extends GetxController {
     } else {
       //ashuuuuuuu this replacenamed use for replace old screen with new screen
       preferences.setIsFirstTime(false);
-      context.pushReplacementNamed(AppRoutes.companyDriverLogin);
+      // context.pushReplacementNamed(AppRoutes.companyDriverLogin);
     }
   }
 }

@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/common/profile_section/views/widget/profile_menu.dart';
 import 'package:seer_app/utils/components/alert_dialog/custom_alert_dialog.dart';
@@ -13,6 +14,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/features/common/profile_section/controller/common_logout_controller.dart';
 
@@ -28,12 +30,15 @@ class CommonProfileScreen extends StatelessWidget {
     final CurrentUserController userController =
         Get.find<CurrentUserController>();
     final AppSizer sizer = AppSizer(context);
+    final UserPreferences prefs = UserPreferences();
+    final String? role = prefs.getRoleSync();
     return Scaffold(
       backgroundColor: AppColor.primaryColor1,
       appBar: SimpleAppbar(
         title: L10n.tr.profile,
         withoutBorder: true,
-        leadingIcon: Icon(Icons.arrow_back),
+        leadingIcon:
+            role == UserType.customer.name ? Icon(Icons.arrow_back) : null,
       ),
       body: SingleChildScrollView(
         child: Column(

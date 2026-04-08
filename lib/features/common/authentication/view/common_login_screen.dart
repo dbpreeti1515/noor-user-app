@@ -13,6 +13,7 @@ import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -47,11 +48,16 @@ class CommonLoginScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                SizedBox(height: sizer.h(84)),
-                SvgPicture.asset(
-                  AppSvg.appLogo,
-                  height: sizer.h(62),
-                  width: sizer.w(222),
+                SizedBox(height: sizer.h(20)),
+                SafeArea(
+                  bottom: false,
+                  child: SvgPicture.asset(
+                    role == UserType.customer.name
+                        ? AppSvg.appLogo
+                        : AppSvg.driverLogo,
+                    height: sizer.h(62),
+                    width: sizer.w(222),
+                  ),
                 ),
                 SizedBox(height: sizer.h(28)),
                 MyMontserratText(
@@ -144,34 +150,36 @@ class CommonLoginScreen extends StatelessWidget {
                   textColor: AppColor.primaryColor1,
                 ),
                 SizedBox(height: sizer.h(23)),
-                Center(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      MyMontserratText(
-                        text: L10n.tr.dontHaveAccount,
-                        fontSize: sizer.w(17),
-                        fontWeight: FontWeight.w500,
-                        color: AppColor.textBlackColor,
+                role == UserType.company.name
+                    ? SizedBox.shrink()
+                    : Center(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          MyMontserratText(
+                            text: L10n.tr.dontHaveAccount,
+                            fontSize: sizer.w(17),
+                            fontWeight: FontWeight.w500,
+                            color: AppColor.textBlackColor,
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              controller.clearControllers();
+                              context.goNamed(
+                                RouteConstants.signup,
+                                extra: {'role': role},
+                              );
+                            },
+                            child: MyMontserratText(
+                              text: L10n.tr.signup,
+                              fontSize: sizer.w(17),
+                              fontWeight: FontWeight.w500,
+                              color: AppColor.primaryColor2,
+                            ),
+                          ),
+                        ],
                       ),
-                      GestureDetector(
-                        onTap: () {
-                          controller.clearControllers();
-                          context.goNamed(
-                            RouteConstants.signup,
-                            extra: {'role': role},
-                          );
-                        },
-                        child: MyMontserratText(
-                          text: L10n.tr.signup,
-                          fontSize: sizer.w(17),
-                          fontWeight: FontWeight.w500,
-                          color: AppColor.primaryColor2,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                    ),
                 SizedBox(height: sizer.h(50)),
               ],
             ).animate().fade(delay: 100.ms).moveX(begin: 10, end: 0),

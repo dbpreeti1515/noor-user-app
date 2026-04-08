@@ -94,14 +94,3 @@ class _AnimatedTimeBox extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-

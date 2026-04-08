@@ -27,12 +27,6 @@ class RouteConstants {
   static const String notification = 'notification';
   static const String notificationList = 'notificationList';
 
-  // Driver App
-  static const String driverbottomBar = 'driverBottomBar';
-
-  // Company App
-  static const String companybottomBar = 'companyBottomBar';
-
   ////////////////////////cutomer app//////////////////////
   static const String customerhomescreen = 'customer_homescreen';
   static const String customerbottombar = 'customer_bottom_bar';
@@ -74,6 +68,16 @@ class RouteConstants {
   static const String sellerregistration4 = 'seller_registration4_tax_screen';
   static const String sellerBottomBar = 'seller_bottom_bar';
   static const String addProduct = 'add_product';
+
+  // ---------------------------------- Single Driver Section ----------------------------------
+  static const String driverbottomBar = 'driverBottomBar';
+  static const String bookingDetailScreen = 'booking_detail_screen';
+  static const String bookingMapDetail = 'booking_map_detail_screen';
+  static const String chatDetailScreen = 'chat_detail_screen';
+  static const String fullDetailScreen = 'full_detail_screen';
+
+  // Company App
+  static const String companybottomBar = 'companyBottomBar';
 }
 
 // AppRoutes handle a incore
@@ -113,12 +117,6 @@ class AppRoutes {
   static const String customerbottomBar = '/custumerBottomBar';
   static const String marketBottomBar = '/marketBottomBar';
   static const String sellerBottomBar = '/sellerBottomBar';
-
-  // Single Driver Section
-  static const String driverbottomBar = '/driverBottomBar';
-
-  // Company Driver
-  static const String companybottomBar = 'companyBottomBar';
 
   //-------------------------Cutomer side------------------------
   static const String customerhomescreen = '/customer_homescreen';
@@ -171,29 +169,15 @@ class AppRoutes {
   static const String reviewBooking = '/reviewBooking';
   static const String homeReviewBooking = '/homeReviewBooking';
 
-  // Profile
-
-  // Company Driver
-  static const String companyDriverLogin = '/driverLogin';
-  static const String driverLogin = '/driverLogin';
-  static const String companyDriverDashboard = '/driverDashboard';
-  static const String driverBottomBar = '/driverDashboard';
-  static const String driverBookingScreen = '/driverBookingScreen';
-  static const String viewDriverBooking = '/viewDriverBooking';
-  static const String bookingDetails = '/bookingDetails';
-  static const String bookingDetailScreen = '/bookingDetailScreen';
-  static const String bookingMapDetail = '/bookingMapDetail';
+  // Single Driver Section
+  static const String driverbottomBar = '/driverBottomBar';
+  static const String bookingDetailScreen = '/booking_detail_screen';
+  static const String bookingMapDetail = '/booking_map_detail_screen';
   static const String chatDetailScreen = '/chatDetailScreen';
+  static const String fullDetailScreen = '/full_detail_screen';
 
-  // Single Driver
-  static const String singleDriverLogin = '/sdLogin';
-  static const String sdLogin = '/sdLogin';
-  static const String singleDriverSignup = '/sdSignup';
-  static const String sdSignup = '/sdSignup';
-  static const String singleDriverDashboard = '/sdDashboard';
-  static const String sdHomeScreen = '/sdDashboard';
-  static const String fullDetailsScreen = '/sdDashboard';
-  static const String paymentSuccess = '/paymentSuccess';
+  // Company App
+  static const String companybottomBar = '/companyBottomBar';
 
   // Compatibility Aliases
   static const String tripChat = '/tripChat';

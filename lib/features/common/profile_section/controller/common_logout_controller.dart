@@ -67,7 +67,7 @@ class CommonLogoutController extends GetxController {
       await _userPreferences.clearAll();
       Get.deleteAll();
       if (context.mounted) {
-        context.goNamed(AppRoutes.signup);
+        context.goNamed(RouteConstants.animationOnboarding);
       }
       debugPrint("Delete account successful -----------------------😎😎😎 ");
     } catch (e) {

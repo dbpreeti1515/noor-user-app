@@ -1,5 +1,5 @@
 ﻿class ApiParams {
-  ApiParams._(); // private constructor
+  ApiParams._();
 
   static const key = _Key();
 }
@@ -37,7 +37,7 @@ class _Key {
   final String language = "language";
   final String deviceToken = "deviceToken";
   final String reason = "reason";
-  
+
   // MarketPlace & General Data
   final String categoryId = "categoryId";
   final String subCategoryId = "subCategoryId";
@@ -55,7 +55,7 @@ class _Key {
   final String inStock = "inStock";
   final String productImages = "productImages";
   final String oldImages = "oldImages";
-  
+
   // Delivery & Dimensions
   final String dimensions = "dimensions";
   final String length = "length";
@@ -90,7 +90,7 @@ class _Key {
   final String taxIdentificationNumber = "taxIdentificationNumber";
   final String businessLogo = "businessLogo";
   final String nationalIdImage = "nationalIdImage";
-  
+
   // Policy Slugs
   final String refundPolicySlug = "refund-policy";
 }
@@ -101,4 +101,3 @@ class ApiHeaders {
   static const String authorization = "Authorization";
   static const String authorizationBearer = "Bearer";
 }
-

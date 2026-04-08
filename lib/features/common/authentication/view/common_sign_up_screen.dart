@@ -14,6 +14,7 @@ import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
@@ -48,10 +49,13 @@ class CommonSignUpScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
+                SizedBox(height: sizer.h(20)),
                 SafeArea(
                   bottom: false,
                   child: SvgPicture.asset(
-                    AppSvg.appLogo,
+                    role == UserType.customer.name
+                        ? AppSvg.appLogo
+                        : AppSvg.driverLogo,
                     height: sizer.h(62),
                     width: sizer.w(222),
                   ),

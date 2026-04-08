@@ -5,21 +5,21 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/single_driver/home_section/controllers/bid_timer_controller.dart';
 import 'package:seer_app/features/single_driver/home_section/controllers/home_controller.dart';
-import 'package:seer_app/features/single_driver/booking_section/controllers/booking_detail_controller.dart';
+import 'package:seer_app/features/common_driver_sections/common_controllers/common_booking_detail_controller.dart';
 import 'package:seer_app/features/single_driver/home_section/views/widgets/bid_timer.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
-import 'package:seer_app/utils/routes/app_routes.dart';
 import 'package:seer_app/features/single_driver/home_section/views/widgets/bid_action_section.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:flutter_animate/flutter_animate.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
 class AvailableJobsCard extends StatelessWidget {
   final HomeController homeController = Get.find<HomeController>();
-  final BookingDetailController bookingDetailController =
-      Get.find<BookingDetailController>();
+  final CommonBookingDetailController bookingDetailController =
+      Get.find<CommonBookingDetailController>();
 
   final String deliveryTitle;
   final String totalDistance;
@@ -161,11 +161,10 @@ class AvailableJobsCard extends StatelessWidget {
                             ? SizedBox.shrink()
                             : InkWell(
                               onTap: () async {
-                                await homeController.getActiveBidsDetails(id);
-
+                                // await homeController.getActiveBidsDetails(id);
                                 if (context.mounted) {
-                                  context.push(
-                                    AppRouter.fullDetailsScreen,
+                                  context.pushNamed(
+                                    RouteConstants.fullDetailScreen,
                                     extra: id,
                                   );
                                 }

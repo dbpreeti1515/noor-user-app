@@ -2,7 +2,7 @@
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/features/single_driver/booking_section/controllers/booking_detail_controller.dart';
+import 'package:seer_app/features/common_driver_sections/common_controllers/common_booking_detail_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_textfield.dart';
@@ -11,7 +11,7 @@ import 'package:seer_app/utils/constants/app_sizer.dart';
 
 Widget alertBox(BuildContext context, {required Function()? submitTap}) {
   final sizer = AppSizer(context);
-  final controller = Get.find<BookingDetailController>();
+  final controller = Get.find<CommonBookingDetailController>();
 
   return PopScope(
     onPopInvokedWithResult: (didPop, result) {
@@ -105,9 +105,10 @@ Widget alertBox(BuildContext context, {required Function()? submitTap}) {
             SizedBox(height: sizer.h(16)),
             CustomTextField(
               hintText: L10n.tr.additionalComment,
-              // isNotesField: true,
+              isNotesField: true,
               maxLines: 3,
-              minLines: 3,
+              minLines: 2,
+              controller: controller.commentController,
             ),
             SizedBox(height: sizer.h(24)),
             Row(
@@ -115,6 +116,7 @@ Widget alertBox(BuildContext context, {required Function()? submitTap}) {
                 Expanded(
                   child: ReusableButton(
                     onTap: () {
+                      controller.clearControllers();
                       context.pop();
                     },
                     text: L10n.tr.cancel,
@@ -141,15 +143,3 @@ Widget alertBox(BuildContext context, {required Function()? submitTap}) {
     ),
   );
 }
-
-
-
-
-
-
-
-
-
-
-
-

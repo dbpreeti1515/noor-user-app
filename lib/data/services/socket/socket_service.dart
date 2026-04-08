@@ -23,8 +23,7 @@ class SocketService {
     if (socket != null && socket!.connected) return;
 
     final String url =
-        baseUrl ??
-        "https://seerbackend-syub5.ondigitalocean.app/"; // Default URL
+        baseUrl ?? "https://seerbackend-syub5.ondigitalocean.app/";
 
     final token = await UserPreferences().getAccessToken();
     log("Initializing Socket at: $url with token: $token");
@@ -32,7 +31,7 @@ class SocketService {
     _socket = io.io(
       url,
       io.OptionBuilder()
-          .setTransports(['websocket']) // Required for better stability
+          .setTransports(['websocket'])
           .setAuth({'token': token})
           .setQuery({'token': token})
           .setExtraHeaders({
@@ -86,19 +85,13 @@ class SocketService {
     _socket?.emit(event, data);
   }
 
-  // Join a chat room
-  void joinChatRoom(String roomId) {
-    if (_socket != null && _socket!.connected) {
-      log('Joining Chat Room: $roomId');
-      _socket!.emit('join_room', roomId);
-    }
-  }
-
   // Join feed (driver specific)
-  void joinFeed(String userId) {
+  void joinFeed() {
     if (_socket != null && _socket!.connected) {
-      log('Joining Feed for User: $userId');
-      _socket!.emit('join_feed', userId);
+      log('Joining Feed Room');
+      _socket!.emit('join_feed');
+    } else {
+      log('Socket NOT connected, cannot join feed');
     }
   }
 

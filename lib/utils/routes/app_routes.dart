@@ -19,6 +19,7 @@ import 'package:seer_app/features/common/profile_section/views/screens/common_pr
 import 'package:seer_app/features/common/profile_section/views/screens/common_refund_policy_screen.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_terms_and_condition_screen.dart';
 import 'package:seer_app/features/common/splash/splashScreen/views/splash_screen_view.dart';
+import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/screens/customer_bidding_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_add_money_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_delivery_dashboard.dart';
@@ -48,11 +49,15 @@ import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registrat
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_my_profile_screen.dart';
-import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/company_driver/onboardign/view/onboarding_screen.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart';
-import 'package:seer_app/features/single_driver/bottom_bar/view/single_bottom_bar.dart';
+import 'package:seer_app/features/common_driver_sections/common_screens/common_booking_detail_screen.dart';
 import 'package:seer_app/features/common/onboarding/view/animation_onboarding.dart';
+import 'package:seer_app/features/common_driver_sections/common_screens/common_booking_map_screen.dart';
+import 'package:seer_app/features/common_driver_sections/common_screens/common_chat_details_screen.dart'
+    show CommonChatDetailScreen;
+import 'package:seer_app/features/single_driver/bottom_bar/view/single_bottom_bar.dart';
+import 'package:seer_app/features/single_driver/home_section/views/screens/full_details_screen.dart';
 import 'package:seer_app/utils/components/back_button_handler/back_button_handler.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -99,16 +104,9 @@ class AppRouter {
   }
 
   // Compatibility Accessors
-  static String get driverBottomBar => AppRoutes.driverBottomBar;
-  static String get profile => AppRoutes.profile;
   static String get searchProduct => AppRoutes.searchProduct;
   static String get marketSubCategory => AppRoutes.marketSubCategory;
   static String get addProduct => AppRoutes.addProduct;
-  static String get accountVerification => AppRoutes.accountVerification;
-  static String get otpVerification => AppRoutes.otpVerification;
-
-  static String get fullDetailsScreen => AppRoutes.fullDetailsScreen;
-  static String get bookingDetails => AppRoutes.bookingDetails;
 
   static final GoRouter router = GoRouter(
     navigatorKey: navigatorKey,
@@ -696,6 +694,68 @@ class AppRouter {
                 _buildTransitionPage(context, state, NotificationScreen()),
       ),
 
+      // -------------------- Driver Routes --------------------
+      GoRoute(
+        name: RouteConstants.driverbottomBar,
+        path: AppRoutes.driverbottomBar,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, SingleBottomBarScreen()),
+      ),
+      GoRoute(
+        name: RouteConstants.bookingDetailScreen,
+        path: AppRoutes.bookingDetailScreen,
+        pageBuilder:
+            (context, state) => _buildTransitionPage(
+              context,
+              state,
+              CommonBookingDetailScreen(),
+            ),
+      ),
+      GoRoute(
+        name: RouteConstants.bookingMapDetail,
+        path: AppRoutes.bookingMapDetail,
+        pageBuilder:
+            (context, state) =>
+                _buildTransitionPage(context, state, CommonBookingMapScreen()),
+      ),
+
+      GoRoute(
+        name: RouteConstants.chatDetailScreen,
+        path: AppRoutes.chatDetailScreen,
+        pageBuilder: (context, state) {
+          final extra = state.extra;
+
+          String id = '';
+          String name = '';
+          String imageUrl = '';
+
+          if (extra is Map<String, dynamic>) {
+            id = extra['id'] as String? ?? '';
+            name = extra['name'] as String? ?? '';
+            imageUrl = extra['imageUrl'] as String? ?? '';
+          }
+
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonChatDetailScreen(tripId: id, name: name, imageUrl: imageUrl),
+          );
+        },
+      ),
+      GoRoute(
+        name: RouteConstants.fullDetailScreen,
+        path: AppRoutes.fullDetailScreen,
+        pageBuilder: (context, state) {
+          final id = state.extra as String;
+          return _buildTransitionPage(
+            context,
+            state,
+            FullDetailsScreen(id: id),
+          );
+        },
+      ),
+
       // -------------------- Company Routes --------------------
       GoRoute(
         name: RouteConstants.companybottomBar,
@@ -706,15 +766,6 @@ class AppRouter {
               state,
               CompanyDriverBottomBarScreen(),
             ),
-      ),
-
-      // -------------------- Driver Routes --------------------
-      GoRoute(
-        name: RouteConstants.driverbottomBar,
-        path: AppRoutes.driverBottomBar,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, SingleBottomBarScreen()),
       ),
     ],
   );

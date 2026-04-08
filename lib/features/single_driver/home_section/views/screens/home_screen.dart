@@ -8,7 +8,7 @@ import 'package:pull_to_refresh/pull_to_refresh.dart';
 import 'package:seer_app/features/single_driver/home_section/controllers/home_controller.dart';
 import 'package:seer_app/features/single_driver/home_section/views/widgets/available_jobs_card.dart';
 import 'package:seer_app/features/single_driver/home_section/views/widgets/home_bottom_sheets.dart';
-import 'package:seer_app/features/single_driver/booking_section/controllers/booking_detail_controller.dart';
+import 'package:seer_app/features/common_driver_sections/common_controllers/common_booking_detail_controller.dart';
 import 'package:seer_app/features/single_driver/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/utils/components/app_bar/app_bar_header.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -29,8 +29,8 @@ class SingleDriverHomeScreen extends StatefulWidget {
 
 class _SingleDriverHomeScreenState extends State<SingleDriverHomeScreen> {
   final HomeController controller = Get.put(HomeController());
-  final BookingDetailController bookingDetailController = Get.put(
-    BookingDetailController(),
+  final CommonBookingDetailController bookingDetailController = Get.put(
+    CommonBookingDetailController(),
   );
 
   final CurrentSingleDriverController profileController = Get.put(
@@ -99,7 +99,7 @@ class _SingleDriverHomeScreenState extends State<SingleDriverHomeScreen> {
                     if (controller.isDashboardOpen.value) {
                       controller.removeDashboardOverlay();
                     }
-                    context.pushNamed(AppRoutes.notificationList);
+                    context.pushNamed(RouteConstants.notificationList);
                   },
                 ),
                 SizedBox(height: sizer.h(10)), // 430 * 0.02

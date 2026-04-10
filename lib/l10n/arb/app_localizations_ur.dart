@@ -2093,8 +2093,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String
   get yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates =>
-      'Your account is currently under verification by our team. You’ll receive a notification once the process is complete. Please check back later for updates.';
+      'آپ کا اکاؤنٹ فی الحال ہماری ٹیم کے زیرِ تصدیق ہے۔ عمل مکمل ہونے پر آپ کو اطلاع موصول ہوگی۔ براہ کرم اپ ڈیٹس کے لیے بعد میں چیک کریں۔';
 
   @override
   String get yourLocation => 'آپ کا مقام';
+
+  @override
+  String get imageNotAvailable => 'تصویر دستیاب نہیں';
 }

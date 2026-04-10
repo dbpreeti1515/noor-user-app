@@ -335,7 +335,7 @@ class AppShimerEffect {
   }
 
   static Widget buildProductDetailShimmer(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 300, radius: 16);
+    return buildDefaultShimmer(width: double.infinity, height: 400, radius: 16);
   }
 
   static Widget buildProductBottomShimmer(BuildContext context) {

@@ -2080,4 +2080,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get yourLocation => 'موقعك';
+
+  @override
+  String get imageNotAvailable => 'الصورة غير متاحة';
 }

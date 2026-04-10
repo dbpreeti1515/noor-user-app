@@ -127,6 +127,7 @@ class SocketService {
 
   // Close connection
   void dispose() {
+    log("Socket disposed000000");
     disconnect();
     _socket?.dispose();
     _socket = null;

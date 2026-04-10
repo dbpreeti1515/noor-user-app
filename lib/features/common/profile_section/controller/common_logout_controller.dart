@@ -49,6 +49,7 @@ class CommonLogoutController extends GetxController {
         onSuccess: (message, response) async {
           await _userPreferences.clearAll();
           Get.deleteAll();
+          SocketService().dispose();
           debugPrint("Logout successful -----------------------😎 ");
           if (context.mounted) {
             context.goNamed(RouteConstants.animationOnboarding);
@@ -78,6 +79,7 @@ class CommonLogoutController extends GetxController {
       await Get.delete<CurrentUserController>(force: true);
       await Get.delete<CommonMyCustomerProfileScreenController>(force: true);
       await _userPreferences.clearAll();
+
       Get.deleteAll();
       _chatService.disconnect();
       _service.disconnect();

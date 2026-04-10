@@ -657,5 +657,6 @@
   "yesDelete": "نعم، حذف",
   "you": "أنت",
   "yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates": "حسابك قيد التحقق حاليًا من قبل فريقنا. ستتلقى إشعارًا بمجرد اكتمال العملية. يرجى التحقق مرة أخرى لاحقًا للحصول على التحديثات.",
-  "yourLocation": "موقعك"
+  "yourLocation": "موقعك",
+  "imageNotAvailable": "الصورة غير متاحة"
 }

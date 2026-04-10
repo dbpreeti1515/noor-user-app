@@ -301,12 +301,19 @@ class CustomerBiddingScreen extends StatelessWidget {
                                 ),
                               );
                             }
+                            final bids =
+                                controller.driverBids.toList()..sort(
+                                  (a, b) => (a.bidAmount ?? 0).compareTo(
+                                    b.bidAmount ?? 0,
+                                  ),
+                                );
+
                             return ListView.builder(
                               shrinkWrap: true,
                               physics: NeverScrollableScrollPhysics(),
-                              itemCount: controller.driverBids.length,
+                              itemCount: bids.length,
                               itemBuilder: (context, index) {
-                                final bid = controller.driverBids[index];
+                                final bid = bids[index];
                                 final driver = bid.driver;
                                 return DriverBidsTile(
                                   imageUrl:

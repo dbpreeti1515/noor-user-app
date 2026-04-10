@@ -1,8 +1,9 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/common/profile_section/repository/profile_repo.dart';
@@ -71,6 +72,13 @@ class CommonEditSellerDetailController extends GetxController {
 
   //------------------------------------------ui related methods--------------------------
   Future<void> pickImage() async {
+    PermissionStatus status = await Permission.photos.status;
+
+    if (status.isPermanentlyDenied) {
+      await openAppSettings();
+      return;
+    }
+
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {
@@ -79,6 +87,13 @@ class CommonEditSellerDetailController extends GetxController {
   }
 
   Future<void> pickbusinessLogo() async {
+    PermissionStatus status = await Permission.photos.status;
+
+    if (status.isPermanentlyDenied) {
+      await openAppSettings();
+      return;
+    }
+
     final picker = ImagePicker();
     final picked = await picker.pickImage(source: ImageSource.gallery);
     if (picked != null) {

@@ -198,7 +198,8 @@ class CommonOtpVerificationScreen extends StatelessWidget {
                           CommonSignupController().clearControllers();
                           if (context.mounted) {
                             context.pushReplacementNamed(
-                              roleController.role.value == UserType.company.name
+                              roleController.role.value ==
+                                      UserType.company_driver.name
                                   ? RouteConstants.enableLocation
                                   : RouteConstants.accountVerification,
                             );

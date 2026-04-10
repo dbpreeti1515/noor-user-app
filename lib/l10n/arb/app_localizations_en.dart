@@ -27,6 +27,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get active => 'Active';
 
   @override
+  String get attention => 'Attention';
+
+  @override
   String get activeTripDescription =>
       'You already have a trip in progress. Please wait until bidding closes to create a new one.';
 
@@ -213,6 +216,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cm => 'cm';
+
+  @override
+  String get error => 'Error';
 
   @override
   String get commentIsRequired => 'Comment is required';
@@ -464,9 +470,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dr_errUserDisabled => 'This user has been disabled.';
-
-  @override
-  String get dr_errUserNotFound => 'User not found.';
 
   @override
   String get dr_errWeakPassword => 'The password is too weak.';
@@ -856,7 +859,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This user account has been disabled. Please contact support for assistance.';
 
   @override
-  String get errUserNotFound => 'Invalid login details. User not found.';
+  String get errUserNotFound => 'User not found';
 
   @override
   String get errWeakPassword =>
@@ -2096,4 +2099,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get imageNotAvailable => 'Image not available';
+
+  @override
+  String get permissionRequired => 'Permission Required';
+
+  @override
+  String get pleaseEnableCameraPermission =>
+      'Please enable Camera permission from settings.';
+
+  @override
+  String get pleaseEnableGalleryPermission =>
+      'Please enable Gallery permission from settings.';
 }

@@ -55,7 +55,7 @@ class CommonBookingDetailScreen extends StatelessWidget {
                   radius: sizer.w(100),
                 ),
                 SizedBox(width: sizer.w(10)),
-                role == UserType.company.name
+                role == UserType.company_driver.name
                     ? SizedBox.shrink()
                     : AppShimerEffect.buildDefaultShimmer(
                       height: sizer.h(48),
@@ -92,7 +92,7 @@ class CommonBookingDetailScreen extends StatelessWidget {
                 child: SvgPicture.asset(AppSvg.chatIcon, width: sizer.w(50)),
               ),
               SizedBox(width: sizer.w(5)),
-              role == UserType.company.name ||
+              role == UserType.company_driver.name ||
                       data?.pickupLocation?.status == 'completed'
                   ? SizedBox.shrink()
                   : InkWell(

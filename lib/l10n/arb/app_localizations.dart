@@ -136,6 +136,12 @@ abstract class AppLocalizations {
   /// **'Active'**
   String get active;
 
+  /// No description provided for @attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Attention'**
+  String get attention;
+
   /// No description provided for @activeTripDescription.
   ///
   /// In en, this message translates to:
@@ -501,6 +507,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'cm'**
   String get cm;
+
+  /// No description provided for @error.
+  ///
+  /// In en, this message translates to:
+  /// **'Error'**
+  String get error;
 
   /// No description provided for @commentIsRequired.
   ///
@@ -963,12 +975,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This user has been disabled.'**
   String get dr_errUserDisabled;
-
-  /// No description provided for @dr_errUserNotFound.
-  ///
-  /// In en, this message translates to:
-  /// **'User not found.'**
-  String get dr_errUserNotFound;
 
   /// No description provided for @dr_errWeakPassword.
   ///
@@ -1700,7 +1706,7 @@ abstract class AppLocalizations {
   /// No description provided for @errUserNotFound.
   ///
   /// In en, this message translates to:
-  /// **'Invalid login details. User not found.'**
+  /// **'User not found'**
   String get errUserNotFound;
 
   /// No description provided for @errWeakPassword.
@@ -4057,6 +4063,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Image not available'**
   String get imageNotAvailable;
+
+  /// No description provided for @permissionRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Permission Required'**
+  String get permissionRequired;
+
+  /// No description provided for @pleaseEnableCameraPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable Camera permission from settings.'**
+  String get pleaseEnableCameraPermission;
+
+  /// No description provided for @pleaseEnableGalleryPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enable Gallery permission from settings.'**
+  String get pleaseEnableGalleryPermission;
 }
 
 class _AppLocalizationsDelegate

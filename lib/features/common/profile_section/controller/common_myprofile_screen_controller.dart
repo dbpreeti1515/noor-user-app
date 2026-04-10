@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
@@ -27,6 +28,18 @@ class CommonMyCustomerProfileScreenController extends GetxController {
   var profileImagePath = ''.obs;
 
   Future<void> pickImages(ImageSource imageSource, BuildContext context) async {
+    Permission permission =
+        imageSource == ImageSource.camera
+            ? Permission.camera
+            : Permission.photos;
+
+    PermissionStatus status = await permission.status;
+
+    if (status.isPermanentlyDenied) {
+      await openAppSettings();
+      return;
+    }
+
     pickedImage = await ImagePicker().pickImage(source: imageSource);
 
     if (pickedImage != null) {

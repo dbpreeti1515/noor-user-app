@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
@@ -103,6 +104,13 @@ class AddProductScreenController extends GetxController {
 
   //------------------------------------------ui related methods--------------------------
   Future<void> pickImage() async {
+    PermissionStatus status = await Permission.photos.status;
+
+    if (status.isPermanentlyDenied) {
+      await openAppSettings();
+      return;
+    }
+
     final picker = ImagePicker();
     final pickedFile = await picker.pickImage(source: ImageSource.gallery);
     if (pickedFile != null) {

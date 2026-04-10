@@ -1,4 +1,4 @@
-﻿import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 
 class Validator {
   // VALIDATE EMAIL
@@ -93,13 +93,12 @@ class Validator {
 
   // VALIDATE NULL VALUE
   static String? nullValidator(String? value, {String? message}) {
-    if (value == null || value.isEmpty) {
+    if (value == null || value.trim().isEmpty) {
       return message ?? L10n.tr.vtrFieldRequired;
     }
     return null;
   }
 
-  /// ðŸ”¹ WEIGHT VALIDATION (0.5 â€“ 50,000 kg)
   static String? weightValidator(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.weightIsRequired;

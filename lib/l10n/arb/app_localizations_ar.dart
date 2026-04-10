@@ -27,6 +27,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get active => 'نشط';
 
   @override
+  String get attention => 'انتباه';
+
+  @override
   String get activeTripDescription =>
       'لديك بالفعل رحلة قيد التنفيذ. يرجى الانتظار حتى تنتهي المزايدة لإنشاء رحلة جديدة.';
 
@@ -212,6 +215,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get cm => 'سم';
+
+  @override
+  String get error => 'خطأ';
 
   @override
   String get commentIsRequired => 'التعليق مطلوب';
@@ -463,9 +469,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get dr_errUserDisabled => 'تم تعطيل هذا المستخدم.';
-
-  @override
-  String get dr_errUserNotFound => 'المستخدم غير موجود.';
 
   @override
   String get dr_errWeakPassword => 'كلمة المرور ضعيفة جدًا.';
@@ -854,8 +857,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تم تعطيل حساب المستخدم هذا. يرجى الاتصال بالدعم للحصول على المساعدة.';
 
   @override
-  String get errUserNotFound =>
-      'تفاصيل تسجيل الدخول غير صالحة. المستخدم غير موجود.';
+  String get errUserNotFound => 'المستخدم غير موجود';
 
   @override
   String get errWeakPassword =>
@@ -2083,4 +2085,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get imageNotAvailable => 'الصورة غير متاحة';
+
+  @override
+  String get permissionRequired => 'إذن مطلوب';
+
+  @override
+  String get pleaseEnableCameraPermission =>
+      'يرجى تمكين إذن الكاميرا من الإعدادات.';
+
+  @override
+  String get pleaseEnableGalleryPermission =>
+      'يرجى تمكين إذن المعرض من الإعدادات.';
 }

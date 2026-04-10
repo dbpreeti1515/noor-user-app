@@ -165,8 +165,8 @@ class CustomerReviewBookingScreen extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(width: sizer.w(10)),
-                                orderDetail?.status == "completed" ||
-                                        orderDetail?.status == "cancelled"
+                                orderDetail.status == "completed" ||
+                                        orderDetail.status == "cancelled"
                                     ? SizedBox.shrink()
                                     : GestureDetector(
                                       onTap: () {

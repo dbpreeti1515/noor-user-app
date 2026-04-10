@@ -654,5 +654,6 @@
   "yesDelete": "Yes, Delete",
   "you": "You",
   "yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates": "Your account is currently under verification by our team. You’ll receive a notification once the process is complete. Please check back later for updates.",
-  "yourLocation": "Your Location"
+  "yourLocation": "Your Location",
+  "imageNotAvailable": "Image not available"
 }

@@ -56,32 +56,31 @@ class SellerCard extends StatelessWidget {
                   ),
         ),
         SizedBox(width: sizer.w(9)),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            MyMontserratText(
-              text: name.toString(),
-              color: AppColor.textColor,
-              fontSize: sizer.w(14),
-              fontWeight: FontWeight.w500,
-            ),
-
-            SizedBox(height: sizer.h(5)),
-            MyMontserratText(
-              text: subtitle.toString(),
-              color: AppColor.textGrey,
-              fontSize: sizer.w(13),
-              fontWeight: FontWeight.w500,
-            ),
-          ],
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              MyMontserratText(
+                text: name,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                color: AppColor.textColor,
+                fontSize: sizer.w(14),
+                fontWeight: FontWeight.w500,
+              ),
+              MyMontserratText(
+                text: subtitle,
+                maxLines: 2,
+                overflow: TextOverflow.ellipsis,
+                color: AppColor.textGrey,
+                fontSize: sizer.w(13),
+                fontWeight: FontWeight.w500,
+              ),
+            ],
+          ),
         ),
       ],
     );
   }
 }
-
-
-
-
-
-

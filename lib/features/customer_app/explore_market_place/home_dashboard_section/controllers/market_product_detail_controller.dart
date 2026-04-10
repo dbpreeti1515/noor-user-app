@@ -63,7 +63,7 @@ class MarketProductDetailController extends GetxController {
       };
       final response = await repo.buyProduct(body);
       ApiResponseHandler.handleResponse(
-        shouldShowSnackbar: false,
+        shouldShowSnackbar: true,
         successSnackbarHide: true,
         response: response,
         onSuccess: (message, response) async {

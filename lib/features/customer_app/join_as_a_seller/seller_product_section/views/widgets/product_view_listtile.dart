@@ -58,7 +58,7 @@ class ProductViewListtile extends StatelessWidget {
           color: AppColor.black,
         ),
         subtitle: MyMontserratText(
-          text: 'ï·¼ ${product.price ?? '0'}',
+          text: 'SAR ${product.price ?? '0'}',
           fontSize: sizer.w(14),
           fontWeight: FontWeight.w400,
           color: AppColor.greenText,

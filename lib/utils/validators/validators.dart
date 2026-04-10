@@ -34,9 +34,23 @@ class Validator {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.validationenterfullname;
     }
-    if (!RegExp(r'^[a-zA-Z\s]{2,50}$').hasMatch(value.trim())) {
-      return L10n.tr.validationenterfullname;
+
+    final name = value.trim();
+
+    if (name.length < 3) {
+      return L10n.tr.nameMustBeAtLeast3CharactersLong;
     }
+
+    if (name.length > 40) {
+      return L10n.tr.nameMustBeLessThan40Characters;
+    }
+
+    final nameRegex = RegExp(r'^[A-Za-z]+(?: [A-Za-z]+)*$');
+
+    if (!nameRegex.hasMatch(name)) {
+      return L10n.tr.notAllowSpecialCharacters;
+    }
+
     return null;
   }
 
@@ -173,26 +187,19 @@ class Validator {
     return null;
   }
 
-  // validate business name
-  static String? validateBusinessName(String? value) {
-    if (value == null || value.trim().isEmpty) {
-      return L10n.tr.vtrEnterBusinessName;
-    }
-    if (!RegExp(r'^[a-zA-Z\s]{2,100}$').hasMatch(value.trim())) {
-      return L10n.tr.vtrInvalidBusinessName;
-    }
-    return null;
-  }
-
-  // VALIDATE SHOP NAME
   static String? validateShopName(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.vtrEnterShopName;
     }
-    // Shop name can include letters, numbers, spaces, and basic symbols (- & ')
-    if (!RegExp(r"^[a-zA-Z0-9\s-&']+$").hasMatch(value.trim())) {
+
+    final name = value.trim();
+
+    final regex = RegExp(r"^[A-Za-z][A-Za-z0-9 .&'-]{2,49}$");
+
+    if (!regex.hasMatch(name)) {
       return L10n.tr.vtrInvalidShopName;
     }
+
     return null;
   }
 
@@ -329,7 +336,3 @@ class Validator {
     return null;
   }
 }
-
-
-
-

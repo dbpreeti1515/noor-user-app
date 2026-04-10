@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
@@ -8,7 +10,7 @@ import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_s
 class SellerProductController extends GetxController {
   //------------------------------------------properties----------------------------------
   final ProductRepo _repo = ProductRepo();
-  final int _limit = 10;
+  final int _limit = 15;
 
   //------------------------------------------variables & observables---------------------
   final RxList<SellerProductModel> productList = <SellerProductModel>[].obs;
@@ -62,7 +64,7 @@ class SellerProductController extends GetxController {
         successSnackbarHide: true,
         onSuccess: (message, data) {
           final productData = SellerProductResponse.fromJson(response.toJson());
-          debugPrint("Product Data: ${productData.toJson()}");
+          log("Product Data: ${productData.toJson()}");
           final List<SellerProductModel> newProducts = productData.data ?? [];
 
           if (isInitial) {
@@ -96,10 +98,3 @@ class SellerProductController extends GetxController {
     }
   }
 }
-
-
-
-
-
-
-

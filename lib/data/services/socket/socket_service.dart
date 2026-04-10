@@ -1,4 +1,5 @@
-﻿import 'dart:developer';
+import 'dart:developer';
+import 'package:seer_app/utils/api_constants/api_constants.dart';
 import 'package:socket_io_client/socket_io_client.dart' as io;
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 
@@ -14,17 +15,18 @@ class SocketService {
 
   bool get isConnected => _socket?.connected ?? false;
 
+  final Map<String, List<Function(dynamic)>> _pendingListeners = {};
+
   // Initialize socket connection
-  Future<void> initSocket({
-    dynamic userId,
-    String? baseUrl,
-    Function? onConnect,
-  }) async {
-    if (socket != null && socket!.connected) return;
+  Future<void> initSocket({String? baseUrl, Function? onConnect}) async {
+    if (socket != null && socket!.connected) {
+      log("Socket already connected");
+      onConnect?.call();
+      return;
+    }
 
     final String url =
-        baseUrl ?? "https://seerbackend-syub5.ondigitalocean.app/";
-
+        baseUrl ?? ApiConstants.baseUrls.url.replaceAll('/api/v1/', '');
     final token = await UserPreferences().getAccessToken();
     log("Initializing Socket at: $url with token: $token");
 
@@ -33,7 +35,7 @@ class SocketService {
       io.OptionBuilder()
           .setTransports(['websocket'])
           .setAuth({'token': token})
-          .setQuery({'token': token})
+          .setQuery({if (token != null) 'token': token})
           .setExtraHeaders({
             if (token != null) 'Authorization': 'Bearer $token',
           })
@@ -41,8 +43,22 @@ class SocketService {
           .build(),
     );
 
+    // Register pending listeners
+    _pendingListeners.forEach((event, handlers) {
+      log("Registering pending listener for event: $event");
+      for (var handler in handlers) {
+        _socket!.on(event, handler);
+      }
+    });
+    _pendingListeners.clear();
+
     _socket!.onConnect((_) {
       log("Socket Connected Successfully");
+      onConnect?.call();
+    });
+
+    _socket!.onReconnect((_) {
+      log("Socket Reconnected");
       onConnect?.call();
     });
 
@@ -55,7 +71,7 @@ class SocketService {
     });
 
     _socket!.onError((data) {
-      log('Ã°Å¸â€Â¥ Socket Error: $data');
+      log('🔥 Socket Error: $data');
     });
   }
 
@@ -77,7 +93,12 @@ class SocketService {
 
   // Generic event listener
   void on(String event, Function(dynamic) handler) {
-    _socket?.on(event, handler);
+    if (_socket != null) {
+      _socket!.on(event, handler);
+    } else {
+      log("Queueing listener for event: $event (Socket not initialized)");
+      _pendingListeners.putIfAbsent(event, () => []).add(handler);
+    }
   }
 
   // Generic event emitter

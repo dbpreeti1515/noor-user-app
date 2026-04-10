@@ -3,20 +3,21 @@ class SellerProductModel {
   String? name;
   String? description;
   SellerCategory? category;
-  num? price;
+  SellerCategory? subCategory; // ✅ FIXED
+  double? price;
   List<String>? images;
   bool? inStock;
   String? sellerId;
   String? userId;
   String? createdAt;
   String? updatedAt;
-  String? subCategoryId;
 
   SellerProductModel({
     this.id,
     this.name,
     this.description,
     this.category,
+    this.subCategory,
     this.price,
     this.images,
     this.inStock,
@@ -24,7 +25,6 @@ class SellerProductModel {
     this.userId,
     this.createdAt,
     this.updatedAt,
-    this.subCategoryId,
   });
 
   factory SellerProductModel.fromJson(Map<String, dynamic> json) {
@@ -32,18 +32,29 @@ class SellerProductModel {
       id: json['_id'],
       name: json['name'],
       description: json['description'],
+
+      // ✅ Safe parsing
       category:
-          json['category'] != null
+          json['category'] is Map<String, dynamic>
               ? SellerCategory.fromJson(json['category'])
               : null,
-      price: json['price'],
+
+      // ✅ FIXED (object now)
+      subCategory:
+          json['subCategory'] is Map<String, dynamic>
+              ? SellerCategory.fromJson(json['subCategory'])
+              : null,
+
+      // ✅ Safe number conversion
+      price: (json['price'] as num?)?.toDouble(),
+
       images: json['images'] != null ? List<String>.from(json['images']) : [],
-      inStock: json['inStock'],
+
+      inStock: json['inStock'] ?? false,
       sellerId: json['sellerId'],
       userId: json['userId'],
       createdAt: json['createdAt'],
       updatedAt: json['updatedAt'],
-      subCategoryId: json['subCategory'],
     );
   }
 
@@ -53,6 +64,7 @@ class SellerProductModel {
       'name': name,
       'description': description,
       'category': category?.toJson(),
+      'subCategory': subCategory?.toJson(), // ✅ FIXED
       'price': price,
       'images': images,
       'inStock': inStock,
@@ -60,7 +72,6 @@ class SellerProductModel {
       'userId': userId,
       'createdAt': createdAt,
       'updatedAt': updatedAt,
-      'subCategory': subCategoryId,
     };
   }
 }

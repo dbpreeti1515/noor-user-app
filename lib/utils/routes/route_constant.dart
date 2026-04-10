@@ -1,8 +1,7 @@
 class RouteConstants {
   static const String initialRoute = 'initialRoute';
   static const String animationOnboarding = 'animationOnboarding';
-  static const String customerOnboarding = 'onboarding';
-  static const String driversOnboarding = 'driver_onboarding';
+  static const String simpleOnboarding = 'onboarding';
 
   // Common Authentication Flow
   static const String login = 'login';
@@ -85,9 +84,7 @@ class AppRoutes {
   // Splash & Auth
   static const String initialRoute = '/';
   static const String animationOnboarding = '/animationOnboarding';
-  static const String onboarding = '/onboarding';
-  static const String customerOnboarding = '/onboarding';
-  static const String driversOnboarding = '/driver_onboarding';
+  static const String simpleOnboarding = '/onboarding';
 
   // Common Authentication Flow
   static const String login = '/login';

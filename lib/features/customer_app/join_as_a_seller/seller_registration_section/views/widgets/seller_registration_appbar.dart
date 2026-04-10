@@ -31,8 +31,8 @@ class SellerRegistrationAppbar extends StatelessWidget
       toolbarHeight: sizer.h(101),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.only(
-          bottomLeft: Radius.circular(sizer.w(10)),
-          bottomRight: Radius.circular(sizer.w(10)),
+          bottomLeft: Radius.circular(sizer.w(17)),
+          bottomRight: Radius.circular(sizer.w(17)),
         ),
       ),
       title: Column(
@@ -50,7 +50,6 @@ class SellerRegistrationAppbar extends StatelessWidget
                 padding: EdgeInsets.zero,
                 constraints: const BoxConstraints(),
               ),
-              SizedBox(width: sizer.w(15)),
               MyMontserratText(
                 text: title ?? L10n.tr.sellerRegistration,
                 color: AppColor.textBlackColor,
@@ -59,7 +58,7 @@ class SellerRegistrationAppbar extends StatelessWidget
               ),
             ],
           ),
-          SizedBox(height: sizer.h(15)),
+          SizedBox(height: sizer.h(5)),
           Row(
             mainAxisAlignment: MainAxisAlignment.center,
             children: List.generate(totalSteps, (index) {
@@ -87,13 +86,6 @@ class SellerRegistrationAppbar extends StatelessWidget
     final view = WidgetsBinding.instance.platformDispatcher.views.first;
     final screenHeight = view.physicalSize.height / view.devicePixelRatio;
 
-    return Size.fromHeight(screenHeight * 0.08);
+    return Size.fromHeight(screenHeight * 0.11);
   }
 }
-
-
-
-
-
-
-

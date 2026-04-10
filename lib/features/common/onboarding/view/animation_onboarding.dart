@@ -3,7 +3,6 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/onboarding/controller/animation_onboarding_controller.dart';
-import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -81,10 +80,8 @@ class AnimationOnboarding extends StatelessWidget {
                   SizedBox(height: sizer.w(20)),
                   ReusableButton2(
                     onTap: () {
-                      context.goNamed(
-                        RouteConstants.signup,
-                        extra: {ApiParams.key.role: UserType.customer.name},
-                      );
+                      controller.role.value = UserType.customer.name;
+                      context.pushNamed(RouteConstants.signup);
                     },
                     // text: L10n.tr.getStarted,
                     text: L10n.tr.continueAsCustomer,
@@ -95,10 +92,8 @@ class AnimationOnboarding extends StatelessWidget {
 
                   ReusableButton2(
                     onTap: () {
-                      context.goNamed(
-                        RouteConstants.signup,
-                        extra: {ApiParams.key.role: UserType.driver.name},
-                      );
+                      controller.role.value = UserType.driver.name;
+                      context.pushNamed(RouteConstants.signup);
                     },
                     // text: L10n.tr.getStarted,
                     text: L10n.tr.continueAsDriver,
@@ -109,10 +104,8 @@ class AnimationOnboarding extends StatelessWidget {
 
                   ReusableButton2(
                     onTap: () {
-                      context.goNamed(
-                        RouteConstants.login,
-                        extra: {ApiParams.key.role: UserType.company.name},
-                      );
+                      controller.role.value = UserType.company.name;
+                      context.pushNamed(RouteConstants.login);
                     },
                     // text: L10n.tr.getStarted,
                     text: L10n.tr.continueAsCompany,

@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
+import 'package:seer_app/data/services/chat_service.dart';
+import 'package:seer_app/data/services/socket/socket_service.dart';
 import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
@@ -13,6 +15,8 @@ class CommonLogoutController extends GetxController {
   //------------------------------------------properties----------------------------------
   final UserPreferences _userPreferences = UserPreferences();
   final AuthRepository authRepository = AuthRepository();
+  final SocketService _service = SocketService();
+  final ChatService _chatService = ChatService();
 
   //------------------------------------------variables & observables---------------------
   final RxBool isLoading = false.obs;
@@ -27,6 +31,8 @@ class CommonLogoutController extends GetxController {
         debugPrint("Logout error: userId is null");
         return;
       }
+      _chatService.disconnect();
+      _service.disconnect();
 
       final Map<String, String> body = {"userId": userId};
       final response = await authRepository.logout(body);
@@ -53,6 +59,13 @@ class CommonLogoutController extends GetxController {
         },
       );
     } catch (e) {
+      await _userPreferences.clearAll();
+      Get.deleteAll();
+      debugPrint("User logged out locally ---------------- 😎");
+      if (context.mounted) {
+        context.goNamed(RouteConstants.animationOnboarding);
+      }
+      isLoading.value = false;
       debugPrint("API Error: logout | $e");
     } finally {
       isLoading.value = false;
@@ -66,6 +79,8 @@ class CommonLogoutController extends GetxController {
       await Get.delete<CommonMyCustomerProfileScreenController>(force: true);
       await _userPreferences.clearAll();
       Get.deleteAll();
+      _chatService.disconnect();
+      _service.disconnect();
       if (context.mounted) {
         context.goNamed(RouteConstants.animationOnboarding);
       }

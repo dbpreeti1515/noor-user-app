@@ -65,10 +65,3 @@ class MarketCategoryController extends GetxController {
     }
   }
 }
-
-
-
-
-
-
-

@@ -24,10 +24,13 @@ class SellerScreen extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                SvgPicture.asset(
-                  AppSvg.appLogo,
-                  height: sizer.h(30),
-                  width: sizer.w(107),
+                SafeArea(
+                  bottom: false,
+                  child: SvgPicture.asset(
+                    AppSvg.appLogo,
+                    height: sizer.h(30),
+                    width: sizer.w(107),
+                  ),
                 ),
                 SizedBox(height: sizer.w(45)),
                 Padding(
@@ -117,7 +120,7 @@ class SellerScreen extends StatelessWidget {
 
                       ReusableButton(
                         onTap: () {
-                          context.pushNamed(AppRoutes.sellerregistration2);
+                          context.pushNamed(RouteConstants.sellerregistration2);
                         },
                         text: L10n.tr.registration,
                         backgroundColor: AppColor.primaryColor2,

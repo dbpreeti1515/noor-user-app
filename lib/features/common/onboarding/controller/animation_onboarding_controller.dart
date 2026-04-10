@@ -5,6 +5,7 @@ import 'package:video_player/video_player.dart';
 class AnimationOnboardingController extends GetxController {
   late VideoPlayerController videoController;
   final RxBool isInitialized = false.obs;
+  final RxString role = ''.obs;
 
   @override
   void onInit() {

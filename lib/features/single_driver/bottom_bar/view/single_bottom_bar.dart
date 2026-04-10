@@ -6,7 +6,7 @@ import 'package:seer_app/features/common/profile_section/views/screens/common_pr
 import 'package:seer_app/features/single_driver/booking_section/views/screens/single_booking_screen.dart';
 import 'package:seer_app/features/single_driver/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/single_driver/earning_section/views/screens/wallet_screen.dart';
-import 'package:seer_app/features/single_driver/home_section/views/screens/home_screen.dart';
+import 'package:seer_app/features/single_driver/home_section/views/screens/single_driver_home_screen.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';

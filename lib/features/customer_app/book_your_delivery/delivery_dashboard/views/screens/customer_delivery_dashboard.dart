@@ -63,14 +63,11 @@ class CustomerDeliveryDashboard extends StatelessWidget {
       extendBodyBehindAppBar: true,
       resizeToAvoidBottomInset: false,
       appBar: PreferredSize(
-        preferredSize: const Size.fromHeight(kToolbarHeight),
+        preferredSize: Size.fromHeight(kToolbarHeight),
         child: Obx(() {
           final user = controller.userModel.value;
 
           return TransparentAppBar(
-            onTap: () {
-              // context.pushNamed(RouteConstants.profile);
-            },
             profilePic: user?.profilePicture ?? '',
             walletIcon: true,
             walletTap: () {

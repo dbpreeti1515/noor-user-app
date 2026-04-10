@@ -12,6 +12,7 @@ import 'package:seer_app/features/common/authentication/repositories/auth_reposi
 import 'package:seer_app/features/common/profile_section/controller/common_language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 // Controller managing the user login process and session persistence
@@ -86,15 +87,18 @@ class CommonLoginController extends GetxController {
           }
 
           if (authModel.isVerified == true) {
-            context.pushReplacementNamed(RouteConstants.accountVerification);
+            clearControllers();
+            context.pushReplacementNamed(
+              role == UserType.company.name
+                  ? RouteConstants.enableLocation
+                  : RouteConstants.accountVerification,
+            );
           } else {
             context.pushNamed(
               RouteConstants.otpVerification,
               extra: {'number': phoneController.value.international},
             );
           }
-
-          clearControllers();
         },
       );
     } catch (e) {

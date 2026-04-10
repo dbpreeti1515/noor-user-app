@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
+import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
@@ -38,6 +39,18 @@ class CommonForgetOtpVerificationScreen extends StatelessWidget {
         key: formKey,
         child: Scaffold(
           backgroundColor: AppColor.primaryColor1,
+          appBar: SimpleAppbar(
+            title: '',
+            leadingTap: () {
+              context.pop();
+            },
+            withoutBorder: true,
+            leadingIcon: SvgPicture.asset(
+              AppSvg.backbutton,
+              height: sizer.h(12),
+              width: sizer.w(6),
+            ),
+          ),
           body: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: sizer.w(21),
@@ -47,22 +60,6 @@ class CommonForgetOtpVerificationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: sizer.h(75)),
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          context.pop();
-                        },
-                        child: SvgPicture.asset(
-                          AppSvg.backbutton,
-                          height: sizer.h(12),
-                          width: sizer.w(6),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: sizer.h(46)),
                   MyMontserratText(
                     text: L10n.tr.forgotOtpVerification,
                     fontSize: sizer.w(26),
@@ -188,7 +185,7 @@ class CommonForgetOtpVerificationScreen extends StatelessWidget {
                         if (success) {
                           if (context.mounted) {
                             context.goNamed(
-                              AppRoutes.createPassword,
+                              RouteConstants.createPassword,
                               extra: {'number': phoneNumber},
                             );
                           }

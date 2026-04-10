@@ -1,4 +1,4 @@
-﻿import 'dart:developer';
+import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
@@ -65,7 +65,7 @@ class HomeController extends GetxController {
       return;
     }
 
-    SocketService().initSocket(
+    await SocketService().initSocket(
       baseUrl: baseUrl,
       onConnect: () {
         SocketService().joinFeed();
@@ -75,7 +75,7 @@ class HomeController extends GetxController {
     SocketService().off('new_trip_available');
 
     SocketService().on('new_trip_available', (data) {
-      log("Ã°Å¸Å¡â‚¬ New Trip Received: $data");
+      log("🚀 New Trip Received: $data");
 
       if (data == null) return;
 
@@ -103,7 +103,7 @@ class HomeController extends GetxController {
 
     SocketService().off('bid_accepted');
     SocketService().on('bid_accepted', (data) {
-      log("Ã°Å¸Å¡â‚¬ Bid Accepted: $data");
+      log("🚀 Bid Accepted: $data");
       if (data == null) return;
 
       try {
@@ -131,7 +131,7 @@ class HomeController extends GetxController {
 
     SocketService().off('trip_cancelled');
     SocketService().on('trip_cancelled', (data) {
-      log("Ã°Å¸Å¡â‚¬ Trip Cancelled: $data");
+      log("🚀 Trip Cancelled: $data");
       if (data == null) return;
 
       try {
@@ -157,7 +157,7 @@ class HomeController extends GetxController {
     await UserPreferences().setBidShowSwitch(value);
 
     if (value == true) {
-      _initSocket();
+      await _initSocket();
       await getActiveBids(refresh: true, refreshController: refreshController);
     } else {
       SocketService().dispose();

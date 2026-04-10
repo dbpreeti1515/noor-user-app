@@ -31,9 +31,9 @@ class _SellerRegistration3VerifyScreenState
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: const SellerRegistrationAppbar(currentIndex: 1),
-      body: SafeArea(
-        child: Padding(
-          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+      body: Padding(
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+        child: SingleChildScrollView(
           child: Form(
             key: formKey,
             child: Column(
@@ -54,7 +54,7 @@ class _SellerRegistration3VerifyScreenState
                   labalText: L10n.tr.nationalId,
                   hintText: L10n.tr.enterYourName,
                   fillColor: Colors.white,
-                  keyboardType: TextInputType.text,
+                  keyboardType: TextInputType.number,
                   validator: Validator.validateNationalId,
                 ),
 
@@ -97,11 +97,11 @@ class _SellerRegistration3VerifyScreenState
 
                 ReusableButton(
                   onTap: () {
-                    // if (formKey.currentState!.validate()) {
-                    //   context.pushNamed(RouteConstants.sellerregistration4);
-                    // }
+                    if (formKey.currentState!.validate()) {
+                      context.pushNamed(RouteConstants.sellerregistration4);
+                    }
 
-                    context.pushNamed(AppRoutes.sellerregistration4);
+                    // context.pushNamed(RouteConstants.sellerregistration4);
                   },
 
                   text: L10n.tr.next,

@@ -50,7 +50,6 @@ class PhoneInputField extends StatelessWidget {
       isCountrySelectionEnabled: isCountrySelectionEnabled,
       countrySelectorNavigator: CountrySelectorNavigator.draggableBottomSheet(
         backgroundColor: AppColor.white,
-
         titleStyle: GoogleFonts.montserrat(
           fontSize: sizer.w(14),
           fontWeight: FontWeight.w600,
@@ -61,6 +60,7 @@ class PhoneInputField extends StatelessWidget {
           fontWeight: FontWeight.w600,
           color: AppColor.grey,
         ),
+
         searchBoxTextStyle: GoogleFonts.montserrat(
           fontSize: sizer.w(16),
           fontWeight: FontWeight.w600,
@@ -155,6 +155,3 @@ class PhoneInputField extends StatelessWidget {
     );
   }
 }
-
-
-

@@ -1,31 +1,33 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
-import 'package:seer_app/utils/constants/app_svg.dart';
-import 'package:seer_app/features/company_driver/onboardign/model/onboarding_item.dart';
+import 'package:seer_app/features/common/onboarding/model/on_boarding_model.dart';
+import 'package:seer_app/utils/routes/route_constant.dart';
 
-import 'package:seer_app/data/datasources/local/user_preference.dart';
-
-class OnbaordingController extends GetxController {
+class SimpleOnbaordingController extends GetxController {
   //---------------variables/cont/list----------------
   Rx<int> currentIndex = 0.obs;
   final PageController pageController = PageController();
-  UserPreferences preferences = UserPreferences();
+
   final List<OnboardingItem> items = [
     OnboardingItem(
-      title: L10n.tr.dr_onboardingHeading1_1,
-      description: L10n.tr.dr_onboardingDesc1,
-      svgPath: AppSvg.obboard1,
+      title: L10n.tr.onboardingHeading1_1,
+      heading: L10n.tr.onboardingHeading2_1,
+      description: L10n.tr.onboardingDesc1,
+      svgPath: "assets/svgs/Onboarding_1.svg",
     ),
     OnboardingItem(
-      title: L10n.tr.dr_onboardingHeading1_2,
-      description: L10n.tr.dr_onboardingDesc2,
-      svgPath: AppSvg.obboard2,
+      title: L10n.tr.onboardingHeading1_2,
+      heading: L10n.tr.onboardingHeading2_2,
+      description: L10n.tr.onboardingDesc2,
+      svgPath: "assets/svgs/Onboarding_2.svg",
     ),
     OnboardingItem(
-      title: L10n.tr.dr_onboardingHeading1_3,
-      description: L10n.tr.dr_onboardingDesc3,
-      svgPath: AppSvg.obboard3,
+      title: L10n.tr.onboardingHeading1_3,
+      heading: L10n.tr.onboardingHeading2_3,
+      description: L10n.tr.onboardingDesc3,
+      svgPath: "assets/svgs/Onboarding_3.svg",
     ),
   ];
 
@@ -48,8 +50,7 @@ class OnbaordingController extends GetxController {
       );
     } else {
       //ashuuuuuuu this replacenamed use for replace old screen with new screen
-      preferences.setIsFirstTime(false);
-      // context.pushReplacementNamed(AppRoutes.companyDriverLogin);
+      context.pushReplacementNamed(RouteConstants.animationOnboarding);
     }
   }
 }

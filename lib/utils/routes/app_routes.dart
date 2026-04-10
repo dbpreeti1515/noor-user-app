@@ -9,6 +9,7 @@ import 'package:seer_app/features/common/authentication/view/common_login_screen
 import 'package:seer_app/features/common/authentication/view/common_otp_verification.dart';
 import 'package:seer_app/features/common/authentication/view/common_sign_up_screen.dart';
 import 'package:seer_app/features/common/notification/views/notifications.dart';
+import 'package:seer_app/features/common/onboarding/view/simple_onboarding_screen.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_change_language_screen.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_change_password_screen.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_edit_business_information.dart';
@@ -19,6 +20,7 @@ import 'package:seer_app/features/common/profile_section/views/screens/common_pr
 import 'package:seer_app/features/common/profile_section/views/screens/common_refund_policy_screen.dart';
 import 'package:seer_app/features/common/profile_section/views/screens/common_terms_and_condition_screen.dart';
 import 'package:seer_app/features/common/splash/splashScreen/views/splash_screen_view.dart';
+import 'package:seer_app/features/common_driver_sections/common_screens/common_chat_details_screen.dart';
 import 'package:seer_app/features/company_driver/bottom_bar/view/bottom_bar.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/views/screens/customer_bidding_screen.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/screens/customer_add_money_screen.dart';
@@ -48,14 +50,11 @@ import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registrat
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registration3_verify_screen.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_registrtion4_tax_screen.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/views/screens/seller_screen.dart';
-import 'package:seer_app/features/common/profile_section/views/screens/common_my_profile_screen.dart';
-import 'package:seer_app/features/company_driver/onboardign/view/onboarding_screen.dart';
+import 'package:seer_app/features/common/profile_section/views/screens/common_edit_profile_screen.dart';
 import 'package:seer_app/features/customer_app/bottom_bar/view/cutomer_bottom_bar.dart';
 import 'package:seer_app/features/common_driver_sections/common_screens/common_booking_detail_screen.dart';
 import 'package:seer_app/features/common/onboarding/view/animation_onboarding.dart';
 import 'package:seer_app/features/common_driver_sections/common_screens/common_booking_map_screen.dart';
-import 'package:seer_app/features/common_driver_sections/common_screens/common_chat_details_screen.dart'
-    show CommonChatDetailScreen;
 import 'package:seer_app/features/single_driver/bottom_bar/view/single_bottom_bar.dart';
 import 'package:seer_app/features/single_driver/home_section/views/screens/full_details_screen.dart';
 import 'package:seer_app/utils/components/back_button_handler/back_button_handler.dart';
@@ -128,32 +127,18 @@ class AppRouter {
       ),
 
       GoRoute(
-        name: RouteConstants.customerOnboarding,
-        path: AppRoutes.customerOnboarding,
+        name: RouteConstants.simpleOnboarding,
+        path: AppRoutes.simpleOnboarding,
         pageBuilder:
             (context, state) =>
-                _buildTransitionPage(context, state, CompanyOnboardingScreen()),
-      ),
-
-      GoRoute(
-        name: RouteConstants.driversOnboarding,
-        path: AppRoutes.driversOnboarding,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, CompanyOnboardingScreen()),
+                _buildTransitionPage(context, state, SimpleOnboardingScreen()),
       ),
       // --- Common Auth  ---
       GoRoute(
         name: RouteConstants.login,
         path: AppRoutes.login,
         pageBuilder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          final role = data['role'] as String? ?? 'customer';
-          return _buildTransitionPage(
-            context,
-            state,
-            CommonLoginScreen(role: role),
-          );
+          return _buildTransitionPage(context, state, CommonLoginScreen());
         },
       ),
 
@@ -161,25 +146,22 @@ class AppRouter {
         name: RouteConstants.signup,
         path: AppRoutes.signup,
         pageBuilder: (context, state) {
-          final data = state.extra as Map<String, dynamic>;
-          final role = data['role'] as String? ?? 'customer';
-          return _buildTransitionPage(
-            context,
-            state,
-            CommonSignUpScreen(role: role),
-          );
+          return _buildTransitionPage(context, state, CommonSignUpScreen());
         },
       ),
 
       GoRoute(
         name: RouteConstants.otpVerification,
         path: AppRoutes.otpVerification,
-        pageBuilder:
-            (context, state) => _buildTransitionPage(
-              context,
-              state,
-              CommonOtpVerificationScreen(),
-            ),
+        pageBuilder: (context, state) {
+          final data = state.extra as Map<String, dynamic>;
+          final phoneNumber = data['number'] as String? ?? 'phone number';
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonOtpVerificationScreen(phoneNumber: phoneNumber),
+          );
+        },
       ),
       GoRoute(
         name: RouteConstants.createPassword,
@@ -551,9 +533,14 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.profile,
         path: AppRoutes.profile,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, CommonProfileScreen()),
+        pageBuilder: (context, state) {
+          final origin = state.extra as String? ?? "";
+          return _buildTransitionPage(
+            context,
+            state,
+            CommonProfileScreen(origin: origin),
+          );
+        },
       ),
 
       GoRoute(

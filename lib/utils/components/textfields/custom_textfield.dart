@@ -89,7 +89,7 @@ class CustomTextField extends StatelessWidget {
             ? MyMontserratText(
               text: labalText ?? '',
               fontSize: labalSize ?? sizer.w(16),
-              fontWeight: labalFontWeight ?? FontWeight.w500,
+              fontWeight: labalFontWeight ?? FontWeight.w600,
               color: AppColor.shelterBlack,
             )
             : SizedBox.shrink(),
@@ -334,6 +334,3 @@ class PickupDetailCard extends StatelessWidget {
     );
   }
 }
-
-
-

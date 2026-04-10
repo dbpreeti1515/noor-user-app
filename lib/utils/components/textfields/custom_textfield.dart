@@ -270,7 +270,7 @@ class PickupDetailCard extends StatelessWidget {
                       if (pickupDetails != null) ...[
                         MyMontserratText(
                           text:
-                              '${pickupDetails!.name} â€¢ ${pickupDetails!.phone}',
+                              '${pickupDetails!.name} • ${pickupDetails!.phone}',
                           fontSize: sizer.w(13),
                           fontWeight: FontWeight.w600,
                           color: AppColor.textColor,
@@ -334,6 +334,3 @@ class PickupDetailCard extends StatelessWidget {
     );
   }
 }
-
-
-

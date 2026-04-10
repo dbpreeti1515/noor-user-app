@@ -165,28 +165,34 @@ class CustomerReviewBookingScreen extends StatelessWidget {
                                   ),
                                 ),
                                 SizedBox(width: sizer.w(10)),
-                                GestureDetector(
-                                  onTap: () {
-                                    context.pushNamed(
-                                      RouteConstants.customerTripChatScreen,
-                                      extra: {
-                                        'id': orderDetail.id,
-                                        'name':
-                                            orderDetail.selectedBid?.bidderName,
-                                        'imageUrl':
-                                            orderDetail
-                                                .selectedBid
-                                                ?.bidderProfilePicture,
-                                        'completed':
-                                            orderDetail.status == "completed",
+                                orderDetail?.status == "completed" ||
+                                        orderDetail?.status == "cancelled"
+                                    ? SizedBox.shrink()
+                                    : GestureDetector(
+                                      onTap: () {
+                                        context.pushNamed(
+                                          RouteConstants.customerTripChatScreen,
+                                          extra: {
+                                            'id': orderDetail.id,
+                                            'name':
+                                                orderDetail
+                                                    .selectedBid
+                                                    ?.bidderName,
+                                            'imageUrl':
+                                                orderDetail
+                                                    .selectedBid
+                                                    ?.bidderProfilePicture,
+                                            'completed':
+                                                orderDetail.status ==
+                                                "completed",
+                                          },
+                                        );
                                       },
-                                    );
-                                  },
-                                  child: SvgPicture.asset(
-                                    AppSvg.chatFrame,
-                                    width: sizer.w(44),
-                                  ),
-                                ),
+                                      child: SvgPicture.asset(
+                                        AppSvg.chatFrame,
+                                        width: sizer.w(44),
+                                      ),
+                                    ),
                               ],
                             )
                             : SizedBox.shrink(),

@@ -171,7 +171,153 @@ class AppShimerEffect {
   }
 
   static Widget buildJobCardShimmerList(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 150, radius: 16);
+    final sizer = AppSizer(context);
+    final baseColor = AppColor.naturalGrey.withValues(alpha: 0.3);
+    final highlightColor = AppColor.naturalGrey.withValues(alpha: 0.1);
+
+    return ListView.separated(
+      physics: const AlwaysScrollableScrollPhysics(),
+      itemCount: 3,
+      separatorBuilder: (_, __) => SizedBox(height: sizer.h(12)),
+      itemBuilder: (_, __) {
+        return Container(
+          width: double.infinity,
+          padding: EdgeInsets.all(sizer.w(21.5)),
+          decoration: BoxDecoration(
+            color: AppColor.white,
+            borderRadius: BorderRadius.circular(sizer.w(12)),
+            border: Border.all(color: AppColor.border2, width: 0.5),
+          ),
+          child: Shimmer.fromColors(
+            baseColor: baseColor,
+            highlightColor: highlightColor,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: sizer.w(50),
+                      height: sizer.h(45),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                      ),
+                    ),
+                    SizedBox(width: sizer.w(12)),
+                    Container(
+                      width: sizer.w(50),
+                      height: sizer.h(45),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                      ),
+                    ),
+                    Spacer(),
+                    Container(
+                      width: sizer.w(110),
+                      height: sizer.h(55),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(8)),
+                      ),
+                    ),
+                  ],
+                ),
+                SizedBox(height: sizer.h(15)),
+                Container(
+                  width: sizer.w(140),
+                  height: sizer.h(20),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(sizer.w(6)),
+                  ),
+                ),
+                SizedBox(height: sizer.h(8)),
+                Container(
+                  width: sizer.w(110),
+                  height: sizer.h(16),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(sizer.w(6)),
+                  ),
+                ),
+                SizedBox(height: sizer.h(15)),
+                ...List.generate(
+                  3,
+                  (index) => Padding(
+                    padding: EdgeInsets.only(bottom: sizer.h(12)),
+                    child: Row(
+                      children: [
+                        Container(
+                          width: sizer.w(35),
+                          height: sizer.w(35),
+                          decoration: const BoxDecoration(
+                            color: Colors.white,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                        SizedBox(width: sizer.w(10)),
+                        Expanded(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Container(
+                                width: sizer.w(60),
+                                height: sizer.h(12),
+                                color: Colors.white,
+                              ),
+                              SizedBox(height: sizer.h(4)),
+                              Container(
+                                width: double.infinity,
+                                height: sizer.h(14),
+                                color: Colors.white,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+                SizedBox(height: sizer.h(10)),
+                Container(
+                  width: double.infinity,
+                  height: sizer.h(45),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(sizer.w(10)),
+                  ),
+                ),
+                SizedBox(height: sizer.h(15)),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Container(
+                      width: sizer.w(150),
+                      height: sizer.h(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(6)),
+                      ),
+                    ),
+                    Container(
+                      width: sizer.w(100),
+                      height: sizer.h(16),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(6)),
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 
   static Widget buildChatBubbleShimmer(
@@ -331,22 +477,443 @@ class AppShimerEffect {
   }
 
   static Widget buildOrderListShimmer(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 100, radius: 12);
+    final sizer = AppSizer(context);
+    return ListView.separated(
+      separatorBuilder: (context, index) {
+        return SizedBox(height: sizer.h(10));
+      },
+      itemCount: 5,
+      padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (context, index) {
+        return GestureDetector(
+          child: SizedBox(
+            width: sizer.w(387),
+            child: Card(
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.only(
+                      top: sizer.w(21),
+                      left: sizer.w(21),
+                      right: sizer.w(21),
+                    ),
+                    child: Column(
+                      children: [
+                        /// ORDER HEADER
+                        Row(
+                          children: [
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.w(49),
+                              height: sizer.w(49),
+                              radius: 10,
+                            ),
+
+                            SizedBox(width: sizer.w(17)),
+
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                AppShimerEffect.buildDefaultShimmer(
+                                  width: sizer.w(80),
+                                  height: sizer.h(10),
+                                ),
+                                SizedBox(height: sizer.h(5)),
+                                AppShimerEffect.buildDefaultShimmer(
+                                  width: sizer.w(120),
+                                  height: sizer.h(12),
+                                ),
+                              ],
+                            ),
+
+                            const Spacer(),
+
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.w(90),
+                              height: sizer.h(20),
+                              radius: 12,
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height: sizer.h(25)),
+
+                        /// PICKUP SHIMMER
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.w(47),
+                              height: sizer.w(47),
+                              radius: 10,
+                            ),
+
+                            SizedBox(width: sizer.w(9)),
+
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(70),
+                                    height: sizer.h(10),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: double.infinity,
+                                    height: sizer.h(12),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(160),
+                                    height: sizer.h(10),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+
+                        SizedBox(height: sizer.h(25)),
+
+                        /// DROP OFF SHIMMER
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            AppShimerEffect.buildDefaultShimmer(
+                              width: sizer.w(47),
+                              height: sizer.w(47),
+                              radius: 10,
+                            ),
+
+                            SizedBox(width: sizer.w(9)),
+
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(80),
+                                    height: sizer.h(10),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: double.infinity,
+                                    height: sizer.h(12),
+                                  ),
+
+                                  SizedBox(height: sizer.h(4)),
+
+                                  AppShimerEffect.buildDefaultShimmer(
+                                    width: sizer.w(160),
+                                    height: sizer.h(10),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+
+                  SizedBox(height: sizer.h(15)),
+
+                  /// BOTTOM BUTTON SHIMMER
+                  AppShimerEffect.buildDefaultShimmer(
+                    width: double.infinity,
+                    height: sizer.h(45),
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   static Widget buildProductDetailShimmer(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 400, radius: 16);
+    final sizer = AppSizer(context);
+    return Shimmer.fromColors(
+      baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+      highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(height: sizer.h(20)),
+
+            // 🔹 Image carousel shimmer
+            Container(
+              height: sizer.h(426),
+              width: double.infinity,
+              decoration: BoxDecoration(
+                color: AppColor.white,
+                borderRadius: BorderRadius.circular(sizer.w(16)),
+              ),
+            ),
+
+            SizedBox(height: sizer.h(20)),
+
+            // 🔹 Page indicator shimmer
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: List.generate(
+                4,
+                (index) => Container(
+                  height: sizer.w(10),
+                  width: sizer.w(10),
+                  margin: EdgeInsets.symmetric(horizontal: sizer.w(2)),
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
+
+            SizedBox(height: sizer.h(25)),
+
+            // 🔹 Product title shimmer
+            Container(
+              height: sizer.h(22),
+              width: sizer.w(220),
+              color: Colors.white,
+            ),
+
+            SizedBox(height: sizer.h(12)),
+
+            // 🔹 Category chip shimmer
+            Container(
+              height: sizer.h(26),
+              width: sizer.w(120),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(sizer.w(30)),
+              ),
+            ),
+
+            SizedBox(height: sizer.h(20)),
+
+            // 🔹 Description shimmer (3 lines)
+            ...List.generate(
+              2,
+              (_) => Padding(
+                padding: EdgeInsets.only(bottom: sizer.h(8)),
+                child: Container(
+                  height: sizer.h(14),
+                  width: double.infinity,
+                  color: Colors.white,
+                ),
+              ),
+            ),
+
+            SizedBox(height: sizer.h(16)),
+
+            // 🔹 Stock status shimmer
+            Row(
+              children: [
+                Container(
+                  height: sizer.w(20),
+                  width: sizer.w(20),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                  ),
+                ),
+                SizedBox(width: sizer.w(8)),
+                Container(
+                  height: sizer.h(14),
+                  width: sizer.w(80),
+                  color: Colors.white,
+                ),
+              ],
+            ),
+
+            SizedBox(height: sizer.h(28)),
+
+            // 🔹 Seller title shimmer
+            Container(
+              height: sizer.h(16),
+              width: sizer.w(80),
+              color: Colors.white,
+            ),
+
+            SizedBox(height: sizer.h(10)),
+
+            // 🔹 Seller card shimmer
+            Row(
+              children: [
+                Container(
+                  height: sizer.w(65),
+                  width: sizer.w(65),
+                  decoration: const BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: Colors.white,
+                  ),
+                ),
+                SizedBox(width: sizer.w(8)),
+                Container(
+                  height: sizer.h(65),
+                  width: sizer.w(300),
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(sizer.w(14)),
+                  ),
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   static Widget buildProductBottomShimmer(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 80, radius: 0);
+    final sizer = AppSizer(context);
+    return Shimmer.fromColors(
+      baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+      highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: sizer.w(15)),
+        child: SafeArea(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    height: sizer.h(14),
+                    width: sizer.w(80),
+                    color: AppColor.white,
+                  ),
+                  SizedBox(height: sizer.h(6)),
+                  Container(
+                    height: sizer.h(20),
+                    width: sizer.w(120),
+                    color: Colors.white,
+                  ),
+                ],
+              ),
+              Container(
+                height: sizer.w(50),
+                width: sizer.w(241),
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(sizer.w(25)),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   static Widget buildchatListShimmer(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 70, radius: 12);
+    final sizer = AppSizer(context);
+    return ListView.separated(
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemCount: 10,
+      separatorBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+          child: Divider(color: AppColor.border2, thickness: 1),
+        );
+      },
+      itemBuilder: (context, index) {
+        return Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(16)),
+          child: Column(
+            children: [
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: AppShimerEffect.buildDefaultShimmer(
+                  width: sizer.w(50),
+                  height: sizer.h(50),
+                  borderRadius: BorderRadius.circular(sizer.w(100)),
+                ),
+                title: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: sizer.w(100),
+                      height: sizer.h(20),
+                      borderRadius: BorderRadius.circular(sizer.w(8)),
+                    ),
+                    SizedBox(height: sizer.h(4)),
+                    AppShimerEffect.buildDefaultShimmer(
+                      width: sizer.w(150),
+                      height: sizer.h(20),
+                      borderRadius: BorderRadius.circular(sizer.w(8)),
+                    ),
+                  ],
+                ),
+              ),
+              Align(
+                alignment: Alignment.centerRight,
+                child: AppShimerEffect.buildDefaultShimmer(
+                  width: sizer.w(150),
+                  height: sizer.h(20),
+                  borderRadius: BorderRadius.circular(sizer.w(8)),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   static Widget buildVehicleShimmer(BuildContext context) {
-    return buildDefaultShimmer(width: double.infinity, height: 180, radius: 12);
+    final sizer = AppSizer(context);
+    return Shimmer.fromColors(
+      baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
+      highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
+      child: Padding(
+        padding: EdgeInsets.symmetric(vertical: sizer.w(15)),
+        child: Column(
+          children: [
+            Container(
+              height: sizer.w(121),
+              width: sizer.w(215),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(sizer.w(16)),
+              ),
+            ),
+            SizedBox(height: sizer.h(10)),
+            Container(
+              height: sizer.h(20),
+              width: sizer.w(215),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(sizer.w(5)),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 }

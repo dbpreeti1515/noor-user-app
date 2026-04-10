@@ -150,7 +150,7 @@ class CommonLoginScreen extends StatelessWidget {
                   textColor: AppColor.primaryColor1,
                 ),
                 SizedBox(height: sizer.h(23)),
-                onboardingController.role.value == UserType.company.name
+                onboardingController.role.value == UserType.company_driver.name
                     ? SizedBox.shrink()
                     : Center(
                       child: Row(

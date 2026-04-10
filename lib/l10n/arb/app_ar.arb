@@ -7,6 +7,7 @@
   "accessLargeCustomerBase": "الوصول إلى قاعدة عملاء كبيرة",
   "active": "نشط",
   "activeTripDescription": "لديك بالفعل رحلة قيد التنفيذ. يرجى الانتظار حتى تنتهي المزايدة لإنشاء رحلة جديدة.",
+  "attention" : "انتباه",
   "activeTripFound": "تم العثور على رحلة نشطة",
   "addBidAmount": "إضافة مبلغ العرض",
   "addImage": "إضافة صورة",
@@ -68,6 +69,7 @@
   "city": "مدينة",
   "cm": "سم",
   "commentIsRequired": "التعليق مطلوب",
+  "error": "خطأ",
   "completed": "مكتمل",
   "completedOrders": "الطلبات المكتملة",
   "confirm": "تأكيد",
@@ -143,7 +145,6 @@
   "dr_errUnauthorized": "العملية غير مسموح بها. يرجى الاتصال بالدعم.",
   "dr_errUnexpectedFormat": "حدث خطأ في تنسيق غير متوقع. يرجى التحقق من المدخلات.",
   "dr_errUserDisabled": "تم تعطيل هذا المستخدم.",
-  "dr_errUserNotFound": "المستخدم غير موجود.",
   "dr_errWeakPassword": "كلمة المرور ضعيفة جدًا.",
   "dr_errWrongPassword": "كلمة مرور غير صحيحة.",
   "dr_error": "خطأ",
@@ -266,7 +267,7 @@
   "errUnexpected": "حدث خطأ غير متوقع. يرجى المحاولة مرة أخرى.",
   "errUnexpectedFormat": "تنسيق غير متوقع. يرجى المحاولة مرة أخرى.",
   "errUserDisabled": "تم تعطيل حساب المستخدم هذا. يرجى الاتصال بالدعم للحصول على المساعدة.",
-  "errUserNotFound": "تفاصيل تسجيل الدخول غير صالحة. المستخدم غير موجود.",
+  "errUserNotFound": "المستخدم غير موجود",
   "errWeakPassword": "كلمة المرور ضعيفة جدًا. يرجى اختيار كلمة مرور أقوى.",
   "errWrongPassword": "كلمة مرور غير صحيحة. يرجى التحقق من كلمة المرور الخاصة بك والمحاولة مرة أخرى.",
   "experience": "الخبرة",
@@ -658,5 +659,8 @@
   "you": "أنت",
   "yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates": "حسابك قيد التحقق حاليًا من قبل فريقنا. ستتلقى إشعارًا بمجرد اكتمال العملية. يرجى التحقق مرة أخرى لاحقًا للحصول على التحديثات.",
   "yourLocation": "موقعك",
-  "imageNotAvailable": "الصورة غير متاحة"
+  "imageNotAvailable": "الصورة غير متاحة",
+  "permissionRequired": "إذن مطلوب",
+  "pleaseEnableCameraPermission": "يرجى تمكين إذن الكاميرا من الإعدادات.",
+  "pleaseEnableGalleryPermission": "يرجى تمكين إذن المعرض من الإعدادات."
 }

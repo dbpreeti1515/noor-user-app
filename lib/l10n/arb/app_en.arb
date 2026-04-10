@@ -6,6 +6,7 @@
   "accepted": "Accepted",
   "accessLargeCustomerBase": "Access to a large customer base",
   "active": "Active",
+  "attention": "Attention",
   "activeTripDescription": "You already have a trip in progress. Please wait until bidding closes to create a new one.",
   "activeTripFound": "Active Trip Found",
   "addBidAmount": "Add Bid Amount",
@@ -67,6 +68,7 @@
   "chooseAnOption": "Choose an option",
   "city": "City",
   "cm": "cm",
+  "error": "Error",
   "commentIsRequired": "Comment is required",
   "completed": "Completed",
   "completedOrders": "Completed Orders",
@@ -144,7 +146,6 @@
   "dr_errUnauthorized": "Operation not allowed. Please contact support.",
   "dr_errUnexpectedFormat": "An unexpected format error occurred. Please check your input.",
   "dr_errUserDisabled": "This user has been disabled.",
-  "dr_errUserNotFound": "User not found.",
   "dr_errWeakPassword": "The password is too weak.",
   "dr_errWrongPassword": "Incorrect password.",
   "dr_error": "Error",
@@ -266,7 +267,7 @@
   "errUnexpected": "An unexpected error occurred. Please try again.",
   "errUnexpectedFormat": "Unexpected format. Please try again.",
   "errUserDisabled": "This user account has been disabled. Please contact support for assistance.",
-  "errUserNotFound": "Invalid login details. User not found.",
+  "errUserNotFound": "User not found",
   "errWeakPassword": "The password is too weak. Please choose a stronger password.",
   "errWrongPassword": "Incorrect password. Please check your password and try again.",
   "experience": "Experience",
@@ -658,5 +659,8 @@
   "you": "You",
   "yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates": "Your account is currently under verification by our team. You’ll receive a notification once the process is complete. Please check back later for updates.",
   "yourLocation": "Your Location",
-  "imageNotAvailable": "Image not available"
+  "imageNotAvailable": "Image not available",
+  "permissionRequired": "Permission Required",
+  "pleaseEnableCameraPermission": "Please enable Camera permission from settings.",
+  "pleaseEnableGalleryPermission": "Please enable Gallery permission from settings."
 }

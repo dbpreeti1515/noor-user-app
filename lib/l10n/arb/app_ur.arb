@@ -6,6 +6,7 @@
   "accepted": "قبول کر لیا",
   "accessLargeCustomerBase": "بڑے کسٹمر بیس تک رسائی",
   "active": "ایکٹیو",
+  "attention": "توجہ",
   "activeTripDescription": "آپ کا پہلے سے ایک ٹرپ جاری ہے۔ نئی ڈیلیوری بنانے کے لیے براہِ کرم بولی ختم ہونے کا انتظار کریں۔",
   "activeTripFound": "ایکٹیو ٹرپ ملا",
   "addBidAmount": "بولی کی رقم شامل کریں",
@@ -68,6 +69,7 @@
   "city": "شہر",
   "cm": "سینٹی میٹر",
   "commentIsRequired": "تبصرہ ضروری ہے",
+  "error": "خطا",
   "completed": "مکمل",
   "completedOrders": "مکمل شدہ آرڈرز",
   "confirm": "تصدیق کریں",
@@ -144,7 +146,6 @@
   "dr_errUnauthorized": "آپریشن کی اجازت نہیں ہے۔ براہ کرم سپورٹ سے رابطہ کریں۔",
   "dr_errUnexpectedFormat": "غیر متوقع فارمیٹ کی خرابی پیش آئی۔ براہ کرم اپنا ان پٹ چیک کریں۔",
   "dr_errUserDisabled": "یہ صارف غیر فعال کر دیا گیا ہے۔",
-  "dr_errUserNotFound": "صارف نہیں ملا۔",
   "dr_errWeakPassword": "پاس ورڈ بہت کمزور ہے۔",
   "dr_errWrongPassword": "غلط پاس ورڈ۔",
   "dr_error": "غلطی",
@@ -266,7 +267,7 @@
   "errUnexpected": "ایک غیر متوقع غلطی پیش آئی۔ براہ کرم دوبارہ کوشش کریں۔",
   "errUnexpectedFormat": "غیر متوقع فارمیٹ۔ براہ کرم دوبارہ کوشش کریں۔",
   "errUserDisabled": "یہ صارف اکاؤنٹ معطل کر دیا گیا ہے۔ براہ کرم مدد کے لیے سپورٹ سے رابطہ کریں۔",
-  "errUserNotFound": "لاگ ان کی تفصیلات غلط ہیں۔ صارف نہیں ملا۔",
+  "errUserNotFound": "صارف نہیں ملا",
   "errWeakPassword": "پاس ورڈ بہت کمزور ہے۔ براہ کرم مضبوط پاس ورڈ منتخب کریں۔",
   "errWrongPassword": "غلط پاس ورڈ۔ براہ کرم چیک کریں اور دوبارہ کوشش کریں۔",
   "experience": "تجربہ",
@@ -659,5 +660,8 @@
   "you": "آپ",
   "yourAccountIsCurrentlyUnderVerificationByOurTeamyouLlReceiveANotificationOnceTheProcessIsCompletePleaseCheckBackLaterForUpdates": "آپ کا اکاؤنٹ فی الحال ہماری ٹیم کے زیرِ تصدیق ہے۔ عمل مکمل ہونے پر آپ کو اطلاع موصول ہوگی۔ براہ کرم اپ ڈیٹس کے لیے بعد میں چیک کریں۔",
   "yourLocation": "آپ کا مقام",
-  "imageNotAvailable": "تصویر دستیاب نہیں"
+  "imageNotAvailable": "تصویر دستیاب نہیں",
+  "permissionRequired": "اجازت درکار",
+  "pleaseEnableCameraPermission": "براہ کرم کیمرہ کی اجازت سیٹنگز سے فعال کریں۔",
+  "pleaseEnableGalleryPermission": "براہ کرم گیلری کی اجازت سیٹنگز سے فعال کریں۔"
 }

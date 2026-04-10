@@ -139,7 +139,10 @@ class HomeBottomSheets {
                         fontSize: sizer.w(14),
                         fontWeight: FontWeight.w500,
                         textAlign: TextAlign.start,
-                        text: L10n.tr.sendersPhone,
+                        text:
+                            isPickup
+                                ? L10n.tr.sendersPhone
+                                : L10n.tr.receiverNumber,
                       ),
                       SizedBox(height: sizer.h(6)),
                       PhoneInputField(
@@ -365,17 +368,3 @@ class HomeBottomSheets {
     );
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

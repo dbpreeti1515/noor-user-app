@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:go_router/go_router.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
 import 'package:seer_app/features/common/authentication/models/login_model.dart';
@@ -12,6 +13,7 @@ import 'package:seer_app/features/common/authentication/repositories/auth_reposi
 import 'package:seer_app/features/common/profile_section/controller/common_language_controller.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
+import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
@@ -50,7 +52,11 @@ class CommonLoginController extends GetxController {
       final Map<String, String> data = {
         ApiParams.key.phoneNumber: phoneController.value.international,
         ApiParams.key.password: passwordController.text.trim(),
-        ApiParams.key.role: role,
+        ApiParams.key.role:
+            (role == UserType.driver.name ||
+                    role == UserType.company_driver.name)
+                ? UserType.driver.name
+                : role,
         ApiParams.key.deviceToken: token ?? '',
       };
 
@@ -61,6 +67,8 @@ class CommonLoginController extends GetxController {
       ApiResponseHandler.handleResponse(
         response: response,
         context: context,
+        shouldShowSnackbar: false,
+        successSnackbarHide: true,
         onSuccess: (message, response) async {
           final LoginDataModel authModel = LoginDataModel.fromJson(
             response.data,
@@ -86,19 +94,42 @@ class CommonLoginController extends GetxController {
             _userPreferences.saveTokens(response.token!);
           }
 
-          if (authModel.isVerified == true) {
-            clearControllers();
-            context.pushReplacementNamed(
-              role == UserType.company.name
-                  ? RouteConstants.enableLocation
-                  : RouteConstants.accountVerification,
+          if (role == UserType.driver.name &&
+              authModel.role == 'company_driver') {
+            AppSnackBar.showSnackbar(
+              context: context,
+              title: L10n.tr.attention,
+              message: L10n.tr.errUserNotFound,
+              type: SnackbarType.error,
             );
           } else {
-            context.pushNamed(
-              RouteConstants.otpVerification,
-              extra: {'number': phoneController.value.international},
+            AppSnackBar.showSnackbar(
+              context: context,
+              title: message,
+              type: SnackbarType.success,
             );
+            if (authModel.isVerified == true) {
+              clearControllers();
+              context.pushReplacementNamed(
+                role == UserType.company_driver.name
+                    ? RouteConstants.enableLocation
+                    : RouteConstants.accountVerification,
+              );
+            } else {
+              context.pushNamed(
+                RouteConstants.otpVerification,
+                extra: {'number': phoneController.value.international},
+              );
+            }
           }
+        },
+        onError: (message, response) {
+          AppSnackBar.showSnackbar(
+            context: context,
+            title: L10n.tr.error,
+            message: message,
+            type: SnackbarType.error,
+          );
         },
       );
     } catch (e) {

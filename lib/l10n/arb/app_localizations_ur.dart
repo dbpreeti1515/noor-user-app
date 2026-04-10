@@ -27,6 +27,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get active => 'ایکٹیو';
 
   @override
+  String get attention => 'توجہ';
+
+  @override
   String get activeTripDescription =>
       'آپ کا پہلے سے ایک ٹرپ جاری ہے۔ نئی ڈیلیوری بنانے کے لیے براہِ کرم بولی ختم ہونے کا انتظار کریں۔';
 
@@ -213,6 +216,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get cm => 'سینٹی میٹر';
+
+  @override
+  String get error => 'خطا';
 
   @override
   String get commentIsRequired => 'تبصرہ ضروری ہے';
@@ -465,9 +471,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get dr_errUserDisabled => 'یہ صارف غیر فعال کر دیا گیا ہے۔';
-
-  @override
-  String get dr_errUserNotFound => 'صارف نہیں ملا۔';
 
   @override
   String get dr_errWeakPassword => 'پاس ورڈ بہت کمزور ہے۔';
@@ -864,7 +867,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'یہ صارف اکاؤنٹ معطل کر دیا گیا ہے۔ براہ کرم مدد کے لیے سپورٹ سے رابطہ کریں۔';
 
   @override
-  String get errUserNotFound => 'لاگ ان کی تفصیلات غلط ہیں۔ صارف نہیں ملا۔';
+  String get errUserNotFound => 'صارف نہیں ملا';
 
   @override
   String get errWeakPassword =>
@@ -2100,4 +2103,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get imageNotAvailable => 'تصویر دستیاب نہیں';
+
+  @override
+  String get permissionRequired => 'اجازت درکار';
+
+  @override
+  String get pleaseEnableCameraPermission =>
+      'براہ کرم کیمرہ کی اجازت سیٹنگز سے فعال کریں۔';
+
+  @override
+  String get pleaseEnableGalleryPermission =>
+      'براہ کرم گیلری کی اجازت سیٹنگز سے فعال کریں۔';
 }

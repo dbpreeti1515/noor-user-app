@@ -30,7 +30,7 @@ class SplashScreenController extends GetxController {
           context.goNamed(RouteConstants.customerhomescreen);
         } else if (role == UserType.driver.name) {
           context.goNamed(RouteConstants.driverbottomBar);
-        } else if (role == UserType.company.name) {
+        } else if (role == UserType.company_driver.name) {
           context.goNamed(RouteConstants.companybottomBar);
         } else {
           context.goNamed(RouteConstants.animationOnboarding);

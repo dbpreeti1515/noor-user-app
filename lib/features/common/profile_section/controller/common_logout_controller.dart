@@ -50,6 +50,7 @@ class CommonLogoutController extends GetxController {
           await _userPreferences.clearAll();
           Get.deleteAll();
           SocketService().dispose();
+          ChatService().dispose();
           debugPrint("Logout successful -----------------------😎 ");
           if (context.mounted) {
             context.goNamed(RouteConstants.animationOnboarding);

@@ -59,7 +59,7 @@ class AnimationOnboarding extends StatelessWidget {
                 vertical: sizer.h(15),
               ),
               child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
+                mainAxisAlignment: MainAxisAlignment.center,
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   MyMontserratText(
@@ -104,7 +104,7 @@ class AnimationOnboarding extends StatelessWidget {
 
                   ReusableButton2(
                     onTap: () {
-                      controller.role.value = UserType.company.name;
+                      controller.role.value = UserType.company_driver.name;
                       context.pushNamed(RouteConstants.login);
                     },
                     // text: L10n.tr.getStarted,

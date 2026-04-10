@@ -1886,6 +1886,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get validationenterfullname => 'يرجى إدخال الاسم الكامل';
 
   @override
+  String get nameMustBeAtLeast3CharactersLong =>
+      'يجب أن يكون الاسم 3 أحرف على الأقل';
+
+  @override
+  String get nameMustBeLessThan40Characters =>
+      'يجب أن يكون الاسم أقل من 40 حرفًا';
+
+  @override
+  String get notAllowSpecialCharacters =>
+      'يرجى إدخال اسم صحيح باستخدام الأحرف فقط';
+
+  @override
   String get validationenterpassword => 'يرجى إدخال كلمة المرور';
 
   @override
@@ -1949,8 +1961,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vtrInvalidNationalId => 'رقم هوية وطنية غير صالح';
 
   @override
-  String get vtrInvalidShopName =>
-      'يجب أن يبدأ اسم المتجر بحرف ويمكن أن يتضمن أرقامًا ورموزًا أساسية';
+  String get vtrInvalidShopName => 'أدخل اسم متجر صالح (يبدأ بحرف)';
 
   @override
   String get vtrInvalidVatNumber =>

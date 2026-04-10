@@ -1,20 +1,20 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/common/onboarding/controller/simpleonboarding_controller.dart';
+import 'package:seer_app/features/common/onboarding/model/on_boarding_model.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
-import 'package:seer_app/features/company_driver/onboardign/model/onboarding_item.dart';
-import 'package:seer_app/features/company_driver/onboardign/controller/onboarding_controller.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
 
 // ignore: must_be_immutable
-class CompanyOnboardingScreen extends StatelessWidget {
-  CompanyOnboardingScreen({super.key});
-  OnbaordingController controller = Get.put(OnbaordingController());
+class SimpleOnboardingScreen extends StatelessWidget {
+  SimpleOnboardingScreen({super.key});
+  SimpleOnbaordingController controller = Get.put(SimpleOnbaordingController());
 
   @override
   Widget build(BuildContext context) {
@@ -45,57 +45,53 @@ class CompanyOnboardingScreen extends StatelessWidget {
 
                 itemCount: controller.items.length,
                 itemBuilder: (context, index) {
-                  return SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Align(
-                          alignment: Alignment.center,
-                          child: Obx(() {
-                            final isActive =
-                                controller.currentIndex.value == index;
-                            return TweenAnimationBuilder<double>(
-                              tween: Tween(
-                                begin: 0.0,
-                                end: isActive ? 1.0 : 0.0,
-                              ),
-                              duration: const Duration(milliseconds: 600),
-                              curve: Curves.easeOutBack,
-                              builder: (context, value, child) {
-                                return Opacity(
-                                  opacity: value.clamp(0.0, 1.0),
-                                  child: Transform.scale(
-                                    scale: 0.7 + (0.3 * value),
-                                    child: child,
-                                  ),
-                                );
-                              },
-                              child: SvgPicture.asset(
-                                controller.items[index].svgPath,
-                                fit: BoxFit.cover,
-                                alignment: Alignment.center,
-                                height: sizer.w(460),
-                                width: sizer.w(387),
-                              ),
-                            );
-                          }),
-                        ),
-                        SizedBox(height: sizer.h(18)),
-                        OnboardingInfo(
-                          item: controller.items[index],
-                          index: index,
-                          controller: controller,
-                          pageController: controller.pageController,
-                          // pageCount: controller.heading2.length,
-                          onDotClicked: (index) {
-                            controller.pageController.animateToPage(
-                              index,
-                              duration: const Duration(milliseconds: 300),
-                              curve: Curves.easeInOut,
-                            );
-                          },
-                        ),
-                      ],
-                    ),
+                  return Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.center,
+                    children: [
+                      Align(
+                        alignment: Alignment.center,
+                        child: Obx(() {
+                          final isActive =
+                              controller.currentIndex.value == index;
+                          return TweenAnimationBuilder<double>(
+                            tween: Tween(begin: 0.0, end: isActive ? 1.0 : 0.0),
+                            duration: const Duration(milliseconds: 600),
+                            curve: Curves.easeOutBack,
+                            builder: (context, value, child) {
+                              return Opacity(
+                                opacity: value.clamp(0.0, 1.0),
+                                child: Transform.scale(
+                                  scale: 0.7 + (0.3 * value),
+                                  child: child,
+                                ),
+                              );
+                            },
+                            child: SvgPicture.asset(
+                              controller.items[index].svgPath,
+                              fit: BoxFit.cover,
+                              alignment: Alignment.center,
+                              height: sizer.h(258),
+                              width: sizer.w(387),
+                            ),
+                          );
+                        }),
+                      ),
+                      SizedBox(height: sizer.h(99)),
+                      OnboardingInfo(
+                        item: controller.items[index],
+                        index: index,
+                        controller: controller,
+                        pageController: controller.pageController,
+                        onDotClicked: (index) {
+                          controller.pageController.animateToPage(
+                            index,
+                            duration: const Duration(milliseconds: 300),
+                            curve: Curves.easeInOut,
+                          );
+                        },
+                      ),
+                    ],
                   );
                 },
               ),
@@ -156,7 +152,7 @@ class CompanyOnboardingScreen extends StatelessWidget {
 class OnboardingInfo extends StatelessWidget {
   final OnboardingItem item;
   final int index;
-  final OnbaordingController controller;
+  final SimpleOnbaordingController controller;
   final PageController pageController;
   final int pageCount;
   final Function(int)? onDotClicked;
@@ -202,7 +198,7 @@ class OnboardingInfo extends StatelessWidget {
                     textAlign: TextAlign.start,
                     text: item.title,
                     fontSize: sizer.w(32),
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w500,
                     color: AppColor.textColor,
                     maxLines: 2,
                   ),
@@ -211,6 +207,32 @@ class OnboardingInfo extends StatelessWidget {
             ],
           ),
         ),
+        SizedBox(height: sizer.w(8)),
+
+        Obx(() {
+          final isActive = controller.currentIndex.value == index;
+          return TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0.0, end: isActive ? 1.0 : 0.0),
+            duration: const Duration(milliseconds: 800),
+            curve: Curves.easeOut,
+            builder: (context, value, child) {
+              return Opacity(
+                opacity: value.clamp(0.0, 1.0),
+                child: Transform.translate(
+                  offset: Offset(0, 15 * (1 - value)),
+                  child: child,
+                ),
+              );
+            },
+            child: MyMontserratText(
+              text: item.heading,
+              fontSize: sizer.w(32),
+              color: AppColor.textColor,
+              fontWeight: FontWeight.w700,
+              maxLines: 4,
+            ),
+          );
+        }),
         SizedBox(height: sizer.w(12)),
         Obx(() {
           final isActive = controller.currentIndex.value == index;
@@ -229,7 +251,7 @@ class OnboardingInfo extends StatelessWidget {
             },
             child: MyMontserratText(
               text: item.description,
-              fontSize: sizer.w(17),
+              fontSize: sizer.w(15),
               color: AppColor.textGreyColor,
               fontWeight: FontWeight.w500,
               maxLines: 4,

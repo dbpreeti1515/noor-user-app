@@ -23,7 +23,7 @@ class SplashScreenController extends GetxController {
       if (isFirstTime) {
         await _userPreferences.setIsFirstTime(false);
         if (context.mounted) {
-          context.pushReplacementNamed(RouteConstants.animationOnboarding);
+          context.pushReplacementNamed(RouteConstants.simpleOnboarding);
         }
       } else if (userId != null && userId.isNotEmpty) {
         if (role == UserType.customer.name) {

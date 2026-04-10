@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/authentication/controller/common_forgot_password_controller.dart';
+import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/phone_field.dart';
@@ -30,6 +31,18 @@ class CommonForgotPassScreen extends StatelessWidget {
       },
       child: Scaffold(
         backgroundColor: AppColor.primaryColor1,
+        appBar: SimpleAppbar(
+          title: '',
+          leadingTap: () {
+            context.pop();
+          },
+          withoutBorder: true,
+          leadingIcon: SvgPicture.asset(
+            AppSvg.backbutton,
+            height: sizer.h(12),
+            width: sizer.w(6),
+          ),
+        ),
         body: Padding(
           padding: EdgeInsets.symmetric(
             horizontal: sizer.w(21),
@@ -41,23 +54,6 @@ class CommonForgotPassScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: sizer.h(75)),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          context.pop();
-                        },
-                        child: SvgPicture.asset(
-                          AppSvg.backbutton,
-                          height: sizer.h(12),
-                          width: sizer.w(6),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: sizer.h(46)),
                   MyMontserratText(
                     text: L10n.tr.forgotYourPassword,
                     fontSize: sizer.w(26),
@@ -95,7 +91,7 @@ class CommonForgotPassScreen extends StatelessWidget {
                       if (success) {
                         if (context.mounted) {
                           context.pushNamed(
-                            AppRoutes.forgetOtpVerification,
+                            RouteConstants.forgetOtpVerification,
                             extra: {
                               'number':
                                   controller

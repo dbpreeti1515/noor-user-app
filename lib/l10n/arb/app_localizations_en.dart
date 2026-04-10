@@ -1899,6 +1899,18 @@ class AppLocalizationsEn extends AppLocalizations {
   String get validationenterfullname => 'Please enter full name';
 
   @override
+  String get nameMustBeAtLeast3CharactersLong =>
+      'Name must be at least 3 characters long';
+
+  @override
+  String get nameMustBeLessThan40Characters =>
+      'Name must be less than 40 characters';
+
+  @override
+  String get notAllowSpecialCharacters =>
+      'Please enter a valid name using letters only';
+
+  @override
   String get validationenterpassword => 'Please enter password';
 
   @override
@@ -1963,7 +1975,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vtrInvalidShopName =>
-      'Shop name must start with a letter and can include numbers and basic symbols';
+      'Enter a valid shop name (start with a letter)';
 
   @override
   String get vtrInvalidVatNumber => 'VAT number must be 15 digits';

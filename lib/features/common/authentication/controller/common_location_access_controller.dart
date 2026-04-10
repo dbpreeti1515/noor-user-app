@@ -64,8 +64,6 @@ class CommonLocationAccessController extends GetxController {
             context.goNamed(RouteConstants.driverbottomBar);
           } else if (role == UserType.company.name) {
             context.goNamed(RouteConstants.companybottomBar);
-          } else {
-            context.goNamed(RouteConstants.animationOnboarding);
           }
           // goRoute(context, AppRoutes.accountVerification);
         }

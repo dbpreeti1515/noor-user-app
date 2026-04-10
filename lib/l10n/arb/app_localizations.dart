@@ -3685,6 +3685,24 @@ abstract class AppLocalizations {
   /// **'Please enter full name'**
   String get validationenterfullname;
 
+  /// No description provided for @nameMustBeAtLeast3CharactersLong.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be at least 3 characters long'**
+  String get nameMustBeAtLeast3CharactersLong;
+
+  /// No description provided for @nameMustBeLessThan40Characters.
+  ///
+  /// In en, this message translates to:
+  /// **'Name must be less than 40 characters'**
+  String get nameMustBeLessThan40Characters;
+
+  /// No description provided for @notAllowSpecialCharacters.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid name using letters only'**
+  String get notAllowSpecialCharacters;
+
   /// No description provided for @validationenterpassword.
   ///
   /// In en, this message translates to:
@@ -3814,7 +3832,7 @@ abstract class AppLocalizations {
   /// No description provided for @vtrInvalidShopName.
   ///
   /// In en, this message translates to:
-  /// **'Shop name must start with a letter and can include numbers and basic symbols'**
+  /// **'Enter a valid shop name (start with a letter)'**
   String get vtrInvalidShopName;
 
   /// No description provided for @vtrInvalidVatNumber.

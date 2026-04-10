@@ -35,153 +35,146 @@ class _SellerRegistration2BusinessScreenState
     return Scaffold(
       backgroundColor: AppColor.bgColor,
       appBar: const SellerRegistrationAppbar(currentIndex: 0),
-      body: SafeArea(
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
-            child: Form(
-              key: formKey,
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  SizedBox(height: sizer.h(28)),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+          child: Form(
+            key: formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                SizedBox(height: sizer.h(28)),
 
-                  MyMontserratText(
-                    text: L10n.tr.businessInformation,
-                    fontSize: sizer.w(20),
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.textBlackColor,
-                  ),
+                MyMontserratText(
+                  text: L10n.tr.businessInformation,
+                  fontSize: sizer.w(20),
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.textBlackColor,
+                ),
 
-                  SizedBox(height: sizer.h(28)),
+                SizedBox(height: sizer.h(28)),
 
-                  CustomTextField(
-                    controller: controller.shopNameController,
-                    labalText: L10n.tr.businessShopName,
-                    hintText: L10n.tr.enterYourName,
-                    keyboardType: TextInputType.name,
-                    fillColor: AppColor.white,
-                    validator: Validator.validateShopName,
-                  ),
-                  SizedBox(height: sizer.h(14)),
+                CustomTextField(
+                  controller: controller.shopNameController,
+                  labalText: L10n.tr.businessShopName,
+                  hintText: L10n.tr.enterYourName,
+                  keyboardType: TextInputType.name,
+                  validator: Validator.validateShopName,
+                ),
+                SizedBox(height: sizer.h(14)),
 
-                  CustomTextField(
-                    controller: controller.businessEmailController,
-                    labalText: L10n.tr.businessEmail,
-                    hintText: L10n.tr.enterBusinessEmail,
-                    keyboardType: TextInputType.emailAddress,
-                    fillColor: AppColor.white,
-                    validator: Validator.validateEmail,
-                  ),
-                  SizedBox(height: sizer.h(14)),
+                CustomTextField(
+                  controller: controller.businessEmailController,
+                  labalText: L10n.tr.businessEmail,
+                  hintText: L10n.tr.enterBusinessEmail,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: Validator.validateEmail,
+                ),
+                SizedBox(height: sizer.h(14)),
 
-                  DateInputField(
-                    hintText: L10n.tr.enterDate,
-                    title: L10n.tr.dateOfBirth,
-                    controller: controller.dateController,
-                    firstDate: DateTime(1900),
-                    lastDate: DateTime.now(),
-                    validator: Validator.validateDate,
-                  ),
-                  SizedBox(height: sizer.h(14)),
+                DateInputField(
+                  hintText: L10n.tr.enterDate,
+                  title: L10n.tr.dateOfBirth,
+                  controller: controller.dateController,
+                  firstDate: DateTime(1900),
+                  lastDate: DateTime.now(),
+                  validator: Validator.validateDate,
+                ),
+                SizedBox(height: sizer.h(14)),
 
-                  CustomExpandedDropdown(
-                    title: L10n.tr.businessType,
-                    controller: controller.dropdownController,
-                    buttonWidth: sizer.w(387),
-                    buttonHeight: sizer.h(56),
-                    listOfItems: AppList.businessTypeOptions,
-                    validator: Validator.validateBusinessType,
-                  ),
+                CustomExpandedDropdown(
+                  title: L10n.tr.businessType,
+                  controller: controller.dropdownController,
+                  buttonWidth: sizer.w(387),
+                  buttonHeight: sizer.h(56),
+                  listOfItems: AppList.businessTypeOptions,
+                  validator: Validator.validateBusinessType,
+                ),
 
-                  SizedBox(height: sizer.h(14)),
+                SizedBox(height: sizer.h(14)),
 
-                  CustomTextField(
-                    controller: controller.vatRegistrationNumberController,
-                    labalText: L10n.tr.enterVatRegistrationNumber,
-                    hintText: L10n.tr.vatRegistrationNumber,
-                    fillColor: Colors.white,
-                    validator: Validator.validateVatNumber,
-                  ),
+                CustomTextField(
+                  controller: controller.vatRegistrationNumberController,
+                  labalText: L10n.tr.enterVatRegistrationNumber,
+                  hintText: L10n.tr.vatRegistrationNumber,
+                  validator: Validator.validateVatNumber,
+                  keyboardType: TextInputType.number,
+                ),
 
-                  SizedBox(height: sizer.h(14)),
+                SizedBox(height: sizer.h(14)),
 
-                  Row(
-                    children: [
-                      Expanded(
-                        child: CustomTextField(
-                          controller: controller.cityController,
-                          labalText: L10n.tr.city,
-                          hintText: L10n.tr.enterCity,
-                          keyboardType: TextInputType.name,
-                          fillColor: Colors.white,
-                          validator: Validator.validateCity,
-                        ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomTextField(
+                        controller: controller.cityController,
+                        labalText: L10n.tr.city,
+                        hintText: L10n.tr.enterCity,
+                        keyboardType: TextInputType.name,
+                        validator: Validator.validateCity,
                       ),
-                      SizedBox(width: sizer.w(13)),
-                      Expanded(
-                        child: CustomTextField(
-                          controller: controller.streetController,
-                          labalText: L10n.tr.street,
-                          hintText: L10n.tr.enterStreet,
-                          keyboardType: TextInputType.name,
-                          fillColor: Colors.white,
-                          validator: Validator.validateStreet,
-                        ),
+                    ),
+                    SizedBox(width: sizer.w(13)),
+                    Expanded(
+                      child: CustomTextField(
+                        controller: controller.streetController,
+                        labalText: L10n.tr.street,
+                        hintText: L10n.tr.enterStreet,
+                        keyboardType: TextInputType.name,
+                        validator: Validator.validateStreet,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
+                ),
 
-                  SizedBox(height: sizer.h(14)),
+                SizedBox(height: sizer.h(14)),
 
-                  CustomTextField(
-                    controller: controller.postCodeController,
-                    labalText: L10n.tr.postCode,
-                    hintText: L10n.tr.enterPostCode,
-                    keyboardType: TextInputType.text,
-                    fillColor: Colors.white,
-                    validator: Validator.validatePostCode,
-                  ),
+                CustomTextField(
+                  controller: controller.postCodeController,
+                  labalText: L10n.tr.postCode,
+                  hintText: L10n.tr.enterPostCode,
+                  keyboardType: TextInputType.number,
+                  validator: Validator.validatePostCode,
+                ),
 
-                  SizedBox(height: sizer.h(14)),
-                  MyMontserratText(
-                    textAlign: TextAlign.center,
-                    text: L10n.tr.businessPhoneNumber,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.textBlackColor,
-                    fontSize: sizer.w(16),
-                  ),
-                  SizedBox(height: sizer.h(9)),
-                  PhoneInputField(
-                    controller: controller.phoneNumberController,
-                    hintText: L10n.tr.enterBusinessPhoneNumber,
-                  ),
-                  SizedBox(height: sizer.h(10)),
-                  MyMontserratText(
-                    text: L10n.tr.businessLogo,
-                    fontWeight: FontWeight.w600,
-                    color: AppColor.black,
-                    fontSize: sizer.w(17),
-                  ),
+                SizedBox(height: sizer.h(14)),
+                MyMontserratText(
+                  textAlign: TextAlign.center,
+                  text: L10n.tr.businessPhoneNumber,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.textBlackColor,
+                  fontSize: sizer.w(16),
+                ),
+                SizedBox(height: sizer.h(9)),
+                PhoneInputField(
+                  controller: controller.phoneNumberController,
+                  hintText: L10n.tr.enterBusinessPhoneNumber,
+                ),
+                SizedBox(height: sizer.h(10)),
+                MyMontserratText(
+                  text: L10n.tr.businessLogo,
+                  fontWeight: FontWeight.w600,
+                  color: AppColor.black,
+                  fontSize: sizer.w(17),
+                ),
 
-                  SizedBox(height: sizer.h(10)),
+                SizedBox(height: sizer.h(10)),
 
-                  /// Image Picker with Validation
-                  SingleImagePickerFormField(
-                    image: controller.businessLogo,
-                    onPickImage: controller.pickbusinessLogo,
-                    onRemoveImage: controller.removeBusinessLogoImage,
-                    validator: (image) {
-                      if (image == null) {
-                        return L10n.tr.pleaseUploadBusinessLogo;
-                      }
-                      return null;
-                    },
-                  ),
+                /// Image Picker with Validation
+                SingleImagePickerFormField(
+                  image: controller.businessLogo,
+                  onPickImage: controller.pickbusinessLogo,
+                  onRemoveImage: controller.removeBusinessLogoImage,
+                  validator: (image) {
+                    if (image == null) {
+                      return L10n.tr.pleaseUploadBusinessLogo;
+                    }
+                    return null;
+                  },
+                ),
 
-                  SizedBox(height: sizer.h(18)),
-                ],
-              ),
+                SizedBox(height: sizer.h(18)),
+              ],
             ),
           ),
         ),
@@ -195,9 +188,8 @@ class _SellerRegistration2BusinessScreenState
           child: ReusableButton(
             onTap: () {
               if (formKey.currentState!.validate()) {
-                context.pushNamed(AppRoutes.sellerregistration3);
+                context.pushNamed(RouteConstants.sellerregistration3);
               }
-              // context.pushNamed(RouteConstants.sellerregistration3);
             },
             text: L10n.tr.next,
             backgroundColor: AppColor.primaryColor2,

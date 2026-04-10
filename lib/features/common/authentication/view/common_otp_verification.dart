@@ -5,13 +5,18 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:pinput/pinput.dart';
+import 'package:seer_app/features/common/authentication/controller/common_login_controller.dart';
 import 'package:seer_app/features/common/authentication/controller/common_otp_verification_controller.dart';
+import 'package:seer_app/features/common/authentication/controller/common_signup_controller.dart';
+import 'package:seer_app/features/common/onboarding/controller/animation_onboarding_controller.dart';
+import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/helper/helper_methods.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
@@ -26,7 +31,7 @@ class CommonOtpVerificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final formKey = GlobalKey<FormState>();
-
+    final roleController = Get.find<AnimationOnboardingController>();
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -45,6 +50,18 @@ class CommonOtpVerificationScreen extends StatelessWidget {
         key: formKey,
         child: Scaffold(
           backgroundColor: AppColor.primaryColor1,
+          appBar: SimpleAppbar(
+            title: '',
+            leadingTap: () {
+              context.pop();
+            },
+            withoutBorder: true,
+            leadingIcon: SvgPicture.asset(
+              AppSvg.backbutton,
+              height: sizer.h(12),
+              width: sizer.w(6),
+            ),
+          ),
           body: Padding(
             padding: EdgeInsets.symmetric(
               horizontal: sizer.w(21),
@@ -54,22 +71,6 @@ class CommonOtpVerificationScreen extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  SizedBox(height: sizer.h(75)),
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          context.pop();
-                        },
-                        child: SvgPicture.asset(
-                          AppSvg.backbutton,
-                          height: sizer.h(12),
-                          width: sizer.w(6),
-                        ),
-                      ),
-                    ],
-                  ),
-                  SizedBox(height: sizer.h(46)),
                   MyMontserratText(
                     text: L10n.tr.otpVerification,
                     fontSize: sizer.w(26),
@@ -166,6 +167,7 @@ class CommonOtpVerificationScreen extends StatelessWidget {
                       return GestureDetector(
                         onTap: () {
                           if (controller.canResendCode.value) {
+                            controller.otpController.clear();
                             controller.resendOtp(context, phoneNumber ?? '');
                           }
                         },
@@ -192,9 +194,14 @@ class CommonOtpVerificationScreen extends StatelessWidget {
                           phoneNumber ?? '',
                         );
                         if (success) {
-                          // context.goNamed(RouteConstants.accountVerification);
+                          CommonLoginController().clearControllers();
+                          CommonSignupController().clearControllers();
                           if (context.mounted) {
-                            context.goNamed(RouteConstants.customerhomescreen);
+                            context.pushReplacementNamed(
+                              roleController.role.value == UserType.company.name
+                                  ? RouteConstants.enableLocation
+                                  : RouteConstants.accountVerification,
+                            );
                           }
                           controller.otpController.clear();
                         }

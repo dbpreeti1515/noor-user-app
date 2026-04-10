@@ -6,6 +6,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/authentication/controller/common_login_controller.dart';
+import 'package:seer_app/features/common/onboarding/controller/animation_onboarding_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_textfield.dart';
@@ -18,15 +19,14 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class CommonLoginScreen extends StatelessWidget {
-  final String role;
-  CommonLoginScreen({super.key, required this.role});
+  CommonLoginScreen({super.key});
   final CommonLoginController controller = Get.put(CommonLoginController());
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final formKey = GlobalKey<FormState>();
-
+    final onboardingController = Get.find<AnimationOnboardingController>();
     //-----------this line for an appbar colour----------------
     SystemChrome.setSystemUIOverlayStyle(
       SystemUiOverlayStyle(
@@ -52,7 +52,7 @@ class CommonLoginScreen extends StatelessWidget {
                 SafeArea(
                   bottom: false,
                   child: SvgPicture.asset(
-                    role == UserType.customer.name
+                    onboardingController.role.value == UserType.customer.name
                         ? AppSvg.appLogo
                         : AppSvg.driverLogo,
                     height: sizer.h(62),
@@ -74,10 +74,7 @@ class CommonLoginScreen extends StatelessWidget {
                 ),
                 SizedBox(height: sizer.h(28)),
 
-                // --------- Password Input ---------
-                SizedBox(height: sizer.h(9)),
-
-                // --------- Password Input ---------
+                // --------- Phone Input ---------
                 MyMontserratText(
                   textAlign: TextAlign.center,
                   text: L10n.tr.phoneNumber,
@@ -142,7 +139,10 @@ class CommonLoginScreen extends StatelessWidget {
                 ReusableButton(
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
-                      await controller.login(context, role);
+                      await controller.login(
+                        context,
+                        onboardingController.role.value,
+                      );
                     }
                   },
                   text: L10n.tr.login,
@@ -150,7 +150,7 @@ class CommonLoginScreen extends StatelessWidget {
                   textColor: AppColor.primaryColor1,
                 ),
                 SizedBox(height: sizer.h(23)),
-                role == UserType.company.name
+                onboardingController.role.value == UserType.company.name
                     ? SizedBox.shrink()
                     : Center(
                       child: Row(
@@ -165,10 +165,7 @@ class CommonLoginScreen extends StatelessWidget {
                           GestureDetector(
                             onTap: () {
                               controller.clearControllers();
-                              context.goNamed(
-                                RouteConstants.signup,
-                                extra: {'role': role},
-                              );
+                              context.goNamed(RouteConstants.signup);
                             },
                             child: MyMontserratText(
                               text: L10n.tr.signup,

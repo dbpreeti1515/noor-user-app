@@ -1907,6 +1907,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String get validationenterfullname => 'براہ کرم پورا نام درج کریں';
 
   @override
+  String get nameMustBeAtLeast3CharactersLong =>
+      'نام کم از کم 3 حروف کا ہونا چاہیے';
+
+  @override
+  String get nameMustBeLessThan40Characters => 'نام 40 حروف سے کم ہونا چاہیے';
+
+  @override
+  String get notAllowSpecialCharacters =>
+      'براہ کرم صرف حروف استعمال کرتے ہوئے ایک درست نام درج کریں';
+
+  @override
   String get validationenterpassword => 'براہ کرم پاس ورڈ درج کریں';
 
   @override
@@ -1971,8 +1982,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vtrInvalidNationalId => 'شناختی کارڈ نمبر غلط ہے';
 
   @override
-  String get vtrInvalidShopName =>
-      'دکان کا نام ایک حرف سے شروع ہونا چاہیے اور اس میں نمبرز اور بنیادی علامات شامل ہو سکتی ہیں';
+  String get vtrInvalidShopName => 'دکان کا نام ایک حرف سے شروع ہونا چاہیے';
 
   @override
   String get vtrInvalidVatNumber => 'وی اے ٹی نمبر 15 ہندسوں کا ہونا چاہیے';

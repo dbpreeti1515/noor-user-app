@@ -54,7 +54,7 @@ class _SellerRegistration4TaxScreenState
                   labalFontWeight: FontWeight.w600,
                   labalText: L10n.tr.taxIdentificationNumber,
                   hintText: L10n.tr.enterTaxIdentificationNumber,
-                  keyboardType: TextInputType.name,
+                  keyboardType: TextInputType.number,
                   fillColor: AppColor.white,
                   validator: Validator.validateTaxId,
                 ),
@@ -114,12 +114,3 @@ class _SellerRegistration4TaxScreenState
     );
   }
 }
-
-
-
-
-
-
-
-
-

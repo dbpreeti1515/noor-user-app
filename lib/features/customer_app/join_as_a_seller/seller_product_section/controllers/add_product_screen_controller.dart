@@ -80,6 +80,12 @@ class AddProductScreenController extends GetxController {
         onCategorySelected(categoryName, clearSubCategory: !_isInitializing);
       }
     });
+    if (dropdownController.valueSelected.value.isNotEmpty) {
+      onCategorySelected(
+        dropdownController.valueSelected.value,
+        clearSubCategory: false,
+      );
+    }
     ever(subCategoryDropdownController.valueSelected, (subCategoryName) {
       if (subCategoryName.isNotEmpty) {
         onSubCategorySelected(subCategoryName);
@@ -134,16 +140,28 @@ class AddProductScreenController extends GetxController {
     productNameController.text = product.name ?? '';
     descriptionController.text = product.description ?? '';
     priceController.text = product.price?.toString() ?? '';
-    dropdownController.valueSelected.value = product.category?.name ?? '';
+
+    // Set category info
     selectedCategoryId.value = product.category?.id ?? '';
     selectedCategoryName.value = product.category?.name ?? '';
-    selectedSubCategoryId.value = product.subCategoryId ?? '';
-    selectedSubCategoryName.value = '';
-    subCategoryDropdownController.valueSelected.value = '';
+    dropdownController.valueSelected.value = product.category?.name ?? '';
+
+    // Set subcategory info
+    selectedSubCategoryId.value = product.subCategory?.id ?? '';
+    selectedSubCategoryName.value = product.subCategory?.name ?? '';
+    subCategoryDropdownController.valueSelected.value =
+        product.subCategory?.name ?? '';
+
     isAvailable.value = product.inStock ?? true;
     if (product.images != null) {
       images.assignAll(product.images!);
     }
+
+    // Explicitly trigger subcategory fetch for the existing category
+    if (selectedCategoryId.value.isNotEmpty) {
+      fetchSubCategories(isInitial: true);
+    }
+
     _isInitializing = false;
   }
 
@@ -175,19 +193,31 @@ class AddProductScreenController extends GetxController {
     String categoryName, {
     bool clearSubCategory = true,
   }) async {
+    // If category name is same and we are already initializing, avoid redundant work
+    if (_isInitializing && categoryName == selectedCategoryName.value) {
+      return;
+    }
+
     selectedCategoryName.value = categoryName;
     final category = marketDashboardController.categories.firstWhere(
       (element) => element.name == categoryName,
       orElse: () => CategoriesModel(),
     );
-    selectedCategoryId.value = category.sId ?? "";
+
+    // Only update ID if we found it to avoid overwriting during initialization race conditions
+    if (category.sId != null && category.sId!.isNotEmpty) {
+      selectedCategoryId.value = category.sId!;
+    }
+
     if (clearSubCategory) {
       selectedSubCategoryId.value = "";
       selectedSubCategoryName.value = "";
       subCategoryDropdownController.valueSelected.value = "";
       subCategoryOptions.clear();
+      fullSubCategoryList.clear();
     }
-    if (selectedCategoryId.value.isNotEmpty) {
+    // Trigger subcategory fetch if we have an ID or a selected name (user requirement)
+    if (selectedCategoryId.value.isNotEmpty || categoryName.isNotEmpty) {
       _subCategoryPage = 1;
       _hasMoreSubCategories = true;
       if (clearSubCategory) {
@@ -208,6 +238,8 @@ class AddProductScreenController extends GetxController {
 
   //------------------------------------------api call functions--------------------------
   Future<void> addProduct(BuildContext context) async {
+    dropdownController.closeDropdown();
+    subCategoryDropdownController.closeDropdown();
     if (images.isEmpty) {
       AppSnackBar.showToast(message: "Please select at least one image");
       return;
@@ -242,6 +274,8 @@ class AddProductScreenController extends GetxController {
   }
 
   Future<void> updateProduct(BuildContext context, String productId) async {
+    dropdownController.closeDropdown();
+    subCategoryDropdownController.closeDropdown();
     isAdding.value = true;
     update();
     final Map<String, dynamic> body = {};
@@ -254,7 +288,8 @@ class AddProductScreenController extends GetxController {
     if (selectedCategoryId.value != (originalProduct?.category?.id ?? '')) {
       body[ApiParams.key.category] = selectedCategoryId.value;
     }
-    if (selectedSubCategoryId.value != (originalProduct?.subCategoryId ?? '')) {
+    if (selectedSubCategoryId.value !=
+        (originalProduct?.subCategory?.id ?? '')) {
       body[ApiParams.key.subCategory] = selectedSubCategoryId.value;
     }
     if (priceController.text != (originalProduct?.price?.toString() ?? '')) {
@@ -342,7 +377,10 @@ class AddProductScreenController extends GetxController {
     update();
     try {
       final response = await marketCategoryController.repo.getSubCategories(
-        id: selectedCategoryId.value,
+        id:
+            selectedCategoryId.value.isNotEmpty
+                ? selectedCategoryId.value
+                : dropdownController.valueSelected.value,
         page: _subCategoryPage,
         limit: _subCategoryLimit,
       );
@@ -405,11 +443,3 @@ class AddProductScreenController extends GetxController {
     }
   }
 }
-
-
-
-
-
-
-
-

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/repository/seller_registration_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/date_formatter/date_input_controller.dart';
@@ -133,8 +134,11 @@ class BusinessInfoController extends GetxController {
           shouldShowSnackbar: true,
           context: context,
           onSuccess: (message, response) {
+            clearControllers();
+            final controller = Get.put(CurrentUserController());
             debugPrint("Registration Success: $response");
             context.goNamed(RouteConstants.customerSellerBottomBar);
+            controller.getCurrentUser();
           },
         );
       }

@@ -27,7 +27,6 @@ class TransparentAppBar extends StatelessWidget {
   final void Function()? walletTap;
   final bool showLocationIcon;
   final Color? textColor;
-  final void Function()? onTap;
   final String? profilePic;
 
   const TransparentAppBar({
@@ -42,7 +41,6 @@ class TransparentAppBar extends StatelessWidget {
     this.showLocationIcon = true,
     this.title,
     this.textColor,
-    this.onTap,
     this.walletIcon = false,
     this.walletTap,
     this.profileColor,
@@ -65,8 +63,8 @@ class TransparentAppBar extends StatelessWidget {
           child: SizedBox(
             height: kToolbarHeight,
             child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
               children: [
                 showLocationIcon
                     ? SvgPicture.asset(
@@ -157,79 +155,78 @@ class TransparentAppBar extends StatelessWidget {
                         ),
                       ),
                     ),
-                // SizedBox(width: sizer.w(9)),
+                SizedBox(width: sizer.w(9)),
                 Expanded(
                   flex: 2,
-                  child: InkWell(
-                    onTap: onTap,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      children: [
-                        InkWell(
-                          onTap:
-                              showLocationIcon
-                                  ? () {
-                                    controller.fetchLocation();
-                                  }
-                                  : null,
-                          child: Row(
-                            children: [
-                              Expanded(
-                                child: MyMontserratText(
-                                  text: title ?? L10n.tr.yourLocation,
-                                  color: textColor ?? AppColor.textColor,
-                                  fontSize: sizer.w(14),
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      InkWell(
+                        onTap:
+                            showLocationIcon
+                                ? () {
+                                  controller.fetchLocation();
+                                }
+                                : null,
+                        child: Row(
+                          children: [
+                            SizedBox(
+                              width: showLocationIcon ? null : sizer.w(210),
+                              child: MyMontserratText(
+                                text: title ?? L10n.tr.yourLocation,
+                                color: textColor ?? AppColor.textColor,
+                                fontSize: sizer.w(14),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              SizedBox(width: sizer.w(4)),
-                              showLocationIcon
-                                  ? SvgPicture.asset(
-                                    AppSvg.arrowDown,
-                                    height: sizer.h(9),
-                                    width: sizer.w(4),
-                                    colorFilter: ColorFilter.mode(
-                                      iconColor ?? AppColor.white,
-                                      BlendMode.srcIn,
-                                    ),
-                                  )
-                                  : SizedBox.shrink(),
-                            ],
-                          ),
+                            ),
+                            SizedBox(width: sizer.w(4)),
+                            showLocationIcon
+                                ? SvgPicture.asset(
+                                  AppSvg.arrowDown,
+                                  height: sizer.h(9),
+                                  width: sizer.w(4),
+                                  colorFilter: ColorFilter.mode(
+                                    iconColor ?? AppColor.white,
+                                    BlendMode.srcIn,
+                                  ),
+                                )
+                                : SizedBox.shrink(),
+                          ],
                         ),
-                        Obx(() {
-                          if (controller.isLoading.value) {
-                            return LoadingDots();
-                          }
+                      ),
+                      SizedBox(height: sizer.h(4)),
+                      Obx(() {
+                        if (controller.isLoading.value) {
+                          return LoadingDots();
+                        }
 
-                          if (controller.address.value.isEmpty) {
-                            return MyMontserratText(
-                              text: L10n.tr.locationNotFound,
-                              color: textColor ?? AppColor.textColor,
-                              fontSize: sizer.w(14),
-                              fontWeight: FontWeight.w500,
-                            );
-                          }
-
-                          return Row(
-                            children: [
-                              Expanded(
-                                child: MyMontserratText(
-                                  text: controller.address.value,
-                                  color: textColor ?? AppColor.textColor,
-                                  fontSize: sizer.w(12),
-                                  fontWeight: FontWeight.w500,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
+                        if (controller.address.value.isEmpty) {
+                          return MyMontserratText(
+                            text: L10n.tr.locationNotFound,
+                            color: textColor ?? AppColor.textColor,
+                            fontSize: sizer.w(14),
+                            fontWeight: FontWeight.w500,
                           );
-                        }),
-                      ],
-                    ),
+                        }
+
+                        return Row(
+                          children: [
+                            Expanded(
+                              child: MyMontserratText(
+                                text: controller.address.value,
+                                color: textColor ?? AppColor.textColor,
+                                fontSize: sizer.w(12),
+                                fontWeight: FontWeight.w500,
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                              ),
+                            ),
+                          ],
+                        );
+                      }),
+                    ],
                   ),
                 ),
                 Flexible(

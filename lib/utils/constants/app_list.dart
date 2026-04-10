@@ -6,5 +6,3 @@ class AppList {
     'other',
   ];
 }
-
-

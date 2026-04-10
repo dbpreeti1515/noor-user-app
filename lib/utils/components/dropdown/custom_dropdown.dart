@@ -135,73 +135,65 @@ class _CustomExpandedDropdownState extends State<CustomExpandedDropdown> {
                           ),
                           child:
                               widget.controller.isOpen.value
-                                  ? Scrollbar(
+                                  ? ListView.builder(
                                     controller: _scrollController,
-                                    thumbVisibility: true,
-                                    child: ListView.builder(
-                                      controller: _scrollController,
-                                      shrinkWrap: true,
-                                      padding: EdgeInsets.zero,
-                                      itemCount:
-                                          widget.listOfItems.length +
-                                          (widget.isMoreLoading ? 1 : 0),
-                                      itemBuilder: (context, index) {
-                                        if (index ==
-                                            widget.listOfItems.length) {
-                                          return Container(
-                                            height: widget.buttonHeight,
-                                            alignment: Alignment.center,
-                                            child: const SizedBox(
-                                              height: 20,
-                                              width: 20,
-                                              child: CircularProgressIndicator(
-                                                strokeWidth: 2,
-                                                color: AppColor.greenText,
-                                              ),
+                                    shrinkWrap: true,
+                                    padding: EdgeInsets.zero,
+                                    itemCount:
+                                        widget.listOfItems.length +
+                                        (widget.isMoreLoading ? 1 : 0),
+                                    itemBuilder: (context, index) {
+                                      if (index == widget.listOfItems.length) {
+                                        return Container(
+                                          height: widget.buttonHeight,
+                                          alignment: Alignment.center,
+                                          child: const SizedBox(
+                                            height: 20,
+                                            width: 20,
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 2,
+                                              color: AppColor.greenText,
                                             ),
+                                          ),
+                                        );
+                                      }
+                                      final option = widget.listOfItems[index];
+                                      return InkWell(
+                                        onTap: () {
+                                          widget.controller.selectOption(
+                                            option,
                                           );
-                                        }
-                                        final option =
-                                            widget.listOfItems[index];
-                                        return InkWell(
-                                          onTap: () {
-                                            widget.controller.selectOption(
-                                              option,
-                                            );
-                                            widget.controller.toggleDropdown();
-                                            field.didChange(option);
-                                          },
-                                          child: Obx(() {
-                                            widget.controller.isSelected(
-                                              option,
-                                            );
-                                            return Container(
-                                              width: widget.buttonWidth,
-                                              height: widget.buttonHeight,
-                                              decoration: BoxDecoration(
-                                                border: Border(
-                                                  top: BorderSide(
-                                                    color:
-                                                        AppColor.textfieldColor,
-                                                  ),
+                                          widget.controller.toggleDropdown();
+                                          field.didChange(option);
+                                        },
+                                        child: Obx(() {
+                                          widget.controller.isSelected(option);
+                                          return Container(
+                                            width: widget.buttonWidth,
+                                            height: widget.buttonHeight,
+                                            decoration: BoxDecoration(
+                                              border: Border(
+                                                top: BorderSide(
+                                                  color:
+                                                      AppColor.textfieldColor,
                                                 ),
                                               ),
-                                              alignment: Alignment.centerLeft,
-                                              padding: EdgeInsets.symmetric(
-                                                vertical: sizer.w(2),
-                                                horizontal: sizer.h(14),
-                                              ),
-                                              child: MyMontserratText(
-                                                text: option,
-                                                color: AppColor.shelterBlack,
-                                                fontSize: sizer.w(14),
-                                                fontWeight: FontWeight.w500,
-                                              ),
-                                            );
-                                          }),
-                                        );
-                                      },
-                                    ),
+                                            ),
+                                            alignment: Alignment.centerLeft,
+                                            padding: EdgeInsets.symmetric(
+                                              vertical: sizer.w(2),
+                                              horizontal: sizer.h(14),
+                                            ),
+                                            child: MyMontserratText(
+                                              text: option,
+                                              color: AppColor.shelterBlack,
+                                              fontSize: sizer.w(14),
+                                              fontWeight: FontWeight.w500,
+                                            ),
+                                          );
+                                        }),
+                                      );
+                                    },
                                   )
                                   : const SizedBox.shrink(),
                         ),
@@ -253,6 +245,3 @@ class ExpandedDropdownController extends GetxController {
     return buttonStates[option] ?? false;
   }
 }
-
-
-

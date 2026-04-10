@@ -7,6 +7,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/common/authentication/controller/common_signup_controller.dart';
+import 'package:seer_app/features/common/onboarding/controller/animation_onboarding_controller.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/textfields/custom_textfield.dart';
@@ -19,12 +20,12 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 import 'package:seer_app/utils/validators/validators.dart';
 
 class CommonSignUpScreen extends StatelessWidget {
-  final String role;
-  CommonSignUpScreen({super.key, required this.role});
+  CommonSignUpScreen({super.key});
   final CommonSignupController controller = Get.put(CommonSignupController());
 
   @override
   Widget build(BuildContext context) {
+    final onboardingController = Get.find<AnimationOnboardingController>();
     final sizer = AppSizer(context);
     final formKey = GlobalKey<FormState>();
 
@@ -41,7 +42,7 @@ class CommonSignUpScreen extends StatelessWidget {
       body: Padding(
         padding: EdgeInsets.symmetric(
           horizontal: sizer.w(21),
-          vertical: sizer.h(9),
+          vertical: sizer.h(2),
         ),
         child: SingleChildScrollView(
           child: Form(
@@ -53,7 +54,7 @@ class CommonSignUpScreen extends StatelessWidget {
                 SafeArea(
                   bottom: false,
                   child: SvgPicture.asset(
-                    role == UserType.customer.name
+                    onboardingController.role.value == UserType.customer.name
                         ? AppSvg.appLogo
                         : AppSvg.driverLogo,
                     height: sizer.h(62),
@@ -96,9 +97,9 @@ class CommonSignUpScreen extends StatelessWidget {
                   controller: controller.emailController,
                   hintText: L10n.tr.enterYourEmail,
                   keyboardType: TextInputType.emailAddress,
-                  prefixIcon: const Icon(
-                    Icons.email_outlined,
-                    color: AppColor.textGreyColor,
+                  prefixIcon: SvgPicture.asset(
+                    AppSvg.emailIcon,
+                    fit: BoxFit.scaleDown,
                   ),
                   fillColor: Colors.white,
                   borderRadius: sizer.w(13),
@@ -204,7 +205,7 @@ class CommonSignUpScreen extends StatelessWidget {
                     SizedBox(width: sizer.w(4)),
                     GestureDetector(
                       onTap: () {
-                        context.pushNamed(AppRoutes.termsAndCondition);
+                        context.pushNamed(RouteConstants.termsAndCondition);
                       },
                       child: MyMontserratText(
                         text: L10n.tr.termsAndConditions,
@@ -222,7 +223,10 @@ class CommonSignUpScreen extends StatelessWidget {
                   onTap: () async {
                     if (formKey.currentState!.validate()) {
                       if (controller.isChecked.value == true) {
-                        bool success = await controller.signup(context, role);
+                        bool success = await controller.signup(
+                          context,
+                          onboardingController.role.value,
+                        );
                         if (success) {
                           if (context.mounted) {
                             context.pushNamed(
@@ -236,7 +240,6 @@ class CommonSignUpScreen extends StatelessWidget {
                               },
                             );
                           }
-                          controller.clearControllers();
                         }
                       } else {
                         Fluttertoast.showToast(msg: L10n.tr.acceptTerms);
@@ -260,10 +263,7 @@ class CommonSignUpScreen extends StatelessWidget {
                       ),
                       GestureDetector(
                         onTap: () {
-                          context.goNamed(
-                            RouteConstants.login,
-                            extra: {'role': role},
-                          );
+                          context.goNamed(RouteConstants.login);
                           controller.clearControllers();
                         },
                         child: MyMontserratText(

@@ -12,6 +12,7 @@ import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
 class CommonEnableLocationScreen extends StatelessWidget {
@@ -84,7 +85,15 @@ class CommonEnableLocationScreen extends StatelessWidget {
             SizedBox(height: sizer.h(20)),
             ReusableButton(
               onTap: () {
-                context.goNamed(RouteConstants.customerhomescreen);
+                if (context.mounted) {
+                  if (role == UserType.customer.name) {
+                    context.goNamed(RouteConstants.customerhomescreen);
+                  } else if (role == UserType.driver.name) {
+                    context.goNamed(RouteConstants.driverbottomBar);
+                  } else if (role == UserType.company.name) {
+                    context.goNamed(RouteConstants.companybottomBar);
+                  }
+                }
               },
               text: L10n.tr.dr_maybeLater,
               backgroundColor: AppColor.white,

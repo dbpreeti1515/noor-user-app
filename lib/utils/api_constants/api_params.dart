@@ -79,13 +79,13 @@ class _Key {
   // Seller Registration & Business
   final String dateOfBirth = "dateOfBirth";
   final String businessEmail = "businessEmail";
-  final String businessShopName = "businessShopName";
-  final String businessType = "businessType";
+  final String businessShopName = "bussinessShopName";
+  final String businessType = "bussinessType";
   final String vatRegistrationNumber = "vatRegistrationNumber";
   final String city = "city";
   final String street = "street";
   final String postalCode = "postalCode";
-  final String businessPhoneNumber = "businessPhoneNumber";
+  final String businessPhoneNumber = "bussinessPhoneNumber";
   final String nationalId = "nationalId";
   final String taxIdentificationNumber = "taxIdentificationNumber";
   final String businessLogo = "businessLogo";

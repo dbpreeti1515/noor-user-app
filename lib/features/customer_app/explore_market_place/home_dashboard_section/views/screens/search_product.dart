@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -104,12 +104,12 @@ class SearchProduct extends StatelessWidget {
 
                 return GridView.builder(
                   controller: controller.scrollController,
-                  padding: EdgeInsets.symmetric(vertical: sizer.w(21)),
+                  padding: EdgeInsets.symmetric(vertical: sizer.w(30)),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    childAspectRatio: sizer.w(95) / sizer.w(110),
-                    crossAxisSpacing: sizer.w(20),
-                    mainAxisSpacing: sizer.w(20),
+                    childAspectRatio: 0.90,
+                    crossAxisSpacing: sizer.w(25),
+                    mainAxisSpacing: sizer.w(25),
                   ),
                   itemCount:
                       controller.productList.length +
@@ -129,7 +129,10 @@ class SearchProduct extends StatelessWidget {
                             context,
                             product.sId ?? '',
                           ),
-                      imageUrl: product.images?.first ?? '',
+                      imageUrl:
+                          (product.images != null && product.images!.isNotEmpty)
+                              ? product.images!.first
+                              : '',
                       inStock: product.inStock ?? false,
                       productName: product.name ?? '',
                       price: product.price?.toStringAsFixed(2) ?? '',
@@ -144,11 +147,3 @@ class SearchProduct extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-
-

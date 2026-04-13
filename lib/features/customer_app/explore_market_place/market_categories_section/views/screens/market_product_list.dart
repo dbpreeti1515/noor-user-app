@@ -67,7 +67,7 @@ class MarketProductList extends StatelessWidget {
                     itemBuilder: (context, index) {
                       return AppShimerEffect.buildProductListShimmer(context);
                     },
-                  ).animate().fade().slideY(begin: 0.1);
+                  ).animate().fade().slideX(begin: 0.1);
                 }
 
                 if (controller.productList.isEmpty) {
@@ -80,12 +80,12 @@ class MarketProductList extends StatelessWidget {
 
                 return GridView.builder(
                   controller: controller.scrollController,
-                  padding: EdgeInsets.symmetric(vertical: sizer.w(21)),
+                  padding: EdgeInsets.symmetric(vertical: sizer.w(30)),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    childAspectRatio: sizer.w(95) / sizer.w(110),
-                    crossAxisSpacing: sizer.w(20),
-                    mainAxisSpacing: sizer.w(20),
+                    childAspectRatio: 0.90,
+                    crossAxisSpacing: sizer.w(25),
+                    mainAxisSpacing: sizer.w(25),
                   ),
                   itemCount:
                       controller.productList.length +

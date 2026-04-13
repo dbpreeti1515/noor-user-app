@@ -181,12 +181,12 @@ class TransparentAppBar extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                               ),
                             ),
-                            SizedBox(width: sizer.w(4)),
+                            SizedBox(width: sizer.w(5)),
                             showLocationIcon
                                 ? SvgPicture.asset(
                                   AppSvg.arrowDown,
-                                  height: sizer.h(9),
-                                  width: sizer.w(4),
+                                  height: sizer.h(13),
+                                  width: sizer.w(8),
                                   colorFilter: ColorFilter.mode(
                                     iconColor ?? AppColor.white,
                                     BlendMode.srcIn,

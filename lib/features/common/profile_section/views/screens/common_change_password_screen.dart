@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
@@ -91,7 +91,12 @@ class CommonChangePasswordScreen extends StatelessWidget {
                       ),
                       Obx(
                         () => CustomTextField(
-                          validator: Validator.validatePassword,
+                          validator:
+                              (value) => Validator.validateNewPassword(
+                                value: value,
+                                currentPassword:
+                                    controller.currentPasswordController.text,
+                              ),
 
                           controller: controller.newPasswordController,
                           hintText: L10n.tr.createNewPassword,

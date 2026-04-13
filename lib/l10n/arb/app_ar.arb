@@ -662,5 +662,8 @@
   "imageNotAvailable": "الصورة غير متاحة",
   "permissionRequired": "إذن مطلوب",
   "pleaseEnableCameraPermission": "يرجى تمكين إذن الكاميرا من الإعدادات.",
-  "pleaseEnableGalleryPermission": "يرجى تمكين إذن المعرض من الإعدادات."
+  "pleaseEnableGalleryPermission": "يرجى تمكين إذن المعرض من الإعدادات.",
+  "errPasswordSameAsOld": "لا يمكن أن تكون كلمة المرور الجديدة هي نفسها كلمة المرور الحالية",
+  "vtrInvalidAmount": "يرجى إدخال مبلغ صالح",
+  "vtrBidAmountRequired": "يرجى إدخال مبلغ العرض"
 }

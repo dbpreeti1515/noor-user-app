@@ -49,6 +49,7 @@ class CategoryProductContainer extends StatelessWidget {
                 ),
               ),
             ),
+            SizedBox(height: sizer.h(1)),
             MyMontserratText(
               text: title ?? '',
               fontSize: sizer.w(12),
@@ -63,9 +64,3 @@ class CategoryProductContainer extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-

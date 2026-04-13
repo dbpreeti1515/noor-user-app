@@ -663,5 +663,8 @@
   "imageNotAvailable": "تصویر دستیاب نہیں",
   "permissionRequired": "اجازت درکار",
   "pleaseEnableCameraPermission": "براہ کرم کیمرہ کی اجازت سیٹنگز سے فعال کریں۔",
-  "pleaseEnableGalleryPermission": "براہ کرم گیلری کی اجازت سیٹنگز سے فعال کریں۔"
+  "pleaseEnableGalleryPermission": "براہ کرم گیلری کی اجازت سیٹنگز سے فعال کریں۔",
+  "errPasswordSameAsOld": "نیا پاس ورڈ موجودہ پاس ورڈ جیسا نہیں ہو سکتا",
+  "vtrInvalidAmount": "براہ کرم ایک درست رقم درج کریں",
+  "vtrBidAmountRequired": "بولی کی رقم ضروری ہے"
 }

@@ -30,6 +30,34 @@ class Validator {
     return null;
   }
 
+  // VALIDATE NEW PASSWORD (FOR CHANGE PASSWORD)
+  static String? validateNewPassword({
+    required String? value,
+    required String currentPassword,
+  }) {
+    final res = validatePassword(value);
+    if (res != null) return res;
+    if (value == currentPassword) {
+      return L10n.tr.errPasswordSameAsOld;
+    }
+    return null;
+  }
+
+  // VALIDATE BID AMOUNT
+  static String? validateBidAmount(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.vtrBidAmountRequired;
+    }
+    final amount = double.tryParse(value);
+    if (amount == null) {
+      return L10n.tr.vtrInvalidAmount;
+    }
+    if (amount <= 0) {
+      return L10n.tr.mustBeGreaterThan0;
+    }
+    return null;
+  }
+
   static String? validateFullName(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.validationenterfullname;

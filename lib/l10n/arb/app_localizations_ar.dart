@@ -2096,4 +2096,14 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pleaseEnableGalleryPermission =>
       'يرجى تمكين إذن المعرض من الإعدادات.';
+
+  @override
+  String get errPasswordSameAsOld =>
+      'لا يمكن أن تكون كلمة المرور الجديدة هي نفسها كلمة المرور الحالية';
+
+  @override
+  String get vtrInvalidAmount => 'يرجى إدخال مبلغ صالح';
+
+  @override
+  String get vtrBidAmountRequired => 'يرجى إدخال مبلغ العرض';
 }

@@ -2110,4 +2110,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pleaseEnableGalleryPermission =>
       'Please enable Gallery permission from settings.';
+
+  @override
+  String get errPasswordSameAsOld =>
+      'New password cannot be the same as the current password';
+
+  @override
+  String get vtrInvalidAmount => 'Please enter a valid amount';
+
+  @override
+  String get vtrBidAmountRequired => 'Please enter a bid amount';
 }

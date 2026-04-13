@@ -56,7 +56,7 @@ class SubcategoryScreen extends StatelessWidget {
                 fontSize: sizer.w(18),
                 color: AppColor.greenText,
                 fontWeight: FontWeight.w700,
-              ).animate().fade().slideX(begin: -0.1),
+              ),
               SizedBox(height: sizer.h(10)),
               Obx(() {
                 if (controller.isSubCategoryLoading.value) {
@@ -65,11 +65,11 @@ class SubcategoryScreen extends StatelessWidget {
                     physics: const NeverScrollableScrollPhysics(),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
-                      crossAxisSpacing: sizer.w(12),
-                      mainAxisSpacing: sizer.h(12),
-                      childAspectRatio: 2.8,
+                      crossAxisSpacing: sizer.w(15),
+                      mainAxisSpacing: sizer.h(15),
+                      childAspectRatio: 2.7,
                     ),
-                    itemCount: 20,
+                    itemCount: 10,
                     itemBuilder: (context, index) {
                       return Container(
                         padding: EdgeInsets.symmetric(
@@ -103,7 +103,7 @@ class SubcategoryScreen extends StatelessWidget {
                         ),
                       );
                     },
-                  ).animate().fade().slideY(begin: 0.1);
+                  ).animate().fade().slideX(begin: 0.1);
                 }
 
                 if (controller.subCategoryList.isEmpty) {
@@ -121,9 +121,9 @@ class SubcategoryScreen extends StatelessWidget {
                   physics: const NeverScrollableScrollPhysics(),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: 2,
-                    crossAxisSpacing: sizer.w(12),
-                    mainAxisSpacing: sizer.h(12),
-                    childAspectRatio: 2.8,
+                    crossAxisSpacing: sizer.w(15),
+                    mainAxisSpacing: sizer.h(15),
+                    childAspectRatio: 2.7,
                   ),
                   itemCount: controller.subCategoryList.length,
                   itemBuilder: (context, index) {

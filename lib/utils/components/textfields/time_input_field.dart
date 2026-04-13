@@ -35,7 +35,7 @@ class TimeInputField extends StatelessWidget {
               fontWeight: FontWeight.w600,
               color: AppColor.textColor,
             ),
-            const SizedBox(height: 10),
+            SizedBox(height: sizer.h(9)),
             Obx(() {
               final String selectedText =
                   timeController.selectedTime.value == null
@@ -54,7 +54,6 @@ class TimeInputField extends StatelessWidget {
                 },
                 child: Container(
                   height: sizer.h(56),
-                  padding: EdgeInsets.symmetric(horizontal: 16, vertical: 12),
                   decoration: BoxDecoration(
                     border: Border.all(
                       color:
@@ -67,13 +66,17 @@ class TimeInputField extends StatelessWidget {
                   ),
                   child: Row(
                     children: [
-                      Icon(
-                        Icons.access_time,
-                        size: 20,
-                        color:
-                            field.hasError
-                                ? AppColor.redIcon
-                                : AppColor.borderColor,
+                      Padding(
+                        padding: EdgeInsets.symmetric(horizontal: sizer.w(10)),
+
+                        child: Icon(
+                          Icons.access_time,
+                          size: 20,
+                          color:
+                              field.hasError
+                                  ? AppColor.redIcon
+                                  : AppColor.borderColor,
+                        ),
                       ),
                       SizedBox(width: sizer.w(4)),
                       MyMontserratText(
@@ -108,5 +111,3 @@ class TimeInputField extends StatelessWidget {
     );
   }
 }
-
-

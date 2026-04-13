@@ -2120,4 +2120,66 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vtrBidAmountRequired => 'Please enter a bid amount';
+  String get vtrInvalidCity => 'Please enter a valid city';
+
+  @override
+  String get vtrInvalidStreet => 'Please enter a valid street';
+
+  @override
+  String get enterYourShopName => 'Enter your shop name';
+
+  @override
+  String get vtrInvalidDate => 'Invalid date format';
+
+  @override
+  String get vtrMustBe18 => 'You must be at least 18 years old';
+
+  @override
+  String get fetchingTripDetails => 'Fetching trip details...';
+
+  @override
+  String get pleaseEnterProductName => 'Please enter product name';
+
+  @override
+  String get pleaseEnterAValidDescription => 'Please enter a valid description';
+
+  @override
+  String get pleaseSelectACategory => 'Please select a category';
+
+  @override
+  String get pleaseSelectASubCategory => 'Please select a sub category';
+
+  @override
+  String get pleaseEnterPickupDate => 'Please enter pick-up date';
+
+  @override
+  String get pleaseEnterPickupTime => 'Please enter pick-up time';
+
+  @override
+  String get pleaseEnterExpiryMonth => 'Please enter expiry month';
+
+  @override
+  String get invalidMonth => 'Invalid month';
+
+  @override
+  String get pleaseEnterExpiryYear => 'Please enter expiry year';
+
+  @override
+  String get invalidYear => 'Invalid year';
+
+  @override
+  String get cardHasExpired => 'Card has expired';
+
+  @override
+  String get priceIsRequired => 'Price is required';
+
+  @override
+  String get enterAValidPrice => 'Enter a valid price';
+
+  @override
+  String get priceMustBeGreaterThan0 => 'Price must be greater than 0';
+
+  @override
+  String get youCanOnlyUploadUpTo5Images =>
+      'You can only upload up to 5 images';
 }

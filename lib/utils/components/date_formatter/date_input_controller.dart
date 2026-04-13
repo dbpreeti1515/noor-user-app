@@ -63,19 +63,42 @@ class DateInputController extends GetxController {
     DateTime? firstDate,
     DateTime? lastDate,
   }) async {
+    final DateTime now = DateTime.now();
+    final DateTime effectiveFirstDate = firstDate ?? DateTime(1900);
+    final DateTime effectiveLastDate = lastDate ?? DateTime(3000);
+
+    DateTime effectiveInitialDate = initialDate ?? now;
+
+    if (initialDate == null && textEditingController.text.isNotEmpty) {
+      try {
+        effectiveInitialDate = DateFormat(
+          'dd-MM-yyyy',
+        ).parseStrict(textEditingController.text);
+      } catch (_) {
+        effectiveInitialDate = now;
+      }
+    }
+
+    // Ensure initialDate is within range
+    if (effectiveInitialDate.isBefore(effectiveFirstDate)) {
+      effectiveInitialDate = effectiveFirstDate;
+    } else if (effectiveInitialDate.isAfter(effectiveLastDate)) {
+      effectiveInitialDate = effectiveLastDate;
+    }
+
     DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: initialDate ?? DateTime.now(),
-      firstDate: firstDate ?? DateTime.now(),
-      lastDate: lastDate ?? DateTime(3000),
+      initialDate: effectiveInitialDate,
+      firstDate: effectiveFirstDate,
+      lastDate: effectiveLastDate,
       builder: (BuildContext context, Widget? child) {
         return Theme(
           data: ThemeData.light().copyWith(
             primaryColor: const Color(0xFF063434),
             cardColor: AppColor.greenText,
             colorScheme: const ColorScheme.light(primary: AppColor.greenText),
-            dialogTheme: DialogThemeData(
-              backgroundColor: const Color(0xFFE0F7FA),
+            dialogTheme: const DialogThemeData(
+              backgroundColor: Color(0xFFE0F7FA),
             ),
           ),
           child: child ?? Container(),
@@ -101,5 +124,3 @@ class DateInputController extends GetxController {
     return _currentFocusedFieldId.value == uniqueTextInputFieldId;
   }
 }
-
-

@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -13,6 +14,7 @@ import 'package:seer_app/utils/components/textfields/phone_field.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_list.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
 class CommonEditBusinessInformationScreen extends StatelessWidget {
   const CommonEditBusinessInformationScreen({super.key});
@@ -74,15 +76,10 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                   CustomTextField(
                     controller: controller.shopNameController,
                     labalText: L10n.tr.businessShopName,
-                    hintText: L10n.tr.enterYourName,
+                    hintText: L10n.tr.enterYourShopName,
                     keyboardType: TextInputType.name,
                     fillColor: AppColor.white,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return L10n.tr.vtrEnterShopName;
-                      }
-                      return null;
-                    },
+                    validator: Validator.validateShopName,
                   ),
                   SizedBox(height: sizer.h(12)),
                   CustomExpandedDropdown(
@@ -91,25 +88,27 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                     buttonWidth: sizer.w(387),
                     buttonHeight: sizer.h(56),
                     listOfItems: AppList.businessTypeOptions,
+                    validator: Validator.validateBusinessType,
                   ),
                   SizedBox(height: sizer.h(12)),
 
                   CustomTextField(
                     labalText: L10n.tr.enterVatRegistrationNumber,
                     hintText: L10n.tr.vatRegistrationNumber,
-                    keyboardType: TextInputType.number,
+                    keyboardType: TextInputType.text,
                     fillColor: Colors.white,
                     controller: controller.vatRegistrationNumberController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return L10n.tr.vtrEnterVatNumber;
-                      }
-                      return null;
-                    },
+                    validator: Validator.validateVatNumber,
+                    inputFormatters: [
+                      LengthLimitingTextInputFormatter(15),
+                      FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                      FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+                    ],
                   ),
                   SizedBox(height: sizer.h(12)),
 
                   Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
                         child: CustomTextField(
@@ -118,12 +117,7 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                           hintText: L10n.tr.enterCity,
                           keyboardType: TextInputType.name,
                           fillColor: Colors.white,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return L10n.tr.vtrCityRequired;
-                            }
-                            return null;
-                          },
+                          validator: Validator.validateCity,
                         ),
                       ),
                       SizedBox(width: sizer.w(13)),
@@ -134,12 +128,7 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                           hintText: L10n.tr.enterStreet,
                           keyboardType: TextInputType.name,
                           fillColor: Colors.white,
-                          validator: (value) {
-                            if (value == null || value.isEmpty) {
-                              return L10n.tr.vtrStreetRequired;
-                            }
-                            return null;
-                          },
+                          validator: Validator.validateStreet,
                         ),
                       ),
                     ],
@@ -152,12 +141,7 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                     keyboardType: TextInputType.text,
                     fillColor: Colors.white,
                     controller: controller.postCodeController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return L10n.tr.vtrPostCodeRequired;
-                      }
-                      return null;
-                    },
+                    validator: Validator.validatePostCode,
                   ),
                   SizedBox(height: sizer.h(12)),
                   MyMontserratText(
@@ -171,12 +155,6 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                   PhoneInputField(
                     controller: controller.phoneNumberController,
                     hintText: L10n.tr.enterBusinessPhoneNumber,
-                    validator: (phone) {
-                      if (phone == null || phone.nsn.isEmpty) {
-                        return L10n.tr.vtrFieldRequired;
-                      }
-                      return null;
-                    },
                   ),
 
                   SizedBox(height: sizer.h(18)),
@@ -191,15 +169,9 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                   CustomTextField(
                     labalText: L10n.tr.nationalId,
                     hintText: L10n.tr.enterNationalId,
-                    fillColor: Colors.white,
                     keyboardType: TextInputType.text,
                     controller: controller.nationalIdController,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return L10n.tr.vtrEnterNationalId;
-                      }
-                      return null;
-                    },
+                    validator: Validator.validateNationalId,
                   ),
                   SizedBox(height: sizer.h(12)),
 
@@ -242,14 +214,9 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                     controller: controller.taxIdentificationNumberController,
                     labalText: L10n.tr.taxIdentificationNumber,
                     hintText: L10n.tr.enterTaxIdentificationNumber,
-                    keyboardType: TextInputType.name,
+                    keyboardType: TextInputType.text,
                     fillColor: AppColor.white,
-                    validator: (value) {
-                      if (value == null || value.isEmpty) {
-                        return L10n.tr.vtrEnterTaxId;
-                      }
-                      return null;
-                    },
+                    validator: Validator.validateTaxId,
                   ),
                   SizedBox(height: sizer.h(20)),
                 ],

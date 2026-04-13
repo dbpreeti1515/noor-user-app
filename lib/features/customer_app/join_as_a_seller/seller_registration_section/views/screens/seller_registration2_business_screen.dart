@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
@@ -57,7 +58,7 @@ class _SellerRegistration2BusinessScreenState
                 CustomTextField(
                   controller: controller.shopNameController,
                   labalText: L10n.tr.businessShopName,
-                  hintText: L10n.tr.enterYourName,
+                  hintText: L10n.tr.enterYourShopName,
                   keyboardType: TextInputType.name,
                   validator: Validator.validateShopName,
                 ),
@@ -78,7 +79,7 @@ class _SellerRegistration2BusinessScreenState
                   controller: controller.dateController,
                   firstDate: DateTime(1900),
                   lastDate: DateTime.now(),
-                  validator: Validator.validateDate,
+                  validator: Validator.validateDateOfBirth,
                 ),
                 SizedBox(height: sizer.h(14)),
 
@@ -98,12 +99,18 @@ class _SellerRegistration2BusinessScreenState
                   labalText: L10n.tr.enterVatRegistrationNumber,
                   hintText: L10n.tr.vatRegistrationNumber,
                   validator: Validator.validateVatNumber,
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.text,
+                  inputFormatters: [
+                    LengthLimitingTextInputFormatter(15),
+                    FilteringTextInputFormatter.deny(RegExp(r'\s')),
+                    FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9]')),
+                  ],
                 ),
 
                 SizedBox(height: sizer.h(14)),
 
                 Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Expanded(
                       child: CustomTextField(
@@ -133,7 +140,7 @@ class _SellerRegistration2BusinessScreenState
                   controller: controller.postCodeController,
                   labalText: L10n.tr.postCode,
                   hintText: L10n.tr.enterPostCode,
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.text,
                   validator: Validator.validatePostCode,
                 ),
 

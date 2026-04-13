@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 
 class Validator {
@@ -231,10 +232,34 @@ class Validator {
   }
 
   // VALIDATE DATE (For Date of Birth, etc.)
-  static String? validateDate(String? value) {
+  static String? validateDateOfBirth(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.vtrDateRequired;
     }
+
+    DateTime dob;
+
+    try {
+      // 👇 Match your DateInputController format
+      final DateFormat formatter = DateFormat('dd-MM-yyyy');
+      dob = formatter.parseStrict(value.trim());
+    } catch (e) {
+      return L10n.tr.vtrInvalidDate;
+    }
+
+    final today = DateTime.now();
+
+    int age = today.year - dob.year;
+
+    if (today.month < dob.month ||
+        (today.month == dob.month && today.day < dob.day)) {
+      age--;
+    }
+
+    if (age < 18) {
+      return L10n.tr.vtrMustBe18;
+    }
+
     return null;
   }
 
@@ -247,22 +272,52 @@ class Validator {
   }
 
   // VALIDATE VAT NUMBER
+
   static String? validateVatNumber(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.vtrEnterVatNumber;
     }
-    // VAT number usually numeric and fixed length (e.g. 15 for Saudi)
-    if (!RegExp(r'^\d{15}$').hasMatch(value.trim())) {
+
+    final vat = value.trim();
+    final RegExp vatRegex = RegExp(r'^[a-zA-Z0-9]{15}$');
+
+    if (!vatRegex.hasMatch(vat)) {
       return L10n.tr.vtrInvalidVatNumber;
     }
+
     return null;
   }
+  // static String? validateVatNumber(String? value) {
+  //   if (value == null || value.trim().isEmpty) {
+  //     return L10n.tr.vtrEnterVatNumber;
+  //   }
+  //   // VAT number usually numeric and fixed length (e.g. 15 for Saudi)
+  //   if (!RegExp(r'^\d{15}$').hasMatch(value.trim())) {
+  //     return L10n.tr.vtrInvalidVatNumber;
+  //   }
+  //   return null;
+  // }
 
   // VALIDATE CITY
   static String? validateCity(String? value) {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.vtrCityRequired;
     }
+
+    final city = value.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+    // Minimum length check
+    if (city.length < 2) {
+      return L10n.tr.vtrInvalidCity;
+    }
+
+    // Allow letters, spaces, hyphen, apostrophe (for international names)
+    final RegExp cityRegex = RegExp(r"^[a-zA-Z\u00C0-\u024F\s'-]+$");
+
+    if (!cityRegex.hasMatch(city)) {
+      return L10n.tr.vtrInvalidCity;
+    }
+
     return null;
   }
 
@@ -271,6 +326,21 @@ class Validator {
     if (value == null || value.trim().isEmpty) {
       return L10n.tr.vtrStreetRequired;
     }
+
+    final street = value.trim().replaceAll(RegExp(r'\s+'), ' ');
+
+    // Minimum length check
+    if (street.length < 3) {
+      return L10n.tr.vtrInvalidStreet; // e.g. "Invalid street name"
+    }
+
+    // Allow letters, numbers, spaces, and common address symbols
+    final RegExp streetRegex = RegExp(r"^[a-zA-Z0-9\u00C0-\u024F\s,.\-/#']+$");
+
+    if (!streetRegex.hasMatch(street)) {
+      return L10n.tr.vtrInvalidStreet;
+    }
+
     return null;
   }
 
@@ -321,7 +391,7 @@ class Validator {
   // VALIDATE DATE
   static String? validatePickupDate(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter pick-up date';
+      return L10n.tr.pleaseEnterPickupDate;
     }
     return null;
   }
@@ -329,7 +399,7 @@ class Validator {
   // VALIDATE TIME
   static String? validatePickupTime(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter pick-up time';
+      return L10n.tr.pleaseEnterPickupTime;
     }
     return null;
   }
@@ -337,11 +407,11 @@ class Validator {
   // VALIDATE CARD EXPIRY MONTH
   static String? validateExpiryMonth(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter expiry month';
+      return L10n.tr.pleaseEnterExpiryMonth;
     }
     final month = int.tryParse(value);
     if (month == null || month < 1 || month > 12) {
-      return 'Invalid month';
+      return L10n.tr.invalidMonth;
     }
     return null;
   }
@@ -349,17 +419,38 @@ class Validator {
   // VALIDATE CARD EXPIRY YEAR
   static String? validateExpiryYear(String? value) {
     if (value == null || value.trim().isEmpty) {
-      return 'Please enter expiry year';
+      return L10n.tr.pleaseEnterExpiryYear;
     }
     final year = int.tryParse(value);
     if (year == null) {
-      return 'Invalid year';
+      return L10n.tr.invalidYear;
     }
 
     final currentYear = DateTime.now().year % 100; // Get last two digits
     if (year < currentYear) {
-      return 'Card has expired';
+      return L10n.tr.cardHasExpired;
     }
+    return null;
+  }
+
+  static String? validatePrice(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return L10n.tr.priceIsRequired;
+    }
+
+    final price = value.trim();
+
+    // Allow numbers with optional decimal (max 2 digits after decimal)
+    final RegExp priceRegex = RegExp(r'^\d+(\.\d{1,2})?$');
+
+    if (!priceRegex.hasMatch(price)) {
+      return L10n.tr.enterAValidPrice;
+    }
+
+    if (double.tryParse(price) == null || double.parse(price) <= 0) {
+      return L10n.tr.priceMustBeGreaterThan0;
+    }
+
     return null;
   }
 }

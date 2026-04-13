@@ -2124,4 +2124,66 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vtrBidAmountRequired => 'بولی کی رقم ضروری ہے';
+  String get vtrInvalidCity => 'براہ کرم ایک درست شہر درج کریں';
+
+  @override
+  String get vtrInvalidStreet => 'براہ کرم ایک درست سڑک درج کریں';
+
+  @override
+  String get enterYourShopName => 'اپنی دکان کا نام درج کریں';
+
+  @override
+  String get vtrInvalidDate => 'تاریخ کی غلط فارمیٹ';
+
+  @override
+  String get vtrMustBe18 => 'آپ کی عمر کم از کم 18 سال ہونی چاہیے';
+
+  @override
+  String get fetchingTripDetails => 'ٹرپ کی تفصیلات حاصل کی جا رہی ہیں...';
+
+  @override
+  String get pleaseEnterProductName => 'براہ کرم پروڈکٹ کا نام درج کریں';
+
+  @override
+  String get pleaseEnterAValidDescription => 'براہ کرم ایک درست تفصیل درج کریں';
+
+  @override
+  String get pleaseSelectACategory => 'براہ کرم ایک کیٹیگری منتخب کریں';
+
+  @override
+  String get pleaseSelectASubCategory => 'براہ کرم ایک سب کیٹیگری منتخب کریں';
+
+  @override
+  String get pleaseEnterPickupDate => 'براہ کرم اٹھانے کی تاریخ درج کریں';
+
+  @override
+  String get pleaseEnterPickupTime => 'براہ کرم اٹھانے کا وقت درج کریں';
+
+  @override
+  String get pleaseEnterExpiryMonth => 'براہ کرم میعاد کی تاریخ درج کریں';
+
+  @override
+  String get invalidMonth => 'غلط مہینہ';
+
+  @override
+  String get pleaseEnterExpiryYear => 'براہ کرم میعاد کی تاریخ درج کریں';
+
+  @override
+  String get invalidYear => 'غلط سال';
+
+  @override
+  String get cardHasExpired => 'کارڈ کی میعاد ختم ہو چکی ہے';
+
+  @override
+  String get priceIsRequired => 'قیمت درکار ہے';
+
+  @override
+  String get enterAValidPrice => 'درست قیمت درج کریں';
+
+  @override
+  String get priceMustBeGreaterThan0 => 'قیمت 0 سے زیادہ ہونی چاہیے';
+
+  @override
+  String get youCanOnlyUploadUpTo5Images =>
+      'آپ صرف 5 تصاویر تک اپ لوڈ کر سکتے ہیں';
 }

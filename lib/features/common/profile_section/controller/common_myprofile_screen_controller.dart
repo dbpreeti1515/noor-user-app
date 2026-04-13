@@ -57,7 +57,8 @@ class CommonMyCustomerProfileScreenController extends GetxController {
       FullScreenLoader.show();
 
       final Map<String, String> data = {
-        ApiParams.key.fullName: nameController.text.trim(),
+        ApiParams.key.fullName:
+            nameController.text.trim().capitalizeFirst.toString(),
         ApiParams.key.email: emailController.text.trim(),
         ApiParams.key.phoneNumber: phoneController.value.international,
       };

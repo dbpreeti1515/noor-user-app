@@ -4099,6 +4099,131 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a bid amount'**
   String get vtrBidAmountRequired;
+  /// No description provided for @vtrInvalidCity.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid city'**
+  String get vtrInvalidCity;
+
+  /// No description provided for @vtrInvalidStreet.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid street'**
+  String get vtrInvalidStreet;
+
+  /// No description provided for @enterYourShopName.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your shop name'**
+  String get enterYourShopName;
+
+  /// No description provided for @vtrInvalidDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid date format'**
+  String get vtrInvalidDate;
+
+  /// No description provided for @vtrMustBe18.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be at least 18 years old'**
+  String get vtrMustBe18;
+
+  /// No description provided for @fetchingTripDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Fetching trip details...'**
+  String get fetchingTripDetails;
+
+  /// No description provided for @pleaseEnterProductName.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter product name'**
+  String get pleaseEnterProductName;
+
+  /// No description provided for @pleaseEnterAValidDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid description'**
+  String get pleaseEnterAValidDescription;
+
+  /// No description provided for @pleaseSelectACategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a category'**
+  String get pleaseSelectACategory;
+
+  /// No description provided for @pleaseSelectASubCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Please select a sub category'**
+  String get pleaseSelectASubCategory;
+
+  /// No description provided for @pleaseEnterPickupDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter pick-up date'**
+  String get pleaseEnterPickupDate;
+
+  /// No description provided for @pleaseEnterPickupTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter pick-up time'**
+  String get pleaseEnterPickupTime;
+
+  /// No description provided for @pleaseEnterExpiryMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter expiry month'**
+  String get pleaseEnterExpiryMonth;
+
+  /// No description provided for @invalidMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid month'**
+  String get invalidMonth;
+
+  /// No description provided for @pleaseEnterExpiryYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter expiry year'**
+  String get pleaseEnterExpiryYear;
+
+  /// No description provided for @invalidYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Invalid year'**
+  String get invalidYear;
+
+  /// No description provided for @cardHasExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Card has expired'**
+  String get cardHasExpired;
+
+  /// No description provided for @priceIsRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Price is required'**
+  String get priceIsRequired;
+
+  /// No description provided for @enterAValidPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid price'**
+  String get enterAValidPrice;
+
+  /// No description provided for @priceMustBeGreaterThan0.
+  ///
+  /// In en, this message translates to:
+  /// **'Price must be greater than 0'**
+  String get priceMustBeGreaterThan0;
+
+  /// No description provided for @youCanOnlyUploadUpTo5Images.
+  ///
+  /// In en, this message translates to:
+  /// **'You can only upload up to 5 images'**
+  String get youCanOnlyUploadUpTo5Images;
 }
 
 class _AppLocalizationsDelegate

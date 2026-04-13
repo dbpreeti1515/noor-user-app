@@ -4082,6 +4082,23 @@ abstract class AppLocalizations {
   /// **'Please enable Gallery permission from settings.'**
   String get pleaseEnableGalleryPermission;
 
+  /// No description provided for @errPasswordSameAsOld.
+  ///
+  /// In en, this message translates to:
+  /// **'New password cannot be the same as the current password'**
+  String get errPasswordSameAsOld;
+
+  /// No description provided for @vtrInvalidAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a valid amount'**
+  String get vtrInvalidAmount;
+
+  /// No description provided for @vtrBidAmountRequired.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a bid amount'**
+  String get vtrBidAmountRequired;
   /// No description provided for @vtrInvalidCity.
   ///
   /// In en, this message translates to:

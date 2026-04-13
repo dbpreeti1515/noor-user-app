@@ -27,7 +27,7 @@ class MarketProductDetail extends StatelessWidget {
         if (controller.isLoading.value) {
           return AppShimerEffect.buildProductDetailShimmer(
             context,
-          ).animate().fade().slideY(begin: 0.1);
+          ).animate().fade().slideX(begin: 0.1);
         }
 
         return SafeArea(

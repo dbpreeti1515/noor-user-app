@@ -1,5 +1,4 @@
-﻿import 'package:seer_app/utils/routes/app_routes.dart';
-import 'dart:developer';
+﻿import 'dart:developer';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
@@ -134,7 +133,7 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                   fontSize: sizer.w(20),
                   color: AppColor.black,
                   fontWeight: FontWeight.w700,
-                ).animate().fade().slideX(begin: -0.1),
+                ),
                 SizedBox(height: sizer.h(5)),
                 GetBuilder<MarketCategoryController>(
                   builder: (controller) {
@@ -258,68 +257,153 @@ class _MarketCategoryScreenState extends State<MarketCategoryScreen> {
                               fontSize: sizer.w(14),
                               color: AppColor.black,
                               fontWeight: FontWeight.w600,
-                            ).animate().fade().slideX(begin: -0.1),
+                            ),
                             SizedBox(height: sizer.h(18)),
                             if (group.subCategories != null &&
                                 group.subCategories!.isNotEmpty)
-                              GridView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 4,
-                                      childAspectRatio:
-                                          sizer.w(86) / sizer.w(129),
-                                      crossAxisSpacing: sizer.w(17),
-                                      mainAxisSpacing: sizer.w(17),
-                                    ),
-                                itemCount:
-                                    (() {
-                                      final total = group.subCategories!.length;
-                                      // Show at most 7 items + See All (total 8)
-                                      return (total > 7 ? 7 : total) + 1;
-                                    })(),
-                                itemBuilder: (context, subIndex) {
-                                  final total = group.subCategories!.length;
-                                  final currentItemCount =
-                                      (total > 7 ? 7 : total) + 1;
+                              Builder(
+                                builder: (context) {
+                                  final subCategories =
+                                      group.subCategories ?? [];
+                                  final total = subCategories.length;
 
-                                  if (subIndex == currentItemCount - 1) {
-                                    return SeeAllCategoryContainer(
-                                      onTap: () {
-                                        context.pushNamed(
-                                          RouteConstants.marketSubCategory,
-                                          extra: {
-                                            'categoryId': group.id,
-                                            'name': group.name,
-                                            'image': group.icon,
+                                  /// ✅ SHOW "SEE ALL" ONLY IF MORE THAN 7
+                                  final showSeeAll = total > 7;
+
+                                  /// ✅ TOTAL ITEMS TO DISPLAY
+                                  final displayCount = showSeeAll ? 8 : total;
+
+                                  return GridView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    gridDelegate:
+                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                          crossAxisCount: 4,
+                                          childAspectRatio:
+                                              sizer.w(86) / sizer.w(129),
+                                          crossAxisSpacing: sizer.w(17),
+                                          mainAxisSpacing: sizer.w(17),
+                                        ),
+                                    itemCount: displayCount,
+                                    itemBuilder: (context, subIndex) {
+                                      /// ✅ SEE ALL BUTTON
+                                      if (showSeeAll && subIndex == 7) {
+                                        return SeeAllCategoryContainer(
+                                          onTap: () {
+                                            context.pushNamed(
+                                              RouteConstants.marketSubCategory,
+                                              extra: {
+                                                'categoryId': group.id,
+                                                'name': group.name,
+                                                'image': group.icon,
+                                              },
+                                            );
                                           },
-                                        );
-                                      },
-                                    ).animate().fade().slideX(begin: 0.1);
-                                  }
+                                        ).animate().fade().slideX(begin: 0.1);
+                                      }
 
-                                  final subCategory =
-                                      group.subCategories![subIndex];
-                                  return CategoryProductContainer(
-                                    imageUrl: subCategory.icon ?? "",
-                                    title: subCategory.name ?? "Unknown",
-                                    onTap: () {
-                                      context.pushNamed(
-                                        RouteConstants.marketProductList,
-                                        extra: {
-                                          'categoryId': group.id,
-                                          'subCategoryId': subCategory.sId,
-                                          'name': subCategory.name,
+                                      /// ✅ SAFE INDEX CHECK (VERY IMPORTANT)
+                                      if (subIndex >= subCategories.length) {
+                                        return const SizedBox();
+                                      }
+
+                                      final subCategory =
+                                          subCategories[subIndex];
+
+                                      return CategoryProductContainer(
+                                        imageUrl: subCategory.icon ?? "",
+                                        title: subCategory.name ?? "Unknown",
+                                        onTap: () {
+                                          context.pushNamed(
+                                            RouteConstants.marketProductList,
+                                            extra: {
+                                              'categoryId': group.id,
+                                              'subCategoryId': subCategory.sId,
+                                              'name': subCategory.name,
+                                            },
+                                          );
+                                          log(
+                                            "navigate: categoryId: ${group.id}, subCategoryId: ${subCategory.sId}",
+                                          );
                                         },
-                                      );
-                                      log(
-                                        "navighate direct to product list: categoryId: ${group.id}, subCategoryId: ${subCategory.sId}",
-                                      );
+                                      ).animate().fade().slideX(begin: 0.1);
                                     },
-                                  ).animate().fade().slideX(begin: 0.1);
+                                  );
                                 },
                               )
+                            //old code
+                            // GridView.builder(
+                            //   shrinkWrap: true,
+                            //   physics: const NeverScrollableScrollPhysics(),
+                            //   gridDelegate:
+                            //       SliverGridDelegateWithFixedCrossAxisCount(
+                            //         crossAxisCount: 4,
+                            //         childAspectRatio:
+                            //             sizer.w(86) / sizer.w(129),
+                            //         crossAxisSpacing: sizer.w(17),
+                            //         mainAxisSpacing: sizer.w(17),
+                            //       ),
+                            //   itemCount:
+                            //       (() {
+                            //         final total = group.subCategories!.length;
+                            //         // Show at most 7 items + See All (total 8)
+                            //         return (total > 7 ? 7 : total) + 1;
+                            //       })(),
+                            //   itemBuilder: (context, subIndex) {
+                            //     final total = group.subCategories!.length;
+                            //     /// ✅ SHOW SEE ALL ONLY IF > 7
+                            //     if (total > 7 && subIndex == 7) {
+                            //       return SeeAllCategoryContainer(
+                            //         onTap: () {
+                            //           context.pushNamed(
+                            //             RouteConstants.marketSubCategory,
+                            //             extra: {
+                            //               'categoryId': group.id,
+                            //               'name': group.name,
+                            //               'image': group.icon,
+                            //             },
+                            //           );
+                            //         },
+                            //       ).animate().fade().slideX(begin: 0.1);
+                            //     }
+                            //     // final currentItemCount =
+                            //     //     (total > 7 ? 7 : total) + 1;
+                            //     // if (subIndex == currentItemCount - 1) {
+                            //     //   return SeeAllCategoryContainer(
+                            //     //     onTap: () {
+                            //     //       context.pushNamed(
+                            //     //         RouteConstants.marketSubCategory,
+                            //     //         extra: {
+                            //     //           'categoryId': group.id,
+                            //     //           'name': group.name,
+                            //     //           'image': group.icon,
+                            //     //         },
+                            //     //       );
+                            //     //     },
+                            //     //   ).animate().fade().slideX(begin: 0.1);
+                            //     // }
+                            //     final subCategory =
+                            //         group.subCategories![subIndex];
+                            //     return CategoryProductContainer(
+                            //       imageUrl: subCategory.icon ?? "",
+                            //       title: subCategory.name ?? "Unknown",
+                            //       onTap: () {
+                            //         context.pushNamed(
+                            //           RouteConstants.marketProductList,
+                            //           extra: {
+                            //             'categoryId': group.id,
+                            //             'subCategoryId': subCategory.sId,
+                            //             'name': subCategory.name,
+                            //           },
+                            //         );
+                            //         log(
+                            //           "navighate direct to product list: categoryId: ${group.id}, subCategoryId: ${subCategory.sId}",
+                            //         );
+                            //       },
+                            //     ).animate().fade().slideX(begin: 0.1);
+                            //   },
+                            // )
                             else
                               Container(
                                 width: double.infinity,

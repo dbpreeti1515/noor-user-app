@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/single_driver/home_section/controllers/bid_timer_controller.dart';
@@ -144,17 +144,3 @@ class BidActionSection extends StatelessWidget {
     });
   }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-

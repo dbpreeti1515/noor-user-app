@@ -15,6 +15,7 @@ import 'package:seer_app/utils/constants/app_colors.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
+import 'package:seer_app/utils/validators/validators.dart';
 
 class CustomerHomeReviewBookingScreen extends StatelessWidget {
   const CustomerHomeReviewBookingScreen({super.key});
@@ -215,15 +216,7 @@ class CustomerHomeReviewBookingScreen extends StatelessWidget {
                             hintText: L10n.tr.enterBidAmmount,
                             hintSize: sizer.w(14),
                             keyboardType: TextInputType.number,
-                            validator: (value) {
-                              if (value == null || value.trim().isEmpty) {
-                                return 'Please enter a bid amount';
-                              }
-                              if (double.tryParse(value) == null) {
-                                return 'Enter a valid number';
-                              }
-                              return null;
-                            },
+                            validator: Validator.validateBidAmount,
                           )
                           .animate(
                             target:

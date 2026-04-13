@@ -663,6 +663,9 @@
   "permissionRequired": "Permission Required",
   "pleaseEnableCameraPermission": "Please enable Camera permission from settings.",
   "pleaseEnableGalleryPermission": "Please enable Gallery permission from settings.",
+  "errPasswordSameAsOld": "New password cannot be the same as the current password",
+  "vtrInvalidAmount": "Please enter a valid amount",
+  "vtrBidAmountRequired": "Please enter a bid amount"
   "vtrInvalidCity": "Please enter a valid city",
   "vtrInvalidStreet": "Please enter a valid street",
   "enterYourShopName": "Enter your shop name",

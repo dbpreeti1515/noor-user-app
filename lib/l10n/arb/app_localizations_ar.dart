@@ -2098,6 +2098,14 @@ class AppLocalizationsAr extends AppLocalizations {
       'يرجى تمكين إذن المعرض من الإعدادات.';
 
   @override
+  String get errPasswordSameAsOld =>
+      'لا يمكن أن تكون كلمة المرور الجديدة هي نفسها كلمة المرور الحالية';
+
+  @override
+  String get vtrInvalidAmount => 'يرجى إدخال مبلغ صالح';
+
+  @override
+  String get vtrBidAmountRequired => 'يرجى إدخال مبلغ العرض';
   String get vtrInvalidCity => 'يرجى إدخال مدينة صالحة';
 
   @override

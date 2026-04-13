@@ -20,8 +20,8 @@ class SeeAllCategoryContainer extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              width: sizer.w(95),
-              height: sizer.w(90),
+              width: sizer.w(90),
+              height: sizer.w(85),
               decoration: BoxDecoration(
                 color: AppColor.greenText.withAlpha((.05 * 255).round()),
                 borderRadius: BorderRadius.circular(sizer.w(13)),
@@ -38,9 +38,10 @@ class SeeAllCategoryContainer extends StatelessWidget {
                 ),
               ),
             ),
+            SizedBox(height: sizer.h(2)),
             MyMontserratText(
               text: L10n.tr.seeAll,
-              fontSize: sizer.w(12),
+              fontSize: sizer.w(13),
               color: AppColor.greenText,
               fontWeight: FontWeight.w600,
               textAlign: TextAlign.center,
@@ -52,10 +53,3 @@ class SeeAllCategoryContainer extends StatelessWidget {
     );
   }
 }
-
-
-
-
-
-
-

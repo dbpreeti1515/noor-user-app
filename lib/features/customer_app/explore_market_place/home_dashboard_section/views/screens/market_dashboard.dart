@@ -150,27 +150,29 @@ class _MarketDashboardState extends State<MarketDashboard> {
                   fontSize: sizer.w(16),
                   color: AppColor.black,
                   fontWeight: FontWeight.w700,
-                ).animate().fade().slideX(begin: -0.1),
+                ),
+                //.animate().fade().slideX(begin: -0.1),
                 SizedBox(height: sizer.h(14)),
                 CategoryListView()
                     .animate()
-                    .fade(delay: 100.ms)
+                    .fade(delay: 50.ms)
                     .slideX(begin: 0.1),
                 SizedBox(
                   height: sizer.h(205),
                   child: ImageSliding(),
-                ).animate().fade(delay: 200.ms).slideY(begin: 0.1),
+                ).animate().fade(delay: 50.ms).slideX(begin: 0.1),
                 SizedBox(height: sizer.h(10)),
                 MyMontserratText(
                   text: L10n.tr.allProducts,
                   fontSize: sizer.w(16),
                   color: AppColor.black,
                   fontWeight: FontWeight.w700,
-                ).animate().fade(delay: 300.ms).slideX(begin: -0.1),
+                ),
 
+                //.animate().fade(delay: 300.ms).slideX(begin: -0.1),
                 SizedBox(height: sizer.h(10)),
                 SizedBox(
-                  height: sizer.h(227),
+                  height: sizer.h(210),
                   child: Obx(() {
                     if (productController.isProductListLoading.value) {
                       return ListView.separated(
@@ -192,7 +194,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
                     return ListView.separated(
                       controller: productController.productListController,
                       scrollDirection: Axis.horizontal,
-                      separatorBuilder: (_, __) => SizedBox(width: sizer.w(21)),
+                      separatorBuilder: (_, __) => SizedBox(width: sizer.w(20)),
                       itemCount:
                           productController.productList.length +
                           (productController.isMoreProductListLoading.value
@@ -229,7 +231,7 @@ class _MarketDashboardState extends State<MarketDashboard> {
                       },
                     );
                   }),
-                ).animate().fade(delay: 300.ms).slideX(begin: 0.1),
+                ).animate().fade(delay: 50.ms).slideX(begin: 0.1),
                 SizedBox(height: sizer.h(28)),
                 Align(
                   alignment: Alignment.bottomCenter,

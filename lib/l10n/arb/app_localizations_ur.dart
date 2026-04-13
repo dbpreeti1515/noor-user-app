@@ -2116,6 +2116,14 @@ class AppLocalizationsUr extends AppLocalizations {
       'براہ کرم گیلری کی اجازت سیٹنگز سے فعال کریں۔';
 
   @override
+  String get errPasswordSameAsOld =>
+      'نیا پاس ورڈ موجودہ پاس ورڈ جیسا نہیں ہو سکتا';
+
+  @override
+  String get vtrInvalidAmount => 'براہ کرم ایک درست رقم درج کریں';
+
+  @override
+  String get vtrBidAmountRequired => 'بولی کی رقم ضروری ہے';
   String get vtrInvalidCity => 'براہ کرم ایک درست شہر درج کریں';
 
   @override

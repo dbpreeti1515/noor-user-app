@@ -91,7 +91,7 @@ class CustomerBiddingScreen extends StatelessWidget {
                   fit: BoxFit.contain,
                 ),
                 MyMontserratText(
-                  text: "Fetching trip details...",
+                  text: L10n.tr.fetchingTripDetails,
                   fontSize: sizer.w(16),
                   color: AppColor.grey,
                 ),

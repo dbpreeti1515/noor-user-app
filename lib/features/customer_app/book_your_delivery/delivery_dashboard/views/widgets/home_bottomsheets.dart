@@ -198,10 +198,9 @@ class HomeBottomSheets {
                           )
                           : Row(
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              SizedBox(
-                                width: sizer.w(181),
+                              Expanded(
                                 child: DateInputField(
                                   controller:
                                       controller.pickupDateController.value,
@@ -213,8 +212,7 @@ class HomeBottomSheets {
                                 ),
                               ),
                               SizedBox(width: sizer.w(9)),
-                              SizedBox(
-                                width: sizer.w(181),
+                              Expanded(
                                 child: TimeInputField(
                                   title: L10n.tr.time,
                                   controller:

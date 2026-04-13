@@ -101,7 +101,8 @@ class BusinessInfoController extends GetxController {
         ApiParams.key.businessEmail:
             businessController.businessEmailController.text,
         ApiParams.key.businessShopName:
-            businessController.shopNameController.text,
+            businessController.shopNameController.text.capitalizeFirst
+                .toString(),
         ApiParams.key.businessType:
             businessController.dropdownController.valueSelected.value,
         ApiParams.key.vatRegistrationNumber:

@@ -1,4 +1,5 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
@@ -40,6 +41,7 @@ class CustomTextField extends StatelessWidget {
   final double? labalSize;
   final double? height;
   final int? minLines;
+  final List<TextInputFormatter>? inputFormatters;
 
   const CustomTextField({
     super.key,
@@ -76,6 +78,7 @@ class CustomTextField extends StatelessWidget {
     this.labalheight,
     this.height,
     this.labalSize,
+    this.inputFormatters,
   });
 
   @override
@@ -107,6 +110,7 @@ class CustomTextField extends StatelessWidget {
             keyboardType: keyboardType,
             autofocus: autofocus ?? false,
             onChanged: onChange,
+            inputFormatters: inputFormatters,
             controller: controller,
             cursorHeight: cursorHeight,
             cursorWidth: cursorWidth ?? 2.0,

@@ -1,15 +1,19 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:fluttertoast/fluttertoast.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
+import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
 import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/market_dashboard_controller.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/models/categories_model.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/market_categories_section/controllers/market_category_controller.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/market_categories_section/models/market_subcategory_model.dart';
+import 'package:seer_app/features/customer_app/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/controllers/seller_product_controller.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/models/add_product_model.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
@@ -71,6 +75,7 @@ class AddProductScreenController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _resetDropdownControllers();
     _updateCategories(marketDashboardController.categories);
     ever(marketDashboardController.categories, _updateCategories);
     if (marketDashboardController.categories.isEmpty) {
@@ -96,6 +101,7 @@ class AddProductScreenController extends GetxController {
 
   @override
   void onClose() {
+    _resetDropdownControllers();
     productNameController.dispose();
     descriptionController.dispose();
     priceController.dispose();
@@ -104,6 +110,12 @@ class AddProductScreenController extends GetxController {
 
   //------------------------------------------ui related methods--------------------------
   Future<void> pickImage() async {
+    const int maxImages = 5;
+    if (images.length >= maxImages) {
+      Fluttertoast.showToast(msg: L10n.tr.youCanOnlyUploadUpTo5Images);
+      return;
+    }
+
     PermissionStatus status = await Permission.photos.status;
 
     if (status.isPermanentlyDenied) {
@@ -112,9 +124,18 @@ class AddProductScreenController extends GetxController {
     }
 
     final picker = ImagePicker();
-    final pickedFile = await picker.pickImage(source: ImageSource.gallery);
-    if (pickedFile != null) {
-      images.add(File(pickedFile.path));
+    final List<XFile> pickedFiles = await picker.pickMultiImage();
+    if (pickedFiles.isNotEmpty) {
+      final int availableSlots = maxImages - images.length;
+      if (pickedFiles.length > availableSlots) {
+        Fluttertoast.showToast(msg: L10n.tr.youCanOnlyUploadUpTo5Images);
+      }
+      images.addAll(
+        pickedFiles
+            .take(availableSlots)
+            .map((xfile) => File(xfile.path))
+            .toList(),
+      );
     }
   }
 
@@ -126,8 +147,7 @@ class AddProductScreenController extends GetxController {
     productNameController.clear();
     descriptionController.clear();
     priceController.clear();
-    dropdownController.valueSelected.value = '';
-    subCategoryDropdownController.valueSelected.value = '';
+    _resetDropdownControllers();
     subCategoryOptions.clear();
     selectedCategoryId.value = '';
     selectedSubCategoryId.value = '';
@@ -140,6 +160,15 @@ class AddProductScreenController extends GetxController {
     images.clear();
     isAvailable.value = true;
     originalProduct = null;
+  }
+
+  void _resetDropdownControllers() {
+    dropdownController.closeDropdown();
+    dropdownController.valueSelected.value = '';
+    dropdownController.buttonStates.clear();
+    subCategoryDropdownController.closeDropdown();
+    subCategoryDropdownController.valueSelected.value = '';
+    subCategoryDropdownController.buttonStates.clear();
   }
 
   void initializeWithProduct(SellerProductModel product) {
@@ -244,6 +273,12 @@ class AddProductScreenController extends GetxController {
     selectedSubCategoryId.value = subCategory.sId ?? "";
   }
 
+  Future<void> _refreshSellerDashboard() async {
+    if (Get.isRegistered<SellerProfileController>()) {
+      await Get.find<SellerProfileController>().getSellerDashboard();
+    }
+  }
+
   //------------------------------------------api call functions--------------------------
   Future<void> addProduct(BuildContext context) async {
     dropdownController.closeDropdown();
@@ -252,7 +287,7 @@ class AddProductScreenController extends GetxController {
       AppSnackBar.showToast(message: "Please select at least one image");
       return;
     }
-    isAdding.value = true;
+    FullScreenLoader.show();
     update();
     final Map<String, dynamic> body = {
       ApiParams.key.name: productNameController.text,
@@ -269,6 +304,7 @@ class AddProductScreenController extends GetxController {
           if (Get.isRegistered<SellerProductController>()) {
             Get.find<SellerProductController>().onRefresh();
           }
+          _refreshSellerDashboard();
           context.pop();
         },
       );
@@ -276,7 +312,7 @@ class AddProductScreenController extends GetxController {
       AppSnackBar.showToast(message: "Error adding product: $e");
       debugPrint("API Error: addProduct | $e");
     } finally {
-      isAdding.value = false;
+      FullScreenLoader.stopLoading();
       update();
     }
   }
@@ -284,11 +320,12 @@ class AddProductScreenController extends GetxController {
   Future<void> updateProduct(BuildContext context, String productId) async {
     dropdownController.closeDropdown();
     subCategoryDropdownController.closeDropdown();
-    isAdding.value = true;
+    FullScreenLoader.show();
     update();
     final Map<String, dynamic> body = {};
     if (productNameController.text != (originalProduct?.name ?? '')) {
-      body[ApiParams.key.name] = productNameController.text;
+      body[ApiParams.key.name] =
+          productNameController.text.capitalizeFirst.toString();
     }
     if (descriptionController.text != (originalProduct?.description ?? '')) {
       body[ApiParams.key.description] = descriptionController.text;
@@ -332,6 +369,7 @@ class AddProductScreenController extends GetxController {
           if (Get.isRegistered<SellerProductController>()) {
             Get.find<SellerProductController>().onRefresh();
           }
+          _refreshSellerDashboard();
           context.pop(true);
         },
       );
@@ -339,7 +377,7 @@ class AddProductScreenController extends GetxController {
       AppSnackBar.showToast(message: "Error updating product: $e");
       debugPrint("API Error: updateProduct | $e");
     } finally {
-      isAdding.value = false;
+      FullScreenLoader.stopLoading();
       update();
     }
   }
@@ -348,7 +386,7 @@ class AddProductScreenController extends GetxController {
     BuildContext context,
     SellerProductModel product,
   ) async {
-    isDeleting.value = true;
+    FullScreenLoader.stopLoading();
     update();
     try {
       final response = await productRepo.deleteProduct(
@@ -361,6 +399,7 @@ class AddProductScreenController extends GetxController {
             Get.find<SellerProductController>().removeProduct(product);
             Get.find<SellerProductController>().onRefresh();
           }
+          _refreshSellerDashboard();
           context.pop();
           context.pop();
         },
@@ -369,7 +408,7 @@ class AddProductScreenController extends GetxController {
       AppSnackBar.showToast(message: "Error deleting product: $e");
     } finally {
       isDeleting.value = false;
-      update();
+      FullScreenLoader.stopLoading();
     }
   }
 

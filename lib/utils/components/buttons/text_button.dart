@@ -44,7 +44,7 @@ class ReusableButton extends StatelessWidget {
       child: Container(
         alignment: Alignment.center,
         height: height ?? sizer.h(48),
-        width: width,
+        width: width ?? sizer.w(390),
         decoration: BoxDecoration(
           color: backgroundColor,
           border:
@@ -179,5 +179,3 @@ class ReusableButton2 extends StatelessWidget {
     );
   }
 }
-
-

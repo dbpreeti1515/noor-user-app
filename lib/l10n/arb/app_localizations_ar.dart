@@ -2096,4 +2096,67 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get pleaseEnableGalleryPermission =>
       'يرجى تمكين إذن المعرض من الإعدادات.';
+
+  @override
+  String get vtrInvalidCity => 'يرجى إدخال مدينة صالحة';
+
+  @override
+  String get vtrInvalidStreet => 'يرجى إدخال شارع صالح';
+
+  @override
+  String get enterYourShopName => 'أدخل اسم متجرك';
+
+  @override
+  String get vtrInvalidDate => 'تنسيق التاريخ غير صالح';
+
+  @override
+  String get vtrMustBe18 => 'يجب أن تكون 18 عامًا على الأقل';
+
+  @override
+  String get fetchingTripDetails => 'جاري جلب تفاصيل الرحلة...';
+
+  @override
+  String get pleaseEnterProductName => 'يرجى إدخال اسم المنتج';
+
+  @override
+  String get pleaseEnterAValidDescription => 'يرجى إدخال وصف صالح';
+
+  @override
+  String get pleaseSelectACategory => 'يرجى اختيار فئة';
+
+  @override
+  String get pleaseSelectASubCategory => 'يرجى اختيار فئة فرعية';
+
+  @override
+  String get pleaseEnterPickupDate => 'يرجى إدخال تاريخ الالتقاط';
+
+  @override
+  String get pleaseEnterPickupTime => 'يرجى إدخال وقت الالتقاط';
+
+  @override
+  String get pleaseEnterExpiryMonth => 'يرجى إدخال شهر الانتهاء';
+
+  @override
+  String get invalidMonth => 'شهر غير صحيح';
+
+  @override
+  String get pleaseEnterExpiryYear => 'يرجى إدخال سنة الانتهاء';
+
+  @override
+  String get invalidYear => 'سنة غير صحيحة';
+
+  @override
+  String get cardHasExpired => 'انتهت صلاحية البطاقة';
+
+  @override
+  String get priceIsRequired => 'السعر مطلوب';
+
+  @override
+  String get enterAValidPrice => 'أدخل سعرًا صالحًا';
+
+  @override
+  String get priceMustBeGreaterThan0 => 'يجب أن يكون السعر أكبر من 0';
+
+  @override
+  String get youCanOnlyUploadUpTo5Images => 'يمكنك تحميل ما يصل إلى 5 صور فقط';
 }

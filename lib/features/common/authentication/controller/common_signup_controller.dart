@@ -52,7 +52,7 @@ class CommonSignupController extends GetxController {
 
     try {
       final Map<String, dynamic> data = {
-        ApiParams.key.fullName: fullNameController.text.trim(),
+        ApiParams.key.fullName: fullNameController.text.trim().capitalizeFirst,
         ApiParams.key.email: emailController.text.trim(),
         ApiParams.key.phoneNumber: phoneController.value.international.trim(),
         ApiParams.key.password: passwordController.text.trim(),

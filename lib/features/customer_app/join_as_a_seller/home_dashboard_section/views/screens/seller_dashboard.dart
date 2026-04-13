@@ -5,6 +5,7 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/customer_app/bottom_bar/controller/bottom_bar_controller.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_chat_section/controllers/seller_chat_list_controller.dart';
 import 'package:seer_app/utils/chat_widgets/chat_tile.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
@@ -187,6 +188,11 @@ class SellerDashboard extends StatelessWidget {
                       ),
                       SizedBox(width: sizer.w(11)),
                       CountContainer(
+                        onTap: () {
+                          final contoller =
+                              Get.find<CustomerBottomBarController>();
+                          contoller.changeIndex(2);
+                        },
                         title: L10n.tr.totalProduct,
                         count: controller.totalProducts.value,
                         color: AppColor.primaryColor3.withValues(alpha: .1),

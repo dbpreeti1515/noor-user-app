@@ -52,9 +52,9 @@ class _SellerRegistration3VerifyScreenState
                 CustomTextField(
                   controller: controller.nationalIdController,
                   labalText: L10n.tr.nationalId,
-                  hintText: L10n.tr.enterYourName,
+                  hintText: L10n.tr.enterNationalId,
                   fillColor: Colors.white,
-                  keyboardType: TextInputType.number,
+                  keyboardType: TextInputType.text,
                   validator: Validator.validateNationalId,
                 ),
 
@@ -70,18 +70,6 @@ class _SellerRegistration3VerifyScreenState
 
                 SizedBox(height: sizer.h(10)),
 
-                /// Image Picker with Validation
-                // MultiImagePickerFormField(
-                //   images: controller.identityImages,
-                //   onPickImage: controller.pickImage,
-                //   onRemoveImage: controller.removeImage,
-                //   validator: (images) {
-                //     if (images == null || images.isEmpty) {
-                //       return L10n.tr.vtrUploadOneImage;
-                //     }
-                //     return null;
-                //   },
-                // ),
                 SingleImagePickerFormField(
                   image: controller.identityImages,
                   onPickImage: controller.pickImage,

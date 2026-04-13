@@ -328,7 +328,8 @@ class DeliveryDashboardController extends GetxController {
           ApiParams.key.lat: "75.8839",
           ApiParams.key.long: "22.7244",
         },
-        ApiParams.key.name: receiverNameController1.value.text,
+        ApiParams.key.name:
+            receiverNameController1.value.text.capitalizeFirst.toString(),
         ApiParams.key.phoneNumber: receiverPhoneController1.value.international,
         ApiParams.key.orderType: mapOrderType(orderTypeController1.value.text),
         ApiParams.key.approximateWeight:
@@ -349,7 +350,8 @@ class DeliveryDashboardController extends GetxController {
             ApiParams.key.lat: "75.8647",
             ApiParams.key.long: "22.6926",
           },
-          ApiParams.key.name: receiverNameController2.value.text,
+          ApiParams.key.name:
+              receiverNameController2.value.text.capitalizeFirst.toString(),
           ApiParams.key.phoneNumber:
               receiverPhoneController2.value.international,
           ApiParams.key.orderType: mapOrderType(
@@ -386,7 +388,8 @@ class DeliveryDashboardController extends GetxController {
             ApiParams.key.lat: "75.8937",
             ApiParams.key.long: "22.7533",
           },
-          ApiParams.key.name: senderNameController.value.text,
+          ApiParams.key.name:
+              senderNameController.value.text.capitalizeFirst.toString(),
           ApiParams.key.phoneNumber: senderPhoneController.value.international,
           ApiParams.key.date: apiDate,
           ApiParams.key.time: pickupTimeController.value.text,

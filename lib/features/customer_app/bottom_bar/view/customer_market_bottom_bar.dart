@@ -122,7 +122,7 @@ class CustomerMarketBottomBar extends StatelessWidget {
                           ? AppSvg.greenChat
                           : AppSvg.blackChat,
                     ),
-                    label: L10n.tr.chatting,
+                    label: L10n.tr.chat,
                   ),
                 ],
               ),

@@ -150,7 +150,8 @@ class CommonEditSellerDetailController extends GetxController {
       try {
         isLoading.value = true;
         final Map<String, String> body = {
-          ApiParams.key.businessShopName: shopNameController.text,
+          ApiParams.key.businessShopName:
+              shopNameController.text.trim().capitalizeFirst.toString(),
           ApiParams.key.businessType: dropdownController.valueSelected.value,
           ApiParams.key.vatRegistrationNumber:
               vatRegistrationNumberController.text,

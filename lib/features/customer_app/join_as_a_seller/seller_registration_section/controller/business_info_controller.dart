@@ -27,7 +27,7 @@ class BusinessInfoController extends GetxController {
   final TextEditingController streetController = TextEditingController();
   final TextEditingController postCodeController = TextEditingController();
   final PhoneController phoneNumberController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final TextEditingController nationalIdController = TextEditingController();
   final TextEditingController taxIdentificationNumberController =
@@ -159,7 +159,7 @@ class BusinessInfoController extends GetxController {
     streetController.clear();
     postCodeController.clear();
     phoneNumberController.value = const PhoneNumber(
-      isoCode: IsoCode.IN,
+      isoCode: IsoCode.SA,
       nsn: '',
     );
     nationalIdController.clear();

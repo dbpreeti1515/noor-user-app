@@ -666,7 +666,7 @@
   "pleaseEnableGalleryPermission": "براہ کرم گیلری کی اجازت سیٹنگز سے فعال کریں۔",
   "errPasswordSameAsOld": "نیا پاس ورڈ موجودہ پاس ورڈ جیسا نہیں ہو سکتا",
   "vtrInvalidAmount": "براہ کرم ایک درست رقم درج کریں",
-  "vtrBidAmountRequired": "بولی کی رقم ضروری ہے"
+  "vtrBidAmountRequired": "بولی کی رقم ضروری ہے",
   "vtrInvalidCity": "براہ کرم ایک درست شہر درج کریں",
   "vtrInvalidStreet": "براہ کرم ایک درست سڑک درج کریں",
   "enterYourShopName": "اپنی دکان کا نام درج کریں",
@@ -687,5 +687,12 @@
   "priceIsRequired": "قیمت درکار ہے",
   "enterAValidPrice": "درست قیمت درج کریں",
   "priceMustBeGreaterThan0": "قیمت 0 سے زیادہ ہونی چاہیے",
-  "youCanOnlyUploadUpTo5Images": "آپ صرف 5 تصاویر تک اپ لوڈ کر سکتے ہیں"
+  "youCanOnlyUploadUpTo5Images": "آپ صرف 5 تصاویر تک اپ لوڈ کر سکتے ہیں",
+  "noProductFound": "کوئی پروڈکٹ نہیں ملا",
+  "noProductFoundDescription": "یہ پروڈکٹ اب دستیاب نہیں ہے۔ ہو سکتا ہے اسے ہٹا دیا گیا ہو یا عارضی طور پر اسٹاک سے باہر ہو۔ براہ کرم دیگر پروڈکٹس براؤز کریں۔",
+  "productInformation": "پروڈکٹ کی معلومات",
+  "alreadyPurchasedDescription": "آپ نے پہلے ہی یہ پروڈکٹ خریدی ہے۔ براہ کرم واپس جائیں اور آرڈر کی تفصیلات اور اپ ڈیٹس کے لیے اپنی چیٹ لسٹ چیک کریں۔",
+  "goToChat": "چیٹ پر جائیں",
+  "noChangesDetected": "کوئی تبدیلی نہیں ہوئی",
+  "pleaseUpdateAtLeastOneFieldBeforeSubmitting": "ایسا لگتا ہے کہ سب کچھ وہی ہے۔ جمع کرنے سے پہلے کچھ ترمیم کرنے کی کوشش کریں۔"
 }

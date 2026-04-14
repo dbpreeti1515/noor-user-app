@@ -27,7 +27,7 @@ class CommonLoginController extends GetxController {
   final RxBool isObscure = true.obs;
   final RxBool isChecked = false.obs;
   final PhoneController phoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final TextEditingController passwordController = TextEditingController();
 
@@ -141,7 +141,7 @@ class CommonLoginController extends GetxController {
 
   //------------------------------------------clear / reset functions---------------------
   void clearControllers() {
-    phoneController.value = const PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.SA, nsn: '');
     passwordController.clear();
   }
 }

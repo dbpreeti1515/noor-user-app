@@ -665,7 +665,7 @@
   "pleaseEnableGalleryPermission": "يرجى تمكين إذن المعرض من الإعدادات.",
   "errPasswordSameAsOld": "لا يمكن أن تكون كلمة المرور الجديدة هي نفسها كلمة المرور الحالية",
   "vtrInvalidAmount": "يرجى إدخال مبلغ صالح",
-  "vtrBidAmountRequired": "يرجى إدخال مبلغ العرض"
+  "vtrBidAmountRequired": "يرجى إدخال مبلغ العرض",
   "vtrInvalidCity": "يرجى إدخال مدينة صالحة",
   "vtrInvalidStreet": "يرجى إدخال شارع صالح",
   "enterYourShopName": "أدخل اسم متجرك",
@@ -686,5 +686,12 @@
   "priceIsRequired": "السعر مطلوب",
   "enterAValidPrice": "أدخل سعرًا صالحًا",
   "priceMustBeGreaterThan0": "يجب أن يكون السعر أكبر من 0",
-  "youCanOnlyUploadUpTo5Images": "يمكنك تحميل ما يصل إلى 5 صور فقط"
+  "youCanOnlyUploadUpTo5Images": "يمكنك تحميل ما يصل إلى 5 صور فقط",
+  "noProductFound": "لا يوجد منتج",
+  "noProductFoundDescription": "هذا المنتج لم يعد متاحًا. قد يكون قد تم حذفه أو نفاد الكمية مؤقتًا. يرجى تصفح المنتجات الأخرى",
+  "productInformation": "معلومات المنتج",
+  "alreadyPurchasedDescription": "لقد قمت بالفعل بشراء هذا المنتج. يرجى العودة والتحقق من قائمة الدردشة الخاصة بك للحصول على تفاصيل الطلب والتحديثات",
+  "goToChat": "اذهب إلى الدردشة",
+  "noChangesDetected": "لا توجد تغييرات",
+  "pleaseUpdateAtLeastOneFieldBeforeSubmitting": "يبدو أن كل شيء كما هو. حاول تعديل شيء ما قبل الإرسال"
 }

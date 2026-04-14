@@ -22,7 +22,7 @@ class CommonSignupController extends GetxController {
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
   final PhoneController phoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
@@ -98,7 +98,7 @@ class CommonSignupController extends GetxController {
     fullNameController.clear();
     emailController.clear();
     passwordController.clear();
-    phoneController.value = const PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.SA, nsn: '');
     confirmPasswordController.clear();
   }
 }

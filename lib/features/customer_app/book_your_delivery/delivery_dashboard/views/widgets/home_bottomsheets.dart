@@ -202,6 +202,7 @@ class HomeBottomSheets {
                             children: [
                               Expanded(
                                 child: DateInputField(
+                                  firstDate: DateTime.now(),
                                   controller:
                                       controller.pickupDateController.value,
                                   hintText: L10n.tr.enterDate,

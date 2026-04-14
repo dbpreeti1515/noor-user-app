@@ -5,6 +5,7 @@ import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
+import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/bidding_section/controller/Customer_bidding_screen_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/model/order_type_model.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/model/trip_model.dart';
@@ -20,6 +21,8 @@ import 'package:seer_app/utils/routes/route_constant.dart';
 class DeliveryDashboardController extends GetxController {
   //------------------------------------------properties----------------------------------
   final UserPreferences userPreferences = UserPreferences();
+  final CurrentUserController currentUserController =
+      Get.find<CurrentUserController>();
   final CustomerDeliveryDashRepo _repo = CustomerDeliveryDashRepo();
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
@@ -44,7 +47,7 @@ class DeliveryDashboardController extends GetxController {
   final Rx<TextEditingController> senderNameController =
       TextEditingController().obs;
   final PhoneController senderPhoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final Rx<DateInputController> pickupDateController =
       DateInputController().obs;
@@ -57,7 +60,7 @@ class DeliveryDashboardController extends GetxController {
   final Rx<TextEditingController> receiverNameController1 =
       TextEditingController().obs;
   final PhoneController receiverPhoneController1 = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final Rx<TextEditingController> dropOffLocationController1 =
       TextEditingController().obs;
@@ -79,7 +82,7 @@ class DeliveryDashboardController extends GetxController {
   final Rx<TextEditingController> receiverNameController2 =
       TextEditingController().obs;
   final PhoneController receiverPhoneController2 = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final Rx<TextEditingController> dropOffLocationController2 =
       TextEditingController().obs;
@@ -101,9 +104,26 @@ class DeliveryDashboardController extends GetxController {
   @override
   void onInit() {
     super.onInit();
+    _loadUserData();
     getOrderTypes();
     getVehicleTypes();
     loadTripId();
+    ever(currentUserController.userModel, (user) {
+      if (user != null && user.sId != null) {
+        senderNameController.value.text = user.fullName ?? "";
+        senderPhoneController.value = PhoneNumber.parse(user.phoneNumber ?? '');
+      }
+    });
+  }
+
+  void _loadUserData() {
+    final currentUser = currentUserController.userModel.value;
+    if (currentUser != null && currentUser.sId != null) {
+      senderNameController.value.text = currentUser.fullName ?? "";
+      senderPhoneController.value = PhoneNumber.parse(
+        currentUser.phoneNumber ?? '',
+      );
+    }
   }
 
   @override
@@ -430,7 +450,7 @@ class DeliveryDashboardController extends GetxController {
   void clearControllers() {
     senderNameController.value.clear();
     senderPhoneController.value = const PhoneNumber(
-      isoCode: IsoCode.IN,
+      isoCode: IsoCode.SA,
       nsn: '',
     );
     pickupDateController.value.textEditingController.clear();
@@ -444,7 +464,7 @@ class DeliveryDashboardController extends GetxController {
     descriptionController1.value.clear();
     receiverNameController1.value.clear();
     receiverPhoneController1.value = const PhoneNumber(
-      isoCode: IsoCode.IN,
+      isoCode: IsoCode.SA,
       nsn: '',
     );
     dropOffLocationController1.value.clear();
@@ -456,7 +476,7 @@ class DeliveryDashboardController extends GetxController {
     descriptionController2.value.clear();
     receiverNameController2.value.clear();
     receiverPhoneController2.value = const PhoneNumber(
-      isoCode: IsoCode.IN,
+      isoCode: IsoCode.SA,
       nsn: '',
     );
     dropOffLocationController2.value.clear();

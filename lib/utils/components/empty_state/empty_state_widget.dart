@@ -55,6 +55,7 @@ class EmptyStateWidget extends StatelessWidget {
                 fontWeight: FontWeight.w500,
                 color: AppColor.grey,
                 textAlign: TextAlign.center,
+                maxLines: 5,
               ),
             ],
           ],
@@ -63,5 +64,3 @@ class EmptyStateWidget extends StatelessWidget {
     );
   }
 }
-
-

@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
@@ -7,20 +9,25 @@ import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/views/widgets/seller_card.dart';
+import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
+import 'package:seer_app/utils/components/empty_state/empty_state_widget.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/constants/app_colors.dart';
+import 'package:seer_app/utils/constants/app_json.dart';
 import 'package:seer_app/utils/constants/app_sizer.dart';
 import 'package:seer_app/utils/constants/app_svg.dart';
 
 class MarketProductDetail extends StatelessWidget {
-  const MarketProductDetail({super.key});
+  final String? origin;
+  const MarketProductDetail({super.key, this.origin});
 
   @override
   Widget build(BuildContext context) {
     final sizer = AppSizer(context);
     final controller = Get.put(MarketProductDetailController());
+    log("---------------------------------------------$origin");
 
     return Scaffold(
       body: Obx(() {
@@ -28,6 +35,22 @@ class MarketProductDetail extends StatelessWidget {
           return AppShimerEffect.buildProductDetailShimmer(
             context,
           ).animate().fade().slideX(begin: 0.1);
+        }
+
+        if (controller.productDetail.value.sId == null) {
+          return Scaffold(
+            appBar: SimpleAppbar(
+              title: L10n.tr.productInformation,
+              leadingIcon: SvgPicture.asset(AppSvg.backbutton),
+            ),
+            body: EmptyStateWidget(
+              height: sizer.h(800),
+              isLottie: true,
+              iconPath: AppJson.noData,
+              title: L10n.tr.noProductFound,
+              description: L10n.tr.noProductFoundDescription,
+            ),
+          );
         }
 
         return SafeArea(
@@ -253,6 +276,10 @@ class MarketProductDetail extends StatelessWidget {
           ).animate().fade().slideY(begin: 0.1, duration: 300.ms);
         }
 
+        if (controller.productDetail.value.sId == null) {
+          return SizedBox.shrink();
+        }
+
         return Container(
           padding: EdgeInsets.symmetric(vertical: sizer.w(15)),
           decoration: BoxDecoration(
@@ -277,7 +304,7 @@ class MarketProductDetail extends StatelessWidget {
                     ),
                     MyMontserratText(
                       text:
-                          "﷼ ${controller.productDetail.value.price!.toStringAsFixed(2)}",
+                          "﷼ ${controller.productDetail.value.price?.toStringAsFixed(2)}",
                       fontSize: sizer.w(20),
                       color: AppColor.textColor,
                       fontWeight: FontWeight.w600,
@@ -288,9 +315,13 @@ class MarketProductDetail extends StatelessWidget {
                 ReusableButton(
                   onTap:
                       controller.productDetail.value.inStock == true
-                          ? () {
-                            controller.buyProduct(context);
-                          }
+                          ? origin == "chatDetail"
+                              ? () {
+                                context.pop();
+                              }
+                              : () {
+                                controller.buyProduct(context);
+                              }
                           : null,
                   borderRadius: sizer.w(25),
                   width: sizer.w(200),

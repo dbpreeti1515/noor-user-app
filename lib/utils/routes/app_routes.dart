@@ -413,10 +413,16 @@ class AppRouter {
       GoRoute(
         name: RouteConstants.marketproductDetail,
         path: AppRoutes.marketproductDetail,
-        pageBuilder:
-            (context, state) =>
-                _buildTransitionPage(context, state, MarketProductDetail()),
+        pageBuilder: (context, state) {
+          final origin = state.extra as String? ?? '';
+          return _buildTransitionPage(
+            context,
+            state,
+            MarketProductDetail(origin: origin),
+          );
+        },
       ),
+
       GoRoute(
         name: RouteConstants.searchProduct,
         path: AppRoutes.searchProduct,

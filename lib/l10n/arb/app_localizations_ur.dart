@@ -2124,6 +2124,8 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vtrBidAmountRequired => 'بولی کی رقم ضروری ہے';
+
+  @override
   String get vtrInvalidCity => 'براہ کرم ایک درست شہر درج کریں';
 
   @override
@@ -2186,4 +2188,28 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get youCanOnlyUploadUpTo5Images =>
       'آپ صرف 5 تصاویر تک اپ لوڈ کر سکتے ہیں';
+
+  @override
+  String get noProductFound => 'کوئی پروڈکٹ نہیں ملا';
+
+  @override
+  String get noProductFoundDescription =>
+      'یہ پروڈکٹ اب دستیاب نہیں ہے۔ ہو سکتا ہے اسے ہٹا دیا گیا ہو یا عارضی طور پر اسٹاک سے باہر ہو۔ براہ کرم دیگر پروڈکٹس براؤز کریں۔';
+
+  @override
+  String get productInformation => 'پروڈکٹ کی معلومات';
+
+  @override
+  String get alreadyPurchasedDescription =>
+      'آپ نے پہلے ہی یہ پروڈکٹ خریدی ہے۔ براہ کرم واپس جائیں اور آرڈر کی تفصیلات اور اپ ڈیٹس کے لیے اپنی چیٹ لسٹ چیک کریں۔';
+
+  @override
+  String get goToChat => 'چیٹ پر جائیں';
+
+  @override
+  String get noChangesDetected => 'کوئی تبدیلی نہیں ہوئی';
+
+  @override
+  String get pleaseUpdateAtLeastOneFieldBeforeSubmitting =>
+      'ایسا لگتا ہے کہ سب کچھ وہی ہے۔ جمع کرنے سے پہلے کچھ ترمیم کرنے کی کوشش کریں۔';
 }

@@ -665,7 +665,7 @@
   "pleaseEnableGalleryPermission": "Please enable Gallery permission from settings.",
   "errPasswordSameAsOld": "New password cannot be the same as the current password",
   "vtrInvalidAmount": "Please enter a valid amount",
-  "vtrBidAmountRequired": "Please enter a bid amount"
+  "vtrBidAmountRequired": "Please enter a bid amount",
   "vtrInvalidCity": "Please enter a valid city",
   "vtrInvalidStreet": "Please enter a valid street",
   "enterYourShopName": "Enter your shop name",
@@ -686,5 +686,12 @@
   "priceIsRequired": "Price is required",
   "enterAValidPrice": "Enter a valid price",
   "priceMustBeGreaterThan0": "Price must be greater than 0",
-  "youCanOnlyUploadUpTo5Images": "You can only upload up to 5 images"
+  "youCanOnlyUploadUpTo5Images": "You can only upload up to 5 images",
+  "noProductFound": "No Product Found",
+  "noProductFoundDescription": "This product is no longer available. It may have been removed or is temporarily out of stock. Please browse other products",
+  "productInformation": "Product Information",
+  "alreadyPurchasedDescription": "You have already purchased this product. Please go back and check your chat list for order details and updates",
+  "goToChat": "Go to Chat",
+  "noChangesDetected": "No changes detected",
+  "pleaseUpdateAtLeastOneFieldBeforeSubmitting": "Looks like everything is the same. Try editing something before submitting"
 }

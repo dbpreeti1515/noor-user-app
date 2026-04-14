@@ -2120,6 +2120,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vtrBidAmountRequired => 'Please enter a bid amount';
+
+  @override
   String get vtrInvalidCity => 'Please enter a valid city';
 
   @override
@@ -2182,4 +2184,28 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get youCanOnlyUploadUpTo5Images =>
       'You can only upload up to 5 images';
+
+  @override
+  String get noProductFound => 'No Product Found';
+
+  @override
+  String get noProductFoundDescription =>
+      'This product is no longer available. It may have been removed or is temporarily out of stock. Please browse other products';
+
+  @override
+  String get productInformation => 'Product Information';
+
+  @override
+  String get alreadyPurchasedDescription =>
+      'You have already purchased this product. Please go back and check your chat list for order details and updates';
+
+  @override
+  String get goToChat => 'Go to Chat';
+
+  @override
+  String get noChangesDetected => 'No changes detected';
+
+  @override
+  String get pleaseUpdateAtLeastOneFieldBeforeSubmitting =>
+      'Looks like everything is the same. Try editing something before submitting';
 }

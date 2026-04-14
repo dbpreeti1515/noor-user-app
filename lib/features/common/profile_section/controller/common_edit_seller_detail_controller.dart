@@ -29,7 +29,7 @@ class CommonEditSellerDetailController extends GetxController {
   final TextEditingController streetController = TextEditingController();
   final TextEditingController postCodeController = TextEditingController();
   final PhoneController phoneNumberController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
   final TextEditingController nationalIdController = TextEditingController();
   final TextEditingController taxIdentificationNumberController =
@@ -132,7 +132,6 @@ class CommonEditSellerDetailController extends GetxController {
     postCodeController.text = seller.postalCode ?? "";
     phoneNumberController.value = PhoneNumber.parse(
       seller.businessPhoneNumber ?? '',
-      destinationCountry: IsoCode.IN,
     );
     nationalIdController.text = seller.nationalId ?? "";
     taxIdentificationNumberController.text =

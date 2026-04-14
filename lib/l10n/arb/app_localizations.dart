@@ -4099,6 +4099,7 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please enter a bid amount'**
   String get vtrBidAmountRequired;
+
   /// No description provided for @vtrInvalidCity.
   ///
   /// In en, this message translates to:
@@ -4224,6 +4225,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You can only upload up to 5 images'**
   String get youCanOnlyUploadUpTo5Images;
+
+  /// No description provided for @noProductFound.
+  ///
+  /// In en, this message translates to:
+  /// **'No Product Found'**
+  String get noProductFound;
+
+  /// No description provided for @noProductFoundDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'This product is no longer available. It may have been removed or is temporarily out of stock. Please browse other products'**
+  String get noProductFoundDescription;
+
+  /// No description provided for @productInformation.
+  ///
+  /// In en, this message translates to:
+  /// **'Product Information'**
+  String get productInformation;
+
+  /// No description provided for @alreadyPurchasedDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already purchased this product. Please go back and check your chat list for order details and updates'**
+  String get alreadyPurchasedDescription;
+
+  /// No description provided for @goToChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Go to Chat'**
+  String get goToChat;
+
+  /// No description provided for @noChangesDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'No changes detected'**
+  String get noChangesDetected;
+
+  /// No description provided for @pleaseUpdateAtLeastOneFieldBeforeSubmitting.
+  ///
+  /// In en, this message translates to:
+  /// **'Looks like everything is the same. Try editing something before submitting'**
+  String get pleaseUpdateAtLeastOneFieldBeforeSubmitting;
 }
 
 class _AppLocalizationsDelegate

@@ -4,6 +4,7 @@ import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
+import 'package:seer_app/features/customer_app/explore_market_place/home_dashboard_section/controllers/market_product_detail_controller.dart';
 import 'package:seer_app/features/customer_app/explore_market_place/market_chatting_section/controller/market_detail_chat_controller.dart';
 import 'package:seer_app/utils/chat_widgets/chat_bubble.dart';
 import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
@@ -32,6 +33,9 @@ class MarketDetailChatScreen extends StatefulWidget {
 class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
   final ChattingDetailsController controller = Get.put(
     ChattingDetailsController(),
+  );
+  final MarketProductDetailController detailController = Get.put(
+    MarketProductDetailController(),
   );
 
   @override
@@ -199,7 +203,6 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
 
                   final bool isSender =
                       msg.sender?.sId == controller.currentUserId.value;
-
                   return ChatBubble(
                     message: msg.content ?? "",
                     isSender: isSender,
@@ -207,6 +210,13 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
                     time: TFormatter.timeAgo(msg.createdAt ?? ''),
                     productDetails: msg.productDetails,
                     profileImage: widget.imageUrl,
+                    productTap: () {
+                      detailController.getProductDetail(
+                        context,
+                        msg.productDetails?.productId ?? '',
+                        origin: "chatDetail",
+                      );
+                    },
                   );
                 },
               );
@@ -306,11 +316,3 @@ class _MarketDetailChatScreenState extends State<MarketDetailChatScreen> {
     );
   }
 }
-
-
-
-
-
-
-
-

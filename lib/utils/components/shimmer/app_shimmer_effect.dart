@@ -650,137 +650,148 @@ class AppShimerEffect {
 
   static Widget buildProductDetailShimmer(BuildContext context) {
     final sizer = AppSizer(context);
+
     return Shimmer.fromColors(
       baseColor: AppColor.naturalGrey.withValues(alpha: 0.3),
       highlightColor: AppColor.naturalGrey.withValues(alpha: 0.1),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(height: sizer.h(20)),
+      child: SingleChildScrollView(
+        // ✅ prevents vertical overflow
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: sizer.w(21)),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.max, // ✅ safer
+            children: [
+              SizedBox(height: sizer.h(20)),
 
-            // 🔹 Image carousel shimmer
-            Container(
-              height: sizer.h(426),
-              width: double.infinity,
-              decoration: BoxDecoration(
-                color: AppColor.white,
-                borderRadius: BorderRadius.circular(sizer.w(16)),
+              // 🔹 Image carousel shimmer
+              Container(
+                height: sizer.h(426),
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  color: AppColor.white,
+                  borderRadius: BorderRadius.circular(sizer.w(16)),
+                ),
               ),
-            ),
 
-            SizedBox(height: sizer.h(20)),
+              SizedBox(height: sizer.h(20)),
 
-            // 🔹 Page indicator shimmer
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(
-                4,
-                (index) => Container(
-                  height: sizer.w(10),
-                  width: sizer.w(10),
-                  margin: EdgeInsets.symmetric(horizontal: sizer.w(2)),
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: Colors.white,
+              // 🔹 Page indicator shimmer
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: List.generate(
+                  4,
+                  (index) => Container(
+                    height: sizer.w(10),
+                    width: sizer.w(10),
+                    margin: EdgeInsets.symmetric(horizontal: sizer.w(2)),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white,
+                    ),
                   ),
                 ),
               ),
-            ),
 
-            SizedBox(height: sizer.h(25)),
+              SizedBox(height: sizer.h(25)),
 
-            // 🔹 Product title shimmer
-            Container(
-              height: sizer.h(22),
-              width: sizer.w(220),
-              color: Colors.white,
-            ),
-
-            SizedBox(height: sizer.h(12)),
-
-            // 🔹 Category chip shimmer
-            Container(
-              height: sizer.h(26),
-              width: sizer.w(120),
-              decoration: BoxDecoration(
+              // 🔹 Product title shimmer
+              Container(
+                height: sizer.h(22),
+                width: sizer.w(220),
                 color: Colors.white,
-                borderRadius: BorderRadius.circular(sizer.w(30)),
               ),
-            ),
 
-            SizedBox(height: sizer.h(20)),
+              SizedBox(height: sizer.h(12)),
 
-            // 🔹 Description shimmer (3 lines)
-            ...List.generate(
-              2,
-              (_) => Padding(
-                padding: EdgeInsets.only(bottom: sizer.h(8)),
-                child: Container(
-                  height: sizer.h(14),
-                  width: double.infinity,
+              // 🔹 Category chip shimmer
+              Container(
+                height: sizer.h(26),
+                width: sizer.w(120),
+                decoration: BoxDecoration(
                   color: Colors.white,
+                  borderRadius: BorderRadius.circular(sizer.w(30)),
                 ),
               ),
-            ),
 
-            SizedBox(height: sizer.h(16)),
+              SizedBox(height: sizer.h(20)),
 
-            // 🔹 Stock status shimmer
-            Row(
-              children: [
-                Container(
-                  height: sizer.w(20),
-                  width: sizer.w(20),
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
+              // 🔹 Description shimmer
+              ...List.generate(
+                2,
+                (_) => Padding(
+                  padding: EdgeInsets.only(bottom: sizer.h(8)),
+                  child: Container(
+                    height: sizer.h(14),
+                    width: double.infinity,
                     color: Colors.white,
                   ),
                 ),
-                SizedBox(width: sizer.w(8)),
-                Container(
-                  height: sizer.h(14),
-                  width: sizer.w(80),
-                  color: Colors.white,
-                ),
-              ],
-            ),
+              ),
 
-            SizedBox(height: sizer.h(28)),
+              SizedBox(height: sizer.h(16)),
 
-            // 🔹 Seller title shimmer
-            Container(
-              height: sizer.h(16),
-              width: sizer.w(80),
-              color: Colors.white,
-            ),
-
-            SizedBox(height: sizer.h(10)),
-
-            // 🔹 Seller card shimmer
-            Row(
-              children: [
-                Container(
-                  height: sizer.w(65),
-                  width: sizer.w(65),
-                  decoration: const BoxDecoration(
-                    shape: BoxShape.circle,
+              // 🔹 Stock status shimmer
+              Row(
+                children: [
+                  Container(
+                    height: sizer.w(20),
+                    width: sizer.w(20),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white,
+                    ),
+                  ),
+                  SizedBox(width: sizer.w(8)),
+                  Container(
+                    height: sizer.h(14),
+                    width: sizer.w(80),
                     color: Colors.white,
                   ),
-                ),
-                SizedBox(width: sizer.w(8)),
-                Container(
-                  height: sizer.h(65),
-                  width: sizer.w(300),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(sizer.w(14)),
+                ],
+              ),
+
+              SizedBox(height: sizer.h(28)),
+
+              // 🔹 Seller title shimmer
+              Container(
+                height: sizer.h(16),
+                width: sizer.w(80),
+                color: Colors.white,
+              ),
+
+              SizedBox(height: sizer.h(10)),
+
+              // 🔹 Seller card shimmer (FIXED ✅)
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  Container(
+                    height: sizer.w(65),
+                    width: sizer.w(65),
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-              ],
-            ),
-          ],
+                  SizedBox(width: sizer.w(8)),
+
+                  Expanded(
+                    // ✅ THIS FIXES YOUR ERROR
+                    child: Container(
+                      height: sizer.h(65),
+                      decoration: BoxDecoration(
+                        color: Colors.white,
+                        borderRadius: BorderRadius.circular(sizer.w(14)),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+
+              SizedBox(height: sizer.h(20)),
+            ],
+          ),
         ),
       ),
     );

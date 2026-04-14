@@ -2106,6 +2106,8 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vtrBidAmountRequired => 'يرجى إدخال مبلغ العرض';
+
+  @override
   String get vtrInvalidCity => 'يرجى إدخال مدينة صالحة';
 
   @override
@@ -2167,4 +2169,28 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get youCanOnlyUploadUpTo5Images => 'يمكنك تحميل ما يصل إلى 5 صور فقط';
+
+  @override
+  String get noProductFound => 'لا يوجد منتج';
+
+  @override
+  String get noProductFoundDescription =>
+      'هذا المنتج لم يعد متاحًا. قد يكون قد تم حذفه أو نفاد الكمية مؤقتًا. يرجى تصفح المنتجات الأخرى';
+
+  @override
+  String get productInformation => 'معلومات المنتج';
+
+  @override
+  String get alreadyPurchasedDescription =>
+      'لقد قمت بالفعل بشراء هذا المنتج. يرجى العودة والتحقق من قائمة الدردشة الخاصة بك للحصول على تفاصيل الطلب والتحديثات';
+
+  @override
+  String get goToChat => 'اذهب إلى الدردشة';
+
+  @override
+  String get noChangesDetected => 'لا توجد تغييرات';
+
+  @override
+  String get pleaseUpdateAtLeastOneFieldBeforeSubmitting =>
+      'يبدو أن كل شيء كما هو. حاول تعديل شيء ما قبل الإرسال';
 }

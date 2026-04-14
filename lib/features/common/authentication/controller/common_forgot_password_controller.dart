@@ -14,7 +14,7 @@ class CommonForgotPasswordController extends GetxController {
   //------------------------------------------variables & controllers---------------------
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
   final PhoneController phoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.IN, nsn: ''),
+    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
   );
 
   //------------------------------------------lifecycle methods---------------------------
@@ -59,6 +59,6 @@ class CommonForgotPasswordController extends GetxController {
 
   //------------------------------------------clear / reset functions---------------------
   void clearController() {
-    phoneController.value = const PhoneNumber(isoCode: IsoCode.IN, nsn: '');
+    phoneController.value = const PhoneNumber(isoCode: IsoCode.SA, nsn: '');
   }
 }

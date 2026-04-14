@@ -14,6 +14,7 @@ class ChatBubble extends StatelessWidget {
   final String? senderName;
   final String? profileImage;
   final ProductDetails? productDetails;
+  final Function()? productTap;
 
   const ChatBubble({
     required this.message,
@@ -23,6 +24,7 @@ class ChatBubble extends StatelessWidget {
     this.profileImage,
     this.productDetails,
     super.key,
+    this.productTap,
   });
 
   @override
@@ -67,120 +69,123 @@ class ChatBubble extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       if (productDetails != null) ...[
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: sizer.w(280),
-                              height: sizer.h(200),
-                              child: ClipRRect(
-                                borderRadius: BorderRadiusDirectional.only(
-                                  topStart: Radius.circular(sizer.w(12)),
-                                ),
-                                child: Image.network(
-                                  productDetails?.productImage ?? '',
-                                  height: sizer.h(200),
-                                  width: sizer.w(280),
-                                  fit: BoxFit.cover,
-                                  errorBuilder: (context, error, stackTrace) {
-                                    return Container(
-                                      color: AppColor.white,
-                                      child: SvgPicture.asset(
-                                        AppSvg.noProduct,
-                                        fit: BoxFit.scaleDown,
-                                      ),
-                                    );
-                                  },
-                                  loadingBuilder: (
-                                    context,
-                                    child,
-                                    loadingProgress,
-                                  ) {
-                                    if (loadingProgress == null) return child;
-                                    return Center(
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Container(
-                                            width: sizer.w(52),
-                                            height: sizer.w(52),
-                                            padding: EdgeInsets.all(
-                                              sizer.w(10),
+                        GestureDetector(
+                          onTap: productTap,
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              SizedBox(
+                                width: sizer.w(280),
+                                height: sizer.h(200),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadiusDirectional.only(
+                                    topStart: Radius.circular(sizer.w(12)),
+                                  ),
+                                  child: Image.network(
+                                    productDetails?.productImage ?? '',
+                                    height: sizer.h(200),
+                                    width: sizer.w(280),
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        color: AppColor.white,
+                                        child: SvgPicture.asset(
+                                          AppSvg.noProduct,
+                                          fit: BoxFit.scaleDown,
+                                        ),
+                                      );
+                                    },
+                                    loadingBuilder: (
+                                      context,
+                                      child,
+                                      loadingProgress,
+                                    ) {
+                                      if (loadingProgress == null) return child;
+                                      return Center(
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.center,
+                                          children: [
+                                            Container(
+                                              width: sizer.w(52),
+                                              height: sizer.w(52),
+                                              padding: EdgeInsets.all(
+                                                sizer.w(10),
+                                              ),
+                                              decoration: BoxDecoration(
+                                                color: Colors.transparent,
+                                                borderRadius:
+                                                    BorderRadius.circular(100),
+                                              ),
+                                              child: CircularProgressIndicator(
+                                                strokeWidth: 1.5,
+                                                color: AppColor.containerColor2,
+                                                value:
+                                                    loadingProgress
+                                                                .expectedTotalBytes !=
+                                                            null
+                                                        ? loadingProgress
+                                                                .cumulativeBytesLoaded /
+                                                            loadingProgress
+                                                                .expectedTotalBytes!
+                                                        : null,
+                                              ),
                                             ),
-                                            decoration: BoxDecoration(
-                                              color: Colors.transparent,
-                                              borderRadius:
-                                                  BorderRadius.circular(100),
-                                            ),
-                                            child: CircularProgressIndicator(
-                                              strokeWidth: 1.5,
+                                            MyMontserratText(
+                                              text:
+                                                  "${(loadingProgress.cumulativeBytesLoaded / (loadingProgress.expectedTotalBytes ?? 1) * 100).toStringAsFixed(0)}%",
+                                              fontSize: sizer.w(14),
+                                              fontWeight: FontWeight.w500,
                                               color: AppColor.containerColor2,
-                                              value:
-                                                  loadingProgress
-                                                              .expectedTotalBytes !=
-                                                          null
-                                                      ? loadingProgress
-                                                              .cumulativeBytesLoaded /
-                                                          loadingProgress
-                                                              .expectedTotalBytes!
-                                                      : null,
                                             ),
-                                          ),
-                                          MyMontserratText(
-                                            text:
-                                                "${(loadingProgress.cumulativeBytesLoaded / (loadingProgress.expectedTotalBytes ?? 1) * 100).toStringAsFixed(0)}%",
-                                            fontSize: sizer.w(14),
-                                            fontWeight: FontWeight.w500,
-                                            color: AppColor.containerColor2,
-                                          ),
-                                        ],
-                                      ),
-                                    );
-                                  },
+                                          ],
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ),
-                            ),
-                            Container(
-                              padding: EdgeInsets.all(sizer.w(8)),
-                              width: sizer.w(280),
-                              decoration: BoxDecoration(
-                                color: AppColor.greenText,
-                                borderRadius: BorderRadiusDirectional.only(
-                                  bottomStart: Radius.circular(sizer.w(12)),
-                                  bottomEnd: Radius.circular(sizer.w(12)),
+                              Container(
+                                padding: EdgeInsets.all(sizer.w(8)),
+                                width: sizer.w(280),
+                                decoration: BoxDecoration(
+                                  color: AppColor.greenText,
+                                  borderRadius: BorderRadiusDirectional.only(
+                                    bottomStart: Radius.circular(sizer.w(12)),
+                                    bottomEnd: Radius.circular(sizer.w(12)),
+                                  ),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    MyMontserratText(
+                                      text:
+                                          "${L10n.tr.productID} : ${productDetails!.productId}",
+                                      fontSize: sizer.w(12),
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColor.white,
+                                    ),
+                                    MyMontserratText(
+                                      text:
+                                          "${L10n.tr.productName} : ${productDetails!.productName}",
+                                      fontSize: sizer.w(12),
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColor.white,
+                                    ),
+                                    MyMontserratText(
+                                      text:
+                                          "${L10n.tr.productPrice} : \$${productDetails!.productPrice}",
+                                      fontSize: sizer.w(12),
+                                      fontWeight: FontWeight.w500,
+                                      color: AppColor.white,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  MyMontserratText(
-                                    text:
-                                        "${L10n.tr.productID} : ${productDetails!.productId}",
-                                    fontSize: sizer.w(12),
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColor.white,
-                                  ),
-                                  MyMontserratText(
-                                    text:
-                                        "${L10n.tr.productName} : ${productDetails!.productName}",
-                                    fontSize: sizer.w(12),
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColor.white,
-                                  ),
-                                  MyMontserratText(
-                                    text:
-                                        "${L10n.tr.productPrice} : \$${productDetails!.productPrice}",
-                                    fontSize: sizer.w(12),
-                                    fontWeight: FontWeight.w500,
-                                    color: AppColor.white,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                         SizedBox(height: sizer.h(8)),
                       ],
@@ -496,6 +501,3 @@ class ChatBubble extends StatelessWidget {
     }
   }
 }
-
-
-

@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
@@ -49,41 +50,92 @@ class CommonEditProfileScreen extends StatelessWidget {
                     return Container(
                       height: sizer.w(120),
                       width: sizer.w(120),
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         color: AppColor.lightGrey,
+                        border: Border.all(
+                          color: AppColor.borderColor,
+                          width: 1,
+                        ),
                       ),
                       clipBehavior: Clip.antiAlias,
-                      child:
-                          controller.profileImagePath.value.isNotEmpty
-                              ? (controller.profileImagePath.value.startsWith(
-                                    'http',
-                                  )
-                                  ? Image.network(
-                                    controller.profileImagePath.value,
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return SvgPicture.asset(
-                                        AppSvg.noProfile,
-                                        fit: BoxFit.scaleDown,
-                                      );
-                                    },
-                                  )
-                                  : Image.file(
-                                    File(controller.profileImagePath.value),
-                                    fit: BoxFit.cover,
-                                    errorBuilder: (context, error, stackTrace) {
-                                      return SvgPicture.asset(
-                                        AppSvg.noProfile,
-                                        fit: BoxFit.scaleDown,
-                                      );
-                                    },
-                                  ))
-                              : SvgPicture.asset(
-                                AppSvg.noProfile,
-                                fit: BoxFit.scaleDown,
-                                height: sizer.h(74),
-                              ),
+                      child: ClipOval(
+                        child:
+                            controller.profileImagePath.value.isNotEmpty
+                                ? (controller.profileImagePath.value.startsWith(
+                                      'http',
+                                    )
+                                    ? Image.network(
+                                      controller.profileImagePath.value,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (
+                                        context,
+                                        error,
+                                        stackTrace,
+                                      ) {
+                                        return SvgPicture.asset(
+                                          AppSvg.noProfile,
+                                          fit: BoxFit.scaleDown,
+                                        );
+                                      },
+                                      loadingBuilder: (
+                                        context,
+                                        child,
+                                        loadingProgress,
+                                      ) {
+                                        if (loadingProgress == null) {
+                                          return child;
+                                        }
+
+                                        return Center(
+                                          child: Container(
+                                            width: sizer.w(52),
+                                            height: sizer.w(52),
+                                            padding: EdgeInsets.all(
+                                              sizer.w(10),
+                                            ),
+                                            decoration: BoxDecoration(
+                                              color: Colors.transparent,
+                                              borderRadius:
+                                                  BorderRadius.circular(100),
+                                            ),
+                                            child: CircularProgressIndicator(
+                                              strokeWidth: 1.5,
+                                              color: AppColor.containerColor2,
+                                              value:
+                                                  loadingProgress
+                                                              .expectedTotalBytes !=
+                                                          null
+                                                      ? loadingProgress
+                                                              .cumulativeBytesLoaded /
+                                                          loadingProgress
+                                                              .expectedTotalBytes!
+                                                      : null,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                    )
+                                    : Image.file(
+                                      File(controller.profileImagePath.value),
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (
+                                        context,
+                                        error,
+                                        stackTrace,
+                                      ) {
+                                        return SvgPicture.asset(
+                                          AppSvg.noProfile,
+                                          fit: BoxFit.scaleDown,
+                                        );
+                                      },
+                                    ))
+                                : SvgPicture.asset(
+                                  AppSvg.noProfile,
+                                  fit: BoxFit.scaleDown,
+                                  height: sizer.h(74),
+                                ),
+                      ),
                     );
                   }),
                   Positioned(
@@ -149,14 +201,22 @@ class CommonEditProfileScreen extends StatelessWidget {
                         fontSize: sizer.w(16),
                       ),
                       SizedBox(height: sizer.h(8)),
-
-                      PhoneInputField(
-                        controller: controller.phoneController,
-                        isCountrySelectionEnabled: false,
-                        readOnly: true,
-                        suffixIcon: SvgPicture.asset(
-                          AppSvg.lock,
-                          fit: BoxFit.scaleDown,
+                      Obx(
+                        () => PhoneInputField(
+                          key: Key(controller.fullPhoneNumber.value),
+                          controller: controller.phoneController,
+                          initialValue: PhoneNumber(
+                            phoneNumber: controller.fullPhoneNumber.value,
+                          ),
+                          isCountrySelectionEnabled: false,
+                          readOnly: true,
+                          onChanged: (val) {
+                            controller.fullPhoneNumber.value = val;
+                          },
+                          suffixIcon: SvgPicture.asset(
+                            AppSvg.lock,
+                            fit: BoxFit.scaleDown,
+                          ),
                         ),
                       ),
                       SizedBox(height: sizer.h(12)),

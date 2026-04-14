@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/common/authentication/repositories/auth_repository.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
@@ -13,9 +12,8 @@ class CommonForgotPasswordController extends GetxController {
 
   //------------------------------------------variables & controllers---------------------
   final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-  final PhoneController phoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final TextEditingController phoneController = TextEditingController();
+  final RxString fullPhoneNumber = ''.obs;
 
   //------------------------------------------lifecycle methods---------------------------
   @override
@@ -31,7 +29,7 @@ class CommonForgotPasswordController extends GetxController {
     FullScreenLoader.show();
     try {
       final Map<String, String> data = {
-        ApiParams.key.phoneNumber: phoneController.value.international.trim(),
+        ApiParams.key.phoneNumber: fullPhoneNumber.value.trim(),
       };
 
       debugPrint("API Request: Forgot Password (Send OTP) | Data: $data");
@@ -59,6 +57,7 @@ class CommonForgotPasswordController extends GetxController {
 
   //------------------------------------------clear / reset functions---------------------
   void clearController() {
-    phoneController.value = const PhoneNumber(isoCode: IsoCode.SA, nsn: '');
+    phoneController.clear();
+    fullPhoneNumber.value = '';
   }
 }

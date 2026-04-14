@@ -82,6 +82,9 @@ class CommonForgotPassScreen extends StatelessWidget {
                   PhoneInputField(
                     controller: controller.phoneController,
                     hintText: L10n.tr.enterContactPhoneNumber,
+                    onChanged: (val) {
+                      controller.fullPhoneNumber.value = val;
+                    },
                   ),
                   SizedBox(height: sizer.h(419)),
 
@@ -93,11 +96,7 @@ class CommonForgotPassScreen extends StatelessWidget {
                           context.pushNamed(
                             RouteConstants.forgetOtpVerification,
                             extra: {
-                              'number':
-                                  controller
-                                      .phoneController
-                                      .value
-                                      .international,
+                              'number': controller.fullPhoneNumber.value,
                             },
                           );
                         }

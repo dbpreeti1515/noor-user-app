@@ -1,9 +1,8 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
-import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_registration_section/repository/seller_registration_repo.dart';
@@ -26,9 +25,8 @@ class BusinessInfoController extends GetxController {
   final TextEditingController cityController = TextEditingController();
   final TextEditingController streetController = TextEditingController();
   final TextEditingController postCodeController = TextEditingController();
-  final PhoneController phoneNumberController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final TextEditingController phoneNumberController = TextEditingController();
+  final RxString fullPhoneNumber = ''.obs;
   final TextEditingController nationalIdController = TextEditingController();
   final TextEditingController taxIdentificationNumberController =
       TextEditingController();
@@ -111,7 +109,7 @@ class BusinessInfoController extends GetxController {
         ApiParams.key.street: businessController.streetController.text,
         ApiParams.key.postalCode: businessController.postCodeController.text,
         ApiParams.key.businessPhoneNumber:
-            businessController.phoneNumberController.value.international,
+            businessController.fullPhoneNumber.value.trim(),
         ApiParams.key.nationalId: businessController.nationalIdController.text,
         ApiParams.key.taxIdentificationNumber:
             businessController.taxIdentificationNumberController.text,
@@ -158,10 +156,8 @@ class BusinessInfoController extends GetxController {
     cityController.clear();
     streetController.clear();
     postCodeController.clear();
-    phoneNumberController.value = const PhoneNumber(
-      isoCode: IsoCode.SA,
-      nsn: '',
-    );
+    phoneNumberController.clear();
+    fullPhoneNumber.value = '';
     nationalIdController.clear();
     taxIdentificationNumberController.clear();
     dropdownController.valueSelected.value = '';

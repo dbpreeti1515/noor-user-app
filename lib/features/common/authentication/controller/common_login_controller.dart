@@ -3,7 +3,6 @@ import 'dart:developer';
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/widgets.dart';
 import 'package:get/get.dart';
-import 'package:phone_form_field/phone_form_field.dart';
 import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
@@ -17,7 +16,6 @@ import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/utils/constants/enum.dart';
 import 'package:seer_app/utils/routes/route_constant.dart';
 
-// Controller managing the user login process and session persistence
 class CommonLoginController extends GetxController {
   //------------------------------------------properties----------------------------------
   final AuthRepository _authRepository = AuthRepository();
@@ -26,9 +24,8 @@ class CommonLoginController extends GetxController {
   //------------------------------------------variables & observables---------------------
   final RxBool isObscure = true.obs;
   final RxBool isChecked = false.obs;
-  final PhoneController phoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final TextEditingController phoneController = TextEditingController();
+  final RxString fullPhoneNumber = ''.obs;
   final TextEditingController passwordController = TextEditingController();
 
   //------------------------------------------lifecycle methods---------------------------
@@ -50,7 +47,7 @@ class CommonLoginController extends GetxController {
 
     try {
       final Map<String, String> data = {
-        ApiParams.key.phoneNumber: phoneController.value.international,
+        ApiParams.key.phoneNumber: fullPhoneNumber.value.trim(),
         ApiParams.key.password: passwordController.text.trim(),
         ApiParams.key.role:
             (role == UserType.driver.name ||
@@ -118,7 +115,7 @@ class CommonLoginController extends GetxController {
             } else {
               context.pushNamed(
                 RouteConstants.otpVerification,
-                extra: {'number': phoneController.value.international},
+                extra: {'number': fullPhoneNumber.value.trim()},
               );
             }
           }
@@ -141,7 +138,8 @@ class CommonLoginController extends GetxController {
 
   //------------------------------------------clear / reset functions---------------------
   void clearControllers() {
-    phoneController.value = const PhoneNumber(isoCode: IsoCode.SA, nsn: '');
+    phoneController.clear();
+    fullPhoneNumber.value = '';
     passwordController.clear();
   }
 }

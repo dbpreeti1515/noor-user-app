@@ -4,7 +4,6 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/features/common/profile_section/repository/profile_repo.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/home_dashboard_section/views/controllers/seller_profile_controller.dart';
@@ -28,9 +27,8 @@ class CommonEditSellerDetailController extends GetxController {
   final TextEditingController cityController = TextEditingController();
   final TextEditingController streetController = TextEditingController();
   final TextEditingController postCodeController = TextEditingController();
-  final PhoneController phoneNumberController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final TextEditingController phoneNumberController = TextEditingController();
+  final RxString fullPhoneNumber = ''.obs;
   final TextEditingController nationalIdController = TextEditingController();
   final TextEditingController taxIdentificationNumberController =
       TextEditingController();
@@ -130,9 +128,8 @@ class CommonEditSellerDetailController extends GetxController {
     cityController.text = seller.city ?? "";
     streetController.text = seller.street ?? "";
     postCodeController.text = seller.postalCode ?? "";
-    phoneNumberController.value = PhoneNumber.parse(
-      seller.businessPhoneNumber ?? '',
-    );
+    fullPhoneNumber.value = seller.businessPhoneNumber ?? "";
+
     nationalIdController.text = seller.nationalId ?? "";
     taxIdentificationNumberController.text =
         seller.taxIdentificationNumber ?? "";
@@ -157,8 +154,7 @@ class CommonEditSellerDetailController extends GetxController {
           ApiParams.key.city: cityController.text,
           ApiParams.key.street: streetController.text,
           ApiParams.key.postalCode: postCodeController.text,
-          ApiParams.key.businessPhoneNumber:
-              phoneNumberController.value.international,
+          ApiParams.key.businessPhoneNumber: fullPhoneNumber.value.trim(),
           ApiParams.key.nationalId: nationalIdController.text,
           ApiParams.key.taxIdentificationNumber:
               taxIdentificationNumberController.text,

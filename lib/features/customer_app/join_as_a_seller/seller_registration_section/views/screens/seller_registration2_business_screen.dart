@@ -156,6 +156,9 @@ class _SellerRegistration2BusinessScreenState
                 PhoneInputField(
                   controller: controller.phoneNumberController,
                   hintText: L10n.tr.enterBusinessPhoneNumber,
+                  onChanged: (val) {
+                    controller.fullPhoneNumber.value = val;
+                  },
                 ),
                 SizedBox(height: sizer.h(10)),
                 MyMontserratText(

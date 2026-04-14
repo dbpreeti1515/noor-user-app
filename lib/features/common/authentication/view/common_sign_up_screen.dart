@@ -119,6 +119,9 @@ class CommonSignUpScreen extends StatelessWidget {
                 PhoneInputField(
                   controller: controller.phoneController,
                   hintText: L10n.tr.enterContactPhoneNumber,
+                  onChanged: (val) {
+                    controller.fullPhoneNumber.value = val;
+                  },
                 ),
 
                 SizedBox(height: sizer.h(9)),
@@ -232,11 +235,7 @@ class CommonSignUpScreen extends StatelessWidget {
                             context.pushNamed(
                               RouteConstants.otpVerification,
                               extra: {
-                                'number':
-                                    controller
-                                        .phoneController
-                                        .value
-                                        .international,
+                                'number': controller.fullPhoneNumber.value,
                               },
                             );
                           }

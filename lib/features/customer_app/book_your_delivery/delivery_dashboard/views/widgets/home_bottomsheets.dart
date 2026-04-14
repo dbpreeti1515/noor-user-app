@@ -1,6 +1,7 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
+import 'package:intl_phone_number_input/intl_phone_number_input.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/controllers/delivery_dashboard_controller.dart';
 import 'package:seer_app/features/customer_app/book_your_delivery/delivery_dashboard/views/widgets/add_product_bottomsheet.dart';
@@ -145,14 +146,40 @@ class HomeBottomSheets {
                                 : L10n.tr.receiverNumber,
                       ),
                       SizedBox(height: sizer.h(6)),
-                      PhoneInputField(
-                        controller:
+                      Obx(
+                        () => PhoneInputField(
+                          key: Key(
                             isPickup
-                                ? controller.senderPhoneController
+                                ? controller.senderFullPhone.value
                                 : isDrop2
-                                ? controller.receiverPhoneController2
-                                : controller.receiverPhoneController1,
-                        keyboardType: TextInputType.phone,
+                                ? controller.receiverFullPhone2.value
+                                : controller.receiverFullPhone1.value,
+                          ),
+                          controller:
+                              isPickup
+                                  ? controller.senderPhoneController.value
+                                  : isDrop2
+                                  ? controller.receiverPhoneController2.value
+                                  : controller.receiverPhoneController1.value,
+                          initialValue: PhoneNumber(
+                            phoneNumber:
+                                isPickup
+                                    ? controller.senderFullPhone.value
+                                    : isDrop2
+                                    ? controller.receiverFullPhone2.value
+                                    : controller.receiverFullPhone1.value,
+                          ),
+                          onChanged: (val) {
+                            if (isPickup) {
+                              controller.senderFullPhone.value = val;
+                            } else if (isDrop2) {
+                              controller.receiverFullPhone2.value = val;
+                            } else {
+                              controller.receiverFullPhone1.value = val;
+                            }
+                          },
+                          keyboardType: TextInputType.phone,
+                        ),
                       ),
 
                       SizedBox(height: sizer.h(9)),

@@ -85,10 +85,7 @@ class CustomerHomeReviewBookingScreen extends StatelessWidget {
                                   .value
                                   .text,
                           phoneNumber:
-                              deliveryController
-                                  .senderPhoneController
-                                  .value
-                                  .nsn,
+                              deliveryController.senderFullPhone.value,
                           pickupDate:
                               deliveryController
                                   .pickupDateController
@@ -117,10 +114,7 @@ class CustomerHomeReviewBookingScreen extends StatelessWidget {
                                   .value
                                   .text,
                           receiverNumber:
-                              deliveryController
-                                  .receiverPhoneController1
-                                  .value
-                                  .nsn,
+                              deliveryController.receiverFullPhone1.value,
                           orderType:
                               deliveryController
                                   .orderTypeController1
@@ -154,10 +148,7 @@ class CustomerHomeReviewBookingScreen extends StatelessWidget {
                                     .value
                                     .text,
                             receiverNumber:
-                                deliveryController
-                                    .receiverPhoneController2
-                                    .value
-                                    .nsn,
+                                deliveryController.receiverFullPhone2.value,
                             orderType:
                                 deliveryController
                                     .orderTypeController2

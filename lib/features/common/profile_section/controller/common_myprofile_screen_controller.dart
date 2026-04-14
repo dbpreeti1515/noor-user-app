@@ -4,15 +4,12 @@ import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:permission_handler/permission_handler.dart';
-import 'package:phone_form_field/phone_form_field.dart';
-import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/features/common/common_controllers/current_user_controller.dart';
 import 'package:seer_app/features/common/profile_section/repository/profile_repo.dart';
 import 'package:seer_app/utils/api_constants/api_params.dart';
 import 'package:seer_app/utils/components/loader/full_screen_loader.dart';
-import 'package:seer_app/utils/constants/enum.dart';
 
 class CommonMyCustomerProfileScreenController extends GetxController {
   // ****************** Controllers ******************
@@ -20,9 +17,8 @@ class CommonMyCustomerProfileScreenController extends GetxController {
 
   // ****************** Text Controllers ******************
   final nameController = TextEditingController();
-  final phoneController = PhoneController(
-    initialValue: PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final phoneController = TextEditingController();
+  final RxString fullPhoneNumber = ''.obs;
   final emailController = TextEditingController();
 
   // ****************** Image Picker ******************
@@ -59,7 +55,7 @@ class CommonMyCustomerProfileScreenController extends GetxController {
 
   bool hasProfileChanges() {
     final currentName = nameController.text.trim();
-    final currentPhoneNumber = phoneController.value.international.trim();
+    final currentPhoneNumber = fullPhoneNumber.value.trim();
     final currentEmail = emailController.text.trim();
     final currentProfileImagePath = profileImagePath.value.trim();
 
@@ -75,12 +71,13 @@ class CommonMyCustomerProfileScreenController extends GetxController {
     try {
       if (!hasProfileChanges()) {
         if (context.mounted) {
-          AppSnackBar.showSnackbar(
-            context: context,
-            title: L10n.tr.noChangesDetected,
-            message: L10n.tr.pleaseUpdateAtLeastOneFieldBeforeSubmitting,
-            type: SnackbarType.info,
-          );
+          context.pop();
+          // AppSnackBar.showSnackbar(
+          //   context: context,
+          //   title: L10n.tr.noChangesDetected,
+          //   message: L10n.tr.pleaseUpdateAtLeastOneFieldBeforeSubmitting,
+          //   type: SnackbarType.info,
+          // );
         }
         return;
       }
@@ -91,7 +88,7 @@ class CommonMyCustomerProfileScreenController extends GetxController {
         ApiParams.key.fullName:
             nameController.text.trim().capitalizeFirst.toString(),
         ApiParams.key.email: emailController.text.trim(),
-        ApiParams.key.phoneNumber: phoneController.value.international,
+        ApiParams.key.phoneNumber: fullPhoneNumber.value.trim(),
       };
 
       final response = await repo.updateProfile(
@@ -108,7 +105,7 @@ class CommonMyCustomerProfileScreenController extends GetxController {
               if (user != null) {
                 user.fullName = nameController.text.trim();
                 user.email = emailController.text.trim();
-                user.phoneNumber = phoneController.value.international;
+                user.phoneNumber = fullPhoneNumber.value.trim();
                 user.profilePicture = profileImagePath.value;
               }
             });
@@ -137,7 +134,7 @@ class CommonMyCustomerProfileScreenController extends GetxController {
     ever(currentUserController.userModel, (user) {
       if (user != null && user.sId != null) {
         nameController.text = user.fullName ?? "";
-        phoneController.value = PhoneNumber.parse(user.phoneNumber ?? '');
+        fullPhoneNumber.value = user.phoneNumber ?? "";
         emailController.text = user.email ?? "";
         profileImagePath.value = user.profilePicture ?? "";
         pickedImage = null;
@@ -150,7 +147,7 @@ class CommonMyCustomerProfileScreenController extends GetxController {
     final currentUser = currentUserController.userModel.value;
     if (currentUser != null && currentUser.sId != null) {
       nameController.text = currentUser.fullName ?? "";
-      phoneController.value = PhoneNumber.parse(currentUser.phoneNumber ?? '');
+      fullPhoneNumber.value = currentUser.phoneNumber ?? "";
       emailController.text = currentUser.email ?? "";
       profileImagePath.value = currentUser.profilePicture ?? "";
       _cacheInitialValues();
@@ -159,14 +156,15 @@ class CommonMyCustomerProfileScreenController extends GetxController {
 
   void _cacheInitialValues() {
     _initialName = nameController.text.trim();
-    _initialPhoneNumber = phoneController.value.international.trim();
+    _initialPhoneNumber = fullPhoneNumber.value.trim();
     _initialEmail = emailController.text.trim();
     _initialProfileImagePath = profileImagePath.value.trim();
   }
 
   void clearUserData() {
     nameController.clear();
-    phoneController.value = PhoneNumber(isoCode: IsoCode.SA, nsn: '');
+    phoneController.clear();
+    fullPhoneNumber.value = '';
     emailController.clear();
     profileImagePath.value = '';
     pickedImage = null;

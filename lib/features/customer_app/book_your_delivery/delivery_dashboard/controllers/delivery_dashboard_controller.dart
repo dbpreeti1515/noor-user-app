@@ -1,7 +1,6 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:go_router/go_router.dart';
-import 'package:phone_form_field/phone_form_field.dart';
 import 'package:seer_app/data/datasources/ApiManager/api_response_handler.dart';
 import 'package:seer_app/data/datasources/ApiManager/network_api_service.dart';
 import 'package:seer_app/data/datasources/local/user_preference.dart';
@@ -46,9 +45,9 @@ class DeliveryDashboardController extends GetxController {
       TextEditingController().obs;
   final Rx<TextEditingController> senderNameController =
       TextEditingController().obs;
-  final PhoneController senderPhoneController = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final Rx<TextEditingController> senderPhoneController =
+      TextEditingController().obs;
+  final RxString senderFullPhone = ''.obs;
   final Rx<DateInputController> pickupDateController =
       DateInputController().obs;
   final Rx<TextEditingController> pickupTimeController =
@@ -59,9 +58,9 @@ class DeliveryDashboardController extends GetxController {
   // Drop-Off 1 Controllers
   final Rx<TextEditingController> receiverNameController1 =
       TextEditingController().obs;
-  final PhoneController receiverPhoneController1 = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final Rx<TextEditingController> receiverPhoneController1 =
+      TextEditingController().obs;
+  final RxString receiverFullPhone1 = ''.obs;
   final Rx<TextEditingController> dropOffLocationController1 =
       TextEditingController().obs;
   final Rx<TextEditingController> orderTypeController1 =
@@ -81,9 +80,9 @@ class DeliveryDashboardController extends GetxController {
   final RxList<int> dropOffList = <int>[].obs;
   final Rx<TextEditingController> receiverNameController2 =
       TextEditingController().obs;
-  final PhoneController receiverPhoneController2 = PhoneController(
-    initialValue: const PhoneNumber(isoCode: IsoCode.SA, nsn: ''),
-  );
+  final Rx<TextEditingController> receiverPhoneController2 =
+      TextEditingController().obs;
+  final RxString receiverFullPhone2 = ''.obs;
   final Rx<TextEditingController> dropOffLocationController2 =
       TextEditingController().obs;
   final Rx<TextEditingController> orderTypeController2 =
@@ -111,7 +110,7 @@ class DeliveryDashboardController extends GetxController {
     ever(currentUserController.userModel, (user) {
       if (user != null && user.sId != null) {
         senderNameController.value.text = user.fullName ?? "";
-        senderPhoneController.value = PhoneNumber.parse(user.phoneNumber ?? '');
+        senderFullPhone.value = user.phoneNumber ?? "";
       }
     });
   }
@@ -120,9 +119,7 @@ class DeliveryDashboardController extends GetxController {
     final currentUser = currentUserController.userModel.value;
     if (currentUser != null && currentUser.sId != null) {
       senderNameController.value.text = currentUser.fullName ?? "";
-      senderPhoneController.value = PhoneNumber.parse(
-        currentUser.phoneNumber ?? '',
-      );
+      senderFullPhone.value = currentUser.phoneNumber ?? "";
     }
   }
 
@@ -130,12 +127,12 @@ class DeliveryDashboardController extends GetxController {
   void onClose() {
     bidAmountController.value.dispose();
     senderNameController.value.dispose();
-    senderPhoneController.dispose();
+    senderPhoneController.value.dispose();
     pickupDateController.value.textEditingController.dispose();
     pickupTimeController.value.dispose();
     pickupLocationController.value.dispose();
     receiverNameController1.value.dispose();
-    receiverPhoneController1.dispose();
+    receiverPhoneController1.value.dispose();
     dropOffLocationController1.value.dispose();
     orderTypeController1.value.dispose();
     weightController1.value.dispose();
@@ -144,7 +141,7 @@ class DeliveryDashboardController extends GetxController {
     heightController1.value.dispose();
     descriptionController1.value.dispose();
     receiverNameController2.value.dispose();
-    receiverPhoneController2.dispose();
+    receiverPhoneController2.value.dispose();
     dropOffLocationController2.value.dispose();
     orderTypeController2.value.dispose();
     weightController2.value.dispose();
@@ -223,7 +220,7 @@ class DeliveryDashboardController extends GetxController {
 
   bool hasSecondDropOffDetails() {
     return receiverNameController2.value.text.trim().isNotEmpty ||
-        receiverPhoneController2.value.nsn.trim().isNotEmpty ||
+        receiverFullPhone2.value.trim().isNotEmpty ||
         dropOffLocationController2.value.text.trim().isNotEmpty ||
         orderTypeController2.value.text.trim().isNotEmpty ||
         weightController2.value.text.trim().isNotEmpty ||
@@ -236,7 +233,7 @@ class DeliveryDashboardController extends GetxController {
   // Validation Getters
   bool get isPickupValid {
     return senderNameController.value.text.trim().isNotEmpty &&
-        senderPhoneController.value.nsn.trim().isNotEmpty &&
+        senderFullPhone.value.trim().isNotEmpty &&
         pickupDateController.value.textEditingController.text
             .trim()
             .isNotEmpty &&
@@ -246,7 +243,7 @@ class DeliveryDashboardController extends GetxController {
 
   bool get isDropOff1Valid {
     return receiverNameController1.value.text.trim().isNotEmpty &&
-        receiverPhoneController1.value.nsn.trim().isNotEmpty &&
+        receiverFullPhone1.value.trim().isNotEmpty &&
         dropOffLocationController1.value.text.trim().isNotEmpty &&
         orderTypeController1.value.text.trim().isNotEmpty &&
         weightController1.value.text.trim().isNotEmpty &&
@@ -258,7 +255,7 @@ class DeliveryDashboardController extends GetxController {
   bool get isDropOff2Valid {
     if (dropOffList.isEmpty) return true;
     return receiverNameController2.value.text.trim().isNotEmpty &&
-        receiverPhoneController2.value.nsn.trim().isNotEmpty &&
+        receiverFullPhone2.value.trim().isNotEmpty &&
         dropOffLocationController2.value.text.trim().isNotEmpty &&
         orderTypeController2.value.text.trim().isNotEmpty &&
         weightController2.value.text.trim().isNotEmpty &&
@@ -350,7 +347,7 @@ class DeliveryDashboardController extends GetxController {
         },
         ApiParams.key.name:
             receiverNameController1.value.text.capitalizeFirst.toString(),
-        ApiParams.key.phoneNumber: receiverPhoneController1.value.international,
+        ApiParams.key.phoneNumber: receiverFullPhone1.value.trim(),
         ApiParams.key.orderType: mapOrderType(orderTypeController1.value.text),
         ApiParams.key.approximateWeight:
             num.tryParse(weightController1.value.text) ?? 0.0,
@@ -372,8 +369,7 @@ class DeliveryDashboardController extends GetxController {
           },
           ApiParams.key.name:
               receiverNameController2.value.text.capitalizeFirst.toString(),
-          ApiParams.key.phoneNumber:
-              receiverPhoneController2.value.international,
+          ApiParams.key.phoneNumber: receiverFullPhone2.value.trim(),
           ApiParams.key.orderType: mapOrderType(
             orderTypeController2.value.text,
           ),
@@ -410,7 +406,7 @@ class DeliveryDashboardController extends GetxController {
           },
           ApiParams.key.name:
               senderNameController.value.text.capitalizeFirst.toString(),
-          ApiParams.key.phoneNumber: senderPhoneController.value.international,
+          ApiParams.key.phoneNumber: senderFullPhone.value.trim(),
           ApiParams.key.date: apiDate,
           ApiParams.key.time: pickupTimeController.value.text,
         },
@@ -449,10 +445,8 @@ class DeliveryDashboardController extends GetxController {
   //------------------------------------------clear / reset functions---------------------
   void clearControllers() {
     senderNameController.value.clear();
-    senderPhoneController.value = const PhoneNumber(
-      isoCode: IsoCode.SA,
-      nsn: '',
-    );
+    senderPhoneController.value.clear();
+    senderFullPhone.value = '';
     pickupDateController.value.textEditingController.clear();
     pickupTimeController.value.clear();
     pickupLocationController.value.clear();
@@ -463,10 +457,8 @@ class DeliveryDashboardController extends GetxController {
     heightController1.value.clear();
     descriptionController1.value.clear();
     receiverNameController1.value.clear();
-    receiverPhoneController1.value = const PhoneNumber(
-      isoCode: IsoCode.SA,
-      nsn: '',
-    );
+    receiverPhoneController1.value.clear();
+    receiverFullPhone1.value = '';
     dropOffLocationController1.value.clear();
     orderTypeController2.value.clear();
     weightController2.value.clear();
@@ -475,10 +467,8 @@ class DeliveryDashboardController extends GetxController {
     heightController2.value.clear();
     descriptionController2.value.clear();
     receiverNameController2.value.clear();
-    receiverPhoneController2.value = const PhoneNumber(
-      isoCode: IsoCode.SA,
-      nsn: '',
-    );
+    receiverPhoneController2.value.clear();
+    receiverFullPhone2.value = '';
     dropOffLocationController2.value.clear();
     changeVehicle();
     dropOffList.clear();

@@ -86,8 +86,10 @@ class CommonLoginScreen extends StatelessWidget {
                 PhoneInputField(
                   controller: controller.phoneController,
                   hintText: L10n.tr.enterContactPhoneNumber,
+                  onChanged: (val) {
+                    controller.fullPhoneNumber.value = val;
+                  },
                 ),
-
                 SizedBox(height: sizer.h(9)),
 
                 Obx(

@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:get/get.dart';
@@ -149,7 +149,7 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                                     .value
                                                     .text,
                                             phone:
-                                                "+${deliveryController.senderPhoneController.value.countryCode}${deliveryController.senderPhoneController.value.nsn}",
+                                                deliveryController.senderFullPhone.value,
                                             address:
                                                 deliveryController
                                                     .pickupLocationController
@@ -182,7 +182,7 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                                     .value
                                                     .text,
                                             phone:
-                                                "+${deliveryController.receiverPhoneController1.value.countryCode}${deliveryController.receiverPhoneController1.value.nsn}",
+                                                deliveryController.receiverFullPhone1.value,
                                             address:
                                                 deliveryController
                                                     .dropOffLocationController1
@@ -217,7 +217,7 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                                       .value
                                                       .text,
                                               phone:
-                                                  "+${deliveryController.receiverPhoneController2.value.countryCode}${deliveryController.receiverPhoneController2.value.nsn}",
+                                                  deliveryController.receiverFullPhone2.value,
                                               address:
                                                   deliveryController
                                                       .dropOffLocationController2

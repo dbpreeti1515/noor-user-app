@@ -172,7 +172,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get cancleTrip => 'ٹرپ منسوخ کریں';
 
   @override
-  String get cannotExceed1000cm => '1000 سینٹی میٹر سے زیادہ نہیں ہو سکتا';
+  String get cannotExceed1000m => '1000 میٹر سے زیادہ نہیں ہو سکتا';
 
   @override
   String get capacity => 'کیپیسٹی';
@@ -215,7 +215,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get city => 'شہر';
 
   @override
-  String get cm => 'سینٹی میٹر';
+  String get m => 'میٹر';
 
   @override
   String get error => 'خطا';
@@ -772,7 +772,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'اپنا 15 ہندسوں کا وی اے ٹی رجسٹریشن نمبر درج کریں';
 
   @override
-  String get enterWeightOfPackageInKgs => 'پیکیج کا وزن کلوگرام میں درج کریں';
+  String get enterWeightOfPackageInTons => 'پیکیج کا وزن ٹن میں درج کریں';
 
   @override
   String get enterYourEmail => 'اپنا ای میل درج کریں';
@@ -1024,7 +1024,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get keepCustomersInformed => 'صارفین کو لائیو اپ ڈیٹس سے باخبر رکھیں۔';
 
   @override
-  String get kg => 'کلوگرام';
+  String get ton => 'ٹن';
 
   @override
   String get l => 'لمبائی';
@@ -1098,7 +1098,7 @@ class AppLocalizationsUr extends AppLocalizations {
       'زیادہ سے زیادہ 250 حروف کی اجازت ہے';
 
   @override
-  String get maximumWeightIs50000kg => 'زیادہ سے زیادہ وزن 50,000 کلوگرام ہے';
+  String get maximumWeightIs50000ton => 'زیادہ سے زیادہ وزن 50,000 ٹن ہے';
 
   @override
   String get mealBreakfast => 'ناشتہ';
@@ -1110,10 +1110,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get mealLunch => 'دوپہر کا کھانا';
 
   @override
-  String get minWeightNote => 'نوٹ: کم از کم وزن 0.50 کلوگرام ہے';
+  String get minWeightNote => 'نوٹ: کم از کم وزن 0.50 ٹن ہے';
 
   @override
-  String get minimumWeightIs05kg => 'کم سے کم وزن 0.5 کلوگرام ہے';
+  String get minimumWeightIs05ton => 'کم سے کم وزن 0.5 ٹن ہے';
 
   @override
   String get mustBeGreaterThan0 => 'صفر سے زیادہ ہونا چاہیے';

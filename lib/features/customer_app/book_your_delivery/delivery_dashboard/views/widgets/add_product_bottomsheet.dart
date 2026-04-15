@@ -80,8 +80,8 @@ class AddProductBottomsheet {
                               isSecond
                                   ? controller.weightController2.value
                                   : controller.weightController1.value,
-                          hintText: L10n.tr.enterWeightOfPackageInKgs,
-                          unit: L10n.tr.kg,
+                          hintText: L10n.tr.enterWeightOfPackageInTons,
+                          unit: L10n.tr.ton,
                           labalText: L10n.tr.approximateWeight,
                           keyboardType: TextInputType.number,
                           validator:
@@ -115,7 +115,7 @@ class AddProductBottomsheet {
                                           ? controller.lengthController2.value
                                           : controller.lengthController1.value,
                                   hintText: L10n.tr.l,
-                                  unit: L10n.tr.cm,
+                                  unit: L10n.tr.m,
                                   labalText: L10n.tr.length,
                                   keyboardType: TextInputType.number,
                                   validator:
@@ -134,7 +134,7 @@ class AddProductBottomsheet {
                                           ? controller.widthController2.value
                                           : controller.widthController1.value,
                                   hintText: L10n.tr.w,
-                                  unit: L10n.tr.cm,
+                                  unit: L10n.tr.m,
                                   labalText: L10n.tr.width,
                                   keyboardType: TextInputType.number,
                                   validator:
@@ -154,7 +154,7 @@ class AddProductBottomsheet {
                                           ? controller.heightController2.value
                                           : controller.heightController1.value,
                                   hintText: L10n.tr.h,
-                                  unit: L10n.tr.cm,
+                                  unit: L10n.tr.m,
                                   labalText: L10n.tr.height,
                                   keyboardType: TextInputType.number,
                                   validator:
@@ -223,13 +223,3 @@ Widget _baselineIcon(AppSizer sizer) {
     ),
   );
 }
-
-
-
-
-
-
-
-
-
-

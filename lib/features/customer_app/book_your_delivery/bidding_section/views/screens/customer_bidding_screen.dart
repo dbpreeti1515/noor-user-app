@@ -159,9 +159,9 @@ class CustomerBiddingScreen extends StatelessWidget {
                 receiverName: item.name,
                 receiverNumber: item.phoneNumber,
                 orderType: item.orderType,
-                approximateWeight: "${item.approximateWeight} Kg",
+                approximateWeight: "${item.approximateWeight} ${L10n.tr.ton}",
                 dimensions:
-                    "${item.dimensions?.length} X ${item.dimensions?.width} X ${item.dimensions?.height} cm",
+                    "${item.dimensions?.length} X ${item.dimensions?.width} X ${item.dimensions?.height} ${L10n.tr.m}",
                 description: item.productDescription?.en ?? "",
                 initiallyExpanded: false,
               ),

@@ -171,7 +171,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get cancleTrip => 'إلغاء الرحلة';
 
   @override
-  String get cannotExceed1000cm => 'لا يمكن أن يتجاوز 1000 سم';
+  String get cannotExceed1000m => 'لا يمكن أن يتجاوز 1000 متر';
 
   @override
   String get capacity => 'السعة';
@@ -214,7 +214,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get city => 'مدينة';
 
   @override
-  String get cm => 'سم';
+  String get m => 'متر';
 
   @override
   String get error => 'خطأ';
@@ -766,7 +766,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'أدخل رقم تسجيل ضريبة القيمة المضافة المكون من 15 رقمًا';
 
   @override
-  String get enterWeightOfPackageInKgs => 'أدخل وزن الطرد بالكيلوجرام';
+  String get enterWeightOfPackageInTons => 'أدخل وزن الطرد بالطن';
 
   @override
   String get enterYourEmail => 'أدخل بريدك الإلكتروني';
@@ -1012,7 +1012,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'إبقاء العملاء على اطلاع بالتحديثات المباشرة.';
 
   @override
-  String get kg => 'كجم';
+  String get ton => 'طن';
 
   @override
   String get l => 'طول';
@@ -1084,7 +1084,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get maximum250CharactersAllowed => 'الحد الأقصى المسموح به 250 حرفًا';
 
   @override
-  String get maximumWeightIs50000kg => 'الحد الأقصى للوزن هو 50,000 كجم';
+  String get maximumWeightIs50000ton => 'الحد الأقصى للوزن هو 50,000 طن';
 
   @override
   String get mealBreakfast => 'إفطار';
@@ -1096,10 +1096,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mealLunch => 'غداء';
 
   @override
-  String get minWeightNote => 'ملاحظة: الحد الأدنى للوزن هو 0.50 كجم';
+  String get minWeightNote => 'ملاحظة: الحد الأدنى للوزن هو 0.50 طن';
 
   @override
-  String get minimumWeightIs05kg => 'الحد الأدنى للوزن هو 0.5 كجم';
+  String get minimumWeightIs05ton => 'الحد الأدنى للوزن هو 0.5 طن';
 
   @override
   String get mustBeGreaterThan0 => 'يجب أن يكون أكبر من 0';

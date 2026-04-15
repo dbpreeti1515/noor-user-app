@@ -418,11 +418,11 @@ abstract class AppLocalizations {
   /// **'Cancel Trip'**
   String get cancleTrip;
 
-  /// No description provided for @cannotExceed1000cm.
+  /// No description provided for @cannotExceed1000m.
   ///
   /// In en, this message translates to:
-  /// **'Cannot exceed 1000 cm'**
-  String get cannotExceed1000cm;
+  /// **'Cannot exceed 1000 m'**
+  String get cannotExceed1000m;
 
   /// No description provided for @capacity.
   ///
@@ -502,11 +502,11 @@ abstract class AppLocalizations {
   /// **'City'**
   String get city;
 
-  /// No description provided for @cm.
+  /// No description provided for @m.
   ///
   /// In en, this message translates to:
-  /// **'cm'**
-  String get cm;
+  /// **'m'**
+  String get m;
 
   /// No description provided for @error.
   ///
@@ -1535,11 +1535,11 @@ abstract class AppLocalizations {
   /// **'Enter your 15-digit VAT registration number'**
   String get enterVatRegistrationNumber;
 
-  /// No description provided for @enterWeightOfPackageInKgs.
+  /// No description provided for @enterWeightOfPackageInTons.
   ///
   /// In en, this message translates to:
-  /// **'Enter weight of package in kgs'**
-  String get enterWeightOfPackageInKgs;
+  /// **'Enter weight of package in tons'**
+  String get enterWeightOfPackageInTons;
 
   /// No description provided for @enterYourEmail.
   ///
@@ -1997,11 +1997,11 @@ abstract class AppLocalizations {
   /// **'Keep customers informed with live updates.'**
   String get keepCustomersInformed;
 
-  /// No description provided for @kg.
+  /// No description provided for @ton.
   ///
   /// In en, this message translates to:
-  /// **'kg'**
-  String get kg;
+  /// **'Ton'**
+  String get ton;
 
   /// No description provided for @l.
   ///
@@ -2135,11 +2135,11 @@ abstract class AppLocalizations {
   /// **'Maximum 250 characters allowed'**
   String get maximum250CharactersAllowed;
 
-  /// No description provided for @maximumWeightIs50000kg.
+  /// No description provided for @maximumWeightIs50000ton.
   ///
   /// In en, this message translates to:
-  /// **'Maximum weight is 50,000 kg'**
-  String get maximumWeightIs50000kg;
+  /// **'Maximum weight is 50,000 Ton'**
+  String get maximumWeightIs50000ton;
 
   /// No description provided for @mealBreakfast.
   ///
@@ -2162,14 +2162,14 @@ abstract class AppLocalizations {
   /// No description provided for @minWeightNote.
   ///
   /// In en, this message translates to:
-  /// **'Note: Minimum weight is 0.50 kg'**
+  /// **'Note: Minimum weight is 0.50 ton'**
   String get minWeightNote;
 
-  /// No description provided for @minimumWeightIs05kg.
+  /// No description provided for @minimumWeightIs05ton.
   ///
   /// In en, this message translates to:
-  /// **'Minimum weight is 0.5 kg'**
-  String get minimumWeightIs05kg;
+  /// **'Minimum weight is 0.5 ton'**
+  String get minimumWeightIs05ton;
 
   /// No description provided for @mustBeGreaterThan0.
   ///

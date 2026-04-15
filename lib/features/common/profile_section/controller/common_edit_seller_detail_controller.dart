@@ -62,7 +62,6 @@ class CommonEditSellerDetailController extends GetxController {
     cityController.dispose();
     streetController.dispose();
     postCodeController.dispose();
-    phoneNumberController.dispose();
     nationalIdController.dispose();
     taxIdentificationNumberController.dispose();
     super.onClose();

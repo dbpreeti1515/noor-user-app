@@ -161,18 +161,15 @@ class CommonEditBusinessInformationScreen extends StatelessWidget {
                       fontSize: sizer.w(16),
                     ),
                     SizedBox(height: sizer.h(9)),
-                    Obx(
-                      () => PhoneInputField(
-                        key: Key(controller.fullPhoneNumber.value),
-                        controller: controller.phoneNumberController,
-                        initialValue: PhoneNumber(
-                          phoneNumber: controller.fullPhoneNumber.value,
-                        ),
-                        hintText: L10n.tr.enterBusinessPhoneNumber,
-                        onChanged: (val) {
-                          controller.fullPhoneNumber.value = val;
-                        },
+                    PhoneInputField(
+                      controller: controller.phoneNumberController,
+                      initialValue: PhoneNumber(
+                        phoneNumber: controller.fullPhoneNumber.value,
                       ),
+                      hintText: L10n.tr.enterBusinessPhoneNumber,
+                      onChanged: (val) {
+                        controller.fullPhoneNumber.value = val;
+                      },
                     ),
 
                     SizedBox(height: sizer.h(18)),

@@ -286,7 +286,7 @@ class TransparentAppBar extends StatelessWidget {
                           ? InkWell(
                             onTap: profileTap,
                             child: Container(
-                              height: sizer.w(44),
+                              height: sizer.h(44),
                               width: sizer.w(44),
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(

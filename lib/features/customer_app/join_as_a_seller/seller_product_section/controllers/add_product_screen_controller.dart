@@ -202,6 +202,32 @@ class AddProductScreenController extends GetxController {
     _isInitializing = false;
   }
 
+  bool hasChanges() {
+    if (originalProduct == null) return true;
+
+    final originalSubCatId = originalProduct?.subCategory?.id ?? '';
+
+    final currentSubCatId =
+        selectedSubCategoryId.value.isNotEmpty
+            ? selectedSubCategoryId.value
+            : originalSubCatId;
+
+    return productNameController.text != (originalProduct?.name ?? '') ||
+        descriptionController.text != (originalProduct?.description ?? '') ||
+        priceController.text != (originalProduct?.price?.toString() ?? '') ||
+        currentSubCatId != originalSubCatId ||
+        isAvailable.value != (originalProduct?.inStock ?? true) ||
+        !_areImagesSame();
+  }
+
+  bool _areImagesSame() {
+    final originalUrls = originalProduct?.images ?? [];
+    final currentUrls = images.whereType<String>().toList();
+
+    return originalUrls.length == currentUrls.length &&
+        originalUrls.every((url) => currentUrls.contains(url));
+  }
+
   //------------------------------------------business logic functions--------------------
   void _updateCategories(List<CategoriesModel> categories) {
     categoryOptions.assignAll(
@@ -330,8 +356,14 @@ class AddProductScreenController extends GetxController {
     if (descriptionController.text != (originalProduct?.description ?? '')) {
       body[ApiParams.key.description] = descriptionController.text;
     }
-    if (selectedCategoryId.value != (originalProduct?.category?.id ?? '')) {
-      body[ApiParams.key.category] = selectedCategoryId.value;
+    final currentSubCategoryId =
+        selectedSubCategoryId.value.isNotEmpty
+            ? selectedSubCategoryId.value
+            : (originalProduct?.subCategory?.id ?? '');
+
+    if (currentSubCategoryId.isNotEmpty &&
+        currentSubCategoryId != (originalProduct?.subCategory?.id ?? '')) {
+      body[ApiParams.key.subCategory] = currentSubCategoryId;
     }
     if (selectedSubCategoryId.value !=
         (originalProduct?.subCategory?.id ?? '')) {

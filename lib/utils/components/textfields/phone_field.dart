@@ -172,10 +172,10 @@ class _PhoneInputFieldState extends State<PhoneInputField> {
           suffixIcon:
               widget.suffixIcon != null
                   ? Padding(
-                    padding: EdgeInsetsDirectional.only(
+                    padding: EdgeInsets.only(
                       top: sizer.h(16),
                       bottom: sizer.h(16),
-                      end: sizer.w(10),
+                      right: sizer.w(10),
                     ),
                     child: widget.suffixIcon,
                   )

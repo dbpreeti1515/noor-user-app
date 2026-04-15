@@ -99,8 +99,8 @@ class CustomTextField extends StatelessWidget {
         SizedBox(height: labalheight ?? sizer.h(8)),
         SizedBox(
           child: TextFormField(
-            textDirection: TextDirection.ltr,
-            textAlign: TextAlign.left,
+            // textDirection: TextDirection.ltr,
+            // textAlign: TextAlign.left,
             readOnly: readOnly ?? false,
             onTap: onTap,
             onTapOutside: (event) => FocusScope.of(context).unfocus(),

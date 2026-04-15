@@ -201,24 +201,23 @@ class CommonEditProfileScreen extends StatelessWidget {
                         fontSize: sizer.w(16),
                       ),
                       SizedBox(height: sizer.h(8)),
-                      Obx(
-                        () => PhoneInputField(
-                          key: Key(controller.fullPhoneNumber.value),
-                          controller: controller.phoneController,
-                          initialValue: PhoneNumber(
-                            phoneNumber: controller.fullPhoneNumber.value,
-                          ),
-                          isCountrySelectionEnabled: false,
-                          readOnly: true,
-                          onChanged: (val) {
-                            controller.fullPhoneNumber.value = val;
-                          },
-                          suffixIcon: SvgPicture.asset(
-                            AppSvg.lock,
-                            fit: BoxFit.scaleDown,
-                          ),
+
+                      PhoneInputField(
+                        controller: controller.phoneController,
+                        initialValue: PhoneNumber(
+                          phoneNumber: controller.fullPhoneNumber.value,
+                        ),
+                        isCountrySelectionEnabled: false,
+                        readOnly: true,
+                        onChanged: (val) {
+                          controller.fullPhoneNumber.value = val;
+                        },
+                        suffixIcon: SvgPicture.asset(
+                          AppSvg.lock,
+                          fit: BoxFit.scaleDown,
                         ),
                       ),
+
                       SizedBox(height: sizer.h(12)),
 
                       CustomTextField(

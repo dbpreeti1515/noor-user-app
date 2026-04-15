@@ -172,7 +172,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancleTrip => 'Cancel Trip';
 
   @override
-  String get cannotExceed1000cm => 'Cannot exceed 1000 cm';
+  String get cannotExceed1000m => 'Cannot exceed 1000 m';
 
   @override
   String get capacity => 'Capacity';
@@ -215,7 +215,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get city => 'City';
 
   @override
-  String get cm => 'cm';
+  String get m => 'm';
 
   @override
   String get error => 'Error';
@@ -771,7 +771,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Enter your 15-digit VAT registration number';
 
   @override
-  String get enterWeightOfPackageInKgs => 'Enter weight of package in kgs';
+  String get enterWeightOfPackageInTons => 'Enter weight of package in tons';
 
   @override
   String get enterYourEmail => 'Enter your email';
@@ -1016,7 +1016,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Keep customers informed with live updates.';
 
   @override
-  String get kg => 'kg';
+  String get ton => 'Ton';
 
   @override
   String get l => 'L';
@@ -1089,7 +1089,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get maximum250CharactersAllowed => 'Maximum 250 characters allowed';
 
   @override
-  String get maximumWeightIs50000kg => 'Maximum weight is 50,000 kg';
+  String get maximumWeightIs50000ton => 'Maximum weight is 50,000 Ton';
 
   @override
   String get mealBreakfast => 'Breakfast';
@@ -1101,10 +1101,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mealLunch => 'Lunch';
 
   @override
-  String get minWeightNote => 'Note: Minimum weight is 0.50 kg';
+  String get minWeightNote => 'Note: Minimum weight is 0.50 ton';
 
   @override
-  String get minimumWeightIs05kg => 'Minimum weight is 0.5 kg';
+  String get minimumWeightIs05ton => 'Minimum weight is 0.5 ton';
 
   @override
   String get mustBeGreaterThan0 => 'Must be greater than 0';

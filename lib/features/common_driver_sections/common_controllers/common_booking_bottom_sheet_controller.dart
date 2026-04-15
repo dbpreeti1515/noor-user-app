@@ -144,9 +144,9 @@ class CommonBookingBottomSheetController extends GetxController {
               name: loc.name ?? '',
               orderType: loc.orderType ?? '',
               phone: loc.phoneNumber ?? '',
-              appxWeight: "${loc.approximateWeight ?? 0} Kg",
+              appxWeight: "${loc.approximateWeight ?? 0} ${L10n.tr.ton}",
               lwh:
-                  "${loc.dimensions?.length ?? 0} x ${loc.dimensions?.width ?? 0} x ${loc.dimensions?.height ?? 0}",
+                  "${loc.dimensions?.length ?? 0} x ${loc.dimensions?.width ?? 0} x ${loc.dimensions?.height ?? 0} ${L10n.tr.m}",
               description: loc.productDescription ?? '',
               originalIndex: i,
             ),

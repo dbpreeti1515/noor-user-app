@@ -403,9 +403,9 @@ class CustomerReviewBookingScreen extends StatelessWidget {
                                               location.phoneNumber ?? '',
                                           orderType: location.orderType ?? '',
                                           approximateWeight:
-                                              "${location.approximateWeight} ${L10n.tr.kg}",
+                                              "${location.approximateWeight} ${L10n.tr.ton}",
                                           dimensions:
-                                              "${location.dimensions?.length?.toStringAsFixed(2)} X ${location.dimensions?.width?.toStringAsFixed(2)} X ${location.dimensions?.height?.toStringAsFixed(2)} ${L10n.tr.cm}",
+                                              "${location.dimensions?.length?.toStringAsFixed(2)} X ${location.dimensions?.width?.toStringAsFixed(2)} X ${location.dimensions?.height?.toStringAsFixed(2)} ${L10n.tr.m}",
                                           description:
                                               location.productDescription ?? '',
                                         ),

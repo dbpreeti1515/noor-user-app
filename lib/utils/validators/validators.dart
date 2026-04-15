@@ -140,11 +140,11 @@ class Validator {
     }
 
     if (weight < 0.5) {
-      return L10n.tr.minimumWeightIs05kg;
+      return L10n.tr.minimumWeightIs05ton;
     }
 
     if (weight > 50000) {
-      return L10n.tr.maximumWeightIs50000kg;
+      return L10n.tr.maximumWeightIs50000ton;
     }
 
     return null;
@@ -167,7 +167,7 @@ class Validator {
     }
 
     if (dimension > 1000) {
-      return "$fieldName ${L10n.tr.cannotExceed1000cm}";
+      return "$fieldName ${L10n.tr.cannotExceed1000m}";
     }
 
     return null;

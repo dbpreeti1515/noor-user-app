@@ -149,7 +149,9 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                                     .value
                                                     .text,
                                             phone:
-                                                deliveryController.senderFullPhone.value,
+                                                deliveryController
+                                                    .senderFullPhone
+                                                    .value,
                                             address:
                                                 deliveryController
                                                     .pickupLocationController
@@ -182,7 +184,9 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                                     .value
                                                     .text,
                                             phone:
-                                                deliveryController.receiverFullPhone1.value,
+                                                deliveryController
+                                                    .receiverFullPhone1
+                                                    .value,
                                             address:
                                                 deliveryController
                                                     .dropOffLocationController1
@@ -217,7 +221,9 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                                       .value
                                                       .text,
                                               phone:
-                                                  deliveryController.receiverFullPhone2.value,
+                                                  deliveryController
+                                                      .receiverFullPhone2
+                                                      .value,
                                               address:
                                                   deliveryController
                                                       .dropOffLocationController2
@@ -256,36 +262,40 @@ class CustomerDeliveryDashboard extends StatelessWidget {
                                 deliveryController.rebuildTrigger.value;
                                 final isFormValid =
                                     deliveryController.isFormValid;
-                                return ReusableButton2(
-                                  isEnable: isFormValid,
-                                  onTap: () {
-                                    deliveryController
-                                        .validateAndNavigateToReview(context);
-                                  },
-                                  height: sizer.h(46),
-                                  width: sizer.w(172),
-                                  text: L10n.tr.confirm,
-                                  textColor: AppColor.bgColor,
-                                  borderRadius: 10,
+                                return Expanded(
+                                  child: ReusableButton2(
+                                    isEnable: isFormValid,
+                                    onTap: () {
+                                      deliveryController
+                                          .validateAndNavigateToReview(context);
+                                    },
+                                    height: sizer.h(46),
+                                    width: sizer.w(172),
+                                    text: L10n.tr.confirm,
+                                    textColor: AppColor.bgColor,
+                                    borderRadius: 10,
+                                  ),
                                 );
                               }),
 
                               Obx(
-                                () => ReusableButton(
-                                  iconData: Icons.add_circle_outlined,
-                                  onTap: deliveryController.addDropOff,
-                                  height: sizer.h(46),
-                                  width: sizer.w(150),
-                                  text: L10n.tr.addStop,
-                                  textColor:
-                                      deliveryController.dropOffList.isEmpty
-                                          ? AppColor.textColor
-                                          : AppColor.textfieldColor,
-                                  iconColor:
-                                      deliveryController.dropOffList.isEmpty
-                                          ? AppColor.greenText
-                                          : AppColor.textfieldColor,
-                                  backgroundColor: Colors.transparent,
+                                () => Expanded(
+                                  child: ReusableButton(
+                                    iconData: Icons.add_circle_outlined,
+                                    onTap: deliveryController.addDropOff,
+                                    height: sizer.h(46),
+                                    width: sizer.w(150),
+                                    text: L10n.tr.addStop,
+                                    textColor:
+                                        deliveryController.dropOffList.isEmpty
+                                            ? AppColor.textColor
+                                            : AppColor.textfieldColor,
+                                    iconColor:
+                                        deliveryController.dropOffList.isEmpty
+                                            ? AppColor.greenText
+                                            : AppColor.textfieldColor,
+                                    backgroundColor: Colors.transparent,
+                                  ),
                                 ),
                               ),
                             ],

@@ -146,40 +146,31 @@ class HomeBottomSheets {
                                 : L10n.tr.receiverNumber,
                       ),
                       SizedBox(height: sizer.h(6)),
-                      Obx(
-                        () => PhoneInputField(
-                          key: Key(
+                      PhoneInputField(
+                        controller:
                             isPickup
-                                ? controller.senderFullPhone.value
+                                ? controller.senderPhoneController.value
                                 : isDrop2
-                                ? controller.receiverFullPhone2.value
-                                : controller.receiverFullPhone1.value,
-                          ),
-                          controller:
+                                ? controller.receiverPhoneController2.value
+                                : controller.receiverPhoneController1.value,
+                        initialValue: PhoneNumber(
+                          phoneNumber:
                               isPickup
-                                  ? controller.senderPhoneController.value
+                                  ? controller.senderFullPhone.value
                                   : isDrop2
-                                  ? controller.receiverPhoneController2.value
-                                  : controller.receiverPhoneController1.value,
-                          initialValue: PhoneNumber(
-                            phoneNumber:
-                                isPickup
-                                    ? controller.senderFullPhone.value
-                                    : isDrop2
-                                    ? controller.receiverFullPhone2.value
-                                    : controller.receiverFullPhone1.value,
-                          ),
-                          onChanged: (val) {
-                            if (isPickup) {
-                              controller.senderFullPhone.value = val;
-                            } else if (isDrop2) {
-                              controller.receiverFullPhone2.value = val;
-                            } else {
-                              controller.receiverFullPhone1.value = val;
-                            }
-                          },
-                          keyboardType: TextInputType.phone,
+                                  ? controller.receiverFullPhone2.value
+                                  : controller.receiverFullPhone1.value,
                         ),
+                        onChanged: (val) {
+                          if (isPickup) {
+                            controller.senderFullPhone.value = val;
+                          } else if (isDrop2) {
+                            controller.receiverFullPhone2.value = val;
+                          } else {
+                            controller.receiverFullPhone1.value = val;
+                          }
+                        },
+                        keyboardType: TextInputType.phone,
                       ),
 
                       SizedBox(height: sizer.h(9)),

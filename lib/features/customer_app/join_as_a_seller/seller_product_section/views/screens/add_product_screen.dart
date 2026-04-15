@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:seer_app/core/l10n/l10n_service.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/models/seller_product_model.dart';
 import 'package:seer_app/features/customer_app/join_as_a_seller/seller_product_section/controllers/add_product_screen_controller.dart';
@@ -10,6 +11,7 @@ import 'package:seer_app/utils/components/app_bar/simple_appbar.dart';
 import 'package:seer_app/utils/components/buttons/text_button.dart';
 import 'package:seer_app/utils/components/image/multi_image_picker_form_field.dart';
 import 'package:seer_app/utils/components/shimmer/app_shimmer_effect.dart';
+import 'package:seer_app/utils/components/snackbar/app_snackbar.dart';
 import 'package:seer_app/utils/components/text/app_text.dart';
 import 'package:seer_app/utils/components/dropdown/custom_dropdown.dart';
 import 'package:seer_app/utils/components/textfields/custom_textfield.dart';
@@ -213,6 +215,17 @@ class _AddProductScreenState extends State<AddProductScreen> {
                         if (widget.product == null) {
                           controller.addProduct(context);
                         } else {
+                          if (!controller.hasChanges()) {
+                            context.pop();
+                            // AppSnackBar.showSnackbar(
+                            //   context: context,
+                            //   title: "No changes detected",
+                            //   message:
+                            //       "Please update at least one field before submitting.",
+                            // );
+                            return;
+                          }
+
                           controller.updateProduct(
                             context,
                             widget.product!.id ?? "",
